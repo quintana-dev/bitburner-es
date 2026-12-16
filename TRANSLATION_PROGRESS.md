@@ -1,0 +1,532 @@
+# Progreso de Traducción — Bitburner Español
+
+Estado: en progreso. Marcar `[x]` al completar/validar cada archivo. Los archivos ya traducidos en la referencia se conservan intactos y figuran como completados al inicio.
+
+## Ya traducidos en la referencia (reciclados intactos)
+- [x] src/Augmentation/ui/AugmentationsRoot.tsx
+- [x] src/Augmentation/ui/InstalledAugmentations.tsx
+- [x] src/Augmentation/ui/PurchasableAugmentations.tsx
+- [x] src/Faction/ui/FactionRoot.tsx
+- [x] src/Faction/ui/FactionsRoot.tsx
+- [x] src/GameOptions/ui/GameOptionsSidebar.tsx
+- [x] src/Hacknet/ui/GeneralInfo.tsx
+- [x] src/Hacknet/ui/HacknetNodeElem.tsx
+- [x] src/Hacknet/ui/HacknetRoot.tsx
+- [x] src/Hacknet/ui/HashUpgradeModal.tsx
+- [x] src/Hacknet/ui/PlayerInfo.tsx
+- [x] src/Hacknet/ui/PurchaseButton.tsx
+- [x] src/Locations/ui/CoresButton.tsx
+- [x] src/Locations/ui/GenericLocation.tsx
+- [x] src/Locations/ui/GymLocation.tsx
+- [x] src/Locations/ui/HospitalLocation.tsx
+- [x] src/Locations/ui/RamButton.tsx
+- [x] src/Locations/ui/SlumsLocation.tsx
+- [x] src/Locations/ui/TechVendorLocation.tsx
+- [x] src/Locations/ui/TorButton.tsx
+- [x] src/Locations/ui/TravelAgencyRoot.tsx
+- [x] src/Locations/ui/TravelConfirmationModal.tsx
+- [x] src/Locations/ui/UniversityLocation.tsx
+- [x] src/Message/MessageHelpers.tsx
+- [x] src/Programs/Programs.ts
+- [x] src/Programs/ui/ProgramsRoot.tsx
+- [x] src/ScriptEditor/ui/NoOpenScripts.tsx
+- [x] src/ScriptEditor/ui/Toolbar.tsx
+- [x] src/Sidebar/ui/SidebarAccordion.tsx
+- [x] src/Sidebar/ui/SidebarItem.tsx
+- [x] src/Sidebar/ui/SidebarRoot.tsx
+- [x] src/Terminal/HelpText.ts
+- [x] src/Terminal/Terminal.ts
+- [x] src/Terminal/commands/sudo.ts
+- [x] src/Themes/data/cyber-quintana/index.ts
+- [x] src/Themes/data/index.ts
+- [x] src/Work/ClassWork.tsx
+- [x] src/engine.tsx
+- [x] src/index.html
+- [x] src/localization/es/communityFiles.ts
+- [x] src/localization/es/sidebar.ts
+- [x] src/ui/ActiveScripts/ActiveScriptsPage.tsx
+- [x] src/ui/ActiveScripts/ActiveScriptsRoot.tsx
+- [x] src/ui/ActiveScripts/ScriptProduction.tsx
+- [x] src/ui/CharacterStats.tsx
+- [x] src/ui/InteractiveTutorial/InteractiveTutorialRoot.tsx
+- [x] src/ui/React/CharacterOverview.tsx
+- [x] src/ui/React/Overview.tsx
+- [x] src/ui/WorkInProgressRoot.tsx
+
+## UI / Componentes TSX pendientes
+- [ ] src/Achievements/AchievementCategory.tsx
+- [ ] src/Achievements/AchievementEntry.tsx
+- [ ] src/Achievements/AchievementIcon.tsx
+- [ ] src/Achievements/AchievementList.tsx
+- [ ] src/Achievements/AchievementsRoot.tsx
+- [ ] src/Arcade/ui/ArcadeRoot.tsx
+- [ ] src/Arcade/ui/BBCabinet.tsx
+- [ ] src/Augmentation/ui/PlayerMultipliers.tsx
+- [ ] src/Augmentation/ui/PurchaseAugmentationModal.tsx
+- [ ] src/Augmentation/ui/PurchasedAugmentations.tsx
+- [ ] src/Augmentation/ui/SourceFiles.tsx
+- [ ] src/BitNode/BitNode.tsx
+- [ ] src/BitNode/ui/BitFlumeModal.tsx
+- [ ] src/BitNode/ui/BitNodeAdvancedOptions.tsx
+- [ ] src/BitNode/ui/BitnodeMultipliersDescription.tsx
+- [ ] src/BitNode/ui/BitverseRoot.tsx
+- [ ] src/BitNode/ui/PortalModal.tsx
+- [ ] src/Bladeburner/data/Icons.tsx
+- [ ] src/Bladeburner/ui/ActionHeader.tsx
+- [ ] src/Bladeburner/ui/ActionLevel.tsx
+- [ ] src/Bladeburner/ui/AllPages.tsx
+- [ ] src/Bladeburner/ui/Autolevel.tsx
+- [ ] src/Bladeburner/ui/BlackOpElem.tsx
+- [ ] src/Bladeburner/ui/BlackOpPage.tsx
+- [ ] src/Bladeburner/ui/BladeburnerCinematic.tsx
+- [ ] src/Bladeburner/ui/BladeburnerRoot.tsx
+- [ ] src/Bladeburner/ui/Console.tsx
+- [ ] src/Bladeburner/ui/ContractElem.tsx
+- [ ] src/Bladeburner/ui/ContractPage.tsx
+- [ ] src/Bladeburner/ui/GeneralActionElem.tsx
+- [ ] src/Bladeburner/ui/GeneralActionPage.tsx
+- [ ] src/Bladeburner/ui/KillIcon.tsx
+- [ ] src/Bladeburner/ui/OperationElem.tsx
+- [ ] src/Bladeburner/ui/OperationPage.tsx
+- [ ] src/Bladeburner/ui/SkillElem.tsx
+- [ ] src/Bladeburner/ui/SkillPage.tsx
+- [ ] src/Bladeburner/ui/StartButton.tsx
+- [ ] src/Bladeburner/ui/Stats.tsx
+- [ ] src/Bladeburner/ui/StealthIcon.tsx
+- [ ] src/Bladeburner/ui/StopButton.tsx
+- [ ] src/Bladeburner/ui/SuccessChance.tsx
+- [ ] src/Bladeburner/ui/TeamSizeButton.tsx
+- [ ] src/Bladeburner/ui/TeamSizeModal.tsx
+- [ ] src/Bladeburner/ui/TravelModal.tsx
+- [ ] src/Casino/BetInput.tsx
+- [ ] src/Casino/Blackjack.tsx
+- [ ] src/Casino/CardDeck/ReactCard.tsx
+- [ ] src/Casino/CoinFlip.tsx
+- [ ] src/Casino/Roulette.tsx
+- [ ] src/Casino/SlotMachine.tsx
+- [ ] src/Company/ui/ApplyToJobButton.tsx
+- [ ] src/Company/ui/JobListings.tsx
+- [ ] src/Company/ui/JobSummary.tsx
+- [ ] src/Company/ui/QuitJobModal.tsx
+- [ ] src/Corporation/ui/CityTabs.tsx
+- [ ] src/Corporation/ui/CorporationRoot.tsx
+- [ ] src/Corporation/ui/Division.tsx
+- [ ] src/Corporation/ui/DivisionOffice.tsx
+- [ ] src/Corporation/ui/DivisionOverview.tsx
+- [ ] src/Corporation/ui/DivisionWarehouse.tsx
+- [ ] src/Corporation/ui/ExpandNewCity.tsx
+- [ ] src/Corporation/ui/Helpers.tsx
+- [ ] src/Corporation/ui/IndustryDescription.tsx
+- [ ] src/Corporation/ui/IndustryProductEquation.tsx
+- [ ] src/Corporation/ui/LevelableUpgrade.tsx
+- [ ] src/Corporation/ui/MainPanel.tsx
+- [ ] src/Corporation/ui/MaterialElem.tsx
+- [ ] src/Corporation/ui/MoneyCost.tsx
+- [ ] src/Corporation/ui/MultiplierButtons.tsx
+- [ ] src/Corporation/ui/NewDivisionTab.tsx
+- [ ] src/Corporation/ui/Overview.tsx
+- [ ] src/Corporation/ui/ProductElem.tsx
+- [ ] src/Corporation/ui/Unlock.tsx
+- [ ] src/Corporation/ui/modals/BribeFactionModal.tsx
+- [ ] src/Corporation/ui/modals/BuybackSharesModal.tsx
+- [ ] src/Corporation/ui/modals/CancelProductModal.tsx
+- [ ] src/Corporation/ui/modals/CreateCorporationModal.tsx
+- [ ] src/Corporation/ui/modals/DiscontinueProductModal.tsx
+- [ ] src/Corporation/ui/modals/ExportModal.tsx
+- [ ] src/Corporation/ui/modals/FindInvestorsModal.tsx
+- [ ] src/Corporation/ui/modals/GoPublicModal.tsx
+- [ ] src/Corporation/ui/modals/IssueDividendsModal.tsx
+- [ ] src/Corporation/ui/modals/IssueNewSharesModal.tsx
+- [ ] src/Corporation/ui/modals/LimitMaterialProductionModal.tsx
+- [ ] src/Corporation/ui/modals/LimitProductProductionModal.tsx
+- [ ] src/Corporation/ui/modals/MakeProductModal.tsx
+- [ ] src/Corporation/ui/modals/PurchaseMaterialModal.tsx
+- [ ] src/Corporation/ui/modals/ResearchModal.tsx
+- [ ] src/Corporation/ui/modals/SellDivisionModal.tsx
+- [ ] src/Corporation/ui/modals/SellMaterialModal.tsx
+- [ ] src/Corporation/ui/modals/SellProductModal.tsx
+- [ ] src/Corporation/ui/modals/SellSharesModal.tsx
+- [ ] src/Corporation/ui/modals/SmartSupplyModal.tsx
+- [ ] src/Corporation/ui/modals/ThrowPartyModal.tsx
+- [ ] src/Corporation/ui/modals/UpgradeOfficeSizeModal.tsx
+- [ ] src/CotMG/Helper.tsx
+- [ ] src/CotMG/ui/ActiveFragmentSummary.tsx
+- [ ] src/CotMG/ui/Cell.tsx
+- [ ] src/CotMG/ui/DummyGrid.tsx
+- [ ] src/CotMG/ui/FragmentInspector.tsx
+- [ ] src/CotMG/ui/FragmentPreview.tsx
+- [ ] src/CotMG/ui/FragmentSelector.tsx
+- [ ] src/CotMG/ui/Grid.tsx
+- [ ] src/CotMG/ui/MainBoard.tsx
+- [ ] src/CotMG/ui/StaneksGiftRoot.tsx
+- [ ] src/DarkNet/DWRoot.tsx
+- [ ] src/DarkNet/ui/LabyrinthSummary.tsx
+- [ ] src/DarkNet/ui/NetworkDisplayWrapper.tsx
+- [ ] src/DarkNet/ui/PasswordPrompt.tsx
+- [ ] src/DarkNet/ui/ServerDetailsModal.tsx
+- [ ] src/DarkNet/ui/ServerStatusBox.tsx
+- [ ] src/DarkNet/ui/ServerSummary.tsx
+- [ ] src/DarkNet/ui/uiUtilities.tsx
+- [ ] src/DarkWeb/DarkWeb.tsx
+- [ ] src/DevMenu/ui/AchievementsDev.tsx
+- [ ] src/DevMenu/ui/Adjuster.tsx
+- [ ] src/DevMenu/ui/AugmentationsDev.tsx
+- [ ] src/DevMenu/ui/BladeburnerDev.tsx
+- [ ] src/DevMenu/ui/CodingContractsDev.tsx
+- [ ] src/DevMenu/ui/CompaniesDev.tsx
+- [ ] src/DevMenu/ui/CorporationDev.tsx
+- [ ] src/DevMenu/ui/DarknetDev.tsx
+- [ ] src/DevMenu/ui/EntropyDev.tsx
+- [ ] src/DevMenu/ui/FactionChooser.tsx
+- [ ] src/DevMenu/ui/FactionsDev.tsx
+- [ ] src/DevMenu/ui/GangDev.tsx
+- [ ] src/DevMenu/ui/GeneralDev.tsx
+- [ ] src/DevMenu/ui/ProgramsDev.tsx
+- [ ] src/DevMenu/ui/ServersDev.tsx
+- [ ] src/DevMenu/ui/SleevesDev.tsx
+- [ ] src/DevMenu/ui/SourceFilesDev.tsx
+- [ ] src/DevMenu/ui/StanekDev.tsx
+- [ ] src/DevMenu/ui/StatsDev.tsx
+- [ ] src/DevMenu/ui/StockMarketDev.tsx
+- [ ] src/DevMenu/ui/TimeSkipDev.tsx
+- [ ] src/Diagnostic/FileDiagnosticModal.tsx
+- [ ] src/Documentation/ui/DocumentationAutocomplete.tsx
+- [ ] src/Documentation/ui/DocumentationPopUp.tsx
+- [ ] src/Documentation/ui/DocumentationRoot.tsx
+- [ ] src/Documentation/ui/MathNotationOutput.tsx
+- [ ] src/ErrorHandling/ErrorModal.tsx
+- [ ] src/ErrorHandling/ErrorState.tsx
+- [ ] src/ErrorHandling/RecentErrorsPage.tsx
+- [ ] src/Exploits/Unclickable.tsx
+- [ ] src/Faction/FactionHelpers.tsx
+- [ ] src/Faction/FactionInfo.tsx
+- [ ] src/Faction/ui/AugmentationsPage.tsx
+- [ ] src/Faction/ui/CovenantCampaign.tsx
+- [ ] src/Faction/ui/CreateGangModal.tsx
+- [ ] src/Faction/ui/DonateOption.tsx
+- [ ] src/Faction/ui/FactionInvitationManager.tsx
+- [ ] src/Faction/ui/GangCampaign.tsx
+- [ ] src/Faction/ui/Info.tsx
+- [ ] src/Faction/ui/Option.tsx
+- [ ] src/Faction/ui/ShareOption.tsx
+- [ ] src/GameOptions/ui/AutoexecInput.tsx
+- [ ] src/GameOptions/ui/CreditsModal.tsx
+- [ ] src/GameOptions/ui/GameOptionsPage.tsx
+- [ ] src/GameOptions/ui/GameOptionsRoot.tsx
+- [ ] src/GameOptions/ui/GameplayPage.tsx
+- [ ] src/GameOptions/ui/InterfacePage.tsx
+- [ ] src/GameOptions/ui/KeyBindingPage.tsx
+- [ ] src/GameOptions/ui/MiscPage.tsx
+- [ ] src/GameOptions/ui/NumericDisplayOptions.tsx
+- [ ] src/GameOptions/ui/OptionsSlider.tsx
+- [ ] src/GameOptions/ui/RemoteAPIPage.tsx
+- [ ] src/GameOptions/ui/RemoteFileApiConnectionStatus.tsx
+- [ ] src/GameOptions/ui/SystemPage.tsx
+- [ ] src/Gang/ui/AscensionModal.tsx
+- [ ] src/Gang/ui/BonusTime.tsx
+- [ ] src/Gang/ui/EquipmentsSubpage.tsx
+- [ ] src/Gang/ui/GangMemberCard.tsx
+- [ ] src/Gang/ui/GangMemberCardContent.tsx
+- [ ] src/Gang/ui/GangMemberList.tsx
+- [ ] src/Gang/ui/GangMemberStats.tsx
+- [ ] src/Gang/ui/GangRoot.tsx
+- [ ] src/Gang/ui/GangStats.tsx
+- [ ] src/Gang/ui/ManagementSubpage.tsx
+- [ ] src/Gang/ui/RecruitButton.tsx
+- [ ] src/Gang/ui/RecruitModal.tsx
+- [ ] src/Gang/ui/TaskDescription.tsx
+- [ ] src/Gang/ui/TaskSelector.tsx
+- [ ] src/Gang/ui/TerritoryInfoModal.tsx
+- [ ] src/Gang/ui/TerritorySubpage.tsx
+- [ ] src/Go/ui/GoGameboard.tsx
+- [ ] src/Go/ui/GoGameboardWrapper.tsx
+- [ ] src/Go/ui/GoHistoryPage.tsx
+- [ ] src/Go/ui/GoInstructionsPage.tsx
+- [ ] src/Go/ui/GoPoint.tsx
+- [ ] src/Go/ui/GoRoot.tsx
+- [ ] src/Go/ui/GoScoreExplanation.tsx
+- [ ] src/Go/ui/GoScoreModal.tsx
+- [ ] src/Go/ui/GoScorePowerSummary.tsx
+- [ ] src/Go/ui/GoScoreSummaryTable.tsx
+- [ ] src/Go/ui/GoStatusPage.tsx
+- [ ] src/Go/ui/GoSubnetSearch.tsx
+- [ ] src/Go/ui/GoTutorialChallenge.tsx
+- [ ] src/Hacknet/HacknetHelpers.tsx
+- [ ] src/Hacknet/data/HashUpgradesMetadata.tsx
+- [ ] src/Hacknet/ui/HacknetServerElem.tsx
+- [ ] src/Hacknet/ui/HacknetUpgradeElem.tsx
+- [ ] src/Hacknet/ui/MultiplierButtons.tsx
+- [ ] src/Infiltration/ui/BackwardGame.tsx
+- [ ] src/Infiltration/ui/BlinkingCursor.tsx
+- [ ] src/Infiltration/ui/BracketGame.tsx
+- [ ] src/Infiltration/ui/BribeGame.tsx
+- [ ] src/Infiltration/ui/CheatCodeGame.tsx
+- [ ] src/Infiltration/ui/Countdown.tsx
+- [ ] src/Infiltration/ui/Cyberpunk2077Game.tsx
+- [ ] src/Infiltration/ui/GameTimer.tsx
+- [ ] src/Infiltration/ui/InfiltrationRoot.tsx
+- [ ] src/Infiltration/ui/Intro.tsx
+- [ ] src/Infiltration/ui/MinesweeperGame.tsx
+- [ ] src/Infiltration/ui/SlashGame.tsx
+- [ ] src/Infiltration/ui/Victory.tsx
+- [ ] src/Infiltration/ui/WireCuttingGame.tsx
+- [ ] src/Literature/LiteratureHelpers.tsx
+- [ ] src/Literature/Literatures.tsx
+- [ ] src/Locations/ui/CasinoLocation.tsx
+- [ ] src/Locations/ui/City.tsx
+- [ ] src/Locations/ui/CompanyLocation.tsx
+- [ ] src/Locations/ui/JobRoot.tsx
+- [ ] src/Locations/ui/PurchaseServerModal.tsx
+- [ ] src/Locations/ui/SpecialLocation.tsx
+- [ ] src/Milestones/ui/MilestonesRoot.tsx
+- [ ] src/Netscript/NetscriptHelpers.tsx
+- [ ] src/PersonObjects/Grafting/ui/GraftingRoot.tsx
+- [ ] src/PersonObjects/Sleeve/SleeveCovenantPurchases.tsx
+- [ ] src/PersonObjects/Sleeve/ui/CovenantPurchasesRoot.tsx
+- [ ] src/PersonObjects/Sleeve/ui/CovenantSleeveMemoryUpgrade.tsx
+- [ ] src/PersonObjects/Sleeve/ui/FAQModal.tsx
+- [ ] src/PersonObjects/Sleeve/ui/MoreStatsModal.tsx
+- [ ] src/PersonObjects/Sleeve/ui/SleeveAugmentationsModal.tsx
+- [ ] src/PersonObjects/Sleeve/ui/SleeveElem.tsx
+- [ ] src/PersonObjects/Sleeve/ui/SleeveRoot.tsx
+- [ ] src/PersonObjects/Sleeve/ui/StatsElement.tsx
+- [ ] src/PersonObjects/Sleeve/ui/TaskSelector.tsx
+- [ ] src/PersonObjects/Sleeve/ui/TravelModal.tsx
+- [ ] src/ScriptEditor/ui/Editor.tsx
+- [ ] src/ScriptEditor/ui/OptionsModal.tsx
+- [ ] src/ScriptEditor/ui/ScriptEditorContext.tsx
+- [ ] src/ScriptEditor/ui/ScriptEditorRoot.tsx
+- [ ] src/ScriptEditor/ui/StatusBar.tsx
+- [ ] src/ScriptEditor/ui/Tab.tsx
+- [ ] src/ScriptEditor/ui/Tabs.tsx
+- [ ] src/ScriptEditor/ui/ThemeEditorModal.tsx
+- [ ] src/ScriptEditor/ui/useVimEditor.tsx
+- [ ] src/SourceFile/SourceFiles.tsx
+- [ ] src/StockMarket/BuyingAndSelling.tsx
+- [ ] src/StockMarket/OrderProcessing.tsx
+- [ ] src/StockMarket/ui/InfoAndPurchases.tsx
+- [ ] src/StockMarket/ui/PlaceOrderModal.tsx
+- [ ] src/StockMarket/ui/StockMarketRoot.tsx
+- [ ] src/StockMarket/ui/StockTicker.tsx
+- [ ] src/StockMarket/ui/StockTickerHeaderText.tsx
+- [ ] src/StockMarket/ui/StockTickerOrder.tsx
+- [ ] src/StockMarket/ui/StockTickerOrderList.tsx
+- [ ] src/StockMarket/ui/StockTickerPositionText.tsx
+- [ ] src/StockMarket/ui/StockTickerTxButton.tsx
+- [ ] src/StockMarket/ui/StockTickers.tsx
+- [ ] src/StockMarket/ui/StockTickersConfig.tsx
+- [ ] src/Terminal/OutputTypes.tsx
+- [ ] src/Terminal/commands/common/deprecation.tsx
+- [ ] src/Terminal/commands/ls.tsx
+- [ ] src/Terminal/ui/TerminalActionTimer.tsx
+- [ ] src/Terminal/ui/TerminalInput.tsx
+- [ ] src/Terminal/ui/TerminalRoot.tsx
+- [ ] src/Themes/ui/StyleEditorButton.tsx
+- [ ] src/Themes/ui/StyleEditorModal.tsx
+- [ ] src/Themes/ui/Theme.tsx
+- [ ] src/Themes/ui/ThemeBrowser.tsx
+- [ ] src/Themes/ui/ThemeCollaborate.tsx
+- [ ] src/Themes/ui/ThemeEditorButton.tsx
+- [ ] src/Themes/ui/ThemeEditorModal.tsx
+- [ ] src/Themes/ui/ThemeEntry.tsx
+- [ ] src/Work/CompanyWork.tsx
+- [ ] src/Work/FactionWork.tsx
+- [ ] src/Work/GraftingWork.tsx
+- [ ] src/ui/ActiveScripts/RecentScriptAccordion.tsx
+- [ ] src/ui/ActiveScripts/RecentScriptsPage.tsx
+- [ ] src/ui/ActiveScripts/ServerAccordion.tsx
+- [ ] src/ui/ActiveScripts/ServerAccordionContent.tsx
+- [ ] src/ui/ActiveScripts/WorkerScriptAccordion.tsx
+- [ ] src/ui/Apr1.tsx
+- [ ] src/ui/AutoCompleteSearchBox.tsx
+- [ ] src/ui/AutoExpand/AutoExpandAccordion.tsx
+- [ ] src/ui/AutoExpand/AutoExpandContext.tsx
+- [ ] src/ui/Components/ButtonWithTooltip.tsx
+- [ ] src/ui/Components/CustomBoundary.tsx
+- [ ] src/ui/Components/Requirement.tsx
+- [ ] src/ui/ErrorBoundary.tsx
+- [ ] src/ui/GameRoot.tsx
+- [ ] src/ui/LoadingScreen.tsx
+- [ ] src/ui/MD/MD.tsx
+- [ ] src/ui/MD/a.tsx
+- [ ] src/ui/MD/code.tsx
+- [ ] src/ui/MD/components.tsx
+- [ ] src/ui/React/ANSIITypography.tsx
+- [ ] src/ui/React/AlertManager.tsx
+- [ ] src/ui/React/Augmentation.tsx
+- [ ] src/ui/React/AugmentationAccordion.tsx
+- [ ] src/ui/React/BypassWrapper.tsx
+- [ ] src/ui/React/CinematicLine.tsx
+- [ ] src/ui/React/CinematicText.tsx
+- [ ] src/ui/React/CodingContractModal.tsx
+- [ ] src/ui/React/CompanyDropdown.tsx
+- [ ] src/ui/React/ConfirmationModal.tsx
+- [ ] src/ui/React/CopyableText.tsx
+- [ ] src/ui/React/CorruptibleText.tsx
+- [ ] src/ui/React/DeleteGameButton.tsx
+- [ ] src/ui/React/DialogBox.tsx
+- [ ] src/ui/React/Documentation.tsx
+- [ ] src/ui/React/DocumentationLink.tsx
+- [ ] src/ui/React/Favor.tsx
+- [ ] src/ui/React/FavorInfo.tsx
+- [ ] src/ui/React/HashRate.tsx
+- [ ] src/ui/React/Hashes.tsx
+- [ ] src/ui/React/ImportSaveComparison.tsx
+- [ ] src/ui/React/KillScriptsModal.tsx
+- [ ] src/ui/React/LogBoxManager.tsx
+- [ ] src/ui/React/Modal.tsx
+- [ ] src/ui/React/Money.tsx
+- [ ] src/ui/React/MoneyRate.tsx
+- [ ] src/ui/React/NumberInput.tsx
+- [ ] src/ui/React/OptionSwitch.tsx
+- [ ] src/ui/React/Progress.tsx
+- [ ] src/ui/React/PromptManager.tsx
+- [ ] src/ui/React/RecoveryRoot.tsx
+- [ ] src/ui/React/Reputation.tsx
+- [ ] src/ui/React/ReputationInfo.tsx
+- [ ] src/ui/React/ReputationRate.tsx
+- [ ] src/ui/React/ServerDropdown.tsx
+- [ ] src/ui/React/Snackbar.tsx
+- [ ] src/ui/React/SoftResetButton.tsx
+- [ ] src/ui/React/StaticModal.tsx
+- [ ] src/ui/React/StatsProgressBar.tsx
+- [ ] src/ui/React/StatsRow.tsx
+- [ ] src/ui/React/StatsTable.tsx
+- [ ] src/ui/React/Table.tsx
+- [ ] src/ui/React/TablePaginationActionsAll.tsx
+- [ ] src/ui/React/WorldMap.tsx
+- [ ] src/utils/V2Modal.tsx
+- [ ] src/utils/helpers/exceptionAlert.tsx
+
+## Datos visibles para el jugador pendientes
+- [ ] src/Achievements/AchievementData.json
+- [ ] src/Augmentation/Augmentations.ts
+- [ ] src/Augmentation/CircadianModulator.ts
+- [ ] src/Bladeburner/data/BlackOperations.ts
+- [ ] src/Bladeburner/data/Contracts.ts
+- [ ] src/Bladeburner/data/GeneralActions.ts
+- [ ] src/Bladeburner/data/Help.ts
+- [ ] src/Bladeburner/data/Operations.ts
+- [ ] src/Bladeburner/data/Skills.ts
+- [ ] src/CodingContract/ContractTypes.ts
+- [ ] src/CodingContract/contracts/AlgorithmicStockTrader.ts
+- [ ] src/CodingContract/contracts/ArrayJumpingGame.ts
+- [ ] src/CodingContract/contracts/Compression.ts
+- [ ] src/CodingContract/contracts/Encryption.ts
+- [ ] src/CodingContract/contracts/FindAllValidMathExpressions.ts
+- [ ] src/CodingContract/contracts/FindLargestPrimeFactor.ts
+- [ ] src/CodingContract/contracts/GenerateIPAddresses.ts
+- [ ] src/CodingContract/contracts/HammingCode.ts
+- [ ] src/CodingContract/contracts/LargestRectangle.ts
+- [ ] src/CodingContract/contracts/MergeOverlappingIntervals.ts
+- [ ] src/CodingContract/contracts/MinimumPathSumInATriangle.ts
+- [ ] src/CodingContract/contracts/Proper2ColoringOfAGraph.ts
+- [ ] src/CodingContract/contracts/SanitizeParenthesesInExpression.ts
+- [ ] src/CodingContract/contracts/ShortestPathInAGrid.ts
+- [ ] src/CodingContract/contracts/SpiralizeMatrix.ts
+- [ ] src/CodingContract/contracts/SquareRoot.ts
+- [ ] src/CodingContract/contracts/SubarrayWithMaximumSum.ts
+- [ ] src/CodingContract/contracts/TotalPrimesInRange.ts
+- [ ] src/CodingContract/contracts/TotalWaysToSum.ts
+- [ ] src/CodingContract/contracts/UniquePathsInAGrid.ts
+- [ ] src/Company/data/CompaniesMetadata.ts
+- [ ] src/Company/data/CompanyPositionsMetadata.ts
+- [ ] src/Corporation/data/BaseResearchTree.ts
+- [ ] src/Corporation/data/CorporationUnlocks.ts
+- [ ] src/Corporation/data/CorporationUpgrades.ts
+- [ ] src/Corporation/data/IndustryData.ts
+- [ ] src/CotMG/data/Shapes.ts
+- [ ] src/DarkNet/models/dictionaryData.ts
+- [ ] src/Gang/data/tasks.ts
+- [ ] src/Gang/data/upgrades.ts
+- [ ] src/Locations/data/LocationsMetadata.ts
+- [ ] src/Themes/data/cyber-quintana/index.ts
+- [ ] src/Themes/data/dark-blue/index.ts
+- [ ] src/Themes/data/dark-plus/index.ts
+- [ ] src/Themes/data/default-lite/index.ts
+- [ ] src/Themes/data/default/index.ts
+- [ ] src/Themes/data/discord-like/index.ts
+- [ ] src/Themes/data/dracula/index.ts
+- [ ] src/Themes/data/iron-man/index.ts
+- [ ] src/Themes/data/light/index.ts
+- [ ] src/Themes/data/mayukai-dark/index.ts
+- [ ] src/Themes/data/monokai-ish/index.ts
+- [ ] src/Themes/data/muted-gold-blue/index.ts
+- [ ] src/Themes/data/one-dark/index.ts
+- [ ] src/Themes/data/purple/index.ts
+- [ ] src/Themes/data/smooth-green/index.ts
+- [ ] src/Themes/data/warmer/index.ts
+- [ ] src/Themes/data/zerenity/index.ts
+
+## Lore pendiente
+- [ ] lore/bitnodes-general.txt
+- [ ] lore/enders.txt
+
+## Documentación del juego pendiente
+- [ ] src/Documentation/doc/en/advanced/bitnode_recommendation_comprehensive_guide.md
+- [ ] src/Documentation/doc/en/advanced/bitnode_recommendation_short_guide.md
+- [ ] src/Documentation/doc/en/advanced/bitnodes.md
+- [ ] src/Documentation/doc/en/advanced/bladeburners.md
+- [ ] src/Documentation/doc/en/advanced/corporation/basic-gameplay-and-term.md
+- [ ] src/Documentation/doc/en/advanced/corporation/boost-material.md
+- [ ] src/Documentation/doc/en/advanced/corporation/demand-competition.md
+- [ ] src/Documentation/doc/en/advanced/corporation/division-raw-production.md
+- [ ] src/Documentation/doc/en/advanced/corporation/faq.md
+- [ ] src/Documentation/doc/en/advanced/corporation/financial-statement.md
+- [ ] src/Documentation/doc/en/advanced/corporation/general-advice.md
+- [ ] src/Documentation/doc/en/advanced/corporation/industry-supply-chain.md
+- [ ] src/Documentation/doc/en/advanced/corporation/miscellany.md
+- [ ] src/Documentation/doc/en/advanced/corporation/office.md
+- [ ] src/Documentation/doc/en/advanced/corporation/optimal-selling-price-market-ta2.md
+- [ ] src/Documentation/doc/en/advanced/corporation/product.md
+- [ ] src/Documentation/doc/en/advanced/corporation/quality.md
+- [ ] src/Documentation/doc/en/advanced/corporation/smart-supply.md
+- [ ] src/Documentation/doc/en/advanced/corporation/unlocks-upgrade-research.md
+- [ ] src/Documentation/doc/en/advanced/corporation/warehouse.md
+- [ ] src/Documentation/doc/en/advanced/corporation/wilson-analytics-advert.md
+- [ ] src/Documentation/doc/en/advanced/corporations.md
+- [ ] src/Documentation/doc/en/advanced/faction_list.md
+- [ ] src/Documentation/doc/en/advanced/gang.md
+- [ ] src/Documentation/doc/en/advanced/grafting.md
+- [ ] src/Documentation/doc/en/advanced/hacknetservers.md
+- [ ] src/Documentation/doc/en/advanced/intelligence.md
+- [ ] src/Documentation/doc/en/advanced/sleeves.md
+- [ ] src/Documentation/doc/en/advanced/sourcefiles.md
+- [ ] src/Documentation/doc/en/advanced/stanek.md
+- [ ] src/Documentation/doc/en/basic/augmentations.md
+- [ ] src/Documentation/doc/en/basic/autocomplete.md
+- [ ] src/Documentation/doc/en/basic/codingcontracts.md
+- [ ] src/Documentation/doc/en/basic/companies.md
+- [ ] src/Documentation/doc/en/basic/crimes.md
+- [ ] src/Documentation/doc/en/basic/factions.md
+- [ ] src/Documentation/doc/en/basic/hacking.md
+- [ ] src/Documentation/doc/en/basic/hacknet_nodes.md
+- [ ] src/Documentation/doc/en/basic/infiltration.md
+- [ ] src/Documentation/doc/en/basic/programs.md
+- [ ] src/Documentation/doc/en/basic/ram.md
+- [ ] src/Documentation/doc/en/basic/reputation.md
+- [ ] src/Documentation/doc/en/basic/scripts.md
+- [ ] src/Documentation/doc/en/basic/servers.md
+- [ ] src/Documentation/doc/en/basic/stats.md
+- [ ] src/Documentation/doc/en/basic/stockmarket.md
+- [ ] src/Documentation/doc/en/basic/terminal.md
+- [ ] src/Documentation/doc/en/basic/world.md
+- [ ] src/Documentation/doc/en/changelog-v0.md
+- [ ] src/Documentation/doc/en/changelog-v1.md
+- [ ] src/Documentation/doc/en/changelog-v2.md
+- [ ] src/Documentation/doc/en/changelog.md
+- [ ] src/Documentation/doc/en/help/faq.md
+- [ ] src/Documentation/doc/en/help/getting_started.md
+- [ ] src/Documentation/doc/en/help/tools_and_resources.md
+- [ ] src/Documentation/doc/en/index.md
+- [ ] src/Documentation/doc/en/migrations/ns2.md
+- [ ] src/Documentation/doc/en/migrations/v1.md
+- [ ] src/Documentation/doc/en/migrations/v2.md
+- [ ] src/Documentation/doc/en/programming/darknet.md
+- [ ] src/Documentation/doc/en/programming/game_frozen.md
+- [ ] src/Documentation/doc/en/programming/go_algorithms.md
+- [ ] src/Documentation/doc/en/programming/hackingalgorithms.md
+- [ ] src/Documentation/doc/en/programming/learn.md
+- [ ] src/Documentation/doc/en/programming/offlineandbonustime.md
+- [ ] src/Documentation/doc/en/programming/remote_api.md
+- [ ] src/Documentation/doc/en/programming/typescript_react.md
