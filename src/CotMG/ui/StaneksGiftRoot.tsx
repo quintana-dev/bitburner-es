@@ -23,7 +23,7 @@ export function StaneksGiftRoot({ staneksGift }: IProps): React.ReactElement {
   return (
     <Container maxWidth="lg" disableGutters sx={{ mx: 0 }}>
       <Typography variant="h4">
-        Stanek's Gift
+        Regalo de Stanek
         <Info
           sx={{ ml: 1, mb: 0 }}
           color="info"
@@ -31,39 +31,42 @@ export function StaneksGiftRoot({ staneksGift }: IProps): React.ReactElement {
             dialogBoxCreate(
               <>
                 <Typography>
-                  Stanek's Gift is a powerful, unique augmentation obtained by joining the Church of the Machine God,
-                  which can be found in Chongqing. It is only possible to join the church if you are in BitNode 13 or
-                  possess at least one level of Source File 13, and you will be turned away if you have purchased or
-                  installed any augmentations beside NeuroFlux Governors. You are, however, permitted to install
-                  augmentations as normal once you have joined the church.
+                  El Regalo de Stanek es un aumento poderoso y único que se obtiene al unirte a la Iglesia de la
+                  Máquina, que se encuentra en Chongqing. Solo es posible unirte a la iglesia si estás en el BitNode 13
+                  o posees al menos un nivel del Source-File 13, y serás rechazado si has comprado o instalado algún
+                  aumento que no sea NeuroFlux Governor. Sin embargo, se te permite instalar aumentos de la forma
+                  normal una vez que te hayas unido a la iglesia.
                 </Typography>
                 <br />
                 <Typography>
-                  Initially, those bearing the gift will find that its overwhelming power worsens all of their stats by
-                  10%. This penalty can be overcome in time by receiving free upgrades from the Church of the Machine
-                  God faction, but the reputation requirements for these upgrades are steep, and you can only obtain
-                  reputation with the church by charging the gift.
+                  Al principio, quienes portan el regalo descubrirán que su abrumador poder empeora todas sus
+                  estadísticas en un 10%. Esta penalización puede superarse con el tiempo recibiendo mejoras gratuitas
+                  de la facción Iglesia de la Máquina, pero los requisitos de reputación para estas mejoras son
+                  elevados, y solo puedes obtener reputación con la iglesia cargando el regalo.
                 </Typography>
                 <br />
                 <Typography>
-                  In order to charge Stanek's Gift, the user must first arrange stat-modifying fragments within the grid
-                  located on the device. This may be done manually or by scripts that utilize the Stanek's Gift
-                  Netscript API. Not every tile of the grid must house a fragment, but fragments cannot overlap or
-                  otherwise share tiles. Fragments can be rotated, but their design does not allow them to be flipped
-                  around to mirror their original shape. Note that the size of the grid is determined by the BitNode you
-                  are currently in and the level of your Source File 13, if applicable.
+                  Para cargar el Regalo de Stanek, el usuario primero debe colocar fragmentos que modifican
+                  estadísticas dentro de la cuadrícula ubicada en el dispositivo. Esto puede hacerse manualmente o
+                  mediante scripts que utilicen la API de Netscript del Regalo de Stanek. No es necesario que cada casilla
+                  de la cuadrícula contenga un fragmento, pero los fragmentos no pueden superponerse ni compartir
+                  casillas. Los fragmentos se pueden rotar, pero su diseño no permite voltearlos para reflejar su forma
+                  original. Ten en cuenta que el tamaño de la cuadrícula está determinado por el BitNode en el que te
+                  encuentras actualmente y por el nivel de tu Source-File 13, si corresponde.
                 </Typography>
                 <br />
                 <Typography>
-                  There exist two kinds of fragments. The first are Stat Fragments, which take up 4 tiles of the grid.
-                  Each Stat Fragment is unique, and there is only one of each. There is no way to obtain more of these
-                  fragments. Each Stat Fragment has an associated stat that it will improve, as well as a multiplier on
-                  its effectiveness known as power. When initially placed, a Stat Fragment will have no effect. In order
-                  for the fragment to gain stat boosts, it must be charged. The other kind of fragments are known as
-                  Booster Fragments, which take up 5 tiles of the grid. There is no shortage of Booster Fragments, and
-                  it is virtually impossible to run out of them. While not providing any direct stat increases to their
-                  user, Booster Fragments increase the efficacy of adjacent Stat Fragments by 10%, and do not need to be
-                  charged. Multiple Booster Fragments can affect the same Stat Fragment.
+                  Existen dos tipos de fragmentos. Los primeros son los Fragmentos de Estadística, que ocupan 4 casillas
+                  de la cuadrícula. Cada Fragmento de Estadística es único, y solo hay uno de cada uno. No hay forma de
+                  obtener más de estos fragmentos. Cada Fragmento de Estadística tiene una estadística asociada que
+                  mejorará, así como un multiplicador de su eficacia conocido como poder. Cuando se coloca inicialmente,
+                  un Fragmento de Estadística no tiene efecto. Para que el fragmento gane bonificaciones de
+                  estadísticas, debe cargarse. El otro tipo de fragmentos se conoce como Fragmentos Potenciadores, que
+                  ocupan 5 casillas de la cuadrícula. No hay escasez de Fragmentos Potenciadores, y es prácticamente
+                  imposible quedarse sin ellos. Aunque no proporcionan aumentos directos de estadísticas a su usuario,
+                  los Fragmentos Potenciadores aumentan la eficacia de los Fragmentos de Estadística adyacentes en un
+                  10%, y no necesitan cargarse. Varios Fragmentos Potenciadores pueden afectar al mismo Fragmento de
+                  Estadística.
                 </Typography>
                 <br />
 
@@ -86,7 +89,7 @@ export function StaneksGiftRoot({ staneksGift }: IProps): React.ReactElement {
                   ]}
                 />
                 <Typography sx={{ fontStyle: "italic" }}>
-                  This Booster Fragment provides a bonus to the adjacent Stat Fragment.
+                  Este Fragmento Potenciador proporciona una bonificación al Fragmento de Estadística adyacente.
                 </Typography>
                 <br />
 
@@ -109,8 +112,8 @@ export function StaneksGiftRoot({ staneksGift }: IProps): React.ReactElement {
                   ]}
                 />
                 <Typography sx={{ fontStyle: "italic" }}>
-                  Even though the Booster Fragment touches the Stat Fragment in multiple places, the bonus is only
-                  applied once.
+                  Aunque el Fragmento Potenciador toca el Fragmento de Estadística en varios lugares, la bonificación
+                  solo se aplica una vez.
                 </Typography>
                 <br />
 
@@ -133,7 +136,7 @@ export function StaneksGiftRoot({ staneksGift }: IProps): React.ReactElement {
                   ]}
                 />
                 <Typography sx={{ fontStyle: "italic" }}>
-                  This Booster Fragment does nothing, as it is not touching a Stat Fragment.
+                  Este Fragmento Potenciador no hace nada, ya que no está tocando un Fragmento de Estadística.
                 </Typography>
                 <br />
 
@@ -162,20 +165,21 @@ export function StaneksGiftRoot({ staneksGift }: IProps): React.ReactElement {
                   ]}
                 />
                 <Typography sx={{ fontStyle: "italic" }}>
-                  This Booster Fragment provides a bonus to both Stat Fragments it's touching.
+                  Este Fragmento Potenciador proporciona una bonificación a ambos Fragmentos de Estadística que toca.
                 </Typography>
                 <br />
 
                 <Typography>
-                  Stat Fragments are charged using the stanek.chargeFragment(rootX, rootY) NetScript API function. The
-                  charging process ordinarily takes 1000ms to complete, but only takes 200ms during bonus time. When the
-                  function finishes executing, the fragment's charge levels will be raised by an amount corresponding to
-                  the number of threads that were used. Note that it is generally more effective to charge a fragment a
-                  few times with many threads than to charge it many times with few threads, so there is a benefit to
-                  combining charging jobs into fewer scripts. As a Stat Fragment's charge level is increased, its
-                  bonuses will increase, but there will be diminishing returns. As such, it is generally most efficient
-                  to charge all of the placed fragments equally. The charge level of a fragment will not decrease over
-                  time, but it will be reset to 0 upon removing it from the board or installing augmentations.
+                  Los Fragmentos de Estadística se cargan usando la función de la API de Netscript
+                  stanek.chargeFragment(rootX, rootY). El proceso de carga normalmente tarda 1000ms en completarse, pero
+                  solo tarda 200ms durante el tiempo de bonificación. Cuando la función termina de ejecutarse, los
+                  niveles de carga del fragmento aumentarán en una cantidad correspondiente al número de hilos
+                  utilizados. Ten en cuenta que, por lo general, es más eficaz cargar un fragmento unas pocas veces con
+                  muchos hilos que cargarlo muchas veces con pocos hilos, así que hay una ventaja en combinar trabajos de
+                  carga en menos scripts. A medida que aumenta el nivel de carga de un Fragmento de Estadística, sus
+                  bonificaciones aumentarán, pero con rendimientos decrecientes. Por lo tanto, por lo general es más
+                  eficiente cargar todos los fragmentos colocados por igual. El nivel de carga de un fragmento no
+                  disminuirá con el tiempo, pero se restablecerá a 0 al retirarlo del tablero o instalar aumentos.
                 </Typography>
               </>,
             )
@@ -184,14 +188,15 @@ export function StaneksGiftRoot({ staneksGift }: IProps): React.ReactElement {
       </Typography>
 
       <Typography sx={{ mb: 1 }}>
-        The gift is a grid on which you can place upgrades called fragments. The main type of fragment increases a stat,
-        like your hacking skill or agility exp. Once a stat fragment is placed it then needs to be charged via scripts
-        in order to become useful. The other kind of fragments are called booster fragments. They increase the
-        efficiency of the neighboring fragments (not diagonally). Use Q/E to rotate fragments.
+        El regalo es una cuadrícula en la que puedes colocar mejoras llamadas fragmentos. El tipo principal de
+        fragmento aumenta una estadística, como tu habilidad de hackeo o tu experiencia de agilidad. Una vez que se
+        coloca un fragmento de estadística, debe cargarse mediante scripts para que sea útil. El otro tipo de
+        fragmentos se llama fragmentos potenciadores. Aumentan la eficiencia de los fragmentos vecinos (no en
+        diagonal). Usa Q/E para rotar fragmentos.
       </Typography>
       {staneksGift.storedCycles > 5 && (
         <Typography sx={{ mb: 1 }}>
-          Bonus time: {convertTimeMsToTimeElapsedString(CONSTANTS.MilliPerCycle * staneksGift.storedCycles)}
+          Tiempo de bonificación: {convertTimeMsToTimeElapsedString(CONSTANTS.MilliPerCycle * staneksGift.storedCycles)}
         </Typography>
       )}
       <MainBoard gift={staneksGift} />

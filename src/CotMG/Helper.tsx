@@ -23,7 +23,7 @@ export function loadStaneksGift(saveString: string, versionSave?: string): void 
     staneksGift = new StaneksGift();
     if (isStanekGiftImplemented(versionSave)) {
       setTimeout(() => {
-        dialogBoxCreate(`Cannot load data of Stanek's Gift. Stanek's Gift is reset. Error: ${error}.`);
+        dialogBoxCreate(`No se pueden cargar los datos del Regalo de Stanek. El Regalo de Stanek se ha restablecido. Error: ${error}.`);
       }, 1000);
     }
     return;
@@ -58,7 +58,7 @@ export function calculateGrid(gift: BaseGift): number[][] {
 
 export function canAcceptStaneksGift(): Result {
   if (!Player.canAccessCotMG()) {
-    return { success: false, message: "You do not have Source-File 13." };
+    return { success: false, message: "No tienes el Source-File 13." };
   }
   if (
     [...Player.augmentations, ...Player.queuedAugmentations].filter(
@@ -67,7 +67,7 @@ export function canAcceptStaneksGift(): Result {
   ) {
     return {
       success: false,
-      message: `You already purchased or installed augmentations that are not ${AugmentationName.NeuroFluxGovernor}.`,
+      message: `Ya compraste o instalaste aumentos que no son ${AugmentationName.NeuroFluxGovernor}.`,
     };
   }
   return { success: true };

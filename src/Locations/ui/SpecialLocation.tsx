@@ -54,7 +54,7 @@ export function SpecialLocation(props: SpecialLocationProps): React.ReactElement
   // Apply for Bladeburner division
   const joinBladeburnerDivision = useCallback(() => {
     Player.startBladeburner();
-    dialogBoxCreate("You have been accepted into the Bladeburner division!");
+    dialogBoxCreate("¡Has sido aceptado en la división de Bladeburner!");
     rerender();
   }, [rerender]);
 
@@ -71,7 +71,7 @@ export function SpecialLocation(props: SpecialLocationProps): React.ReactElement
       Player.skills.dexterity < 100 ||
       Player.skills.agility < 100
     ) {
-      dialogBoxCreate("Rejected! Please apply again when you have 100 of each combat stat (str, def, dex, agi)");
+      dialogBoxCreate("¡Rechazado! Vuelve a postularte cuando tengas 100 en cada estadística de combate (fuerza, defensa, destreza, agilidad)");
       return;
     }
     if (
@@ -81,10 +81,10 @@ export function SpecialLocation(props: SpecialLocationProps): React.ReactElement
     ) {
       PromptEvent.emit({
         txt:
-          `After joining the Bladeburner division, you will immediately receive "${AugmentationName.BladesSimulacrum}"\n` +
-          `augmentation and won't be able to accept Stanek's Gift. If you want to accept Stanek's Gift,\n` +
-          `you must do that before joining the Bladeburner division.\n\n` +
-          "Do you really want to join the Bladeburner division now?",
+          `Tras unirte a la división de Bladeburner, recibirás inmediatamente el aumento "${AugmentationName.BladesSimulacrum}"\n` +
+          `y no podrás aceptar el Regalo de Stanek. Si quieres aceptar el Regalo de Stanek,\n` +
+          `debes hacerlo antes de unirte a la división de Bladeburner.\n\n` +
+          "¿De verdad quieres unirte ahora a la división de Bladeburner?",
         resolve: (value: string | boolean) => {
           if (value !== true) {
             return;
@@ -106,7 +106,7 @@ export function SpecialLocation(props: SpecialLocationProps): React.ReactElement
     if (!Player.canAccessBladeburner() || currentNodeMults.BladeburnerRank === 0) {
       return <></>;
     }
-    const text = Player.bladeburner ? "Enter Bladeburner Headquarters" : "Apply to Bladeburner Division";
+    const text = Player.bladeburner ? "Entrar al cuartel general de Bladeburner" : "Postularte a la División de Bladeburner";
     return (
       <>
         <br />
@@ -117,7 +117,7 @@ export function SpecialLocation(props: SpecialLocationProps): React.ReactElement
 
   function renderNoodleBar(): React.ReactElement {
     function EatNoodles(): void {
-      SnackbarEvents.emit("You ate some delicious noodles and feel refreshed", ToastVariant.SUCCESS, 2000);
+      SnackbarEvents.emit("Comiste unos deliciosos fideos y te sientes renovado", ToastVariant.SUCCESS, 2000);
       N00dles(); // This is the true power of the noodles.
       if (knowAboutBitverse()) {
         Player.giveExploit(Exploit.N00dles);
@@ -153,7 +153,7 @@ export function SpecialLocation(props: SpecialLocationProps): React.ReactElement
     return (
       <>
         <br />
-        <Button onClick={EatNoodles}>Eat noodles</Button>
+        <Button onClick={EatNoodles}>Comer fideos</Button>
       </>
     );
   }
@@ -164,7 +164,7 @@ export function SpecialLocation(props: SpecialLocationProps): React.ReactElement
       return (
         <>
           <Typography>
-            <i>A businessman is yelling at a clerk. You should come back later.</i>
+            <i>Un empresario le está gritando a un empleado. Deberías volver más tarde.</i>
           </Typography>
         </>
       );
@@ -172,7 +172,7 @@ export function SpecialLocation(props: SpecialLocationProps): React.ReactElement
     return (
       <>
         <Button disabled={!Player.canAccessCorporation() || !!Player.corporation} onClick={() => setOpen(true)}>
-          Create a Corporation
+          Crear una Corporación
         </Button>
         <CreateCorporationModal open={open} onClose={() => setOpen(false)} restart={false} />
       </>
@@ -185,7 +185,7 @@ export function SpecialLocation(props: SpecialLocationProps): React.ReactElement
     }
     return (
       <Button onClick={handleGrafting} sx={{ my: 5 }}>
-        Enter the secret lab
+        Entrar al laboratorio secreto
       </Button>
     );
   }
@@ -206,7 +206,7 @@ export function SpecialLocation(props: SpecialLocationProps): React.ReactElement
   }
 
   function renderCotMG(): React.ReactElement {
-    const toStanek = <Button onClick={() => Router.toPage(Page.StaneksGift)}>Open Stanek's Gift</Button>;
+    const toStanek = <Button onClick={() => Router.toPage(Page.StaneksGift)}>Abrir el Regalo de Stanek</Button>;
     // prettier-ignore
     const symbol = <Typography sx={{ lineHeight: '1em', whiteSpace: 'pre' }}>
       {"                 ``          "}<br />
@@ -242,9 +242,9 @@ export function SpecialLocation(props: SpecialLocationProps): React.ReactElement
         <>
           <Typography>
             <i>
-              Allison "Mother" Stanek: ..can ...you hear them too ...? Come now, don't be shy and let me get a closer
-              look at you. Yes wonderful, I see my creation has taken root without consequence or much ill effect it
-              seems. Curious, Just how much of a machine's soul do you house in that body?
+              Allison "Mother" Stanek: ...¿también... puedes oírlos...? Vamos, no seas tímido y déjame verte de cerca.
+              Sí, maravilloso, veo que mi creación ha echado raíces sin consecuencias ni grandes efectos adversos, al
+              parecer. Curioso. ¿Cuánto del alma de una máquina albergas en ese cuerpo?
             </i>
           </Typography>
           <br />
@@ -259,9 +259,9 @@ export function SpecialLocation(props: SpecialLocationProps): React.ReactElement
         <>
           <Typography>
             <i>
-              Allison "Mother" Stanek: I see you've taken to my creation. So much that it could hardly be recognized as
-              one of my own after your tinkering with it. I see you follow the ways of the Machine God as I do, and your
-              mastery of the gift clearly demonstrates that. My hopes are climbing by the day for you.
+              Allison "Mother" Stanek: Veo que te has encariñado con mi creación. Tanto que apenas podría reconocerse
+              como una de las mías después de tus retoques. Veo que sigues los caminos del Dios Máquina igual que yo, y
+              tu dominio del regalo lo demuestra claramente. Mis esperanzas en ti crecen cada día.
             </i>
           </Typography>
           <br />
@@ -275,7 +275,7 @@ export function SpecialLocation(props: SpecialLocationProps): React.ReactElement
       return (
         <>
           <Typography>
-            <i>Allison "Mother" Stanek: Welcome back my child!</i>
+            <i>Allison "Mother" Stanek: ¡Bienvenido de nuevo, hijo mío!</i>
           </Typography>
           <br />
           {toStanek}
@@ -289,9 +289,9 @@ export function SpecialLocation(props: SpecialLocationProps): React.ReactElement
       return (
         <>
           <Typography>
-            A decrepit altar stands in the middle of a dilapidated church.
+            Un altar decrépito se alza en medio de una iglesia en ruinas.
             <br />
-            <br />A symbol is carved in the altar.
+            <br />Un símbolo está tallado en el altar.
           </Typography>
           <br />
           {symbol}
@@ -307,8 +307,8 @@ export function SpecialLocation(props: SpecialLocationProps): React.ReactElement
         <>
           <Typography>
             <i>
-              Allison "Mother" Stanek: Begone you filth! My gift must be the first modification that your body should
-              have!
+              Allison "Mother" Stanek: ¡Lárgate, escoria! ¡Mi regalo debe ser la primera modificación que reciba tu
+              cuerpo!
             </i>
           </Typography>
         </>
@@ -319,11 +319,11 @@ export function SpecialLocation(props: SpecialLocationProps): React.ReactElement
       <>
         <Typography>
           <i>
-            Allison "Mother" Stanek: Welcome child, I see your body is pure. Are you ready to ascend beyond our human
-            form? If you are, accept my gift.
+            Allison "Mother" Stanek: Bienvenido, hijo; veo que tu cuerpo es puro. ¿Estás listo para ascender más allá de
+            nuestra forma humana? Si lo estás, acepta mi regalo.
           </i>
         </Typography>
-        <Button onClick={handleCotMG}>Accept Stanek's Gift</Button>
+        <Button onClick={handleCotMG}>Aceptar el Regalo de Stanek</Button>
         {symbol}
       </>
     );
@@ -333,7 +333,7 @@ export function SpecialLocation(props: SpecialLocationProps): React.ReactElement
     return (
       <>
         <Typography>
-          <CorruptibleText content={"An eerie aura surrounds this area. You feel you should leave."} spoiler={false} />
+          <CorruptibleText content={"Un aura inquietante rodea esta zona. Sientes que deberías irte."} spoiler={false} />
         </Typography>
       </>
     );
@@ -342,13 +342,13 @@ export function SpecialLocation(props: SpecialLocationProps): React.ReactElement
   function renderShadowedWalkway(): React.ReactElement {
     function handleDarknetNavigator(): void {
       if (Player.money < DarknetConstants.DarkscapeNavigatorDiscountedPrice) {
-        dialogBoxCreate(`You don't have enough money to buy ${CompletedProgramName.darkscape}`);
+        dialogBoxCreate(`No tienes suficiente dinero para comprar ${CompletedProgramName.darkscape}`);
         return;
       }
       Player.loseMoney(DarknetConstants.DarkscapeNavigatorDiscountedPrice, "other");
       getDarkscapeNavigator();
       dialogBoxCreate(
-        `You bought ${CompletedProgramName.darkscape} for ${formatMoney(
+        `Compraste ${CompletedProgramName.darkscape} por ${formatMoney(
           DarknetConstants.DarkscapeNavigatorDiscountedPrice,
         )}.`,
       );
@@ -361,28 +361,28 @@ export function SpecialLocation(props: SpecialLocationProps): React.ReactElement
         <Typography>
           <br />
           <br />
-          The city is dark and quiet. It stretches out below this decrepit walkway, a seemingly endless expanse of
-          decaying concrete and rusted metal.
+          La ciudad está oscura y silenciosa. Se extiende bajo esta pasarela decrépita, una llanura aparentemente
+          interminable de concreto en descomposición y metal oxidado.
           <br />
           <br />
-          Nearby, an ancient automat sits askew, its screen flickering with static, still covered with ads for the
-          compact disks it sells for credits.
+          Cerca, un antiguo autómata yace torcido, con su pantalla parpadeando entre estática, todavía cubierta de
+          anuncios de los discos compactos que vende por créditos.
           <br />
           <br />
-          On it, a faded sign reads:
+          En él, un letrero descolorido dice:
           <br />
           <br />
           <i>
-            Resistance, change, & freedom: powered by privacy. Darkscape Navigator is the only way to escape the
-            oppression of the Great Firewall.
+            Resistencia, cambio y libertad: impulsados por la privacidad. Darkscape Navigator es la única forma de
+            escapar de la opresión del Gran Cortafuegos.
           </i>
           <br />
           <br />
           <br />
           <Button onClick={handleDarknetNavigator} disabled={!canBuyDarknetNavigator}>
-            Buy {CompletedProgramName.darkscape}{" "}
+            Comprar {CompletedProgramName.darkscape}{" "}
             {hasDarknetAccess()
-              ? " - Purchased"
+              ? " - Adquirido"
               : `(${formatMoney(DarknetConstants.DarkscapeNavigatorDiscountedPrice)})`}
           </Button>
         </Typography>
@@ -419,7 +419,7 @@ export function SpecialLocation(props: SpecialLocationProps): React.ReactElement
           <br />
           <br />
           <br />
-          <Button onClick={() => Router.toPage(Page.Go)}>IPvGO Subnet Takeover</Button>
+          <Button onClick={() => Router.toPage(Page.Go)}>Conquistar la Subred IPvGO</Button>
         </>
       );
     }

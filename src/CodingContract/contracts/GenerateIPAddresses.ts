@@ -7,13 +7,13 @@ export const generateIPAddresses: Pick<CodingContractTypes, CodingContractName.G
   [CodingContractName.GenerateIPAddresses]: {
     desc: (data: string): string => {
       return [
-        "Given the following string containing only digits, return",
-        "an array with all possible valid IP address combinations",
-        "that can be created from the string:\n\n",
+        "Dada la siguiente cadena que contiene solo dígitos, devuelve",
+        "un arreglo con todas las combinaciones válidas de direcciones IP",
+        "que se pueden crear a partir de la cadena:\n\n",
         `${data}\n\n`,
-        "Note that an octet cannot begin with a '0' unless the number",
-        "itself is exactly '0'. For example, '192.168.010.1' is not a valid IP.\n\n",
-        "Examples:\n\n",
+        "Ten en cuenta que un octeto no puede comenzar con un '0' a menos que el número",
+        "en sí sea exactamente '0'. Por ejemplo, '192.168.010.1' no es una IP válida.\n\n",
+        "Ejemplos:\n\n",
         '25525511135 -> ["255.255.11.135", "255.255.111.35"]\n',
         '1938718066 -> ["193.87.180.66"]',
       ].join(" ");

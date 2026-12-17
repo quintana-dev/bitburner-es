@@ -25,11 +25,11 @@ function DisplayModeButton(props: IProps): React.ReactElement {
   let txt = "";
   let tooltip = "";
   if (props.tickerDisplayMode === TickerDisplayMode.Portfolio) {
-    txt = "Switch to 'All Stocks' Mode";
-    tooltip = "Displays all stocks on the WSE";
+    txt = "Cambiar a modo 'Todas las acciones'";
+    tooltip = "Muestra todas las acciones de la WSE";
   } else {
-    txt = "Switch to 'Portfolio' Mode";
-    tooltip = "Displays only the stocks for which you have shares or orders";
+    txt = "Cambiar a modo 'Cartera'";
+    tooltip = "Muestra solo las acciones de las que tienes participaciones u ?rdenes";
   }
 
   return (
@@ -47,7 +47,7 @@ export function StockTickersConfig(props: IProps): React.ReactElement {
       <TextField
         sx={{ width: "100%" }}
         onChange={props.changeWatchlistFilter}
-        placeholder="Filter Stocks by symbol (comma-separated list)"
+        placeholder="Filtrar acciones por s?mbolo (lista separada por comas)"
         type="text"
       />
     </>

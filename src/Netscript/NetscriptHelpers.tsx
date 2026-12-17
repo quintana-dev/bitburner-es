@@ -146,17 +146,17 @@ function number(ctx: NetscriptContext, argName: string, v: unknown): number {
     const x = parseFloat(v);
     if (!isNaN(x)) return x; // otherwise it wasn't even a string representing a number.
   } else if (typeof v === "number") {
-    if (isNaN(v)) throw errorMessage(ctx, `'${argName}' is NaN.`);
+    if (isNaN(v)) throw errorMessage(ctx, `'${argName}' es NaN.`);
     return v;
   }
-  throw errorMessage(ctx, `'${argName}' must be a number. ${debugType(v)}`, "TYPE");
+  throw errorMessage(ctx, `'${argName}' debe ser un número. ${debugType(v)}`, "TYPE");
 }
 
 /** Convert provided value v for argument argName to an integer, throwing if it looks like something else. */
 function integer(ctx: NetscriptContext, argName: string, v: unknown): Integer {
   const n = number(ctx, argName, v);
   if (!isInteger(n)) {
-    throw errorMessage(ctx, `${argName} must be an integer, was ${n}`, "TYPE");
+    throw errorMessage(ctx, `${argName} debe ser un número entero, fue ${n}`, "TYPE");
   }
   return n;
 }
@@ -165,7 +165,7 @@ function integer(ctx: NetscriptContext, argName: string, v: unknown): Integer {
 function positiveInteger(ctx: NetscriptContext, argName: string, v: unknown): PositiveInteger {
   const n = number(ctx, argName, v);
   if (!isPositiveInteger(n)) {
-    throw errorMessage(ctx, `${argName} must be a positive integer, was ${n}`, "TYPE");
+    throw errorMessage(ctx, `${argName} debe ser un número entero positivo, fue ${n}`, "TYPE");
   }
   return n;
 }
@@ -174,7 +174,7 @@ function positiveInteger(ctx: NetscriptContext, argName: string, v: unknown): Po
 function positiveSafeInteger(ctx: NetscriptContext, argName: string, v: unknown): PositiveSafeInteger {
   const n = number(ctx, argName, v);
   if (!isPositiveSafeInteger(n)) {
-    throw errorMessage(ctx, `${argName} must be a positive safe integer, was ${n}`, "TYPE");
+    throw errorMessage(ctx, `${argName} debe ser un número entero seguro positivo, fue ${n}`, "TYPE");
   }
   return n;
 }
@@ -183,7 +183,7 @@ function positiveSafeInteger(ctx: NetscriptContext, argName: string, v: unknown)
 function positiveNumber(ctx: NetscriptContext, argName: string, v: unknown): PositiveNumber {
   const n = number(ctx, argName, v);
   if (!isPositiveNumber(n)) {
-    throw errorMessage(ctx, `${argName} must be a positive number, was ${n}`, "TYPE");
+    throw errorMessage(ctx, `${argName} debe ser un número positivo, fue ${n}`, "TYPE");
   }
   return n;
 }
@@ -202,14 +202,14 @@ function scriptArgs(ctx: NetscriptContext, args: unknown): ScriptArg[] {
     return args;
   }
   if (!Array.isArray(args)) {
-    throw errorMessage(ctx, `scriptArgs must be an array. Current type is ${getFriendlyType(args)}.`, "TYPE");
+    throw errorMessage(ctx, `scriptArgs debe ser un arreglo. El tipo actual es ${getFriendlyType(args)}.`, "TYPE");
   }
   const nonValidArgument: unknown = args.find((arg) => !isScriptArg(arg));
   throw errorMessage(
     ctx,
-    `scriptArgs can only contain strings, numbers, or booleans.
-Found ${getFriendlyType(nonValidArgument)}: ${userFriendlyString(nonValidArgument)}
-Args passed: ${args.map((arg) => userFriendlyString(arg)).join(", ")}`,
+    `scriptArgs solo puede contener cadenas, números o booleanos.
+Se encontró ${getFriendlyType(nonValidArgument)}: ${userFriendlyString(nonValidArgument)}
+Argumentos pasados: ${args.map((arg) => userFriendlyString(arg)).join(", ")}`,
     "TYPE",
   );
 }
@@ -217,7 +217,7 @@ Args passed: ${args.map((arg) => userFriendlyString(arg)).join(", ")}`,
 /** Converts the provided value for v to a boolean, throwing if it is not  */
 function boolean(ctx: NetscriptContext, argName: string, v: unknown): boolean {
   if (typeof v !== "boolean") {
-    throw errorMessage(ctx, `${argName} must be a boolean, was ${v}`, "TYPE");
+    throw errorMessage(ctx, `${argName} debe ser un booleano, fue ${v}`, "TYPE");
   }
   return v;
 }
@@ -247,7 +247,7 @@ function runOptions(ctx: NetscriptContext, threadOrOption: unknown): CompleteRun
     if (result.ramOverride < RamCostConstants.Base) {
       throw errorMessage(
         ctx,
-        `RunOptions.ramOverride must be >= baseCost (${RamCostConstants.Base}), was ${result.ramOverride}`,
+        `RunOptions.ramOverride debe ser >= baseCost (${RamCostConstants.Base}), fue ${result.ramOverride}`,
       );
     }
     // It is important that all RAM calculations operate in hundredths-of-a-GB,
@@ -265,7 +265,7 @@ function spawnOptions(ctx: NetscriptContext, threadOrOption: unknown): CompleteS
   if (spawnDelay !== undefined) {
     result.spawnDelay = number(ctx, "spawnDelay", spawnDelay);
     if (result.spawnDelay < 0) {
-      throw errorMessage(ctx, `spawnDelay must be non-negative, got ${spawnDelay}`);
+      throw errorMessage(ctx, `spawnDelay no puede ser negativo, se recibió ${spawnDelay}`);
     }
   }
   return result;
@@ -354,17 +354,17 @@ function validateHGWOptions(ctx: NetscriptContext, opts: unknown): CompleteHGWOp
   }
   if (typeof opts !== "object") {
     // eslint-disable-next-line @typescript-eslint/no-base-to-string
-    throw errorMessage(ctx, `BasicHGWOptions must be an object if specified, was ${opts}`);
+    throw errorMessage(ctx, `BasicHGWOptions debe ser un objeto si se especifica, fue ${opts}`);
   }
   // Safe assertion since threadOrOption type has been narrowed to a non-null object
   const options = opts as Unknownify<CompleteHGWOptions>;
   result.stock = !!options.stock;
   result.additionalMsec = number(ctx, "opts.additionalMsec", options.additionalMsec ?? 0);
   if (result.additionalMsec < 0) {
-    throw errorMessage(ctx, `additionalMsec must be non-negative, got ${options.additionalMsec}`);
+    throw errorMessage(ctx, `additionalMsec no puede ser negativo, se recibió ${options.additionalMsec}`);
   }
   if (result.additionalMsec > 1e9) {
-    throw errorMessage(ctx, `additionalMsec too large (>1e9), got ${options.additionalMsec}`);
+    throw errorMessage(ctx, `additionalMsec es demasiado grande (>1e9), se recibió ${options.additionalMsec}`);
   }
   const requestedThreads = options.threads;
   const threads = ctx.workerScript.scriptRef.threads;
@@ -375,7 +375,7 @@ function validateHGWOptions(ctx: NetscriptContext, opts: unknown): CompleteHGWOp
     if (positiveThreads > threads) {
       throw errorMessage(
         ctx,
-        `Too many threads requested by ${ctx.function}. Requested: ${positiveThreads}. Has: ${threads}.`,
+        `Demasiados hilos solicitados por ${ctx.function}. Solicitados: ${positiveThreads}. Disponibles: ${threads}.`,
       );
     }
     result.threads = positiveThreads;
@@ -389,7 +389,7 @@ function checkSingularityAccess(ctx: NetscriptContext): void {
   if (!canAccessBitNodeFeature(4)) {
     throw errorMessage(
       ctx,
-      `This singularity function requires Source-File 4 to run. A power up you obtain later in the game. It will be very obvious when and how you can obtain it.`,
+      `Esta función de singularidad requiere el Source-File 4 para ejecutarse. Una mejora que obtienes más adelante en el juego. Será muy obvio cuándo y cómo puedes obtenerla.`,
       "API ACCESS",
     );
   }
@@ -399,15 +399,15 @@ function checkSingularityAccess(ctx: NetscriptContext): void {
 function checkEnvFlags(ctx: NetscriptContext): void {
   const ws = ctx.workerScript;
   if (ws.env.stopFlag) {
-    log(ctx, () => "Failed to run due to script being killed.");
+    log(ctx, () => "No se pudo ejecutar porque el script fue eliminado.");
     throw new ScriptDeath(ws);
   }
   if (ws.env.runningFn && ctx.function !== "asleep") {
-    log(ctx, () => "Failed to run due to failed concurrency check.");
+    log(ctx, () => "No se pudo ejecutar porque falló la verificación de concurrencia.");
     const err = errorMessage(
       ctx,
-      "Concurrent calls to Netscript functions are not allowed! Did you forget to await hack(), grow(), or some other " +
-        `promise-returning function?\nCurrently running: ${ws.env.runningFn}\nTried to run: ${ctx.function}`,
+      "¡No se permiten llamadas concurrentes a funciones de Netscript! ¿Olvidaste usar await en hack(), grow() o alguna otra " +
+        `función que devuelve una promesa?\nEjecutándose actualmente: ${ws.env.runningFn}\nSe intentó ejecutar: ${ctx.function}`,
       "CONCURRENCY",
     );
     killWorkerScript(ws);
@@ -446,28 +446,28 @@ function updateDynamicRam(ctx: NetscriptContext, ramCost: number): void {
   // addition and this multiplication here for speed, since dynamic RAM
   // checking is a speed-critical component.
   if (ws.dynamicRamUsage > 1.00000000000001 * ws.scriptRef.ramUsage) {
-    log(ctx, () => "Insufficient static ram available.");
+    log(ctx, () => "No hay suficiente RAM estática disponible.");
     const functionsUsed = Object.keys(ws.dynamicLoadedFns).join(", ");
     const err = errorMessage(
       ctx,
-      `Dynamic RAM usage calculated to be greater than RAM allocation.
-      This is probably because you somehow circumvented the static RAM calculation.
+      `El uso dinámico de RAM calculado es mayor que la asignación de RAM.
+      Probablemente esto se deba a que de alguna forma evitaste el cálculo de RAM estática.
 
-      Threads: ${ws.scriptRef.threads}
-      Dynamic RAM Usage: ${formatRam(ws.dynamicRamUsage)} per thread
-      RAM Allocation: ${formatRam(ws.scriptRef.ramUsage)} per thread
-      Functions in-use: [${functionsUsed}]
+      Hilos: ${ws.scriptRef.threads}
+      Uso dinámico de RAM: ${formatRam(ws.dynamicRamUsage)} por hilo
+      Asignación de RAM: ${formatRam(ws.scriptRef.ramUsage)} por hilo
+      Funciones en uso: [${functionsUsed}]
 
-      One of these could be the reason:
-      * Using eval() to get a reference to a ns function
+      Una de estas podría ser la razón:
+      * Usar eval() para obtener una referencia a una función de ns
       \u00a0\u00a0const myScan = eval('ns.scan');
 
-      * Using map access to do the same
+      * Usar acceso por mapa para hacer lo mismo
       \u00a0\u00a0const myScan = ns['scan'];
 
-      * Using RunOptions.ramOverride to set a smaller allocation than needed
+      * Usar RunOptions.ramOverride para establecer una asignación menor a la necesaria
 
-      Sorry :(`,
+      Lo siento :(`,
       "RAM USAGE",
     );
     killWorkerScript(ws);
@@ -489,7 +489,7 @@ function scriptIdentifier(ctx: NetscriptContext, scriptID: unknown, _host: unkno
       args,
     };
   }
-  throw errorMessage(ctx, "An unknown type of input was provided as a script identifier.", "TYPE");
+  throw errorMessage(ctx, "Se proporcionó un tipo de entrada desconocido como identificador de script.", "TYPE");
 }
 
 /**
@@ -508,11 +508,11 @@ export function getServer(ctx: NetscriptContext, _host: unknown): [BaseServer | 
     return [server, host];
   }
   if (DarknetState.offlineServers.has(host)) {
-    log(ctx, () => `Server ${host} is offline.`);
+    log(ctx, () => `El servidor ${host} está fuera de línea.`);
     return [null, host];
   }
-  const str = host === "" ? "'' (empty string)" : "'" + host + "'";
-  throw errorMessage(ctx, `Invalid host: ${str}`);
+  const str = host === "" ? "'' (cadena vacía)" : "'" + host + "'";
+  throw errorMessage(ctx, `Host inválido: ${str}`);
 }
 
 /**
@@ -521,13 +521,13 @@ export function getServer(ctx: NetscriptContext, _host: unknown): [BaseServer | 
 function getNormalServer(ctx: NetscriptContext, _host: unknown): Server {
   const [server, host] = getServer(ctx, _host);
   if (!(server instanceof Server)) {
-    let errorMessage = `Cannot be executed on ${host}.`;
+    let errorMessage = `No se puede ejecutar en ${host}.`;
     if (server == null) {
-      errorMessage += " The server was offline (and thus a darknet server).";
+      errorMessage += " El servidor estaba fuera de línea (y por lo tanto era un servidor de darknet).";
     } else if (server instanceof HacknetServer) {
-      errorMessage += " The server must not be a hacknet server.";
+      errorMessage += " El servidor no debe ser un servidor de Hacknet.";
     } else if (server instanceof DarknetServer) {
-      errorMessage += " The server must not be a darknet server.";
+      errorMessage += " El servidor no debe ser un servidor de darknet.";
     }
     throw helpers.errorMessage(ctx, errorMessage);
   }
@@ -552,7 +552,7 @@ function hack(ctx: NetscriptContext, _host: unknown, manual: boolean, opts: unkn
   log(
     ctx,
     () =>
-      `Executing on '${server.hostname}' in ${convertTimeMsToTimeElapsedString(
+      `Ejecutando en '${server.hostname}' en ${convertTimeMsToTimeElapsedString(
         hackingTime * 1000,
         true,
       )} (t=${formatThreads(threads)})`,
@@ -606,7 +606,7 @@ function hack(ctx: NetscriptContext, _host: unknown, manual: boolean, opts: unkn
       log(
         ctx,
         () =>
-          `Successfully hacked '${server.hostname}' for ${formatMoney(moneyGained)} and ${formatExp(
+          `Hackeo exitoso de '${server.hostname}' por ${formatMoney(moneyGained)} y ${formatExp(
             expGainedOnSuccess,
           )} exp (t=${formatThreads(threads)})`,
       );
@@ -628,7 +628,7 @@ function hack(ctx: NetscriptContext, _host: unknown, manual: boolean, opts: unkn
       log(
         ctx,
         () =>
-          `Failed to hack '${server.hostname}'. Gained ${formatExp(expGainedOnFailure)} exp (t=${formatThreads(
+          `Falló el hackeo de '${server.hostname}'. Ganaste ${formatExp(expGainedOnFailure)} exp (t=${formatThreads(
             threads,
           )})`,
       );
@@ -642,7 +642,7 @@ function portHandle(ctx: NetscriptContext, _n: unknown): PortHandle {
   if (n > CONSTANTS.NumNetscriptPorts) {
     throw errorMessage(
       ctx,
-      `Trying to use an invalid port: ${n}. Must be less or equal to ${CONSTANTS.NumNetscriptPorts}.`,
+      `Intentando usar un puerto inválido: ${n}. Debe ser menor o igual a ${CONSTANTS.NumNetscriptPorts}.`,
     );
   }
   return new PortHandle(n as PortNumber);
@@ -656,7 +656,7 @@ function person(ctx: NetscriptContext, p: unknown): IPerson {
     city: undefined,
   };
   const error = missingKey(fakePerson, p);
-  if (error) throw errorMessage(ctx, `person should be a Person.\n${error}`, "TYPE");
+  if (error) throw errorMessage(ctx, `person debe ser un Person.\n${error}`, "TYPE");
   return p as IPerson;
 }
 
@@ -682,13 +682,13 @@ function server(ctx: NetscriptContext, s: unknown): IServer {
   };
   const error = missingKey(fakeServer, s);
   if (error) {
-    let errorMessagePrefix = "Server must be a normal server.";
+    let errorMessagePrefix = "El servidor debe ser un servidor normal.";
     if (s != null && typeof s === "object") {
       if ("hostname" in s) {
-        errorMessagePrefix += ` Server's hostname is ${s.hostname}.`;
+        errorMessagePrefix += ` El hostname del servidor es ${s.hostname}.`;
       }
       if ("modelId" in s) {
-        errorMessagePrefix += " Server data looks like darknet server data.";
+        errorMessagePrefix += " Los datos del servidor parecen datos de un servidor de darknet.";
       }
     }
     // throw errorMessage(ctx, `Server should be a normal server.\n${error}`, "TYPE");
@@ -699,19 +699,19 @@ function server(ctx: NetscriptContext, s: unknown): IServer {
 
 function gang(ctx: NetscriptContext, g: unknown): FormulaGang {
   const error = missingKey({ respect: 0, territory: 0, wantedLevel: 0 }, g);
-  if (error) throw errorMessage(ctx, `gang should be a Gang.\n${error}`, "TYPE");
+  if (error) throw errorMessage(ctx, `gang debe ser un Gang.\n${error}`, "TYPE");
   return g as FormulaGang;
 }
 
 function gangMember(ctx: NetscriptContext, m: unknown): GangMember {
   const error = missingKey(new GangMember(), m);
-  if (error) throw errorMessage(ctx, `member should be a GangMember.\n${error}`, "TYPE");
+  if (error) throw errorMessage(ctx, `member debe ser un GangMember.\n${error}`, "TYPE");
   return m as GangMember;
 }
 
 function gangTask(ctx: NetscriptContext, t: unknown): GangMemberTask {
   const error = missingKey(new GangMemberTask("", "", false, false, { hackWeight: 100 }), t);
-  if (error) throw errorMessage(ctx, `task should be a GangMemberTask.\n${error}`, "TYPE");
+  if (error) throw errorMessage(ctx, `task debe ser un GangMemberTask.\n${error}`, "TYPE");
   return t as GangMemberTask;
 }
 
@@ -719,7 +719,7 @@ export function filePath(ctx: NetscriptContext, argName: string, filename: unkno
   assertStringWithNSContext(ctx, argName, filename);
   const path = resolveFilePath(filename, ctx.workerScript.name);
   if (path) return path;
-  throw errorMessage(ctx, `Invalid ${argName}, was not a valid path: ${filename}`);
+  throw errorMessage(ctx, `${argName} inválido, no era una ruta válida: ${filename}`);
 }
 
 export function scriptPath(
@@ -733,8 +733,8 @@ export function scriptPath(
 
   const programName = getRecordKeys(Programs).find((name) => name.toLowerCase() === path.toLowerCase());
   const nsMethod = programName ? Programs[programName].nsMethod : "";
-  const hint = nsMethod && showExeErrorHint ? `Did you mean to use ns.${nsMethod} ?` : "";
-  throw errorMessage(ctx, `Invalid ${argName}, must be a script (js, jsx, ts, tsx): ${filename} ${hint}`);
+  const hint = nsMethod && showExeErrorHint ? `¿Querías usar ns.${nsMethod}?` : "";
+  throw errorMessage(ctx, `${argName} inválido, debe ser un script (js, jsx, ts, tsx): ${filename} ${hint}`);
 }
 
 /**
@@ -756,8 +756,8 @@ export function getRunningScriptsByArgs(
   if (!Array.isArray(scriptArgs)) {
     throw helpers.errorMessage(
       ctx,
-      "Invalid scriptArgs argument passed into getRunningScriptByArgs().\n" +
-        "This is probably a bug. Please report to game developer",
+      "Argumento scriptArgs inválido pasado a getRunningScriptByArgs().\n" +
+        "Probablemente esto sea un error. Informa al desarrollador del juego",
     );
   }
 
@@ -792,9 +792,9 @@ function getRunningScript(ctx: NetscriptContext, ident: ScriptIdentifier): Runni
  * @returns Error message to print to logs
  */
 function getCannotFindRunningScriptErrorMessage(ident: ScriptIdentifier): string {
-  if (typeof ident === "number") return `Cannot find running script with pid: ${ident}`;
+  if (typeof ident === "number") return `No se puede encontrar el script en ejecución con pid: ${ident}`;
 
-  return `Cannot find running script ${ident.scriptname} on server ${ident.host} with args: ${arrayToString(
+  return `No se puede encontrar el script en ejecución ${ident.scriptname} en el servidor ${ident.host} con argumentos: ${arrayToString(
     ident.args,
   )}`;
 }
@@ -850,7 +850,7 @@ function createPublicRunningScript(runningScript: RunningScript, workerScript?: 
  */
 function failOnHacknetServer(ctx: NetscriptContext, server: BaseServer): boolean {
   if (server instanceof HacknetServer) {
-    log(ctx, () => `Does not work on Hacknet Servers`);
+    log(ctx, () => `No funciona en servidores de Hacknet`);
     return true;
   } else {
     return false;
@@ -875,11 +875,11 @@ function validateBitNodeOptions(ctx: NetscriptContext, bitNodeOptions: unknown):
   }
   if (typeof bitNodeOptions !== "object") {
     // eslint-disable-next-line @typescript-eslint/no-base-to-string
-    throw errorMessage(ctx, `bitNodeOptions must be an object if it's specified. It was ${bitNodeOptions}.`);
+    throw errorMessage(ctx, `bitNodeOptions debe ser un objeto si se especifica. Fue ${bitNodeOptions}.`);
   }
   const options = bitNodeOptions as Unknownify<BitNodeOptions>;
   if (!(options.sourceFileOverrides instanceof Map)) {
-    throw errorMessage(ctx, `sourceFileOverrides must be a Map.`);
+    throw errorMessage(ctx, `sourceFileOverrides debe ser un Map.`);
   }
   const validationResultForSourceFileOverrides = validateSourceFileOverrides(
     /**
@@ -892,7 +892,7 @@ function validateBitNodeOptions(ctx: NetscriptContext, bitNodeOptions: unknown):
   if (!validationResultForSourceFileOverrides.valid) {
     throw errorMessage(
       ctx,
-      `sourceFileOverrides is invalid. Reason: ${validationResultForSourceFileOverrides.message}`,
+      `sourceFileOverrides no es válido. Motivo: ${validationResultForSourceFileOverrides.message}`,
     );
   }
 

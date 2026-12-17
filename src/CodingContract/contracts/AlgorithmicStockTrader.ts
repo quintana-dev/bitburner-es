@@ -12,13 +12,13 @@ export const algorithmicStockTrader: Pick<
   [CodingContractName.AlgorithmicStockTraderI]: {
     desc: (data: number[]): string => {
       return [
-        "You are given the following array of stock prices (which are numbers)",
-        "where the i-th element represents the stock price on day i:\n\n",
+        "Se te da el siguiente arreglo de precios de acciones (que son números)",
+        "donde el i-ésimo elemento representa el precio de la acción en el día i:\n\n",
         `${data}\n\n`,
-        "Determine the maximum possible profit you can earn using at most",
-        "one transaction (i.e. you can only buy and sell the stock once). If no profit can be made",
-        "then the answer should be 0. Note",
-        "that you have to buy the stock before you can sell it.",
+        "Determina la ganancia máxima posible que puedes obtener realizando como máximo",
+        "una transacción (es decir, solo puedes comprar y vender la acción una vez). Si no se puede obtener ganancia",
+        "entonces la respuesta debe ser 0. Ten en cuenta",
+        "que debes comprar la acción antes de poder venderla.",
       ].join(" ");
     },
     difficulty: 1,
@@ -51,15 +51,15 @@ export const algorithmicStockTrader: Pick<
   [CodingContractName.AlgorithmicStockTraderII]: {
     desc: (data: number[]): string => {
       return [
-        "You are given the following array of stock prices (which are numbers)",
-        "where the i-th element represents the stock price on day i:\n\n",
+        "Se te da el siguiente arreglo de precios de acciones (que son números)",
+        "donde el i-ésimo elemento representa el precio de la acción en el día i:\n\n",
         `${data}\n\n`,
-        "Determine the maximum possible profit you can earn using as many",
-        "transactions as you'd like. A transaction is defined as buying",
-        "and then selling one share of the stock. Note that you cannot",
-        "engage in multiple transactions at once. In other words, you",
-        "must sell the stock before you buy it again.\n\n",
-        "If no profit can be made, then the answer should be 0.",
+        "Determina la ganancia máxima posible que puedes obtener realizando tantas",
+        "transacciones como quieras. Una transacción se define como comprar",
+        "y luego vender una acción de la empresa. Ten en cuenta que no puedes",
+        "realizar varias transacciones a la vez. En otras palabras,",
+        "debes vender la acción antes de volver a comprarla.\n\n",
+        "Si no se puede obtener ganancia, entonces la respuesta debe ser 0.",
       ].join(" ");
     },
     difficulty: 2,
@@ -90,15 +90,15 @@ export const algorithmicStockTrader: Pick<
   [CodingContractName.AlgorithmicStockTraderIII]: {
     desc: (data: number[]): string => {
       return [
-        "You are given the following array of stock prices (which are numbers)",
-        "where the i-th element represents the stock price on day i:\n\n",
+        "Se te da el siguiente arreglo de precios de acciones (que son números)",
+        "donde el i-ésimo elemento representa el precio de la acción en el día i:\n\n",
         `${data}\n\n`,
-        "Determine the maximum possible profit you can earn using at most",
-        "two transactions. A transaction is defined as buying",
-        "and then selling one share of the stock. Note that you cannot",
-        "engage in multiple transactions at once. In other words, you",
-        "must sell the stock before you buy it again.\n\n",
-        "If no profit can be made, then the answer should be 0.",
+        "Determina la ganancia máxima posible que puedes obtener realizando como máximo",
+        "dos transacciones. Una transacción se define como comprar",
+        "y luego vender una acción de la empresa. Ten en cuenta que no puedes",
+        "realizar varias transacciones a la vez. En otras palabras,",
+        "debes vender la acción antes de volver a comprarla.\n\n",
+        "Si no se puede obtener ganancia, entonces la respuesta debe ser 0.",
       ].join(" ");
     },
     difficulty: 4,
@@ -137,17 +137,17 @@ export const algorithmicStockTrader: Pick<
       const k = data[0];
       const prices = data[1];
       return [
-        "You are given the following array with two elements:\n\n",
+        "Se te da el siguiente arreglo con dos elementos:\n\n",
         `[${k}, [${prices}]]\n\n`,
-        "The first element is an integer k. The second element is an",
-        "array of stock prices (which are numbers) where the i-th element",
-        "represents the stock price on day i.\n\n",
-        "Determine the maximum possible profit you can earn using at most",
-        "k transactions. A transaction is defined as buying and then selling",
-        "one share of the stock. Note that you cannot engage in multiple",
-        "transactions at once. In other words, you must sell the stock before",
-        "you can buy it again.\n\n",
-        "If no profit can be made, then the answer should be 0.",
+        "El primer elemento es un entero k. El segundo elemento es un",
+        "arreglo de precios de acciones (que son números) donde el i-ésimo elemento",
+        "representa el precio de la acción en el día i.\n\n",
+        "Determina la ganancia máxima posible que puedes obtener realizando como máximo",
+        "k transacciones. Una transacción se define como comprar y luego vender",
+        "una acción de la empresa. Ten en cuenta que no puedes realizar varias",
+        "transacciones a la vez. En otras palabras, debes vender la acción antes de",
+        "poder volver a comprarla.\n\n",
+        "Si no se puede obtener ganancia, entonces la respuesta debe ser 0.",
       ].join(" ");
     },
     difficulty: 8,

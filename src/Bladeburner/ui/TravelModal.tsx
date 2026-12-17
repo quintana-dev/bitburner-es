@@ -23,8 +23,8 @@ export function TravelModal({ bladeburner, open, onClose }: TravelModalProps): R
     <Modal open={open} onClose={onClose}>
       <>
         <Typography>
-          Travel to a different city for your Bladeburner activities. This does not cost any money. The city you are in
-          for your Bladeburner duties does not affect your location in the game otherwise.
+          Viaja a una ciudad diferente para tus actividades de Bladeburner. Esto no cuesta dinero. La ciudad en la que
+          estás para tus funciones de Bladeburner no afecta tu ubicación en el juego de ninguna otra manera.
         </Typography>
         {Settings.DisableASCIIArt ? (
           Object.values(CityName).map((city) => (

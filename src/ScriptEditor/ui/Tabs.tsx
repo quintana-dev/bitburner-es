@@ -67,7 +67,7 @@ export function Tabs({ scripts, currentScript, onTabClick, onTabClose, onTabUpda
   return (
     <Box display="flex" flexGrow="0" flexDirection="row" alignItems="center">
       <Tooltip
-        title={"Search Open Scripts"}
+        title={"Buscar scripts abiertos"}
         open={isSearchTooltipOpen}
         onOpen={openSearchTooltip}
         onClose={closeSearchTooltip}

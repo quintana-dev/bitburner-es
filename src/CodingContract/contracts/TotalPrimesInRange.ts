@@ -6,11 +6,11 @@ export const totalPrimesInRange: Pick<CodingContractTypes, CodingContractName.To
   [CodingContractName.TotalPrimesInRange]: {
     desc: (data: number[]): string => {
       return [
-        `You are given two random non-negative integers: ${data}.\n`,
-        `The first will be up to 5000000, and the second will be at most 1000000 greater.\n`,
-        `Determine the amount of prime numbers between them (including the numbers given).\n\n`,
-        "Example:\n",
-        `The range of [0,20] contains the primes [2,3,5,7,11,13,17,19], resulting in an answer of 8.`,
+        `Se te dan dos enteros no negativos aleatorios: ${data}.\n`,
+        `El primero será como máximo 5000000, y el segundo será como máximo 1000000 mayor.\n`,
+        `Determina la cantidad de números primos entre ellos (incluyendo los números dados).\n\n`,
+        "Ejemplo:\n",
+        `El rango [0,20] contiene los primos [2,3,5,7,11,13,17,19], lo que da una respuesta de 8.`,
       ].join(" ");
     },
     difficulty: 2,

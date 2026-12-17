@@ -22,10 +22,10 @@ export function ApplyToJobButton({ company, position, qualified }: ApplyToJobPro
   const reqs = getJobRequirements(company, position);
   const positionRequirements =
     reqs.length == 0 ? (
-      <Typography>Accepting all applicants</Typography>
+      <Typography>Se aceptan todas las solicitudes</Typography>
     ) : (
       <>
-        <Typography>Requirements:</Typography>
+        <Typography>Requisitos:</Typography>
         {reqs.map((req, i) => (
           <Requirement key={i} fulfilled={req.isSatisfied(Player)} value={req.toString()} />
         ))}
@@ -38,8 +38,8 @@ export function ApplyToJobButton({ company, position, qualified }: ApplyToJobPro
       {position.isPartTime && (
         <Typography>
           <br />
-          Part-time jobs have no penalty for
-          <br /> doing something else simultaneously.
+          Los empleos a tiempo parcial no tienen penalización por
+          <br /> hacer otra cosa al mismo tiempo.
         </Typography>
       )}
       <br />

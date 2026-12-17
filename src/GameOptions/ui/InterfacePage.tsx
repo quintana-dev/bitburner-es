@@ -17,41 +17,42 @@ export const InterfacePage = (): React.ReactElement => {
       <OptionSwitch
         checked={Settings.DisableASCIIArt}
         onChange={(newValue) => (Settings.DisableASCIIArt = newValue)}
-        text="Disable ASCII art"
+        text="Desactivar arte ASCII"
         tooltip={
           <>
-            If this is set, ASCII art for UI elements will be disabled. This setting does not affect ASCII art in the
-            description of factions.
+            Si se activa, se desactivará el arte ASCII de los elementos de la interfaz. Este ajuste no afecta al arte
+            ASCII de la descripción de las facciones.
           </>
         }
       />
       <OptionSwitch
         checked={Settings.DisableTextEffects}
         onChange={(newValue) => (Settings.DisableTextEffects = newValue)}
-        text="Disable text effects"
+        text="Desactivar efectos de texto"
         tooltip={
           <>
-            If this is set, text effects will not be displayed. This can help if text is difficult to read in certain
-            areas.
+            Si se activa, no se mostrarán los efectos de texto. Esto puede ayudar si el texto cuesta de leer en ciertas
+            zonas.
           </>
         }
       />
       <OptionSwitch
         checked={Settings.DisableOverviewProgressBars}
         onChange={(newValue) => (Settings.DisableOverviewProgressBars = newValue)}
-        text="Disable Overview Progress Bars"
-        tooltip={<>If this is set, progress bars in the character overview will be hidden.</>}
+        text="Desactivar barras de progreso de la vista general"
+        tooltip={<>Si se activa, se ocultarán las barras de progreso de la vista general del personaje.</>}
       />
       <OptionSwitch
         checked={Settings.ShowMiddleNullTimeUnit}
         onChange={(newValue) => (Settings.ShowMiddleNullTimeUnit = newValue)}
-        text="Show all intermediary time units, even when null."
-        tooltip={<>Example: 1 hour 13 seconds becomes 1 hour 0 minutes 13 seconds.</>}
+        text="Mostrar todas las unidades de tiempo intermedias, aunque sean cero."
+        tooltip={<>Ejemplo: 1 hora 13 segundos pasa a ser 1 hora 0 minutos 13 segundos.</>}
       />
       <Tooltip
         title={
           <Typography>
-            Terminal commands and log entries will be timestamped. See https://date-fns.org/docs/Getting-Started/
+            Los comandos de la Terminal y las entradas del registro llevarán marca de tiempo. Consulta
+            https://date-fns.org/docs/Getting-Started/
           </Typography>
         }
       >
@@ -62,7 +63,7 @@ export const InterfacePage = (): React.ReactElement => {
               <Typography
                 color={formatTime(timestampFormat) === "format error" && timestampFormat !== "" ? "error" : "success"}
               >
-                Timestamp&nbsp;format:&nbsp;
+                Formato&nbsp;de&nbsp;marca&nbsp;de&nbsp;tiempo:&nbsp;
               </Typography>
             ),
           }}
@@ -72,7 +73,7 @@ export const InterfacePage = (): React.ReactElement => {
         />
       </Tooltip>
       <Typography>
-        Example timestamp: {timestampFormat !== "" ? formatTime(timestampFormat) : "no timestamp"}
+        Ejemplo de marca de tiempo: {timestampFormat !== "" ? formatTime(timestampFormat) : "sin marca de tiempo"}
       </Typography>
       <br />
     </GameOptionsPage>

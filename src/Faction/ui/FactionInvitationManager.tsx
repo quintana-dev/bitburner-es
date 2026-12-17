@@ -61,16 +61,16 @@ export function FactionInvitationManager({ hidden }: { hidden: boolean }): React
 
   return (
     <Modal open={!hidden && faction !== null} onClose={close}>
-      <Typography variant="h4">You received a faction invitation.</Typography>
+      <Typography variant="h4">Has recibido una invitación de facción.</Typography>
       <Typography>
-        Would you like to join <b>{faction?.name}</b>?
+        ¿Te gustaría unirte a <b>{faction?.name}</b>?
       </Typography>
       {enemies.length > 0 && (
         <Typography component="div">
           <br />
-          Joining this faction will prevent you from joining its enemies until your next augmentation.
+          Unirte a esta facción te impedirá unirte a sus enemigos hasta tu próximo aumento.
           <br />
-          {faction?.name} is enemies with:
+          {faction?.name} está enemistada con:
           {enemies.map((enemy) => (
             <Typography key={enemy} sx={{ display: "flex", alignItems: "center" }}>
               <Report sx={{ marginLeft: 2, marginRight: 1, color: Settings.theme.error }} />
@@ -81,9 +81,9 @@ export function FactionInvitationManager({ hidden }: { hidden: boolean }): React
       )}
       <br />
       <Button onClick={join} sx={{ marginRight: 1 }}>
-        Join
+        Unirse
       </Button>
-      <Button onClick={close}>Decide later</Button>
+      <Button onClick={close}>Decidir después</Button>
     </Modal>
   );
 }

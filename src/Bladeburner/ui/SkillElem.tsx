@@ -49,11 +49,11 @@ export function SkillElem({ skill, bladeburner, onUpgrade }: SkillElemProps): Re
           </IconButton>
         )}
       </Box>
-      <Typography>Level: {formatBigNumber(skillLevel)}</Typography>
+      <Typography>Nivel: {formatBigNumber(skillLevel)}</Typography>
       {maxLvl ? (
-        <Typography>MAX LEVEL</Typography>
+        <Typography>NIVEL MÁXIMO</Typography>
       ) : (
-        <Typography>Skill Points required: {formatBigNumber(pointCost)}</Typography>
+        <Typography>Puntos de habilidad requeridos: {formatBigNumber(pointCost)}</Typography>
       )}
       <Typography>{skill.desc}</Typography>
     </Paper>

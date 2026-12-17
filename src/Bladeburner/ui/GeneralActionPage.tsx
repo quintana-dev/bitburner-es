@@ -13,7 +13,7 @@ export function GeneralActionPage({ bladeburner }: GeneralActionPageProps): Reac
   const actions = Object.values(GeneralActions);
   return (
     <>
-      <Typography>These are generic actions that will assist you in your Bladeburner duties.</Typography>
+      <Typography>Estas son acciones genéricas que te ayudarán en tus funciones de Bladeburner.</Typography>
       {actions.map((action) => (
         <GeneralActionElem key={action.name} bladeburner={bladeburner} action={action} />
       ))}

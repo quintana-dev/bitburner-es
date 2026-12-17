@@ -32,13 +32,13 @@ export function FragmentInspector(props: IProps): React.ReactElement {
           <br />
           ID: N/A
           <br />
-          Effect: N/A
+          Efecto: N/A
           <br />
-          Base Power: N/A
+          Poder base: N/A
           <br />
-          Charge: N/A
+          Carga: N/A
           <br />
-          root [X, Y] N/A
+          raíz [X, Y] N/A
           <br />
         </Typography>
       </Paper>
@@ -51,7 +51,7 @@ export function FragmentInspector(props: IProps): React.ReactElement {
   // Boosters cannot be charged.
   if (f.type === FragmentTypeEnum.Booster) {
     charge = "N/A";
-    effect = `${f.power}x adjacent fragment power`;
+    effect = `${f.power}x poder de fragmentos adyacentes`;
   } else if (Effect(f.type).includes("+x%")) {
     effect = Effect(f.type).replace(/-*x%/, formatPercent(props.gift.effect(props.fragment) - 1));
   } else if (Effect(f.type).includes("-x%")) {
@@ -68,13 +68,13 @@ export function FragmentInspector(props: IProps): React.ReactElement {
         <br />
         ID: {props.fragment.id}
         <br />
-        Effect: {effect}
+        Efecto: {effect}
         <br />
-        Base Power: {formatStaneksGiftPower(f.power)}
+        Poder base: {formatStaneksGiftPower(f.power)}
         <br />
-        Charge: {charge}
+        Carga: {charge}
         <br />
-        root [X, Y] {props.fragment.x}, {props.fragment.y}
+        raíz [X, Y] {props.fragment.x}, {props.fragment.y}
         <br />
       </Typography>
     </Paper>

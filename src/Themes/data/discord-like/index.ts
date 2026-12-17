@@ -3,7 +3,7 @@ import img1 from "./screenshot.png";
 
 export const Theme: IPredefinedTheme = {
   name: "Discord-like",
-  description: "Discord inspired theme",
+  description: "Tema inspirado en Discord",
   credit: "Thermite",
   reference: "https://discord.com/channels/415207508303544321/921991895230611466/924305252017143818",
   screenshot: img1,

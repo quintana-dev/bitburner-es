@@ -10,25 +10,25 @@ export const largestRectangle: Pick<CodingContractTypes, CodingContractName.Larg
       for (let i = 0; i < data.length; i++) {
         gridString += `  [${data[i]}]${i !== data.length - 1 ? ",\n" : ""}`;
       }
-      return `You are given a binary matrix consisting only of 0s and 1s:
+      return `Se te da una matriz binaria que consiste solo en 0s y 1s:
 
 [
 ${gridString}
 ]
 
-Your task is to find the two corners of the largest rectangle ([[r1,c1],[r2,c2]]) that does not contain any 1s.
+Tu tarea es encontrar las dos esquinas del rectángulo más grande ([[r1,c1],[r2,c2]]) que no contenga ningún 1.
 
-Example 1:
-Data:
+Ejemplo 1:
+Datos:
 [
   [1,0,0],
   [0,0,0]
 ]
 
-Answer:[[0,1],[1,2]]
+Respuesta:[[0,1],[1,2]]
 
-Example 2:
-Data:
+Ejemplo 2:
+Datos:
 [
   [0,0,0,1],
   [0,0,0,0],
@@ -36,7 +36,7 @@ Data:
   [0,0,0,1]
 ]
 
-Answer: [[0,0],[3,1]]
+Respuesta: [[0,0],[3,1]]
 `;
     },
     difficulty: 6,

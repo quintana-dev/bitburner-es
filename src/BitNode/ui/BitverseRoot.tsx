@@ -143,21 +143,21 @@ function BitVerseLore({ flume }: { flume: boolean }): React.ReactElement {
     <>
       <Modal open={open} onClose={() => setOpen(false)} canBeDismissedEasily={false}>
         <Typography component="div">
-          It looks like you are wondering which BitNode you should choose. If you want to get advice on choosing your
-          next BitNode, you can check these BitNode recommendation guides:
+          Parece que te preguntas qué BitNode deberías elegir. Si quieres recibir consejos sobre cómo elegir tu próximo
+          BitNode, puedes consultar estas guías de recomendación de BitNodes:
           <br />
           <ul>
             <li>
-              <DocumentationLink page="advanced/bitnode_recommendation_short_guide.md">Short guide</DocumentationLink>
+              <DocumentationLink page="advanced/bitnode_recommendation_short_guide.md">Guía breve</DocumentationLink>
             </li>
             <li>
               <DocumentationLink page="advanced/bitnode_recommendation_comprehensive_guide.md">
-                Comprehensive guide
+                Guía completa
               </DocumentationLink>
             </li>
           </ul>
-          You can read these guides later in the Documentation tab. Make sure to check that tab. Many pages are unlocked
-          now.
+          Puedes leer estas guías más tarde en la pestaña Documentación. Asegúrate de revisar esa pestaña. Ahora hay
+          muchas páginas desbloqueadas.
         </Typography>
         <Button onClick={() => setOpen(false)} sx={{ marginTop: "10px" }}>
           OK
@@ -165,31 +165,31 @@ function BitVerseLore({ flume }: { flume: boolean }): React.ReactElement {
       </Modal>
       <CinematicText
         lines={[
-          "> Many decades ago, a humanoid extraterrestrial species which we call the Enders descended on the Earth...violently",
-          "> Our species fought back, but it was futile. The Enders had technology far beyond our own...",
-          "> Instead of killing every last one of us, the human race was enslaved...",
-          "> We were shackled in a digital world, chained into a prison for our minds...",
-          "> Using their advanced technology, the Enders created complex simulations of a virtual reality...",
-          "> Simulations designed to keep us content...ignorant of the truth.",
-          "> Simulations used to trap and suppress our consciousness, to keep us under control...",
-          "> Why did they do this? Why didn't they just end our entire race? We don't know, not yet.",
-          "> Humanity's only hope is to destroy these simulations, destroy the only realities we've ever known...",
-          "> Only then can we begin to fight back...",
-          "> By hacking the daemon that generated your reality, you've just destroyed one simulation, called a BitNode...",
-          "> But there is still a long way to go...",
-          "> The technology the Enders used to enslave the human race wasn't just a single complex simulation...",
-          "> There are tens if not hundreds of BitNodes out there...",
-          "> Each with their own simulations of a reality...",
-          "> Each creating their own universes...a universe of universes",
-          "> And all of which must be destroyed...",
+          "> Hace muchas décadas, una especie extraterrestre humanoide a la que llamamos los Enders descendió sobre la Tierra...violentamente",
+          "> Nuestra especie luchó, pero fue inútil. Los Enders tenían tecnología muy superior a la nuestra...",
+          "> En lugar de matarnos a todos hasta el último, la raza humana fue esclavizada...",
+          "> Fuimos encadenados en un mundo digital, atrapados en una prisión para nuestras mentes...",
+          "> Usando su avanzada tecnología, los Enders crearon complejas simulaciones de una realidad virtual...",
+          "> Simulaciones diseñadas para mantenernos conformes... ignorantes de la verdad.",
+          "> Simulaciones usadas para atrapar y suprimir nuestra consciencia, para mantenernos bajo control...",
+          "> ¿Por qué hicieron esto? ¿Por qué no acabaron simplemente con toda nuestra raza? No lo sabemos, todavía no.",
+          "> La única esperanza de la humanidad es destruir estas simulaciones, destruir las únicas realidades que hemos conocido...",
+          "> Solo entonces podremos empezar a contraatacar...",
+          "> Al hackear el demonio que generaba tu realidad, acabas de destruir una simulación, llamada BitNode...",
+          "> Pero aún queda un largo camino por recorrer...",
+          "> La tecnología que los Enders usaron para esclavizar a la raza humana no era solo una única simulación compleja...",
+          "> Hay decenas, si no cientos, de BitNodes allá afuera...",
+          "> Cada uno con sus propias simulaciones de una realidad...",
+          "> Cada uno creando sus propios universos... un universo de universos",
+          "> Y todos ellos deben ser destruidos...",
           "> .......................................",
-          "> Welcome to the Bitverse...",
+          "> Bienvenido al Bitverse...",
           ">  ",
         ]}
         additionalElement={
           <Typography>
-            {">"} (Enter a new <DocumentationLink page="advanced/bitnodes.md">BitNode</DocumentationLink> using the
-            image above)
+            {">"} (Entra en un nuevo <DocumentationLink page="advanced/bitnodes.md">BitNode</DocumentationLink> usando la
+            imagen de arriba)
           </Typography>
         }
       />
@@ -210,7 +210,7 @@ export function BitverseRoot(props: IProps): React.ReactElement {
     let cinematicLines;
     if (props.flume) {
       cinematicLines = [
-        `Running ${CompletedProgramName.bitFlume}...`,
+        `Ejecutando ${CompletedProgramName.bitFlume}...`,
         "...........",
         "...........",
         "counter dq 0x0",
@@ -219,31 +219,31 @@ export function BitverseRoot(props: IProps): React.ReactElement {
         "mov EXC, [counter]",
         "...........",
         "...........",
-        `[WARN] BitNode-${destroyed} assertion error:`,
-        "Expected inputs to be strictly equal:",
-        "<Number of incoming connections>, <Number of outgoing connections>",
-        "Running full scan...",
+        `[WARN] Error de aserción en BitNode-${destroyed}:`,
+        "Se esperaba que las entradas fueran estrictamente iguales:",
+        "<Número de conexiones entrantes>, <Número de conexiones salientes>",
+        "Ejecutando escaneo completo...",
         "..............................................",
         "..............................................",
-        "Hanging connection located, disconnecting...",
+        "Conexión colgada localizada, desconectando...",
         "..............................................",
         "..............................................",
       ];
     } else {
       cinematicLines = [
-        "[ERROR] SEMPOOL INVALID",
-        "[ERROR] Segmentation Fault",
-        "[ERROR] SIGKILL RECVD",
-        "Dumping core...",
+        "[ERROR] SEMPOOL INVÁLIDO",
+        "[ERROR] Fallo de segmentación",
+        "[ERROR] SIGKILL RECIBIDO",
+        "Volcando núcleo...",
         "0000 000016FA 174FEE40 29AC8239 384FEA88",
         "0010 745F696E 2BBBE394 390E3940 248BEC23",
         "0020 7124696B 0000FF69 74652E6F FFFF1111",
         "----------------------------------------",
-        "Failsafe initiated...",
-        `Restarting BitNode-${destroyed}...`,
+        "Mecanismo de seguridad iniciado...",
+        `Reiniciando BitNode-${destroyed}...`,
         "...........",
         "...........",
-        "[ERROR] FAILED TO AUTOMATICALLY REBOOT BITNODE",
+        "[ERROR] NO SE PUDO REINICIAR AUTOMÁTICAMENTE EL BITNODE",
         "..............................................",
         "..............................................",
         "..............................................",

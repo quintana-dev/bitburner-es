@@ -110,7 +110,7 @@ export function GoPoint({
       ) : (
         <>
           <div className={classes.broken}>
-            <div className={classes.coordinates}>no signal</div>
+            <div className={classes.coordinates}>sin señal</div>
           </div>
         </>
       )}

@@ -30,26 +30,26 @@ export function canPurchaseSleeve(): Result {
   if (Player.bitNodeN !== 10) {
     return {
       success: false,
-      message: "You must be in BitNode 10 to purchase sleeves.",
+      message: "Debes estar en el BitNode 10 para comprar mangas.",
     };
   }
   if (!Factions[FactionName.TheCovenant].isMember) {
     return {
       success: false,
-      message: `You must be a member of ${FactionName.TheCovenant} to purchase sleeves.`,
+      message: `Debes ser miembro de ${FactionName.TheCovenant} para comprar mangas.`,
     };
   }
   if (Player.sleevesFromCovenant >= MaxSleevesFromCovenant) {
     return {
       success: false,
-      message: `You already have the maximum amount of sleeves purchasable from ${FactionName.TheCovenant}.`,
+      message: `Ya tienes la cantidad máxima de mangas que se pueden comprar en ${FactionName.TheCovenant}.`,
     };
   }
   const cost = getSleeveCost(Player.sleevesFromCovenant);
   if (!Player.canAfford(cost)) {
     return {
       success: false,
-      message: `You must have at least ${formatMoney(cost)} to buy this sleeve.`,
+      message: `Debes tener al menos ${formatMoney(cost)} para comprar esta manga.`,
     };
   }
   return { success: true };
@@ -87,26 +87,26 @@ export function canPurchaseMemoryUpgrade(sleeve: Sleeve, amount: number): Result
   if (Player.bitNodeN !== 10) {
     return {
       success: false,
-      message: "You must be in BitNode 10 to purchase sleeves' memory upgrade.",
+      message: "Debes estar en el BitNode 10 para comprar la mejora de memoria de las mangas.",
     };
   }
   if (!Factions[FactionName.TheCovenant].isMember) {
     return {
       success: false,
-      message: `You must be a member of ${FactionName.TheCovenant} to purchase sleeves' memory upgrade.`,
+      message: `Debes ser miembro de ${FactionName.TheCovenant} para comprar la mejora de memoria de las mangas.`,
     };
   }
   if (sleeve.memory + amount > 100) {
     return {
       success: false,
-      message: `Invalid amount of upgrade: ${amount}. The max memory of a sleeve is 100.`,
+      message: `Cantidad de mejora no válida: ${amount}. La memoria máxima de una manga es 100.`,
     };
   }
   const cost = sleeve.getMemoryUpgradeCost(amount);
   if (!Player.canAfford(cost)) {
     return {
       success: false,
-      message: `You must have at least ${formatMoney(cost)} to buy this sleeve's memory upgrade.`,
+      message: `Debes tener al menos ${formatMoney(cost)} para comprar la mejora de memoria de esta manga.`,
     };
   }
   return { success: true };

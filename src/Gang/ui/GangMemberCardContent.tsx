@@ -29,7 +29,7 @@ export function GangMemberCardContent(props: IProps): React.ReactElement {
       {props.member.canAscend() && (
         <Box sx={{ display: "flex", justifyContent: "space-between", my: 1 }}>
           <Button onClick={openAscensionModal} style={{ flexGrow: 1, borderRightWidth: 0 }}>
-            Ascend
+            Ascender
           </Button>
           <AscensionModal open={ascendOpen} onClose={closeAscensionModal} member={props.member} onAscend={rerender} />
           <Button onClick={openHelpModal} style={{ width: "fit-content", borderLeftWidth: 0 }}>
@@ -37,16 +37,16 @@ export function GangMemberCardContent(props: IProps): React.ReactElement {
           </Button>
           <StaticModal open={helpOpen} onClose={closeHelpModal}>
             <Typography>
-              Ascending a Gang Member resets that member's progress and stats in exchange for a permanent boost to their
-              stat multipliers.
+              Ascender a un miembro de la pandilla reinicia su progreso y estadísticas a cambio de un impulso permanente
+              a sus multiplicadores de estadísticas.
               <br />
               <br />
-              The stat boost a Gang Member gains upon ascension is based on the amount of exp they have, and will be
-              shown before you choose to ascend them.
+              El impulso de estadísticas que gana un miembro al ascender depende de la cantidad de EXP que tenga, y se
+              mostrará antes de que elijas ascenderlo.
               <br />
               <br />
-              Upon ascension, they will lose all of their non-Augmentation Equipment and your gang will lose respect
-              equal to the total respect earned by that member.
+              Al ascender, perderá todo su Equipo que no sea Aumentos y tu pandilla perderá un respeto igual al respeto
+              total ganado por ese miembro.
             </Typography>
           </StaticModal>
         </Box>

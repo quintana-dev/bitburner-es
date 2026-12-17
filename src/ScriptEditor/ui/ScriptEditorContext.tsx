@@ -40,16 +40,16 @@ export function ScriptEditorContextProvider({ children }: { children: React.Reac
     let errorType;
     switch (error.errorCode) {
       case RamCalculationErrorCode.SyntaxError:
-        errorType = "Syntax Error";
+        errorType = "Error de sintaxis";
         break;
       case RamCalculationErrorCode.ImportError:
-        errorType = "Import Error";
+        errorType = "Error de importación";
         break;
       case RamCalculationErrorCode.InvalidServer:
-        errorType = "Invalid server";
+        errorType = "Servidor no válido";
         break;
       default:
-        errorType = "Unknown Error";
+        errorType = "Error desconocido";
         break;
     }
     setRAM(`RAM: ${errorType}`);
@@ -73,8 +73,8 @@ export function ScriptEditorContextProvider({ children }: { children: React.Reac
     if (ramUsage.errorCode !== undefined) {
       showRAMError(ramUsage);
     } else {
-      setRAM("RAM: Unknown Error");
-      setRamEntries([["Unknown Error", ""]]);
+      setRAM("RAM: Error desconocido");
+      setRamEntries([["Error desconocido", ""]]);
     }
   };
 

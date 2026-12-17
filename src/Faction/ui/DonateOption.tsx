@@ -33,8 +33,8 @@ export function DonateOption({ faction, favorToDonate, disabled, rerender }: Don
     if (repGain > 0) {
       dialogBoxCreate(
         <>
-          You just donated <Money money={donateAmt} /> to {faction.name} to gain <Reputation reputation={repGain} />{" "}
-          reputation.
+          Acabas de donar <Money money={donateAmt} /> a {faction.name} para ganar <Reputation reputation={repGain} />{" "}
+          de reputación.
         </>,
       );
       rerender();
@@ -44,12 +44,12 @@ export function DonateOption({ faction, favorToDonate, disabled, rerender }: Don
   function Status(): React.ReactElement {
     if (isNaN(donateAmt)) return <></>;
     if (!canDonate(donateAmt)) {
-      if (Player.money < donateAmt) return <Typography>Insufficient funds</Typography>;
-      return <Typography>Invalid donate amount entered!</Typography>;
+      if (Player.money < donateAmt) return <Typography>Fondos insuficientes</Typography>;
+      return <Typography>¡Cantidad de donación no válida!</Typography>;
     }
     return (
       <Typography>
-        This donation will result in <Reputation reputation={repFromDonation(donateAmt, Player)} /> reputation gain
+        Esta donación te dará <Reputation reputation={repFromDonation(donateAmt, Player)} /> de reputación
       </Typography>
     );
   }
@@ -59,18 +59,18 @@ export function DonateOption({ faction, favorToDonate, disabled, rerender }: Don
       <Status />
       {disabled ? (
         <Typography>
-          Unlock donations at <Favor favor={favorToDonate} /> favor with {faction.name}
+          Desbloquea las donaciones con <Favor favor={favorToDonate} /> de favor con {faction.name}
         </Typography>
       ) : (
         <>
           <NumberInput
             onChange={setDonateAmt}
-            placeholder={"Donation amount"}
+            placeholder={"Cantidad a donar"}
             disabled={disabled}
             InputProps={{
               endAdornment: (
                 <Button onClick={onDonate} disabled={disabled || !canDonate(donateAmt)}>
-                  donate
+                  Donar
                 </Button>
               ),
             }}

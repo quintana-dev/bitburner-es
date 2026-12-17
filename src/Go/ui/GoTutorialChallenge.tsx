@@ -39,7 +39,7 @@ export function GoTutorialChallenge({
 
   const handleClick = (x: number, y: number) => {
     if (stateRef.current.previousBoards.length) {
-      SnackbarEvents.emit(`Hit 'Reset' to try again`, ToastVariant.WARNING, 2000);
+      SnackbarEvents.emit(`Presiona 'Reiniciar' para intentarlo de nuevo`, ToastVariant.WARNING, 2000);
       return;
     }
     setShowReset(true);
@@ -47,7 +47,7 @@ export function GoTutorialChallenge({
     const validity = evaluateIfMoveIsValid(stateRef.current, x, y, GoColor.black);
     if (validity != GoValidity.valid) {
       setDisplayText(
-        "Invalid move: You cannot suicide your routers by placing them with no access to any empty ports.",
+        "Movimiento inválido: no puedes suicidar tus routers colocándolos sin acceso a ningún puerto vacío.",
       );
       return;
     }
@@ -83,7 +83,7 @@ export function GoTutorialChallenge({
         <GoGameboard boardState={stateRef.current} traditional={false} clickHandler={handleClick} hover={true} />
       </div>
       <Typography>{displayText}</Typography>
-      {showReset ? <Button onClick={reset}>Reset</Button> : ""}
+      {showReset ? <Button onClick={reset}>Reiniciar</Button> : ""}
     </div>
   );
 }

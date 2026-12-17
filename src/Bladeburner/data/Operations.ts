@@ -9,10 +9,10 @@ export function createOperations(): Record<BladeburnerOperationName, Operation> 
     [BladeburnerOperationName.Investigation]: new Operation({
       name: BladeburnerOperationName.Investigation,
       desc:
-        "As a field agent, investigate and identify Synthoid populations, movements, and operations.\n" +
-        "Successful Investigation ops will increase the accuracy of your synthoid data.\n" +
-        "You will NOT lose HP from failed Investigation ops.",
-      successScaling: "Significantly affected by Hacking skill and Charisma. Minor bonus from combat stats.",
+        "Como agente de campo, investiga e identifica poblaciones, movimientos y operaciones de Synthoids.\n" +
+        "Las operaciones de Investigación exitosas aumentarán la precisión de tus datos sobre Synthoids.\n" +
+        "NO perderás HP por operaciones de Investigación fallidas.",
+      successScaling: "Se ve afectado significativamente por la habilidad de Hackeo y Carisma. Bono menor por estadísticas de combate.",
       baseDifficulty: 400,
       difficultyFac: 1.03,
       rewardFac: 1.07,
@@ -43,10 +43,10 @@ export function createOperations(): Record<BladeburnerOperationName, Operation> 
     [BladeburnerOperationName.Undercover]: new Operation({
       name: BladeburnerOperationName.Undercover,
       desc:
-        "Conduct undercover operations to identify hidden and underground Synthoid communities and organizations.\n" +
-        "Successful Undercover ops will increase the accuracy of your synthoid data.",
+        "Realiza operaciones encubiertas para identificar comunidades y organizaciones de Synthoids ocultas y clandestinas.\n" +
+        "Las operaciones encubiertas exitosas aumentarán la precisión de tus datos sobre Synthoids.",
       successScaling:
-        "Affected by Hacking skill, Dexterity, Agility and Charisma. Minor bonus from Defense and Strength.",
+        "Se ve afectado por la habilidad de Hackeo, Destreza, Agilidad y Carisma. Bono menor por Defensa y Fuerza.",
       baseDifficulty: 500,
       difficultyFac: 1.04,
       rewardFac: 1.09,
@@ -78,11 +78,11 @@ export function createOperations(): Record<BladeburnerOperationName, Operation> 
     [BladeburnerOperationName.Sting]: new Operation({
       name: BladeburnerOperationName.Sting,
       desc:
-        "Conduct a sting operation to bait and capture particularly notorious Synthoid criminals.\n" +
-        "Completing this operation will increase the chaos level of your current city. If you complete it successfully, it will decrease the Synthoid population of your current city.",
-      warning: "This action decreases population by percentage.",
+        "Realiza una operación encubierta para atraer y capturar a criminales Synthoid particularmente notorios.\n" +
+        "Completar esta operación aumentará el nivel de caos de tu ciudad actual. Si la completas con éxito, disminuirá la población de Synthoids de tu ciudad actual.",
+      warning: "Esta acción disminuye la población en porcentaje.",
       successScaling:
-        "Significantly affected by Hacking skill and Dexterity. Major bonus from Charisma. Minor bonus from combat stats.",
+        "Se ve afectado significativamente por la habilidad de Hackeo y Destreza. Bono mayor por Carisma. Bono menor por estadísticas de combate.",
       baseDifficulty: 650,
       difficultyFac: 1.04,
       rewardFac: 1.095,
@@ -113,11 +113,11 @@ export function createOperations(): Record<BladeburnerOperationName, Operation> 
     [BladeburnerOperationName.Raid]: new Operation({
       name: BladeburnerOperationName.Raid,
       desc:
-        "Lead an assault on a known Synthoid community. Note that there must be an existing Synthoid community in your " +
-        "current city in order for this Operation to be successful.\n" +
-        "Completing this operation will decrease the Synthoid population of your current city and increase its chaos level.",
-      warning: "This action decreases population and increases chaos by percentage.",
-      successScaling: "Affected by combat stats. Minor bonus from Hacking skill. Unaffected by Charisma.",
+        "Lidera un asalto contra una comunidad de Synthoids conocida. Ten en cuenta que debe existir una comunidad de Synthoids en tu " +
+        "ciudad actual para que esta Operación tenga éxito.\n" +
+        "Completar esta operación disminuirá la población de Synthoids de tu ciudad actual y aumentará su nivel de caos.",
+      warning: "Esta acción disminuye la población y aumenta el caos en porcentaje.",
+      successScaling: "Se ve afectado por estadísticas de combate. Bono menor por la habilidad de Hackeo. No le afecta el Carisma.",
       baseDifficulty: 800,
       difficultyFac: 1.045,
       rewardFac: 1.1,
@@ -145,19 +145,19 @@ export function createOperations(): Record<BladeburnerOperationName, Operation> 
       isKill: true,
       growthFunction: () => getRandomIntInclusive(2, 40) / 10,
       getAvailability: function (bladeburner) {
-        if (bladeburner.getCurrentCity().comms < 1) return { error: "No Synthoid communities in current city" };
+        if (bladeburner.getCurrentCity().comms < 1) return { error: "No hay comunidades de Synthoids en la ciudad actual" };
         return LevelableActionClass.prototype.getAvailability.call(this, bladeburner);
       },
     }),
     [BladeburnerOperationName.StealthRetirement]: new Operation({
       name: BladeburnerOperationName.StealthRetirement,
       desc:
-        "Lead a covert operation to retire Synthoids. The objective is to complete the task without drawing any " +
-        "attention. Stealth and discretion are key.\n" +
-        "Completing this operation will DECREASE the chaos level of your current city. If you complete it successfully, it will decrease the Synthoid population of your current city.",
-      warning: "This action decreases population by percentage.",
+        "Lidera una operación encubierta para retirar Synthoids. El objetivo es completar la tarea sin llamar la " +
+        "atención. El sigilo y la discreción son clave.\n" +
+        "Completar esta operación DISMINUIRÁ el nivel de caos de tu ciudad actual. Si la completas con éxito, disminuirá la población de Synthoids de tu ciudad actual.",
+      warning: "Esta acción disminuye la población en porcentaje.",
       successScaling:
-        "Significantly affected by Dexterity and Agility. Minor bonus from combat stats and Hacking skill. Unaffected by Charisma.",
+        "Se ve afectado significativamente por Destreza y Agilidad. Bono menor por estadísticas de combate y la habilidad de Hackeo. No le afecta el Carisma.",
       baseDifficulty: 1000,
       difficultyFac: 1.05,
       rewardFac: 1.11,
@@ -189,13 +189,13 @@ export function createOperations(): Record<BladeburnerOperationName, Operation> 
     [BladeburnerOperationName.Assassination]: new Operation({
       name: BladeburnerOperationName.Assassination,
       desc:
-        "Assassinate Synthoids that have been identified as important, high-profile social and political leaders in the " +
-        "Synthoid communities.\n" +
-        "Completing this operation may increase the chaos level of your current city. If you complete it successfully, it will decrease the Synthoid population of your current city.",
-      warning: "This action may increase chaos by percentage.",
+        "Asesina a Synthoids identificados como líderes sociales y políticos importantes y de alto perfil en las " +
+        "comunidades de Synthoids.\n" +
+        "Completar esta operación puede aumentar el nivel de caos de tu ciudad actual. Si la completas con éxito, disminuirá la población de Synthoids de tu ciudad actual.",
+      warning: "Esta acción puede aumentar el caos en porcentaje.",
       successScaling:
-        "Significantly affected by Dexterity and Agility. Minor bonus from combat stats and Hacking skill.\n" +
-        "Unaffected by Charisma.",
+        "Se ve afectado significativamente por Destreza y Agilidad. Bono menor por estadísticas de combate y la habilidad de Hackeo.\n" +
+        "No le afecta el Carisma.",
       baseDifficulty: 1500,
       difficultyFac: 1.06,
       rewardFac: 1.14,

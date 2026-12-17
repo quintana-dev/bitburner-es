@@ -27,15 +27,15 @@ export function MilestonesRoot(): JSX.Element {
   });
   return (
     <>
-      <Typography variant="h4">Milestones</Typography>
+      <Typography variant="h4">Hitos</Typography>
       <Box mx={2}>
         <Typography>
-          Milestones don't reward you for completing them. They are here to guide you if you're lost. They will reset
-          when you install Augmentations.
+          Los hitos no te dan recompensas por completarlos. Están aquí para guiarte si te pierdes. Se reiniciarán
+          cuando instales Aumentos.
         </Typography>
         <br />
 
-        <Typography>Completing fl1ght.exe</Typography>
+        <Typography>Completar fl1ght.exe</Typography>
         {milestones}
       </Box>
     </>

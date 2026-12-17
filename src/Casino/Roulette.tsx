@@ -110,7 +110,7 @@ export function Roulette(): React.ReactElement {
   const [rng] = useState(new WHRNG(new Date().getTime()));
   const [investment, setInvestment] = useState(initialBet);
   const [canPlay, setCanPlay] = useState(true);
-  const [status, setStatus] = useState<string | JSX.Element>("waiting");
+  const [status, setStatus] = useState<string | JSX.Element>("esperando");
   const [n, setN] = useState(0);
   const [lock, setLock] = useState(true);
 
@@ -127,7 +127,7 @@ export function Roulette(): React.ReactElement {
 
   function currentNumber(): string {
     if (n === 0) return "0";
-    const color = isRed(n) ? "R" : "B";
+    const color = isRed(n) ? "R" : "N";
     return `${n}${color}`;
   }
 
@@ -138,7 +138,7 @@ export function Roulette(): React.ReactElement {
 
     setCanPlay(false);
     setLock(false);
-    setStatus("playing");
+    setStatus("jugando");
 
     setTimeout(() => {
       let n = Math.floor(rng.random() * 37);
@@ -156,14 +156,14 @@ export function Roulette(): React.ReactElement {
         gain = investment * strategy.payout;
         status = (
           <>
-            won <Money money={gain} />
+            ganaste <Money money={gain} />
           </>
         );
       } else {
         gain = -investment;
         status = (
           <>
-            lost <Money money={-gain} />
+            perdiste <Money money={-gain} />
           </>
         );
       }
@@ -379,49 +379,49 @@ export function Roulette(): React.ReactElement {
           <tr>
             <td colSpan={4}>
               <Button disabled={!canPlay} onClick={trusted(() => play(strategies.Third1))}>
-                1 to 12
+                1 a 12
               </Button>
             </td>
             <td colSpan={4}>
               <Button disabled={!canPlay} onClick={trusted(() => play(strategies.Third2))}>
-                13 to 24
+                13 a 24
               </Button>
             </td>
             <td colSpan={4}>
               <Button disabled={!canPlay} onClick={trusted(() => play(strategies.Third3))}>
-                25 to 36
+                25 a 36
               </Button>
             </td>
           </tr>
           <tr>
             <td colSpan={2}>
               <Button disabled={!canPlay} onClick={trusted(() => play(strategies.Red))}>
-                Red
+                Rojo
               </Button>
             </td>
             <td colSpan={2}>
               <Button disabled={!canPlay} onClick={trusted(() => play(strategies.Black))}>
-                Black
+                Negro
               </Button>
             </td>
             <td colSpan={2}>
               <Button disabled={!canPlay} onClick={trusted(() => play(strategies.Odd))}>
-                Odd
+                Impar
               </Button>
             </td>
             <td colSpan={2}>
               <Button disabled={!canPlay} onClick={trusted(() => play(strategies.Even))}>
-                Even
+                Par
               </Button>
             </td>
             <td colSpan={2}>
               <Button disabled={!canPlay} onClick={trusted(() => play(strategies.High))}>
-                High
+                Alto
               </Button>
             </td>
             <td colSpan={2}>
               <Button disabled={!canPlay} onClick={trusted(() => play(strategies.Low))}>
-                Low
+                Bajo
               </Button>
             </td>
           </tr>

@@ -20,14 +20,14 @@ export function BitFlumeModal(): React.ReactElement {
   return (
     <Modal open={open} onClose={() => setOpen(false)}>
       <Typography>
-        WARNING: USING THIS PROGRAM WILL CAUSE YOU TO LOSE ALL OF YOUR PROGRESS ON THE CURRENT BITNODE.
+        ADVERTENCIA: USAR ESTE PROGRAMA HARÁ QUE PIERDAS TODO TU PROGRESO EN EL BITNODE ACTUAL.
         <br />
         <br />
-        Do you want to travel to the BitNode Nexus? This allows you to reset the current BitNode and select a new one.
+        ¿Quieres viajar al Nexo de BitNodes? Esto te permite reiniciar el BitNode actual y seleccionar uno nuevo.
       </Typography>
       <br />
       <br />
-      <Button onClick={flume}>Travel to the BitVerse</Button>
+      <Button onClick={flume}>Viajar al BitVerse</Button>
     </Modal>
   );
 }

@@ -13,110 +13,118 @@ export function FAQModal({ open, onClose }: IProps): React.ReactElement {
   return (
     <Modal open={open} onClose={onClose}>
       <>
-        <Typography variant="h4">How do Duplicate Sleeves work?</Typography>
+        <Typography variant="h4">¿Cómo funcionan las mangas duplicadas?</Typography>
         <br />
         <Typography>
-          Duplicate Sleeves are essentially clones. You can use them to perform any work type action, such as working
-          for a company/faction or committing a crime. Having sleeves perform these tasks earns you money, experience,
-          and reputation.
+          Las mangas duplicadas son esencialmente clones. Puedes usarlas para realizar cualquier tipo de acción de
+          trabajo, como trabajar para una empresa o facción o cometer un crimen. Hacer que las mangas realicen estas
+          tareas te otorga dinero, experiencia y reputación.
         </Typography>
         <br />
         <br />
         <Typography>
-          Sleeves are their own individuals, which means they each have their own experience and stats.
+          Las mangas son individuos propios, lo que significa que cada una tiene su propia experiencia y estadísticas.
         </Typography>
         <br />
         <br />
         <Typography>
-          When a sleeve earns experience, it earns experience for itself, the player's original 'consciousness', as well
-          as all of the player's other sleeves.
+          Cuando una manga gana experiencia, la gana para sí misma, para la "conciencia" original del jugador, así como
+          para todas las demás mangas del jugador.
         </Typography>
         <br />
         <br />
-        <Typography variant="h4">What is Synchronization (Sync)?</Typography>
+        <Typography variant="h4">¿Qué es la Sincronización (Sync)?</Typography>
         <br />
         <Typography>
-          Synchronization is a measure of how aligned your consciousness is with that of your Duplicate Sleeves. It is a
-          numerical value between 1 and 100, and it affects how much experience is earned when the sleeve is performing
-          a task.
-        </Typography>
-        <br />
-        <br />
-        <Typography>
-          Let N be the sleeve's synchronization. When the sleeve earns experience by performing a task, both the sleeve
-          and the player's original host consciousness earn N% of the amount of experience normally earned by the task.
-          All of the player's other sleeves earn ((N/100)^2 * 100)% of the experience.
-        </Typography>
-        <br />
-        <br />
-        <Typography>Synchronization can be increased by assigning sleeves to the 'Synchronize' task.</Typography>
-        <br />
-        <br />
-        <Typography variant="h4">What is Shock?</Typography>
-        <br />
-        <Typography>
-          Sleeve shock is a measure of how much trauma the sleeve has due to being placed in a new body. It is a
-          numerical value between 0 and 99, where 99 indicates full shock and 0 indicates no shock. Shock affects the
-          amount of experience earned by the sleeve.
+          La sincronización es una medida de cuán alineada está tu conciencia con la de tus mangas duplicadas. Es un
+          valor numérico entre 1 y 100, y afecta cuánta experiencia se gana cuando la manga realiza una tarea.
         </Typography>
         <br />
         <br />
         <Typography>
-          Sleeve shock slowly decreases over time. You can further increase the rate at which it decreases by assigning
-          sleeves to the 'Shock Recovery' task.
-        </Typography>
-        <br />
-        <br />
-        <Typography variant="h4">Why can't I work for this company or faction?</Typography>
-        <br />
-        <Typography>
-          Only one of your sleeves can work for a given company/faction a time. To clarify further, if you have two
-          sleeves they can work for two different companies/factions, but they cannot both work for the same
-          company/faction.
-        </Typography>
-        <br />
-        <br />
-        <Typography variant="h4">How do I buy Augmentations for my Sleeves?</Typography>
-        <br />
-        <Typography>Your Sleeve needs to have a Shock of 0 in order for you to buy Augmentations for it.</Typography>
-        <br />
-        <br />
-        <Typography variant="h4">Why can't I buy the X Augmentation for my sleeve?</Typography>
-        <br />
-        <Typography>
-          Certain Augmentations, like {FactionName.Bladeburners}-specific ones and NeuroFlux Governor, are not available
-          for sleeves. You also need enough current reputation on some faction that offers that Augmentation.
-        </Typography>
-        <br />
-        <br />
-        <Typography variant="h4">Do sleeves get reset when installing Augmentations or switching BitNodes?</Typography>
-        <br />
-        <Typography>
-          Sleeves are reset when switching BitNodes, but not when installing Augmentations. However installing
-          Augmentations on a sleeve does reset their stats.
-        </Typography>
-        <br />
-        <br />
-        <Typography variant="h4">What is Memory?</Typography>
-        <br />
-        <Typography>
-          Sleeve memory dictates what a sleeve's synchronization will be when it's reset by switching BitNodes. For
-          example, if a sleeve has a memory of 25, then when you switch BitNodes its synchronization will initially be
-          set to 25, rather than 1.
+          Sea N la sincronización de la manga. Cuando la manga gana experiencia al realizar una tarea, tanto la manga
+          como la conciencia anfitriona original del jugador ganan N% de la cantidad de experiencia que normalmente se
+          gana por la tarea. Todas las demás mangas del jugador ganan ((N/100)^2 * 100)% de la experiencia.
         </Typography>
         <br />
         <br />
         <Typography>
-          Memory can only be increased by purchasing upgrades from {FactionName.TheCovenant}. It is a persistent stat,
-          meaning it never gets resets back to 1. The maximum possible value for a sleeve's memory is 100.
+          La sincronización se puede aumentar asignando mangas a la tarea 'Sincronizar'.
         </Typography>
         <br />
         <br />
-        <Typography variant="h4">What is bonus time?</Typography>
+        <Typography variant="h4">¿Qué es el Shock?</Typography>
         <br />
         <Typography>
-          Sleeves accumulate bonus time when they idle or when you open the game after being offline. They use bonus
-          time to reduce the time requirement of their tasks so that they can complete their tasks faster.
+          El shock de una manga es una medida del trauma que tiene la manga debido a ser colocada en un cuerpo nuevo. Es
+          un valor numérico entre 0 y 99, donde 99 indica shock total y 0 indica ausencia de shock. El shock afecta la
+          cantidad de experiencia que gana la manga.
+        </Typography>
+        <br />
+        <br />
+        <Typography>
+          El shock de la manga disminuye lentamente con el tiempo. Puedes aumentar aún más la velocidad a la que
+          disminuye asignando mangas a la tarea 'Recuperación del shock'.
+        </Typography>
+        <br />
+        <br />
+        <Typography variant="h4">¿Por qué no puedo trabajar para esta empresa o facción?</Typography>
+        <br />
+        <Typography>
+          Solo una de tus mangas puede trabajar para una empresa o facción determinada a la vez. Para aclarar más, si
+          tienes dos mangas, pueden trabajar para dos empresas o facciones diferentes, pero no pueden trabajar ambas
+          para la misma empresa o facción.
+        </Typography>
+        <br />
+        <br />
+        <Typography variant="h4">¿Cómo compro aumentos para mis mangas?</Typography>
+        <br />
+        <Typography>
+          Tu manga necesita tener un Shock de 0 para que puedas comprarle aumentos.
+        </Typography>
+        <br />
+        <br />
+        <Typography variant="h4">¿Por qué no puedo comprar el aumento X para mi manga?</Typography>
+        <br />
+        <Typography>
+          Ciertos aumentos, como los específicos de {FactionName.Bladeburners} y NeuroFlux Governor, no están
+          disponibles para las mangas. También necesitas suficiente reputación actual en alguna facción que ofrezca ese
+          aumento.
+        </Typography>
+        <br />
+        <br />
+        <Typography variant="h4">
+          ¿Se reinician las mangas al instalar aumentos o cambiar de BitNode?
+        </Typography>
+        <br />
+        <Typography>
+          Las mangas se reinician al cambiar de BitNode, pero no al instalar aumentos. Sin embargo, instalar aumentos en
+          una manga sí reinicia sus estadísticas.
+        </Typography>
+        <br />
+        <br />
+        <Typography variant="h4">¿Qué es la Memoria?</Typography>
+        <br />
+        <Typography>
+          La memoria de una manga determina cuál será su sincronización cuando se reinicie al cambiar de BitNode. Por
+          ejemplo, si una manga tiene una memoria de 25, cuando cambies de BitNode su sincronización se establecerá
+          inicialmente en 25, en lugar de 1.
+        </Typography>
+        <br />
+        <br />
+        <Typography>
+          La memoria solo se puede aumentar comprando mejoras a {FactionName.TheCovenant}. Es una estadística
+          persistente, lo que significa que nunca se reinicia a 1. El valor máximo posible para la memoria de una manga
+          es 100.
+        </Typography>
+        <br />
+        <br />
+        <Typography variant="h4">¿Qué es el tiempo de bonificación?</Typography>
+        <br />
+        <Typography>
+          Las mangas acumulan tiempo de bonificación cuando están inactivas o cuando abres el juego tras haber estado
+          desconectado. Usan el tiempo de bonificación para reducir el tiempo requerido de sus tareas, de modo que
+          puedan completarlas más rápido.
         </Typography>
       </>
     </Modal>

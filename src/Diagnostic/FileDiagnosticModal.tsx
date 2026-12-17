@@ -50,10 +50,10 @@ function ServerAccordion(props: { hostname: ServerName }): React.ReactElement {
             <TableHead>
               <TableRow>
                 <TableCell>
-                  <Typography>Filename</Typography>
+                  <Typography>Nombre de archivo</Typography>
                 </TableCell>
                 <TableCell align="right">
-                  <Typography>Size</Typography>
+                  <Typography>Tamaño</Typography>
                 </TableCell>
               </TableRow>
             </TableHead>
@@ -92,8 +92,8 @@ export function FileDiagnosticModal(props: IProps): React.ReactElement {
     <Modal open={props.open} onClose={props.onClose}>
       <>
         <Typography>
-          Welcome to the file diagnostic! If your save file is really big it's likely because you have too many
-          text/scripts. This tool can help you narrow down where they are.
+          ¡Bienvenido al diagnóstico de archivos! Si tu archivo de partida es muy grande, probablemente sea porque
+          tienes demasiados textos o scripts. Esta herramienta puede ayudarte a rastrear dónde están.
         </Typography>
         {keys.map((hostname: string) => (
           <ServerAccordion key={hostname} hostname={hostname} />

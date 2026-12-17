@@ -100,12 +100,12 @@ export function CompanyLocation(props: IProps): React.ReactElement {
                     key="repLabel"
                     title={
                       <>
-                        You will have <Favor favor={addRepToFavor(company.favor, company.playerReputation)} /> company
-                        favor upon resetting after installing Augmentations
+                        Tendrás <Favor favor={addRepToFavor(company.favor, company.playerReputation)} /> de favor de la
+                        empresa al reiniciar después de instalar Aumentos
                       </>
                     }
                   >
-                    <Typography>Total reputation:</Typography>
+                    <Typography>Reputación total:</Typography>
                   </Tooltip>,
                   <Reputation key="rep" reputation={company.playerReputation} />,
                 ],
@@ -114,13 +114,14 @@ export function CompanyLocation(props: IProps): React.ReactElement {
                     key="favorLabel"
                     title={
                       <>
-                        Company favor increases the rate at which you earn reputation for this company by 1% per favor.
-                        Company favor is gained whenever you reset after installing Augmentations. The amount of favor
-                        you gain depends on how much reputation you have with the company.
+                        El favor de la empresa aumenta en un 1% por cada punto de favor la velocidad a la que ganas
+                        reputación con esta empresa. Ganas favor de la empresa cada vez que reinicias después de
+                        instalar Aumentos. La cantidad de favor que ganas depende de cuánta reputación tengas con la
+                        empresa.
                       </>
                     }
                   >
-                    <Typography>Company favor:</Typography>
+                    <Typography>Favor de la empresa:</Typography>
                   </Tooltip>,
                   <Favor key="favor" favor={company.favor} />,
                 ],
@@ -131,8 +132,8 @@ export function CompanyLocation(props: IProps): React.ReactElement {
 
         {isEmployedHere && (
           <Box sx={{ display: "grid", gridTemplateColumns: "1fr 1fr" }}>
-            <Button onClick={work}>Work</Button>
-            <Button onClick={() => setQuitOpen(true)}>Quit</Button>
+            <Button onClick={work}>Trabajar</Button>
+            <Button onClick={() => setQuitOpen(true)}>Renunciar</Button>
             <QuitJobModal
               companyName={props.companyName}
               company={company}
@@ -145,7 +146,7 @@ export function CompanyLocation(props: IProps): React.ReactElement {
 
         {company.companyPositions.size > 0 && <JobListings company={company} currentPosition={currentPosition} />}
 
-        {location.infiltrationData != null && <Button onClick={startInfiltration}>Infiltrate Company</Button>}
+        {location.infiltrationData != null && <Button onClick={startInfiltration}>Infiltrar empresa</Button>}
       </Box>
     </>
   );

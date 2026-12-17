@@ -3,7 +3,7 @@ import img1 from "./screenshot.png";
 
 export const Theme: IPredefinedTheme = {
   name: "Monokai'ish",
-  description: "Monokai'ish",
+  description: "Estilo Monokai",
   credit: "eltea",
   screenshot: img1,
   colors: {

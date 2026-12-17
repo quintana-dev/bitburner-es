@@ -23,10 +23,10 @@ export function QuitJobModal(props: IProps): React.ReactElement {
 
   return (
     <Modal open={props.open} onClose={props.onClose}>
-      <Typography> Would you like to quit your job at {props.company.name}?</Typography>
+      <Typography> ¿Quieres dejar tu empleo en {props.company.name}?</Typography>
       <br />
       <br />
-      <Button onClick={quit}>Quit</Button>
+      <Button onClick={quit}>Renunciar</Button>
     </Modal>
   );
 }

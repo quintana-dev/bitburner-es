@@ -42,11 +42,11 @@ export function RecentErrorsPage(): React.ReactElement {
         <table className={classes.errorTable}>
           <thead>
             <tr>
-              <th className={classes.cellText}>Count</th>
-              <th className={classes.cellText}>Type</th>
-              <th className={classes.cellText}>Message</th>
+              <th className={classes.cellText}>Cantidad</th>
+              <th className={classes.cellText}>Tipo</th>
+              <th className={classes.cellText}>Mensaje</th>
               <th className={classes.cellText}>Script</th>
-              <th className={classes.cellText}>Time</th>
+              <th className={classes.cellText}>Hora</th>
             </tr>
           </thead>
           <tbody>

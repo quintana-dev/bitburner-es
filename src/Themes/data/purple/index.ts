@@ -4,7 +4,7 @@ import img1 from "./screenshot.png";
 export const Theme: IPredefinedTheme = {
   name: "Purple",
   credit: "zer0ney",
-  description: "Essentially all defaults except for purple replacing the main colors",
+  description: "B?sicamente los colores predeterminados, pero con violeta en lugar de los principales",
   reference: "https://discord.com/channels/415207508303544321/921991895230611466/922091815849570395",
   screenshot: img1,
   colors: {

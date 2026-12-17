@@ -73,7 +73,7 @@ function SourceFileButtonRow({
   const extraInfo =
     sfNumber === 12 ? (
       <td>
-        <Typography marginLeft="1rem">Max level: {sfLevel}</Typography>
+        <Typography marginLeft="1rem">Nivel máximo: {sfLevel}</Typography>
       </td>
     ) : null;
 

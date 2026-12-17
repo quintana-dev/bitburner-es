@@ -39,11 +39,11 @@ export const NumericDisplayPage = (): React.ReactElement => {
           Settings.useEngineeringNotation = newValue;
           FormatsNeedToChange.emit();
         }}
-        text="Use engineering notation instead of scientific notation for exponential form"
+        text="Usar notación de ingeniería en lugar de notación científica para la forma exponencial"
         tooltip={
           <>
-            If this is set, numbers displayed in exponential form will use engineering notation instead of scientific
-            notation.
+            Si se activa, los números mostrados en forma exponencial usarán notación de ingeniería en lugar de notación
+            científica.
           </>
         }
       />
@@ -53,11 +53,11 @@ export const NumericDisplayPage = (): React.ReactElement => {
           Settings.disableSuffixes = newValue;
           FormatsNeedToChange.emit();
         }}
-        text="Use exponential form instead of suffixed form"
+        text="Usar forma exponencial en lugar de forma con sufijos"
         tooltip={
           <>
-            If this is set, suffixed form will not be used, and numbers that would have been suffixed will be displayed
-            with exponential form instead.
+            Si se activa, no se usará la forma con sufijos y los números que habrían llevado sufijo se mostrarán en
+            forma exponencial.
           </>
         }
       />
@@ -67,17 +67,17 @@ export const NumericDisplayPage = (): React.ReactElement => {
           Settings.hideThousandsSeparator = newValue;
           FormatsNeedToChange.emit();
         }}
-        text="Hide thousands separator"
-        tooltip={<>If this is set, thousands separators will not be displayed.</>}
+        text="Ocultar separador de miles"
+        tooltip={<>Si se activa, no se mostrarán los separadores de miles.</>}
       />
       <OptionsSlider
-        label="Fractional Digits"
+        label="Dígitos fraccionarios"
         initialValue={Settings.fractionalDigits}
         callback={handleFractionalDigitChange}
         step={1}
         min={0}
         max={5}
-        tooltip={<>The default number of decimal places to display on small numbers. Default value: 3</>}
+        tooltip={<>El número predeterminado de decimales que se muestran en los números pequeños. Valor predeterminado: 3</>}
       />
       <OptionSwitch
         checked={Settings.hideTrailingDecimalZeros}
@@ -85,8 +85,8 @@ export const NumericDisplayPage = (): React.ReactElement => {
           Settings.hideTrailingDecimalZeros = newValue;
           FormatsNeedToChange.emit();
         }}
-        text="Hide trailing fractional zeroes for decimals"
-        tooltip={<>If this is set, zeroes at the end of a fractional part of a decimal will not be displayed.</>}
+        text="Ocultar ceros fraccionarios finales en los decimales"
+        tooltip={<>Si se activa, no se mostrarán los ceros al final de la parte fraccionaria de un decimal.</>}
       />
       <OptionSwitch
         checked={Settings.UseIEC60027_2}
@@ -94,12 +94,12 @@ export const NumericDisplayPage = (): React.ReactElement => {
           Settings.UseIEC60027_2 = newValue;
           FormatsNeedToChange.emit();
         }}
-        text="Use GiB instead of GB"
+        text="Usar GiB en lugar de GB"
         tooltip={
-          <>If this is set all references to memory will use GiB instead of GB, in accordance with IEC 60027-2.</>
+          <>Si se activa, todas las referencias a la memoria usarán GiB en lugar de GB, conforme a la norma IEC 60027-2.</>
         }
       />
-      <Select startAdornment={<Typography>Locale:&nbsp;</Typography>} value={locale} onChange={handleLocaleChange}>
+      <Select startAdornment={<Typography>Configuración regional:&nbsp;</Typography>} value={locale} onChange={handleLocaleChange}>
         <MenuItem value="en">en</MenuItem>
         <MenuItem value="bg">bg</MenuItem>
         <MenuItem value="cs">cs</MenuItem>
@@ -119,7 +119,7 @@ export const NumericDisplayPage = (): React.ReactElement => {
       <div style={{ marginTop: "16px" }}>
         <TextField
           InputProps={{
-            startAdornment: <Typography sx={{ whiteSpace: "nowrap" }}>Currency Symbol:&nbsp;</Typography>,
+            startAdornment: <Typography sx={{ whiteSpace: "nowrap" }}>Símbolo de moneda:&nbsp;</Typography>,
           }}
           value={currencySymbol}
           onChange={handleCurrencySymbolChange}
@@ -132,8 +132,8 @@ export const NumericDisplayPage = (): React.ReactElement => {
             Settings.CurrencySymbolAfterValue = newValue;
             FormatsNeedToChange.emit();
           }}
-          text="Move the currency symbol to be after the value"
-          tooltip={<>If enabled, the currency symbol appears after the number (e.g., 100€ instead of €100)</>}
+          text="Colocar el símbolo de moneda después del valor"
+          tooltip={<>Si se activa, el símbolo de moneda aparece después del número (p. ej., 100€ en lugar de €100)</>}
         />
       </div>
     </GameOptionsPage>

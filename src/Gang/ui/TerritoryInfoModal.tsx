@@ -13,34 +13,37 @@ export const TerritoryInfoModal = ({ open, onClose }: IProps): React.ReactElemen
   return (
     <Modal open={open} onClose={onClose}>
       <>
-        <Typography variant="h4">Clashing</Typography>
+        <Typography variant="h4">Enfrentamientos</Typography>
         <Typography>
-          Every ~20 seconds, your gang has a chance to 'clash' with other gangs. Your chance to win a clash depends on
-          your gang's power, found in the Territory display or with methods from the Gang API. Your gang's power slowly
-          accumulates over time, determined by the stats of all Gang members you have assigned to the 'Territory
-          Warfare' task. Gang members that are not assigned to this task do not contribute to your gang's power. Your
-          gang also loses a small amount of power whenever you lose a clash.
+          Cada ~20 segundos, tu pandilla tiene la oportunidad de 'enfrentarse' con otras pandillas. Tu probabilidad de
+          ganar un enfrentamiento depende del poder de tu pandilla, que se encuentra en la pantalla de Territorio o con
+          métodos de la API de Pandilla. El poder de tu pandilla se acumula lentamente con el tiempo, determinado por
+          las estadísticas de todos los miembros de la pandilla que tengas asignados a la tarea 'Guerra por territorio'.
+          Los miembros que no estén asignados a esta tarea no contribuyen al poder de tu pandilla. Tu pandilla también
+          pierde una pequeña cantidad de poder cada vez que pierde un enfrentamiento.
           <br />
           <br />
-          NOTE: Gang members assigned to 'Territory Warfare' can be killed during clashes. This can happen regardless of
-          whether you win or lose the clash. A gang member being killed results in loss of both respect and power for
-          your gang.
+          NOTA: Los miembros de la pandilla asignados a 'Guerra por territorio' pueden morir durante los enfrentamientos.
+          Esto puede ocurrir tanto si ganas como si pierdes el enfrentamiento. Si un miembro de la pandilla muere, tu
+          pandilla pierde tanto respeto como poder.
         </Typography>
         <br />
-        <Typography variant="h4">Territory</Typography>
+        <Typography variant="h4">Territorio</Typography>
         <Typography>
-          The amount of territory you have affects all aspects of your Gang members' production, including money,
-          respect, and wanted level. It is very beneficial to have high territory control.
+          La cantidad de territorio que tienes afecta a todos los aspectos de la producción de los miembros de tu
+          pandilla, incluidos el dinero, el respeto y el nivel de búsqueda. Es muy beneficioso tener un alto control del
+          territorio.
           <br />
           <br />
-          To increase your chances of winning territory, assign gang members to "Territory Warfare". This will build
-          your gang power. Then, enable "Engage in Territory Clashes" to start fighting over territory.
+          Para aumentar tus probabilidades de ganar territorio, asigna miembros de la pandilla a "Guerra por territorio".
+          Esto aumentará el poder de tu pandilla. Luego, activa "Participar en enfrentamientos por territorio" para
+          empezar a luchar por territorio.
         </Typography>
         <br />
-        <Typography variant="h4">Territory Clash Chance</Typography>
+        <Typography variant="h4">Probabilidad de enfrentamiento por territorio</Typography>
         <Typography>
-          This percentage represents the chance you have of 'clashing' with another gang. If you do not wish to
-          gain/lose territory, then keep this percentage at 0% by not Engaging in Territory Clashes.
+          Este porcentaje representa la probabilidad que tienes de 'enfrentarte' con otra pandilla. Si no deseas
+          ganar o perder territorio, mantén este porcentaje en 0% sin participar en enfrentamientos por territorio.
         </Typography>
       </>
     </Modal>

@@ -22,11 +22,11 @@ export function RecruitButton(props: IProps): React.ReactElement {
     const respectNeeded = gang.respectForNextRecruit();
     return (
       <Box display="flex" alignItems="center" sx={{ mx: 1 }}>
-        <Button disabled>Recruit Gang Member</Button>
+        <Button disabled>Reclutar miembro de la pandilla</Button>
         {respectNeeded === Infinity ? (
-          <Typography sx={{ ml: 1 }}>Maximum gang members already recruited</Typography>
+          <Typography sx={{ ml: 1 }}>Ya se reclutó el máximo de miembros de la pandilla</Typography>
         ) : (
-          <Typography sx={{ ml: 1 }}>{formatRespect(respectNeeded)} respect needed to recruit next member</Typography>
+          <Typography sx={{ ml: 1 }}>{formatRespect(respectNeeded)} de respeto necesarios para reclutar al siguiente miembro</Typography>
         )}
       </Box>
     );
@@ -35,8 +35,10 @@ export function RecruitButton(props: IProps): React.ReactElement {
   return (
     <>
       <Box display="flex" alignItems="center" sx={{ mx: 1 }}>
-        <Button onClick={() => setOpen(true)}>Recruit Gang Member</Button>
-        <Typography sx={{ ml: 1 }}>Can recruit {pluralize(recruitsAvailable, "more gang member")}</Typography>
+        <Button onClick={() => setOpen(true)}>Reclutar miembro de la pandilla</Button>
+        <Typography sx={{ ml: 1 }}>
+          Puedes reclutar {pluralize(recruitsAvailable, "miembro más de la pandilla", "miembros más de la pandilla")}
+        </Typography>
       </Box>
       <RecruitModal open={open} onClose={() => setOpen(false)} onRecruit={props.onRecruit} />
     </>

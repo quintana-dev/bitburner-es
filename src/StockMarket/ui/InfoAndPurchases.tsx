@@ -47,18 +47,18 @@ function Purchase4SMarketDataTixApiAccessButton(props: IProps): React.ReactEleme
   if (Player.has4SDataTixApi) {
     return (
       <Typography>
-        4S Market Data TIX API Access <CheckIcon />
+        Acceso a la API TIX de Datos de Mercado 4S <CheckIcon />
       </Typography>
     );
   }
   const cost = getStockMarket4STixApiCost();
-  let tooltipTitle = "Let you access 4S Market Data through Netscript";
+  let tooltipTitle = "Te permite acceder a los Datos de Mercado 4S mediante Netscript";
   if (Player.bitNodeOptions.disable4SData) {
-    tooltipTitle = "4S Market Data is disabled in advanced BitNode options";
+    tooltipTitle = "Los Datos de Mercado 4S est?n desactivados en las opciones avanzadas de BitNode";
   } else if (!Player.hasTixApiAccess) {
-    tooltipTitle = "Requires TIX API Access";
+    tooltipTitle = "Requiere acceso a la API TIX";
   } else if (!Player.canAfford(cost)) {
-    tooltipTitle = "You do not have enough money";
+    tooltipTitle = "No tienes suficiente dinero";
   }
   return (
     <Tooltip title={<Typography>{tooltipTitle}</Typography>}>
@@ -67,7 +67,7 @@ function Purchase4SMarketDataTixApiAccessButton(props: IProps): React.ReactEleme
           disabled={Player.bitNodeOptions.disable4SData || !Player.hasTixApiAccess || !Player.canAfford(cost)}
           onClick={purchase4SMarketDataTixApiAccess}
         >
-          Buy 4S Market Data TIX API Access -&nbsp;
+          Comprar acceso a la API TIX de Datos de Mercado 4S -&nbsp;
           <Money money={cost} forPurchase={true} />
         </Button>
       </span>
@@ -79,7 +79,7 @@ function PurchaseWseAccountButton(props: IProps): React.ReactElement {
   if (Player.hasWseAccount) {
     return (
       <Typography>
-        WSE Account <CheckIcon />
+        Cuenta WSE <CheckIcon />
       </Typography>
     );
   }
@@ -99,17 +99,17 @@ function PurchaseWseAccountButton(props: IProps): React.ReactElement {
   }
 
   const cost = StockMarketConstants.WseAccountCost;
-  let tooltipTitle = "Let you trade stock via UI";
+  let tooltipTitle = "Te permite negociar acciones mediante la interfaz";
   if (!Player.canAfford(cost)) {
-    tooltipTitle = "You do not have enough money";
+    tooltipTitle = "No tienes suficiente dinero";
   }
   return (
     <>
-      <Typography>If you want to trade via Stock Market dashboard (UI), you must purchase a WSE account.</Typography>
+      <Typography>Si quieres negociar desde el panel de la Bolsa de Valores (UI), debes adquirir una cuenta WSE.</Typography>
       <Tooltip title={<Typography>{tooltipTitle}</Typography>}>
         <span>
           <Button disabled={!Player.canAfford(cost)} onClick={purchaseWseAccount}>
-            Buy WSE Account -&nbsp;
+            Comprar cuenta WSE -&nbsp;
             <Money money={cost} forPurchase={true} />
           </Button>
         </span>
@@ -137,26 +137,26 @@ function PurchaseTixApiAccessButton(props: IProps): React.ReactElement {
   if (Player.hasTixApiAccess) {
     return (
       <Typography>
-        TIX API Access <CheckIcon />
+        Acceso a la API TIX <CheckIcon />
       </Typography>
     );
   }
   const cost = StockMarketConstants.TixApiCost;
-  let tooltipTitle = "Let you trade stock via NS APIs";
+  let tooltipTitle = "Te permite negociar acciones mediante las API de NS";
   if (!Player.canAfford(cost)) {
-    tooltipTitle = "You do not have enough money";
+    tooltipTitle = "No tienes suficiente dinero";
   }
   return (
     <>
       <Typography>
-        TIX, short for Trade Information eXchange, is the communications protocol used by the WSE. Purchasing access to
-        the TIX API lets you write code to create your own algorithmic/automated trading strategies.
+        TIX, abreviatura de Trade Information eXchange, es el protocolo de comunicaciones que usa la WSE. Adquirir acceso
+        a la API TIX te permite escribir c?digo para crear tus propias estrategias de negociaci?n algor?tmicas o automatizadas.
       </Typography>
-      <Typography>If you want to trade via NS APIs, you must purchase TIX API access.</Typography>
+      <Typography>Si quieres negociar mediante las API de NS, debes adquirir acceso a la API TIX.</Typography>
       <Tooltip title={<Typography>{tooltipTitle}</Typography>}>
         <span>
           <Button disabled={!Player.canAfford(cost)} onClick={purchaseTixApiAccess}>
-            Buy Trade Information eXchange (TIX) API Access -&nbsp;
+            Comprar acceso a la API Trade Information eXchange (TIX) -&nbsp;
             <Money money={cost} forPurchase={true} />
           </Button>
         </span>
@@ -186,18 +186,18 @@ function Purchase4SMarketDataButton(props: IProps): React.ReactElement {
   if (Player.has4SData) {
     return (
       <Typography>
-        4S Market Data UI Access <CheckIcon />
+        Acceso a la interfaz de Datos de Mercado 4S <CheckIcon />
       </Typography>
     );
   }
   const cost = getStockMarket4SDataCost();
-  let tooltipTitle = "Lets you view additional pricing and volatility information about stocks";
+  let tooltipTitle = "Te permite ver informaci?n adicional de precios y volatilidad sobre las acciones";
   if (Player.bitNodeOptions.disable4SData) {
-    tooltipTitle = "4S Market Data is disabled in advanced BitNode options";
+    tooltipTitle = "Los Datos de Mercado 4S est?n desactivados en las opciones avanzadas de BitNode";
   } else if (!Player.hasWseAccount) {
-    tooltipTitle = "Requires WSE Account";
+    tooltipTitle = "Requiere una cuenta WSE";
   } else if (!Player.canAfford(cost)) {
-    tooltipTitle = "You do not have enough money";
+    tooltipTitle = "No tienes suficiente dinero";
   }
   return (
     <Tooltip title={<Typography>{tooltipTitle}</Typography>}>
@@ -206,7 +206,7 @@ function Purchase4SMarketDataButton(props: IProps): React.ReactElement {
           disabled={Player.bitNodeOptions.disable4SData || !Player.hasWseAccount || !Player.canAfford(cost)}
           onClick={purchase4SMarketData}
         >
-          Buy 4S Market Data Access -&nbsp;
+          Comprar acceso a los Datos de Mercado 4S -&nbsp;
           <Money money={cost} forPurchase={true} />
         </Button>
       </span>
@@ -218,24 +218,24 @@ export function InfoAndPurchases(props: IProps): React.ReactElement {
   const [helpOpen, setHelpOpen] = useState(false);
   return (
     <>
-      <Typography variant="h4">Welcome to the World Stock Exchange (WSE)!</Typography>
+      <Typography variant="h4">?Bienvenido al World Stock Exchange (WSE)!</Typography>
 
       <Typography variant="h5" color="primary">
-        WSE Account
+        Cuenta WSE
       </Typography>
       <PurchaseWseAccountButton {...props} />
 
       <Typography variant="h5" color="primary">
-        Trade Information eXchange (TIX) API
+        API Trade Information eXchange (TIX)
       </Typography>
       <PurchaseTixApiAccessButton {...props} />
 
       <Typography variant="h5" color="primary">
-        {FactionName.FourSigma} (4S) Market Data Feed
+        {FactionName.FourSigma} (4S) Feed de Datos de Mercado
       </Typography>
       <Typography>
-        {FactionName.FourSigma}'s (4S) Market Data Feed provides information about stocks that will help your trading
-        strategies.
+        El Feed de Datos de Mercado (4S) de {FactionName.FourSigma} proporciona informaci?n sobre las acciones que ayudar? a tus
+        estrategias de negociaci?n.
         <IconButton onClick={() => setHelpOpen(true)}>
           <HelpIcon />
         </IconButton>
@@ -244,19 +244,19 @@ export function InfoAndPurchases(props: IProps): React.ReactElement {
       <Purchase4SMarketDataButton {...props} />
 
       <Typography>
-        Commission Fees: Every transaction you make has a{" "}
-        <Money money={StockMarketConstants.StockMarketCommission} forPurchase={true} /> commission fee.
+        Comisiones: Cada transacci?n que realices tiene una comisi?n de{" "}
+        <Money money={StockMarketConstants.StockMarketCommission} forPurchase={true} />.
       </Typography>
       <br />
       <Typography>
-        WARNING: When you reset after installing Augmentations, the Stock Market is reset. You will retain your WSE
-        Account, access to the TIX API, and 4S Market Data access. However, all of your stock positions are lost, so
-        make sure to sell your stocks before installing Augmentations!
+        ADVERTENCIA: Cuando reinicies despu?s de instalar Aumentos, la Bolsa de Valores se reinicia. Conservar?s tu cuenta
+        WSE, el acceso a la API TIX y el acceso a los Datos de Mercado 4S. Sin embargo, todas tus posiciones en acciones se
+        pierden, as? que aseg?rate de vender tus acciones antes de instalar Aumentos.
       </Typography>
       <StaticModal open={helpOpen} onClose={() => setHelpOpen(false)}>
         <Typography>
-          Access to the 4S Market Data feed will display two additional pieces of information about each stock: Price
-          Forecast & Volatility
+          El acceso al feed de Datos de Mercado 4S mostrar? dos piezas de informaci?n adicionales sobre cada acci?n: Pron?stico
+          de precio y Volatilidad
           <br />
           <br />
           Price Forecast indicates the probability the stock has of increasing or decreasing. A '+' forecast means the
@@ -266,11 +266,11 @@ export function InfoAndPurchases(props: IProps): React.ReactElement {
           slightly higher chance of increasing than decreasing.
           <br />
           <br />
-          Volatility represents the maximum percentage by which a stock's price can change every tick (a tick occurs
-          every few seconds while the game is running).
+          La volatilidad representa el porcentaje m?ximo en que puede cambiar el precio de una acci?n cada tick (un tick ocurre
+          cada pocos segundos mientras el juego est? en ejecuci?n).
           <br />
-          <br />A stock's price forecast can change over time. This is also affected by volatility. The more volatile a
-          stock is, the more its price forecast will change.
+          <br />El pron?stico de precio de una acci?n puede cambiar con el tiempo. Esto tambi?n se ve afectado por la volatilidad. Cuanto
+          m?s vol?til sea una acci?n, m?s cambiar? su pron?stico de precio.
         </Typography>
       </StaticModal>
     </>

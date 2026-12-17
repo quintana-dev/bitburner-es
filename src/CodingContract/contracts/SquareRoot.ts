@@ -6,11 +6,11 @@ export const squareRoot: Pick<CodingContractTypes, CodingContractName.SquareRoot
   [CodingContractName.SquareRoot]: {
     difficulty: 5,
     desc(data: bigint): string {
-      return `You are given a ~200 digit BigInt. Find the square root of this number, to the nearest integer.\n
-The input is a BigInt value. The answer must be the string representing the solution's BigInt value. The trailing "n" is not part of the string.\n
-Hint: If you are having trouble, you might consult https://en.wikipedia.org/wiki/Methods_of_computing_square_roots
+      return `Se te da un BigInt de ~200 dígitos. Encuentra la raíz cuadrada de este número, al entero más cercano.\n
+La entrada es un valor BigInt. La respuesta debe ser la cadena que representa el valor BigInt de la solución. La "n" final no forma parte de la cadena.\n
+Pista: Si tienes problemas, puedes consultar https://en.wikipedia.org/wiki/Methods_of_computing_square_roots
 
-Input number:
+Número de entrada:
 ${data}`;
     },
     generate(): [string, string] {

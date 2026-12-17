@@ -100,6 +100,21 @@ export function processOrders(
  * @param {Order} order - Order being executed
  * @param {IProcessOrderRefs} refs - References to objects/functions that are required for this function
  */
+function orderTypeLabel(type: OrderType): string {
+  switch (type) {
+    case OrderType.LimitBuy:
+      return "Orden de compra limitada";
+    case OrderType.LimitSell:
+      return "Orden de venta limitada";
+    case OrderType.StopBuy:
+      return "Orden de compra stop";
+    case OrderType.StopSell:
+      return "Orden de venta stop";
+    default:
+      return type;
+  }
+}
+
 function executeOrder(order: Order, refs: IProcessOrderRefs): void {
   const stock = refs.symbolToStockMap[order.stockSymbol];
   if (!(stock instanceof Stock)) {
@@ -141,7 +156,7 @@ function executeOrder(order: Order, refs: IProcessOrderRefs): void {
   }
 
   // Position type, for logging/message purposes
-  const pos = order.pos === PositionType.Long ? "Long" : "Short";
+  const pos = order.pos === PositionType.Long ? "Largo" : "Corto";
 
   if (res) {
     for (let i = 0; i < stockOrders.length; ++i) {
@@ -150,8 +165,8 @@ function executeOrder(order: Order, refs: IProcessOrderRefs): void {
         if (!Settings.SuppressTIXPopup) {
           dialogBoxCreate(
             <>
-              {order.type} for {stock.symbol} @ <Money money={order.price} /> ({pos}) was filled (
-              {formatShares(Math.round(order.shares))} shares)
+              {orderTypeLabel(order.type)} para {stock.symbol} @ <Money money={order.price} /> ({pos}) se complet? (
+              {formatShares(Math.round(order.shares))} acciones)
             </>,
           );
         }
@@ -164,8 +179,8 @@ function executeOrder(order: Order, refs: IProcessOrderRefs): void {
   } else if (isBuy) {
     dialogBoxCreate(
       <>
-        Failed to execute {order.type} for {stock.symbol} @ <Money money={order.price} /> ({pos}). This is most likely
-        because you do not have enough money or the order would exceed the stock's maximum number of shares
+        No se pudo ejecutar {orderTypeLabel(order.type)} para {stock.symbol} @ <Money money={order.price} /> ({pos}). Lo m?s probable
+        es que no tengas suficiente dinero o que la orden supere el n?mero m?ximo de acciones de {stock.symbol}
       </>,
     );
   }

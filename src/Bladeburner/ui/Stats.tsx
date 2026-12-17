@@ -43,10 +43,10 @@ export function Stats({ bladeburner }: StatsProps): React.ReactElement {
    */
   if (bladeburner.getCurrentCity().pop <= 1e8) {
     populationTextColor = Settings.theme.error;
-    populationWarning = "extremely low";
+    populationWarning = "extremadamente baja";
   } else if (bladeburner.getCurrentCity().pop < 8e8) {
     populationTextColor = Settings.theme.warning;
-    populationWarning = "low";
+    populationWarning = "baja";
   }
 
   let chaosTextColor = Settings.theme.primary;
@@ -54,10 +54,10 @@ export function Stats({ bladeburner }: StatsProps): React.ReactElement {
   // When chaos is 1e4, the success chance is reduced by ~99%.
   if (bladeburner.getCurrentCity().chaos >= 1e4) {
     chaosTextColor = Settings.theme.error;
-    chaosWarning = "extremely high";
+    chaosWarning = "extremadamente alto";
   } else if (bladeburner.getCurrentCity().chaos >= BladeburnerConstants.ChaosThreshold) {
     chaosTextColor = Settings.theme.warning;
-    chaosWarning = "high";
+    chaosWarning = "alto";
   }
 
   return (
@@ -65,20 +65,20 @@ export function Stats({ bladeburner }: StatsProps): React.ReactElement {
       <Box sx={{ display: "flex", flexDirection: "column", gap: 1, maxHeight: "60vh" }}>
         <Box sx={{ alignSelf: "flex-start", width: "100%" }}>
           <Button onClick={() => setTravelOpen(true)} sx={{ width: "50%" }}>
-            Travel
+            Viajar
           </Button>
-          <Tooltip title={!inFaction ? <Typography>Rank 25 required.</Typography> : ""}>
+          <Tooltip title={!inFaction ? <Typography>Se requiere rango 25.</Typography> : ""}>
             <span>
               <Button disabled={!inFaction} onClick={openFaction} sx={{ width: "50%" }}>
-                Faction
+                Facción
               </Button>
             </span>
           </Tooltip>
           <TravelModal open={travelOpen} onClose={() => setTravelOpen(false)} bladeburner={bladeburner} />
         </Box>
         <Box display="flex">
-          <Tooltip title={<Typography>Your rank within the Bladeburner division.</Typography>}>
-            <Typography>Rank: {formatBigNumber(bladeburner.rank)}</Typography>
+          <Tooltip title={<Typography>Tu rango dentro de la división Bladeburner.</Typography>}>
+            <Typography>Rango: {formatBigNumber(bladeburner.rank)}</Typography>
           </Tooltip>
         </Box>
         <br />
@@ -86,69 +86,70 @@ export function Stats({ bladeburner }: StatsProps): React.ReactElement {
           <Tooltip
             title={
               <Typography>
-                Performing actions will use up your stamina.
+                Realizar acciones consumirá tu aguante.
                 <br />
                 <br />
-                Your max stamina is determined primarily by your agility stat.
+                Tu aguante máximo se determina principalmente por tu estadística de agilidad.
                 <br />
                 <br />
-                Your stamina gain rate is determined by both your agility and your max stamina. Higher max stamina leads
-                to a higher gain rate.
+                Tu tasa de recuperación de aguante se determina tanto por tu agilidad como por tu aguante máximo. Un
+                aguante máximo más alto conlleva una tasa de recuperación mayor.
                 <br />
                 <br />
-                Once your stamina falls below 50% of its max value, it begins to negatively affect the success rate of
-                your contracts/operations. This penalty is shown in the overview panel. If the penalty is 15%, then this
-                means your success rate would be multiplied by 85% (100 - 15).
+                Cuando tu aguante cae por debajo del 50% de su valor máximo, empieza a afectar negativamente la
+                probabilidad de éxito de tus contratos/operaciones. Esta penalización se muestra en el panel de resumen.
+                Si la penalización es del 15%, significa que tu probabilidad de éxito se multiplicará por 85% (100 - 15).
                 <br />
                 <br />
-                Your max stamina and stamina gain rate can also be increased by training, or through skills and
-                Augmentation upgrades.
+                Tu aguante máximo y tu tasa de recuperación de aguante también pueden aumentarse mediante entrenamiento,
+                o a través de habilidades y mejoras de Aumentos.
               </Typography>
             }
           >
             <Typography>
-              Stamina: {formatBigNumber(bladeburner.stamina)} / {formatBigNumber(bladeburner.maxStamina)}
+              Aguante: {formatBigNumber(bladeburner.stamina)} / {formatBigNumber(bladeburner.maxStamina)}
             </Typography>
           </Tooltip>
         </Box>
         <Typography>
-          Stamina Penalty: {formatNumberNoSuffix((1 - bladeburner.calculateStaminaPenalty()) * 100, 1)}%
+          Penalización de aguante: {formatNumberNoSuffix((1 - bladeburner.calculateStaminaPenalty()) * 100, 1)}%
         </Typography>
         <br />
-        <Typography>Team Size: {formatNumberNoSuffix(bladeburner.teamSize, 0)}</Typography>
-        <Typography>Team Members Lost: {formatNumberNoSuffix(bladeburner.teamLost, 0)}</Typography>
+        <Typography>Tamaño del equipo: {formatNumberNoSuffix(bladeburner.teamSize, 0)}</Typography>
+        <Typography>Miembros del equipo perdidos: {formatNumberNoSuffix(bladeburner.teamLost, 0)}</Typography>
         <br />
-        <Typography>Num Times Hospitalized: {bladeburner.numHosp}</Typography>
+        <Typography>Veces hospitalizado: {bladeburner.numHosp}</Typography>
         <Typography>
-          Money Lost From Hospitalizations: <Money money={bladeburner.moneyLost} />
+          Dinero perdido por hospitalizaciones: <Money money={bladeburner.moneyLost} />
         </Typography>
         <br />
-        <Typography>Current City: {bladeburner.city}</Typography>
+        <Typography>Ciudad actual: {bladeburner.city}</Typography>
         <Box display="flex">
           <Tooltip
             title={
               <Typography component="div">
                 <Typography>
-                  This is your Bladeburner division's estimate of how many Synthoids exist in your current city. An
-                  accurate population estimate increases success rate estimates.
+                  Esta es la estimación de tu división Bladeburner de cuántos Synthoids existen en tu ciudad actual. Una
+                  estimación precisa de la población mejora las estimaciones de probabilidad de éxito.
                 </Typography>
                 <br />
                 <Typography>
-                  You should be careful with actions that decrease Synthoid population by percentage. Those actions can
-                  kill a large number of Synthoids in a short amount of time. Low population count decreases the success
-                  chance of most actions. If the population count is too low, you will need to move to another city.
+                  Debes tener cuidado con las acciones que disminuyen la población de Synthoids en porcentaje. Esas
+                  acciones pueden matar a una gran cantidad de Synthoids en poco tiempo. Una población baja reduce la
+                  probabilidad de éxito de la mayoría de las acciones. Si la población es demasiado baja, tendrás que
+                  mudarte a otra ciudad.
                 </Typography>
                 {populationWarning && (
                   <>
                     <br />
-                    The intelligence agency notifies us that Synthoid population is {populationWarning}.
+                    La agencia de inteligencia nos informa de que la población de Synthoids es {populationWarning}.
                   </>
                 )}
               </Typography>
             }
           >
             <Typography color={populationTextColor} display="flex">
-              Est. Synthoid Population: {formatPopulation(bladeburner.getCurrentCity().popEst)}
+              Población estimada de Synthoids: {formatPopulation(bladeburner.getCurrentCity().popEst)}
               {populationWarning && <WarningIcon sx={{ marginLeft: "10px" }} />}
             </Typography>
           </Tooltip>
@@ -157,12 +158,12 @@ export function Stats({ bladeburner }: StatsProps): React.ReactElement {
           <Tooltip
             title={
               <Typography>
-                This is your Bladeburner division's estimate of how many Synthoid communities exist in your current
-                city.
+                Esta es la estimación de tu división Bladeburner de cuántas comunidades de Synthoids existen en tu
+                ciudad actual.
               </Typography>
             }
           >
-            <Typography>Synthoid Communities: {formatNumberNoSuffix(bladeburner.getCurrentCity().comms, 0)}</Typography>
+            <Typography>Comunidades de Synthoids: {formatNumberNoSuffix(bladeburner.getCurrentCity().comms, 0)}</Typography>
           </Tooltip>
         </Box>
         <Box display="flex">
@@ -170,20 +171,20 @@ export function Stats({ bladeburner }: StatsProps): React.ReactElement {
             title={
               <Typography component="div">
                 <Typography>
-                  Tensions and conflicts between humans and Synthoids increase the city's chaos level. High chaos level
-                  makes contracts and operations harder.
+                  Las tensiones y los conflictos entre humanos y Synthoids aumentan el nivel de caos de la ciudad. Un
+                  nivel de caos alto hace que los contratos y las operaciones sean más difíciles.
                 </Typography>
                 {chaosWarning && (
                   <>
                     <br />
-                    Chaos level is {chaosWarning}.
+                    El nivel de caos es {chaosWarning}.
                   </>
                 )}
               </Typography>
             }
           >
             <Typography color={chaosTextColor} display="flex">
-              City Chaos: {formatBigNumber(bladeburner.getCurrentCity().chaos)}
+              Caos de la ciudad: {formatBigNumber(bladeburner.getCurrentCity().chaos)}
               {chaosWarning && <WarningIcon sx={{ marginLeft: "10px" }} />}
             </Typography>
           </Tooltip>
@@ -195,13 +196,14 @@ export function Stats({ bladeburner }: StatsProps): React.ReactElement {
               <Tooltip
                 title={
                   <Typography>
-                    You gain bonus time while offline or when the game is inactive (e.g. when the tab is throttled by
-                    browser). Bonus time makes the Bladeburner mechanic progress faster, up to 5x the normal speed.
+                    Ganas tiempo extra mientras estás desconectado o cuando el juego está inactivo (por ejemplo, cuando
+                    el navegador limita la pestaña). El tiempo extra hace que la mecánica de Bladeburner avance más
+                    rápido, hasta 5 veces la velocidad normal.
                   </Typography>
                 }
               >
                 <Typography>
-                  Bonus time:{" "}
+                  Tiempo extra:{" "}
                   {convertTimeMsToTimeElapsedString(
                     (bladeburner.storedCycles / BladeburnerConstants.CyclesPerSecond) * 1000,
                   )}
@@ -211,16 +213,17 @@ export function Stats({ bladeburner }: StatsProps): React.ReactElement {
             <br />
           </>
         )}
-        <Typography>Skill Points: {formatBigNumber(bladeburner.skillPoints)}</Typography>
+        <Typography>Puntos de habilidad: {formatBigNumber(bladeburner.skillPoints)}</Typography>
         <br />
         <Typography>
-          Aug. Success Chance mult: {formatNumberNoSuffix(Player.mults.bladeburner_success_chance * 100, 1)}%
+          Mult. de probabilidad de éxito de Aumentos:{" "}
+          {formatNumberNoSuffix(Player.mults.bladeburner_success_chance * 100, 1)}%
           <br />
-          Aug. Max Stamina mult: {formatNumberNoSuffix(Player.mults.bladeburner_max_stamina * 100, 1)}%
+          Mult. de aguante máximo de Aumentos: {formatNumberNoSuffix(Player.mults.bladeburner_max_stamina * 100, 1)}%
           <br />
-          Aug. Stamina Gain mult: {formatNumberNoSuffix(Player.mults.bladeburner_stamina_gain * 100, 1)}%
+          Mult. de recuperación de aguante de Aumentos: {formatNumberNoSuffix(Player.mults.bladeburner_stamina_gain * 100, 1)}%
           <br />
-          Aug. Field Analysis effectiveness mult: {formatNumberNoSuffix(Player.mults.bladeburner_analysis * 100, 1)}%
+          Mult. de eficacia de Field Analysis de Aumentos: {formatNumberNoSuffix(Player.mults.bladeburner_analysis * 100, 1)}%
         </Typography>
       </Box>
     </Paper>

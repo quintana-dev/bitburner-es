@@ -52,7 +52,7 @@ function determineConflictKeys(
     isKeyCombinationPressed(newCombination, { key: KEY.ENTER }) ||
     isKeyCombinationPressed(newCombination, { key: KEY.TAB })
   ) {
-    conflicts.add("Common hotkeys");
+    conflicts.add("Atajos comunes");
   }
   // Copy - Paste - Cut
   if (window.navigator.userAgent.includes("Mac")) {
@@ -61,7 +61,7 @@ function determineConflictKeys(
       isKeyCombinationPressed(newCombination, { meta: true, key: KEY.V }) ||
       isKeyCombinationPressed(newCombination, { meta: true, key: KEY.X })
     ) {
-      conflicts.add("Common hotkeys");
+      conflicts.add("Atajos comunes");
     }
   } else {
     if (
@@ -69,7 +69,7 @@ function determineConflictKeys(
       isKeyCombinationPressed(newCombination, { control: true, key: KEY.V }) ||
       isKeyCombinationPressed(newCombination, { control: true, key: KEY.X })
     ) {
-      conflicts.add("Common hotkeys");
+      conflicts.add("Atajos comunes");
     }
   }
   // Terminal-ClearScreen
@@ -95,7 +95,7 @@ function determineConflictKeys(
       isKeyCombinationPressed(newCombination, { control: true, key: KEY.U }) ||
       isKeyCombinationPressed(newCombination, { control: true, key: KEY.K }))
   ) {
-    conflicts.add("Bash hotkeys");
+    conflicts.add("Atajos de Bash");
   }
   // Remove spoilers in the list
   if (!knowAboutBitverse()) {
@@ -104,7 +104,7 @@ function determineConflictKeys(
         continue;
       }
       conflicts.delete(conflict);
-      conflicts.add("Endgame content");
+      conflicts.add("Contenido del final del juego");
     }
   }
   return conflicts;
@@ -211,7 +211,7 @@ function SettingUpKeyBindingModal({
   return (
     <Modal open={open} onClose={onClose}>
       <div style={{ textAlign: "center" }}>
-        <Typography style={{ padding: "10px 20px" }}>Press the key you would like to use</Typography>
+        <Typography style={{ padding: "10px 20px" }}>Presiona la tecla que quieras usar</Typography>
         <Typography
           minHeight="100px"
           display="flex"
@@ -223,22 +223,22 @@ function SettingUpKeyBindingModal({
           {parseKeyCombinationToString(combination)}
         </Typography>
         <Typography style={{ margin: "15px 0" }}>
-          {conflicts.size === 0 ? "No conflicts detected" : `Conflicts: ${[...conflicts]}`}
+          {conflicts.size === 0 ? "No se detectaron conflictos" : `Conflictos: ${[...conflicts]}`}
         </Typography>
         <div style={{ margin: "10px 0" }}>
           <Button style={{ minWidth: "100px" }} onClick={onClickClear}>
-            Clear
+            Limpiar
           </Button>
           <Button style={{ marginLeft: "10px", minWidth: "100px" }} onClick={onClickDefault}>
-            Default
+            Predeterminado
           </Button>
         </div>
         <div>
           <Button style={{ minWidth: "100px" }} onClick={onClickOK}>
-            OK
+            Aceptar
           </Button>
           <Button style={{ marginLeft: "10px", minWidth: "100px" }} onClick={onClickCancel}>
-            Cancel
+            Cancelar
           </Button>
         </div>
       </div>
@@ -261,23 +261,24 @@ export function KeyBindingPage(): React.ReactElement {
     dialogBoxCreate(
       <>
         <Typography>
-          You can assign up to 2 key combinations per "action". If a key combination is assigned to many actions,
-          pressing that key combination will perform all those actions.
+          Puedes asignar hasta 2 combinaciones de teclas por «acción». Si una combinación de teclas está asignada a
+          varias acciones, al presionarla se realizarán todas esas acciones.
         </Typography>
         <br />
         <Typography>
-          Some key combinations cannot be used. Your OS and browsers usually have some built-in key bindings that cannot
-          be overridden. For example, on Windows, Windows+R always opens the "Run" dialog.
+          Algunas combinaciones de teclas no se pueden usar. Tu sistema operativo y los navegadores suelen tener
+          atajos integrados que no se pueden sobrescribir. Por ejemplo, en Windows, Windows+R siempre abre el diálogo
+          «Ejecutar».
         </Typography>
         <br />
         <Typography>
-          When you set up key bindings, the list of conflicts may contain "Endgame content". It means that the key
-          combination is currently used for features that you have not unlocked.
+          Al configurar los atajos de teclado, la lista de conflictos puede incluir «Contenido del final del juego».
+          Significa que la combinación de teclas se usa actualmente para funciones que aún no has desbloqueado.
         </Typography>
         <br />
         <Typography>
-          On non-Apple keyboards, the "Windows" key (other names: win, start, super, meta, etc.) is shown as ⊞. On Apple
-          keyboards, the command key is shown as ⌘.
+          En los teclados que no son de Apple, la tecla «Windows» (otros nombres: win, start, super, meta, etc.) se
+          muestra como ⊞. En los teclados de Apple, la tecla de comando se muestra como ⌘.
         </Typography>
       </>,
     );
@@ -325,7 +326,7 @@ export function KeyBindingPage(): React.ReactElement {
 
   return (
     <GameOptionsPage title="Key Binding">
-      <Button onClick={onClickHowToUse}>How to use</Button>
+      <Button onClick={onClickHowToUse}>Cómo usar</Button>
       <br />
       <table>
         <tbody>{keyBindingRows}</tbody>

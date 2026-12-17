@@ -20,12 +20,13 @@ export function BonusTime(props: IProps): React.ReactElement {
       <Tooltip
         title={
           <Typography>
-            You gain bonus time while offline or when the game is inactive (e.g. when the tab is throttled by the
-            browser). Bonus time makes the Gang mechanic progress faster, up to 25x the normal speed.
+            Ganas tiempo extra mientras estás desconectado o cuando el juego está inactivo (por ejemplo, cuando el
+            navegador limita la pestaña). El tiempo extra hace que la mecánica de Pandilla avance más rápido, hasta 25x
+            la velocidad normal.
           </Typography>
         }
       >
-        <Typography>Bonus time: {convertTimeMsToTimeElapsedString(bonusMillis)}</Typography>
+        <Typography>Tiempo extra: {convertTimeMsToTimeElapsedString(bonusMillis)}</Typography>
       </Tooltip>
     </Box>
   );

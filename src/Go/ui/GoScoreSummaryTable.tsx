@@ -15,8 +15,8 @@ export const GoScoreSummaryTable = ({ score, opponent }: GoScoreSummaryTableProp
   const { classes } = boardStyles({});
   const blackScore = score[GoColor.black];
   const whiteScore = score[GoColor.white];
-  const blackPlayerName = opponent === GoOpponent.none ? GoColor.black : "You";
-  const whitePlayerName = opponent === GoOpponent.none ? GoColor.white : opponent;
+  const blackPlayerName = opponent === GoOpponent.none ? "Negras" : "Tú";
+  const whitePlayerName = opponent === GoOpponent.none ? "Blancas" : opponent;
 
   return (
     <>
@@ -33,20 +33,20 @@ export const GoScoreSummaryTable = ({ score, opponent }: GoScoreSummaryTableProp
             </TableCell>
           </TableRow>
           <TableRow>
-            <TableCell className={classes.cellNone}>Owned Empty Nodes:</TableCell>
+            <TableCell className={classes.cellNone}>Nodos vacíos controlados:</TableCell>
             <TableCell className={classes.cellNone}>{whiteScore.territory}</TableCell>
             <TableCell className={classes.cellNone}>{blackScore.territory}</TableCell>
           </TableRow>
           <TableRow>
-            <TableCell className={classes.cellNone}>Routers placed:</TableCell>
+            <TableCell className={classes.cellNone}>Routers colocados:</TableCell>
             <TableCell className={classes.cellNone}>{whiteScore.pieces}</TableCell>
             <TableCell className={classes.cellNone}>{blackScore.pieces}</TableCell>
           </TableRow>
           <Tooltip
             title={
               <>
-                Komi represents the current faction's home-field advantage on this subnet, <br />
-                to balance the first-move advantage that the player with the black routers has.
+                Komi representa la ventaja de jugar en casa de la facción actual en esta subred, <br />
+                para equilibrar la ventaja de primer movimiento que tiene el jugador con los routers negros.
               </>
             }
           >
@@ -59,7 +59,7 @@ export const GoScoreSummaryTable = ({ score, opponent }: GoScoreSummaryTableProp
           <TableRow>
             <TableCell className={classes.cellNone}>
               <br />
-              <strong className={classes.keyText}>Total score:</strong>
+              <strong className={classes.keyText}>Puntuación total:</strong>
             </TableCell>
             <TableCell className={classes.cellNone}>
               <strong className={classes.keyText}>{whiteScore.sum}</strong>

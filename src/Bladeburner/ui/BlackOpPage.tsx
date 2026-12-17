@@ -21,19 +21,20 @@ export function BlackOpPage({ bladeburner }: BlackOpPageProps): React.ReactEleme
   return (
     <>
       <Typography>
-        Black Operations (Black Ops) are special, one-time covert operations. Each Black Op must be unlocked
-        successively by completing the one before it.
+        Las Operaciones Negras (Black Ops) son operaciones encubiertas especiales y únicas. Cada Operación Negra
+        debe desbloquearse sucesivamente completando la anterior.
         <br />
         <br />
         <b>
-          Your ultimate goal to climb through the ranks of {FactionName.Bladeburners} is to complete all of the Black
-          Ops.
+          Tu objetivo final al ascender por los rangos de {FactionName.Bladeburners} es completar todas las Operaciones
+          Negras.
         </b>
         <br />
         <br />
-        Like normal operations, you may use a team for Black Ops. Failing a black op will incur heavy HP and rank
-        losses. Black Ops success significantly affected by combat stats. Many Ops benefit from Hacking skill.
-        Unaffected by Charisma.
+        Al igual que con las operaciones normales, puedes usar un equipo para las Operaciones Negras. Si fallas una
+        Operación Negra sufrirás grandes pérdidas de HP y de rango. El éxito de las Operaciones Negras se ve
+        significativamente afectado por las estadísticas de combate. Muchas operaciones se benefician de la habilidad
+        de Hackeo. No se ven afectadas por el Carisma.
       </Typography>
 
       {bladeburner.numBlackOpsComplete >= numberOfBlackOperations && (

@@ -154,7 +154,7 @@ export class StatusBar {
       this.showRegisters = true;
       return this.update();
     }
-    if (html.innerText.startsWith("----------Registers----------\n\n")) this.notification = "Registers are empty";
+    if (html.innerText.startsWith("----------Registers----------\n\n")) this.notification = "Los registros están vacíos";
     else this.notification = html.innerText;
 
     const currentNotification = this.notification;

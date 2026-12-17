@@ -34,21 +34,21 @@ function LongPosition(props: IProps): React.ReactElement {
         <Tooltip
           title={
             <Typography>
-              Shares in the long position will increase in value if the price of the corresponding stock increases
+              Las acciones en posici?n larga aumentar?n de valor si el precio de la acci?n correspondiente sube
             </Typography>
           }
         >
           <Typography variant="h5" color="primary">
-            Long Position:
+            Posici?n larga:
           </Typography>
         </Tooltip>
       </Box>
-      <Typography>Shares: {formatShares(stock.playerShares)}</Typography>
+      <Typography>Acciones: {formatShares(stock.playerShares)}</Typography>
       <Typography>
-        Average Price: <Money money={stock.playerAvgPx} /> (Total Cost: <Money money={totalCost} />)
+        Precio promedio: <Money money={stock.playerAvgPx} /> (Coste total: <Money money={totalCost} />)
       </Typography>
       <Typography>
-        Profit: <Money money={gains} /> ({formatPercent(percentageGains)})
+        Ganancia: <Money money={gains} /> ({formatPercent(percentageGains)})
       </Typography>
     </>
   );
@@ -72,22 +72,22 @@ function ShortPosition(props: IProps): React.ReactElement {
           <Tooltip
             title={
               <Typography>
-                Shares in the short position will increase in value if the price of the corresponding stock decreases
+                Las acciones en posici?n corta aumentar?n de valor si el precio de la acci?n correspondiente baja
               </Typography>
             }
           >
             <Typography variant="h5" color="primary">
-              Short Position:
+              Posici?n corta:
             </Typography>
           </Tooltip>
         </Box>
 
-        <Typography>Shares: {formatShares(stock.playerShortShares)}</Typography>
+        <Typography>Acciones: {formatShares(stock.playerShortShares)}</Typography>
         <Typography>
-          Average Price: <Money money={stock.playerAvgShortPx} /> (Total Cost: <Money money={totalCost} />)
+          Precio promedio: <Money money={stock.playerAvgShortPx} /> (Coste total: <Money money={totalCost} />)
         </Typography>
         <Typography>
-          Profit: <Money money={gains} /> ({formatPercent(percentageGains)})
+          Ganancia: <Money money={gains} /> ({formatPercent(percentageGains)})
         </Typography>
       </>
     );
@@ -101,13 +101,13 @@ export function StockTickerPositionText(props: IProps): React.ReactElement {
 
   return (
     <>
-      <Typography>Max Shares: {formatShares(stock.maxShares)}</Typography>
+      <Typography>Acciones m?ximas: {formatShares(stock.maxShares)}</Typography>
       <Typography>
-        Ask Price: <Money money={stock.getAskPrice()} />
+        Precio Ask: <Money money={stock.getAskPrice()} />
       </Typography>
       <br />
       <Typography>
-        Bid Price: <Money money={stock.getBidPrice()} />
+        Precio Bid: <Money money={stock.getBidPrice()} />
       </Typography>
       <LongPosition {...props} />
       <ShortPosition {...props} />

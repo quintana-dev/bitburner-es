@@ -7,17 +7,17 @@ export const GeneralActions: Record<BladeburnerGeneralActionName, GeneralAction>
     name: BladeburnerGeneralActionName.Training,
     getActionTime: () => 30,
     desc:
-      "Improve your abilities at the Bladeburner unit's specialized training center. Doing this gives experience for " +
-      "all combat stats and also increases your max stamina.",
+      "Mejora tus habilidades en el centro de entrenamiento especializado de la unidad de Bladeburner. Esto te da experiencia " +
+      "en todas las estadísticas de combate y también aumenta tu aguante máximo.",
   }),
   [BladeburnerGeneralActionName.FieldAnalysis]: new GeneralAction({
     name: BladeburnerGeneralActionName.FieldAnalysis,
     getActionTime: () => 30,
     desc:
-      "Mine and analyze Synthoid-related data. This improves the Bladeburner unit's intelligence on Synthoid locations " +
-      "and activities. Completing this action will improve the accuracy of your Synthoid population estimated in the " +
-      "current city.\n" +
-      "Does NOT require stamina.",
+      "Extrae y analiza datos relacionados con los Synthoids. Esto mejora la inteligencia de la unidad de Bladeburner sobre " +
+      "las ubicaciones y actividades de los Synthoids. Completar esta acción mejorará la precisión de la estimación de " +
+      "población de Synthoids en la ciudad actual.\n" +
+      "NO requiere aguante.",
   }),
   [BladeburnerGeneralActionName.Recruitment]: new GeneralAction({
     name: BladeburnerGeneralActionName.Recruitment,
@@ -30,32 +30,32 @@ export const GeneralActions: Record<BladeburnerGeneralActionName, GeneralAction>
       return Math.pow(person.skills.charisma, 0.45) / (bladeburner.teamSize - bladeburner.sleeveSize + 1);
     },
     desc:
-      "Attempt to recruit members for your Bladeburner team. These members can help you conduct operations.\n" +
-      "Does NOT require stamina.",
-    successScaling: "Success chance is affected by Charisma.",
+      "Intenta reclutar miembros para tu equipo de Bladeburner. Estos miembros pueden ayudarte a realizar operaciones.\n" +
+      "NO requiere aguante.",
+    successScaling: "La probabilidad de éxito se ve afectada por Carisma.",
   }),
   [BladeburnerGeneralActionName.Diplomacy]: new GeneralAction({
     name: BladeburnerGeneralActionName.Diplomacy,
     getActionTime: () => 60,
     desc:
-      "Improve diplomatic relations with the Synthoid population. Completing this action will reduce the chaos level of " +
-      "your current city.\n" +
-      "Does NOT require stamina.",
+      "Mejora las relaciones diplomáticas con la población de Synthoids. Completar esta acción reducirá el nivel de caos de " +
+      "tu ciudad actual.\n" +
+      "NO requiere aguante.",
   }),
   [BladeburnerGeneralActionName.HyperbolicRegen]: new GeneralAction({
     name: BladeburnerGeneralActionName.HyperbolicRegen,
     getActionTime: () => 60,
     desc:
-      "Enter cryogenic stasis using the Bladeburner division's hi-tech Regeneration Chamber. This will slowly heal your " +
-      "wounds and slightly increase your stamina.",
+      "Entra en estasis criogénica usando la Cámara de Regeneración de alta tecnología de la división de Bladeburner. Esto curará lentamente " +
+      "tus heridas y aumentará ligeramente tu aguante.",
   }),
   [BladeburnerGeneralActionName.InciteViolence]: new GeneralAction({
     name: BladeburnerGeneralActionName.InciteViolence,
     getActionTime: () => 60,
     desc:
-      "Purposefully stir trouble in the synthoid community in order to gain a political edge. This will generate " +
-      "additional contracts and operations at the cost of increasing the chaos level of all cities.\n" +
-      "Does NOT require stamina.",
-    warning: "This action increases chaos of all cities by percentage.",
+      "Provoca disturbios a propósito en la comunidad de Synthoids para obtener una ventaja política. Esto generará " +
+      "contratos y operaciones adicionales a costa de aumentar el nivel de caos de todas las ciudades.\n" +
+      "NO requiere aguante.",
+    warning: "Esta acción aumenta el caos de todas las ciudades en porcentaje.",
   }),
 };

@@ -67,8 +67,8 @@ export function Tab({ provided, tabId, isActive, isExternal, isUnsaved, onClick,
       <Typography component="span" color={Settings.theme.warning}>
         {tabTitle}
         <br />
-        This file is on a non-home server. You will lose all files on non-home servers when they are deleted or
-        recreated (install augmentations, soft reset, deleted by NS APIs, etc.).
+        Este archivo está en un servidor que no es home. Perderás todos los archivos en servidores que no son home
+        cuando se eliminen o se reinicien (instalar aumentos, reinicio suave, eliminados por API de NS, etc.).
       </Typography>
     );
   } else {
@@ -134,7 +134,7 @@ export function Tab({ provided, tabId, isActive, isExternal, isUnsaved, onClick,
           <span style={{ overflow: "hidden", textOverflow: "ellipsis" }}>{tabTitle}</span>
         </Button>
       </Tooltip>
-      <Tooltip title="Overwrite editor content with saved file content">
+      <Tooltip title="Sobrescribir el contenido del editor con el contenido del archivo guardado">
         <Button onClick={onUpdate} style={iconButtonStyle}>
           <SyncIcon fontSize="small" />
         </Button>

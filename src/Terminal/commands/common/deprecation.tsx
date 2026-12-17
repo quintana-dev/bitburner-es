@@ -7,11 +7,11 @@ import { DocumentationLink } from "../../../ui/React/DocumentationLink";
 export function sendDeprecationNotice() {
   return Terminal.printRaw(
     <Typography sx={{ color: Settings.theme.error }}>
-      Running .script files is unsupported.{" "}
+      No se admite la ejecución de archivos .script.{" "}
       <DocumentationLink page="migrations/ns2.md" color="inherit">
-        Here are instructions
+        Aquí tienes las instrucciones
       </DocumentationLink>{" "}
-      to migrate your scripts to .js files instead.
+      para migrar tus scripts a archivos .js.
     </Typography>,
   );
 }

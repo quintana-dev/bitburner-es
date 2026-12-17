@@ -47,7 +47,7 @@ export function AchievementList({ achievements, playerAchievements }: IProps): J
   return (
     <Box sx={{ my: 2 }}>
       {unlocked.length > 0 && (
-        <AchievementCategory title="Acquired" achievements={unlocked} allAchievements={data} usePadding={true}>
+        <AchievementCategory title="Adquiridos" achievements={unlocked} allAchievements={data} usePadding={true}>
           {unlocked.map((item) => (
             <AchievementEntry
               key={`unlocked_${item.achievement.ID}`}
@@ -60,7 +60,7 @@ export function AchievementList({ achievements, playerAchievements }: IProps): J
         </AchievementCategory>
       )}
       {locked.length > 0 && (
-        <AchievementCategory title="Locked" achievements={locked} usePadding={true}>
+        <AchievementCategory title="Bloqueados" achievements={locked} usePadding={true}>
           {locked.map((item) => (
             <AchievementEntry
               key={`locked_${item.achievement.ID}`}
@@ -72,14 +72,15 @@ export function AchievementList({ achievements, playerAchievements }: IProps): J
         </AchievementCategory>
       )}
       {unavailable.length > 0 && (
-        <AchievementCategory title="Unavailable" achievements={unavailable}>
+        <AchievementCategory title="No disponibles" achievements={unavailable}>
           <Typography sx={{ mt: 1 }}>
-            {pluralize(unavailable.length, "additional achievement")} hidden behind content you don't have access to.
+            {pluralize(unavailable.length, "logro adicional", "logros adicionales")} ocultos detrás de contenido al que
+            no tienes acceso.
           </Typography>
         </AchievementCategory>
       )}
       {secret.length > 0 && (
-        <AchievementCategory title="Secret" achievements={secret}>
+        <AchievementCategory title="Secretos" achievements={secret}>
           <Typography color="secondary" sx={{ mt: 1 }}>
             {secret.map((item) => (
               <span key={`secret_${item.achievement.ID}`}>

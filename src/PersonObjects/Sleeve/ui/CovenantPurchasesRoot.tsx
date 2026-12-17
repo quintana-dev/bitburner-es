@@ -48,18 +48,18 @@ export function CovenantPurchasesRoot(props: IProps): React.ReactElement {
         {Player.sleevesFromCovenant < MaxSleevesFromCovenant && (
           <>
             <Typography>
-              Purchase an additional Sleeve. These Duplicate Sleeves are permanent (they persist through BitNodes). You
-              can purchase a total of {MaxSleevesFromCovenant} from {FactionName.TheCovenant}.
+              Compra una manga adicional. Estas mangas duplicadas son permanentes (persisten a través de los BitNodes).
+              Puedes comprar un total de {MaxSleevesFromCovenant} en {FactionName.TheCovenant}.
             </Typography>
             <Button disabled={!canPurchaseSleeve().success} onClick={purchaseOnClick}>
-              Purchase -&nbsp;
+              Comprar -&nbsp;
               <Money money={getSleeveCost(Player.sleevesFromCovenant)} forPurchase={true} />
             </Button>
             <br />
             <br />
           </>
         )}
-        <Typography>You can also purchase upgrades for your Sleeves. These upgrades are also permanent.</Typography>
+        <Typography>También puedes comprar mejoras para tus mangas. Estas mejoras también son permanentes.</Typography>
         {upgradePanels}
       </>
     </Modal>

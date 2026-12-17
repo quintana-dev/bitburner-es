@@ -15,7 +15,7 @@ export function ArcadeRoot(): React.ReactElement {
 
   function mbBurner2000(): void {
     if (Player.activeSourceFileLvl(1) === 0) {
-      AlertEvents.emit("This machine is broken.");
+      AlertEvents.emit("Esta máquina está averiada.");
     } else {
       setPage(Page.Megabyteburner2000);
     }
@@ -35,7 +35,7 @@ export function ArcadeRoot(): React.ReactElement {
   }
   return (
     <>
-      <Button onClick={() => setPage(Page.None)}>Back</Button>
+      <Button onClick={() => setPage(Page.None)}>Volver</Button>
       {currentGame}
     </>
   );

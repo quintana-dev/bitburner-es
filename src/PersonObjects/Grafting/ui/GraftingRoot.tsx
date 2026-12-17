@@ -49,7 +49,7 @@ const AugPreReqsChecklist = (props: IProps): React.ReactElement => {
 
   return (
     <Typography color={Settings.theme.money}>
-      <b>Prerequisites:</b>
+      <b>Requisitos previos:</b>
       <br />
       {aug.prereqs.map((preAug) => (
         <span key={preAug} style={{ display: "flex", alignItems: "center" }}>
@@ -94,34 +94,34 @@ export const GraftingRoot = (): React.ReactElement => {
 
   return (
     <Container disableGutters maxWidth="lg" sx={{ mx: 0 }}>
-      <Button onClick={() => Router.back()}>Back</Button>
-      <Typography variant="h4">Grafting Laboratory</Typography>
+      <Button onClick={() => Router.back()}>Volver</Button>
+      <Typography variant="h4">Laboratorio de Injertos</Typography>
       <Typography>
-        You find yourself in a secret laboratory, owned by a mysterious researcher.
+        Te encuentras en un laboratorio secreto, propiedad de un investigador misterioso.
         <br />
-        The scientist explains that they've been studying augmentation grafting, the process of applying augmentations
-        without requiring a body reset.
-        <br />
-        <br />
-        Through legally questionable connections, the scientist has access to a vast array of augmentation blueprints,
-        even private designs. They offer to build and graft the augmentations to you, in exchange for both a hefty sum
-        of money, and being a lab rat.
+        El científico explica que ha estado estudiando el injerto de aumentos, el proceso de aplicar aumentos sin
+        requerir un reinicio del cuerpo.
         <br />
         <br />
-        Some augmentations have prerequisites. You normally must install the prerequisites before being able to buy and
-        install those augmentations. With grafting, you only need to buy ("queue") those prerequisites. You can also
-        graft the prerequisites.
+        A través de conexiones legalmente cuestionables, el científico tiene acceso a un vasto conjunto de planos de
+        aumentos, incluso diseños privados. Se ofrece a construir e injertarte los aumentos, a cambio de una cuantiosa
+        suma de dinero y de que sirvas como conejillo de indias.
+        <br />
+        <br />
+        Algunos aumentos tienen requisitos previos. Normalmente debes instalar los requisitos previos antes de poder
+        comprar e instalar esos aumentos. Con el injerto, solo necesitas comprar ("encolar") esos requisitos previos.
+        También puedes injertar los requisitos previos.
       </Typography>
 
       <Box sx={{ my: 3 }}>
         <Paper sx={{ p: 1 }}>
-          <Typography variant="h5">Graft Augmentations</Typography>
+          <Typography variant="h5">Injertar aumentos</Typography>
           <Box sx={{ display: "grid", gridTemplateColumns: "1fr 1fr" }}>
             <Button sx={{ width: "100%" }} onClick={() => switchSortOrder(PurchaseAugmentationsOrderSetting.Cost)}>
-              Sort by Cost
+              Ordenar por coste
             </Button>
             <Button sx={{ width: "100%" }} onClick={() => switchSortOrder(PurchaseAugmentationsOrderSetting.Default)}>
-              Sort by Default Order
+              Ordenar por orden predeterminado
             </Button>
           </Box>
         </Paper>
@@ -159,7 +159,7 @@ export const GraftingRoot = (): React.ReactElement => {
                 sx={{ width: "100%" }}
                 disabled={!canGraft(graftableAugmentations[selectedAug])}
               >
-                Graft Augmentation (
+                Injertar aumento (
                 <Typography>
                   <Money money={graftableAugmentations[selectedAug].cost} forPurchase={true} />
                 </Typography>
@@ -180,13 +180,13 @@ export const GraftingRoot = (): React.ReactElement => {
                 }}
                 confirmationText={
                   <Typography component="div" paddingBottom="1rem">
-                    Cancelling grafting will <b>not</b> save grafting progress, and the money you spend will <b>not</b>{" "}
-                    be returned.
+                    Cancelar el injerto <b>no</b> guardará el progreso del injerto, y el dinero que gastes <b>no</b> se
+                    reembolsará.
                     {!Player.hasAugmentation(AugmentationName.CongruityImplant) && (
                       <>
                         <br />
                         <br />
-                        Additionally, grafting an augmentation will increase the potency of the Entropy virus.
+                        Además, injertar un aumento incrementará la potencia del virus Entropía.
                       </>
                     )}
                   </Typography>
@@ -194,7 +194,7 @@ export const GraftingRoot = (): React.ReactElement => {
               />
               <Box sx={{ maxHeight: 330, overflowY: "scroll" }}>
                 <Typography color={Settings.theme.info}>
-                  <b>Time to Graft:</b>{" "}
+                  <b>Tiempo para injertar:</b>{" "}
                   {convertTimeMsToTimeElapsedString(
                     calculateGraftingTimeWithBonus(graftableAugmentations[selectedAug]),
                   )}
@@ -228,29 +228,29 @@ export const GraftingRoot = (): React.ReactElement => {
             </Box>
           </Paper>
         ) : (
-          <Typography>All augmentations owned</Typography>
+          <Typography>Ya tienes todos los aumentos</Typography>
         )}
       </Box>
 
       <Box sx={{ my: 3 }}>
-        <Typography variant="h5">Entropy Virus</Typography>
+        <Typography variant="h5">Virus Entropía</Typography>
 
         <Paper sx={{ my: 1, p: 1, width: "fit-content" }}>
           <Typography>
-            <b>Entropy strength:</b> {Player.entropy}
+            <b>Intensidad de Entropía:</b> {Player.entropy}
             <br />
-            <b>All multipliers decreased by:</b>{" "}
-            {formatNumberNoSuffix((1 - CONSTANTS.EntropyEffect ** Player.entropy) * 100, 3)}% (multiplicative)
+            <b>Todos los multiplicadores reducidos en:</b>{" "}
+            {formatNumberNoSuffix((1 - CONSTANTS.EntropyEffect ** Player.entropy) * 100, 3)}% (multiplicativo)
           </Typography>
         </Paper>
 
         <Typography>
-          When installed on an unconscious individual, augmentations are scanned by the body on awakening, eliminating
-          hidden malware. However, grafted augmentations do not provide this security measure.
+          Cuando se instalan en un individuo inconsciente, los aumentos son escaneados por el cuerpo al despertar,
+          eliminando malware oculto. Sin embargo, los aumentos injertados no ofrecen esta medida de seguridad.
           <br />
           <br />
-          Individuals who tested augmentation grafting have reported symptoms of an unknown virus, which they've dubbed
-          "Entropy". This virus seems to grow more potent with each grafted augmentation ...
+          Los individuos que probaron el injerto de aumentos han informado síntomas de un virus desconocido, al que han
+          apodado "Entropía". Este virus parece volverse más potente con cada aumento injertado...
         </Typography>
       </Box>
     </Container>

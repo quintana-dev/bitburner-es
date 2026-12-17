@@ -35,8 +35,8 @@ export const PasswordPrompt = ({ server, onClose }: PasswordPromptProps): React.
         <br />
         <br />
         <Typography>
-          The weight of the deep net presses down on you. It seems this place will challenge you to make your own
-          tools...
+          El peso de la red profunda te oprime. Parece que este lugar te desafiará a crear tus propias
+          herramientas...
         </Typography>
         <br />
         <br />
@@ -92,10 +92,10 @@ export const PasswordPrompt = ({ server, onClose }: PasswordPromptProps): React.
 
   let authFeedback;
   if (isAuthenticating) {
-    authFeedback = "Checking password...";
+    authFeedback = "Comprobando contraseña...";
   } else {
     if (lastDarknetResultFromAuth === null) {
-      authFeedback = "(no response yet)";
+      authFeedback = "(aún no hay respuesta)";
     } else {
       authFeedback = formatObjectWithColoredKeys(lastDarknetResultFromAuth, ["success", "message", "code"]);
     }
@@ -108,7 +108,7 @@ export const PasswordPrompt = ({ server, onClose }: PasswordPromptProps): React.
           <form onSubmit={(e) => handleSubmit(e)}>
             <TextField
               ref={passwordInput}
-              label="Password"
+              label="Contraseña"
               type="text"
               value={inputPassword}
               onChange={(e) => setInputPassword(e.target.value)}
@@ -120,14 +120,14 @@ export const PasswordPrompt = ({ server, onClose }: PasswordPromptProps): React.
           </form>
           <br />
           <Button onClick={(e) => handleSubmit(e)} disabled={isAuthenticating}>
-            Submit Password
+            Enviar contraseña
           </Button>
           <br />
           <br />
           <br />
           {!isLabServer && (
             <Typography variant="caption" color="secondary">
-              Logs scraped via <pre style={{ display: "inline" }}>heartbleed</pre>:
+              Registros extraídos mediante <pre style={{ display: "inline" }}>heartbleed</pre>:
             </Typography>
           )}
         </div>
@@ -136,30 +136,30 @@ export const PasswordPrompt = ({ server, onClose }: PasswordPromptProps): React.
             {isLabServer ? (
               <div style={{ color: "white" }}>
                 <pre style={{ whiteSpace: "pre-wrap", margin: 0 }}>
-                  <span className={classes.serverDetailsText}>Hint:</span> {server.staticPasswordHint}
+                  <span className={classes.serverDetailsText}>Pista:</span> {server.staticPasswordHint}
                   <br />
-                  <span className={classes.serverDetailsText}>Model:</span> {server.modelId}
+                  <span className={classes.serverDetailsText}>Modelo:</span> {server.modelId}
                   <br />
-                  <span className={classes.serverDetailsText}>Required charisma:</span> {server.requiredCharismaSkill}
+                  <span className={classes.serverDetailsText}>Carisma requerido:</span> {server.requiredCharismaSkill}
                   <br />
                 </pre>
               </div>
             ) : (
               <div style={{ color: "white" }}>
                 <pre style={{ whiteSpace: "pre-wrap", margin: 0 }}>
-                  <span className={classes.serverDetailsText}>Hint:</span> {server.staticPasswordHint}
+                  <span className={classes.serverDetailsText}>Pista:</span> {server.staticPasswordHint}
                   <br />
                   {!!server.passwordHintData && (
                     <>
-                      <span className={classes.serverDetailsText}>Data: </span> {server.passwordHintData}
+                      <span className={classes.serverDetailsText}>Datos: </span> {server.passwordHintData}
                       <br />
                     </>
                   )}
-                  <span className={classes.serverDetailsText}>Length:</span> {server.password.length}
+                  <span className={classes.serverDetailsText}>Longitud:</span> {server.password.length}
                   <br />
-                  <span className={classes.serverDetailsText}>Format:</span> {getPasswordType(server.password)}
+                  <span className={classes.serverDetailsText}>Formato:</span> {getPasswordType(server.password)}
                   <br />
-                  <span className={classes.serverDetailsText}>Model:</span> {server.modelId}
+                  <span className={classes.serverDetailsText}>Modelo:</span> {server.modelId}
                   <br />
                 </pre>
               </div>

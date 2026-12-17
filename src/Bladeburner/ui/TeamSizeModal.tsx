@@ -21,7 +21,7 @@ export function TeamSizeModal({ bladeburner, action, open, onClose }: TeamSizeMo
     // Prevent reloading page when submitting form
     event.preventDefault();
     if (!Number.isInteger(teamSize) || teamSize < 0) {
-      dialogBoxCreate("Invalid value entered for number of Team Members (must be a non-negative integer)");
+      dialogBoxCreate("Valor no válido para el número de miembros del equipo (debe ser un número entero no negativo)");
       return;
     }
     action.teamCount = teamSize;
@@ -41,12 +41,13 @@ export function TeamSizeModal({ bladeburner, action, open, onClose }: TeamSizeMo
     <Modal open={open} onClose={onClose}>
       <form onSubmit={confirmTeamSize}>
         <Typography>
-          Enter the amount of team members you would like to take on this Op. If you do not have the specified number of
-          team members, then as many as possible will be used. Note that team members may be lost during operations.
+          Ingresa la cantidad de miembros del equipo que quieres llevar a esta operación. Si no tienes el número de
+          miembros especificado, se usará la mayor cantidad posible. Ten en cuenta que los miembros del equipo pueden
+          perderse durante las operaciones.
         </Typography>
-        <TextField autoFocus type="number" placeholder="Team size" value={teamSize} onChange={onTeamSize} />
+        <TextField autoFocus type="number" placeholder="Tamaño del equipo" value={teamSize} onChange={onTeamSize} />
         <Button sx={{ mx: 2 }} type={"submit"}>
-          Confirm
+          Confirmar
         </Button>
       </form>
     </Modal>

@@ -33,12 +33,12 @@ export function ShareOption({ rerender }: { rerender: () => void }): React.React
       return;
     }
     if (!Number.isFinite(threads) || threads < 0) {
-      dialogBoxCreate("Invalid RAM amount.");
+      dialogBoxCreate("Cantidad de RAM no válida.");
       return;
     }
     const freeRAM = home.maxRam - home.ramUsed;
     if (ramUsage > freeRAM + 0.001) {
-      dialogBoxCreate("Not enough RAM.");
+      dialogBoxCreate("No hay suficiente RAM.");
       return;
     }
 
@@ -58,14 +58,14 @@ export function ShareOption({ rerender }: { rerender: () => void }): React.React
   return (
     <Paper sx={{ my: 1, p: 1 }}>
       <Typography>
-        You can share free RAM of your home computer with your factions to get a bonus multiplier for reputation gain.
-        Each time you share your free RAM, you get a boost for {ShareBonusTime / 1000} seconds. After that, you lose the
-        boost and get back your shared RAM. You can share free RAM of other servers that you have admin rights on by
-        using the ns.share() API.
+        Puedes compartir la RAM libre de tu computadora local con tus facciones para obtener un multiplicador adicional
+        de reputación. Cada vez que compartes tu RAM libre, obtienes un impulso durante {ShareBonusTime / 1000} segundos.
+        Después de eso, pierdes el impulso y recuperas tu RAM compartida. Puedes compartir la RAM libre de otros
+        servidores sobre los que tengas derechos de administrador usando la API ns.share().
         <br />
-        Free RAM on home computer: {formatRam(home.maxRam - home.ramUsed)}.
+        RAM libre en la computadora local: {formatRam(home.maxRam - home.ramUsed)}.
         <br />
-        Current bonus: {formatNumber(calculateCurrentShareBonus(), 6)}. Bonus with {formatRam(ramUsage)}:{" "}
+        Bonificación actual: {formatNumber(calculateCurrentShareBonus(), 6)}. Bonificación con {formatRam(ramUsage)}:{" "}
         {formatNumber(calculateShareBonusWithAdditionalThreads(threads, home.cpuCores), 6)}
       </Typography>
 
@@ -87,14 +87,14 @@ export function ShareOption({ rerender }: { rerender: () => void }): React.React
         <Tooltip
           title={
             <Typography>
-              RAM shared via this tool is rounded down to the nearest multiple of 4.
+              La RAM compartida mediante esta herramienta se redondea hacia abajo al múltiplo de 4 más cercano.
               <br />
-              For example, a value of 18 GB results in 16 GB.
+              Por ejemplo, un valor de 18 GB da como resultado 16 GB.
             </Typography>
           }
         >
           <Typography component="div" style={{ display: "flex", alignItems: "center" }}>
-            <Button onClick={onShare}>Share</Button>
+            <Button onClick={onShare}>Compartir</Button>
             <InfoIcon sx={{ fontSize: "1.5em", marginLeft: "10px" }} />
           </Typography>
         </Tooltip>

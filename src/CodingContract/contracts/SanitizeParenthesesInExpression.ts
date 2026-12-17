@@ -10,15 +10,15 @@ export const sanitizeParenthesesInExpression: Pick<
   [CodingContractName.SanitizeParenthesesInExpression]: {
     desc: (data: string): string => {
       return [
-        "Given the following string:\n\n",
+        "Dada la siguiente cadena:\n\n",
         `${data}\n\n`,
-        "remove the minimum number of invalid parentheses in order to validate",
-        "the string. If there are multiple minimal ways to validate the string,",
-        "provide all of the possible results. The answer should be provided",
-        "as an array of strings. If it is impossible to validate the string",
-        "the result should be an array with only an empty string.\n\n",
-        "IMPORTANT: The string may contain letters, not just parentheses.\n\n",
-        `Examples:\n\n`,
+        "elimina el número mínimo de paréntesis no válidos para validar",
+        "la cadena. Si hay varias formas mínimas de validar la cadena,",
+        "proporciona todos los resultados posibles. La respuesta debe proporcionarse",
+        "como un arreglo de cadenas. Si es imposible validar la cadena,",
+        "el resultado debe ser un arreglo con solo una cadena vacía.\n\n",
+        "IMPORTANTE: La cadena puede contener letras, no solo paréntesis.\n\n",
+        `Ejemplos:\n\n`,
         `"()())()" -> ["()()()", "(())()"]\n`,
         `"(a)())()" -> ["(a)()()", "(a())()"]\n`,
         `")(" -> [""]`,

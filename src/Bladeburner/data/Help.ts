@@ -11,112 +11,112 @@ export const ConsoleHelpText: {
   stop: string[];
 } = {
   helpList: [
-    "Use 'help [command]' to get more information about a particular Bladeburner console command.",
+    "Usa 'help [command]' para obtener más información sobre un comando de consola de Bladeburner en particular.",
     " ",
-    "    automate [var] [val] [hi/low] Configure simple automation for Bladeburner tasks",
-    "    clear/cls                     Clear the console",
-    "    help [cmd]                    Display this help text, or help text for a specific command",
-    "    log [en/dis] [type]           Enable or disable logging for events and actions",
-    "    skill [action] [name]         Level or display info about your Bladeburner skills",
-    "    start [type] [name]           Start a Bladeburner action/task",
-    "    stop                          Stops your current Bladeburner action/task",
+    "    automate [var] [val] [hi/low] Configura una automatización simple para las tareas de Bladeburner",
+    "    clear/cls                     Limpia la consola",
+    "    help [cmd]                    Muestra este texto de ayuda, o el texto de ayuda de un comando específico",
+    "    log [en/dis] [type]           Activa o desactiva el registro de eventos y acciones",
+    "    skill [action] [name]         Sube de nivel o muestra información sobre tus habilidades de Bladeburner",
+    "    start [type] [name]           Inicia una acción/tarea de Bladeburner",
+    "    stop                          Detiene tu acción/tarea actual de Bladeburner",
     " ",
   ],
   automate: [
-    "Usage: automate [var] [val] [hi/low]",
+    "Uso: automate [var] [val] [hi/low]",
     " ",
-    "A simple way to automate your Bladeburner actions. This console command can be used " +
-      "to automatically start an action when your stamina rises above a certain threshold, and " +
-      "automatically switch to another action when your stamina drops below another threshold.",
+    "Una forma sencilla de automatizar tus acciones de Bladeburner. Este comando de consola se puede usar " +
+      "para iniciar automáticamente una acción cuando tu aguante supera cierto umbral, y " +
+      "cambiar automáticamente a otra acción cuando tu aguante cae por debajo de otro umbral.",
     " ",
-    "    automate status - Check the current status of your automation and get a brief description of what it'll do",
-    "    automate en - Enable the automation feature",
-    "    automate dis - Disable the automation feature",
+    "    automate status - Consulta el estado actual de tu automatización y obtén una breve descripción de lo que hará",
+    "    automate en - Activa la función de automatización",
+    "    automate dis - Desactiva la función de automatización",
     " ",
-    "There are four properties that must be set for this automation to work properly. Here is how to set them:",
+    "Hay cuatro propiedades que deben configurarse para que esta automatización funcione correctamente. Así es como se configuran:",
     " ",
     "    automate stamina 100 high",
     "    automate contract Tracking high",
     "    automate stamina 50 low",
     "    automate general 'Field Analysis' low",
     " ",
-    "Using the four console commands above will set the automation to perform Tracking contracts " +
-      "if your stamina is 100 or higher, and then switch to Field Analysis if your stamina drops below " +
-      "50. Note that when setting the action, the name of the action is CASE-SENSITIVE. It must " +
-      "exactly match whatever the name is in the UI.",
+    "Usar los cuatro comandos de consola anteriores configurará la automatización para realizar contratos de Tracking " +
+      "si tu aguante es de 100 o más, y luego cambiar a Field Analysis si tu aguante cae por debajo de " +
+      "50. Ten en cuenta que, al configurar la acción, el nombre de la acción DISTINGUE entre mayúsculas y minúsculas. Debe " +
+      "coincidir exactamente con el nombre que se muestra en la interfaz.",
     " ",
   ],
-  clear: ["Usage: clear", " ", "Clears the console", " "],
-  cls: ["Usage: cls", " ", "Clears the console", " "],
+  clear: ["Uso: clear", " ", "Limpia la consola", " "],
+  cls: ["Uso: cls", " ", "Limpia la consola", " "],
   help: [
-    "Usage: help [command]",
+    "Uso: help [command]",
     " ",
-    "Running 'help' with no arguments displays the general help text, which lists all console commands " +
-      "and a brief description of what they do. A command can be specified to get more specific help text " +
-      "about that particular command. For example:",
+    "Ejecutar 'help' sin argumentos muestra el texto de ayuda general, que enumera todos los comandos de consola " +
+      "y una breve descripción de lo que hacen. Se puede especificar un comando para obtener un texto de ayuda más específico " +
+      "sobre ese comando en particular. Por ejemplo:",
     " ",
     "    help automate",
     " ",
-    "will display specific information about using the automate console command",
+    "mostrará información específica sobre el uso del comando de consola automate",
     " ",
   ],
   log: [
-    "Usage: log [en/dis] [type]",
+    "Uso: log [en/dis] [type]",
     " ",
-    "Enable or disable logging. By default, the results of completing actions such as contracts/operations are logged " +
-      "in the console. There are also random events that are logged in the console as well. The five categories of " +
-      "things that get logged are:",
+    "Activa o desactiva el registro. Por defecto, los resultados de completar acciones como contratos/operaciones se registran " +
+      "en la consola. También hay eventos aleatorios que se registran en la consola. Las cinco categorías de " +
+      "cosas que se registran son:",
     " ",
     "[general, contracts, ops, blackops, events]",
     " ",
-    "The logging for these categories can be enabled or disabled like so:",
+    "El registro de estas categorías se puede activar o desactivar así:",
     " ",
-    "    log dis contracts - Disables logging that occurs when contracts are completed",
-    "    log en contracts - Enables logging that occurs when contracts are completed",
-    "    log dis events - Disables logging for Bladeburner random events",
+    "    log dis contracts - Desactiva el registro que ocurre cuando se completan contratos",
+    "    log en contracts - Activa el registro que ocurre cuando se completan contratos",
+    "    log dis events - Desactiva el registro de eventos aleatorios de Bladeburner",
     " ",
-    "Logging can be universally enabled/disabled using the 'all' keyword:",
+    "El registro se puede activar/desactivar de forma universal usando la palabra clave 'all':",
     " ",
     "    log dis all",
     "    log en all",
     " ",
   ],
   skill: [
-    "Usage: skill [action] [name]",
+    "Uso: skill [action] [name]",
     " ",
-    "Level or display information about your skills.",
+    "Sube de nivel o muestra información sobre tus habilidades.",
     " ",
-    "To display information about all of your skills and your multipliers, use:",
+    "Para mostrar información sobre todas tus habilidades y tus multiplicadores, usa:",
     " ",
     "    skill list",
     " ",
-    "To display information about a specific skill, specify the name of the skill afterwards. " +
-      "Note that the name of the skill is case-sensitive. Enter it exactly as seen in the UI. If " +
-      "the name of the skill has whitespace, enclose the name of the skill in double quotation marks:",
+    "Para mostrar información sobre una habilidad específica, especifica el nombre de la habilidad a continuación. " +
+      "Ten en cuenta que el nombre de la habilidad distingue entre mayúsculas y minúsculas. Escríbelo exactamente como se ve en la interfaz. Si " +
+      "el nombre de la habilidad contiene espacios, encierra el nombre de la habilidad entre comillas dobles:",
     " ",
     "    skill list Reaper",
     "    skill list 'Digital Observer'",
     " ",
-    "This console command can also be used to level up skills:",
+    "Este comando de consola también se puede usar para subir de nivel las habilidades:",
     " ",
     "    skill level [skill name]",
     " ",
   ],
   start: [
-    "Usage: start [type] [name]",
+    "Uso: start [type] [name]",
     " ",
-    "Start an action. An action is specified by its type and its name. The " +
-      "name is case-sensitive. It must appear exactly as it does in the UI. If " +
-      "the name of the action has whitespace, enclose it in double quotation marks. " +
-      "Valid action types include:",
+    "Inicia una acción. Una acción se especifica por su tipo y su nombre. El " +
+      "nombre distingue entre mayúsculas y minúsculas. Debe aparecer exactamente como aparece en la interfaz. Si " +
+      "el nombre de la acción contiene espacios, enciérralo entre comillas dobles. " +
+      "Los tipos de acción válidos incluyen:",
     " ",
     "[general, contract, op, blackop]",
     " ",
-    "Examples:",
+    "Ejemplos:",
     " ",
     "    start contract Tracking",
     "    start op 'Undercover Operation'",
     " ",
   ],
-  stop: ["Usage: stop", " ", "Stop your current action and go idle.", " "],
+  stop: ["Uso: stop", " ", "Detiene tu acción actual y te deja inactivo.", " "],
 };

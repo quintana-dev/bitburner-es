@@ -197,13 +197,13 @@ function Root(props: IProps): React.ReactElement {
     if (ITutorial.isRunning && ITutorial.currStep === iTutorialSteps.TerminalEditScript) {
       //Make sure filename + code properly follow tutorial
       if (currentScript.path !== "n00dles.js") {
-        dialogBoxCreate("Don't change the script name for now.");
+        dialogBoxCreate("No cambies el nombre del script por ahora.");
         return;
       }
       const cleanCode = currentScript.code.replace(/\s/g, "");
       const expectedCleanCode = `/**@param{NS}ns*/exportasyncfunctionmain(ns){while(true){awaitns.hack("n00dles");}}`;
       if (!cleanCode.includes(expectedCleanCode)) {
-        dialogBoxCreate("Please copy and paste the code from the tutorial!");
+        dialogBoxCreate("¡Copia y pega el código del tutorial!");
         return;
       }
 
@@ -227,7 +227,7 @@ function Root(props: IProps): React.ReactElement {
     }
     // Check if "currentScript" is a script. It may be a text file.
     if (!hasScriptExtension(currentScript.path)) {
-      dialogBoxCreate(`Cannot run ${currentScript.path}. It is not a script.`);
+      dialogBoxCreate(`No puedes ejecutar ${currentScript.path}. No es un script.`);
       return;
     }
     // Check if the current script's server is valid.
@@ -301,7 +301,7 @@ function Root(props: IProps): React.ReactElement {
             glyphMarginClassName: "myGlyphMarginClass",
             glyphMarginHoverMessage: {
               value:
-                "Possible infinite loop, await something. If this is a false positive, use `// @ignore-infinite` to suppress.",
+                "Posible bucle infinito, falta un await. Si es un falso positivo, usa `// @ignore-infinite` para suprimirlo.",
             },
           },
         })),
@@ -320,7 +320,7 @@ function Root(props: IProps): React.ReactElement {
     if (!(server = GetServer(currentScript.hostname))) {
       showRAMError({
         errorCode: RamCalculationErrorCode.InvalidServer,
-        errorMessage: `Server ${currentScript.hostname} does not exist`,
+        errorMessage: `El servidor ${currentScript.hostname} no existe`,
       });
       return;
     }
@@ -453,7 +453,7 @@ function Root(props: IProps): React.ReactElement {
 
     if (isUnsavedFile(openScripts, index)) {
       PromptEvent.emit({
-        txt: `Do you want to save changes to ${closingScript.path} on ${closingScript.hostname}?`,
+        txt: `¿Quieres guardar los cambios en ${closingScript.path} en ${closingScript.hostname}?`,
         resolve: (result: boolean | string) => {
           if (result) {
             // Save changes
@@ -500,9 +500,9 @@ function Root(props: IProps): React.ReactElement {
     if (openScript.code !== serverScriptCode) {
       PromptEvent.emit({
         txt:
-          "Do you want to overwrite the current editor content with the contents of " +
+          "¿Quieres sobrescribir el contenido actual del editor con el contenido de " +
           openScript.path +
-          " on the server? This cannot be undone.",
+          " en el servidor? Esta acción no se puede deshacer.",
         resolve: (result: boolean | string) => {
           if (result) {
             // Save changes

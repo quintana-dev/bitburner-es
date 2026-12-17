@@ -10,23 +10,24 @@ export function ManagementSubpage(): React.ReactElement {
   return (
     <>
       <Typography variant="h4" color="primary">
-        {gang.facName} (your Gang)
+        {gang.facName} (tu pandilla)
       </Typography>
       <Typography>
         <br />
-        If a gang member is not earning much money or respect, the task you assigned might be too difficult. Consider
-        assigning an easier task, or training them. Tasks closer to the top of the dropdown list are generally easier.
-        Alternatively, low production might be a sign that your wanted level is too high. Consider doing{" "}
-        {gang.isHackingGang ? "Ethical Hacking or " : ""}
-        Vigilante Justice to lower your wanted level.
+        Si un miembro de la pandilla no está ganando mucho dinero o respeto, la tarea que le asignaste puede ser
+        demasiado difícil. Considera asignarle una tarea más fácil o entrenarlo. Las tareas que están más arriba en la
+        lista desplegable suelen ser más fáciles. Alternativamente, una producción baja puede ser señal de que tu nivel
+        de búsqueda es demasiado alto. Considera hacer{" "}
+        {gang.isHackingGang ? "Hackeo ético o " : ""}
+        Justicia vigilante para reducir tu nivel de búsqueda.
         <br />
         <br />
-        Installing Augmentations does NOT reset progress with your Gang, however ascension multipliers will decrease
-        slightly. Furthermore, after installing Augmentations, you will automatically join whatever Faction you created
-        your gang with.
+        Instalar Aumentos NO reinicia el progreso de tu pandilla, sin embargo, los multiplicadores de ascensión
+        disminuirán ligeramente. Además, después de instalar Aumentos, te unirás automáticamente a la Facción con la que
+        creaste tu pandilla.
         <br />
         <br />
-        You can also manage your gang programmatically through Netscript using the Gang API.
+        También puedes administrar tu pandilla mediante programación a través de Netscript usando la API de Pandilla.
       </Typography>
       <br />
       <GangStats />

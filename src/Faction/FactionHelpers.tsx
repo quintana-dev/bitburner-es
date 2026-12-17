@@ -61,26 +61,26 @@ function checkIfPlayerCanPurchaseAugmentation(faction: Faction, augmentation: Au
   if (!Player.factions.includes(faction.name)) {
     return {
       success: false,
-      message: `You can't purchase augmentations from '${faction.name}' because you aren't a member.`,
+      message: `No puedes comprar aumentos de '${faction.name}' porque no eres miembro.`,
     };
   }
 
   if (!getFactionAugmentationsFiltered(faction).includes(augmentation.name)) {
     return {
       success: false,
-      message: `Faction '${faction.name}' does not have the '${augmentation.name}' augmentation.`,
+      message: `La facción '${faction.name}' no tiene el aumento '${augmentation.name}'.`,
     };
   }
 
   if (augmentation.name !== AugmentationName.NeuroFluxGovernor) {
     for (const queuedAugmentation of Player.queuedAugmentations) {
       if (queuedAugmentation.name === augmentation.name) {
-        return { success: false, message: `You already purchased the '${augmentation.name}' augmentation.` };
+        return { success: false, message: `Ya compraste el aumento '${augmentation.name}'.` };
       }
     }
     for (const installedAugmentation of Player.augmentations) {
       if (installedAugmentation.name === augmentation.name) {
-        return { success: false, message: `You already installed the '${augmentation.name}' augmentation.` };
+        return { success: false, message: `Ya instalaste el aumento '${augmentation.name}'.` };
       }
     }
   }
@@ -88,19 +88,19 @@ function checkIfPlayerCanPurchaseAugmentation(faction: Faction, augmentation: Au
   if (!hasAugmentationPrereqs(augmentation)) {
     return {
       success: false,
-      message: `You must first purchase or install ${augmentation.prereqs
+      message: `Primero debes comprar o instalar ${augmentation.prereqs
         .filter((req) => !Player.hasAugmentation(req))
-        .join(",")} before you can purchase this one.`,
+        .join(",")} antes de poder comprar este.`,
     };
   }
 
   const augCosts = getAugCost(augmentation);
   if (augCosts.moneyCost !== 0 && Player.money < augCosts.moneyCost) {
-    return { success: false, message: `You don't have enough money to purchase ${augmentation.name}.` };
+    return { success: false, message: `No tienes suficiente dinero para comprar ${augmentation.name}.` };
   }
 
   if (faction.playerReputation < augCosts.repCost) {
-    return { success: false, message: `You don't have enough faction reputation to purchase ${augmentation.name}.` };
+    return { success: false, message: `No tienes suficiente reputación de facción para comprar ${augmentation.name}.` };
   }
 
   return { success: true };
@@ -121,9 +121,9 @@ export function purchaseAugmentation(faction: Faction, augmentation: Augmentatio
 
   if (!singularity && !Settings.SuppressBuyAugmentationConfirmation) {
     dialogBoxCreate(
-      `You purchased ${augmentation.name}. Its enhancements will not take effect until they are installed. ` +
-        "To install your augmentations, go to the 'Augmentations' tab on the left-hand navigation menu. " +
-        "Purchasing additional augmentations will now be more expensive.",
+      `Compraste ${augmentation.name}. Sus mejoras no surtirán efecto hasta que se instalen. ` +
+        "Para instalar tus aumentos, ve a la pestaña 'Aumentos' en el menú de navegación de la izquierda. " +
+        "Comprar aumentos adicionales ahora será más caro.",
     );
   }
   return { success: true };

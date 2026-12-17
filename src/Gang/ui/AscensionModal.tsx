@@ -33,30 +33,30 @@ export function AscensionModal({ open, onClose, member, onAscend }: AscensionMod
     const res = gang.ascendMember(member);
     dialogBoxCreate(
       <>
-        {member.name} ascended!
+        ¡{member.name} ha ascendido!
         <br />
         {res.respect > 0 && (
           <div>
             <br />
-            Your gang, {Player.gang?.facName}, lost {formatRespect(res.respect)} respect.
+            Tu pandilla, {Player.gang?.facName}, perdió {formatRespect(res.respect)} de respeto.
             <br />
           </div>
         )}
         <br />
-        {member.name} gained the following stat multipliers for ascending:
+        {member.name} obtuvo los siguientes multiplicadores de estadísticas por ascender:
         <br />
         <br />
-        Hacking: x{formatPreciseMultiplier(res.hack)}
+        Hackeo: x{formatPreciseMultiplier(res.hack)}
         <br />
-        Strength: x{formatPreciseMultiplier(res.str)}
+        Fuerza: x{formatPreciseMultiplier(res.str)}
         <br />
-        Defense: x{formatPreciseMultiplier(res.def)}
+        Defensa: x{formatPreciseMultiplier(res.def)}
         <br />
-        Dexterity: x{formatPreciseMultiplier(res.dex)}
+        Destreza: x{formatPreciseMultiplier(res.dex)}
         <br />
-        Agility: x{formatPreciseMultiplier(res.agi)}
+        Agilidad: x{formatPreciseMultiplier(res.agi)}
         <br />
-        Charisma: x{formatPreciseMultiplier(res.cha)}
+        Carisma: x{formatPreciseMultiplier(res.cha)}
         <br />
       </>,
     );
@@ -70,37 +70,37 @@ export function AscensionModal({ open, onClose, member, onAscend }: AscensionMod
   return (
     <Modal open={open} onClose={onClose}>
       <Typography>
-        Are you sure you want to ascend this member? They will lose all of
+        ¿Seguro que quieres ascender a este miembro? Perderá todas sus
         <br />
-        their non-Augmentation upgrades and their stats will reset back to 1.
+        mejoras que no sean Aumentos y sus estadísticas volverán a 1.
         <br />
         {member.earnedRespect > 0 && (
           <div>
             <br />
-            Furthermore, your gang will lose {formatRespect(member.earnedRespect)} respect.
+            Además, tu pandilla perderá {formatRespect(member.earnedRespect)} de respeto.
             <br />
           </div>
         )}
         <br />
-        In return, {member.name} will gain the following permanent boost to stat multipliers:
+        A cambio, {member.name} obtendrá el siguiente impulso permanente a sus multiplicadores de estadísticas:
         <br />
         <br />
-        Hacking: x{formatPreciseMultiplier(preAscend.hack)} =&gt; x{formatPreciseMultiplier(postAscend.hack)}
+        Hackeo: x{formatPreciseMultiplier(preAscend.hack)} =&gt; x{formatPreciseMultiplier(postAscend.hack)}
         <br />
-        Strength: x{formatPreciseMultiplier(preAscend.str)} =&gt; x{formatPreciseMultiplier(postAscend.str)}
+        Fuerza: x{formatPreciseMultiplier(preAscend.str)} =&gt; x{formatPreciseMultiplier(postAscend.str)}
         <br />
-        Defense: x{formatPreciseMultiplier(preAscend.def)} =&gt; x{formatPreciseMultiplier(postAscend.def)}
+        Defensa: x{formatPreciseMultiplier(preAscend.def)} =&gt; x{formatPreciseMultiplier(postAscend.def)}
         <br />
-        Dexterity: x{formatPreciseMultiplier(preAscend.dex)} =&gt; x{formatPreciseMultiplier(postAscend.dex)}
+        Destreza: x{formatPreciseMultiplier(preAscend.dex)} =&gt; x{formatPreciseMultiplier(postAscend.dex)}
         <br />
-        Agility: x{formatPreciseMultiplier(preAscend.agi)} =&gt; x{formatPreciseMultiplier(postAscend.agi)}
+        Agilidad: x{formatPreciseMultiplier(preAscend.agi)} =&gt; x{formatPreciseMultiplier(postAscend.agi)}
         <br />
-        Charisma: x{formatPreciseMultiplier(preAscend.cha)} =&gt; x{formatPreciseMultiplier(postAscend.cha)}
+        Carisma: x{formatPreciseMultiplier(preAscend.cha)} =&gt; x{formatPreciseMultiplier(postAscend.cha)}
         <br />
         <br />
       </Typography>
-      <Button onClick={confirm}>Ascend</Button>
-      <Button onClick={onClose}>Cancel</Button>
+      <Button onClick={confirm}>Ascender</Button>
+      <Button onClick={onClose}>Cancelar</Button>
     </Modal>
   );
 }

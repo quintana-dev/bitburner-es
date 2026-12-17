@@ -32,10 +32,10 @@ export function createBlackOperations(): Record<BladeburnerBlackOpName, BlackOpe
       },
       isKill: true,
       desc:
-        "Obadiah Zenyatta is the leader of a RedWater PMC. It has long been known among the intelligence community " +
-        "that Zenyatta, along with the rest of the PMC, is a Synthoid.\n\n" +
-        `The goal of ${BladeburnerBlackOpName.OperationTyphoon} is to find and eliminate Zenyatta and RedWater by any means ` +
-        "necessary. After the task is completed, the actions must be covered up from the general public.",
+        "Obadiah Zenyatta es el líder de RedWater, una empresa militar privada. Desde hace tiempo se sabe en la comunidad de inteligencia " +
+        "que Zenyatta, junto con el resto de la empresa, es un Synthoid.\n\n" +
+        `El objetivo de ${BladeburnerBlackOpName.OperationTyphoon} es encontrar y eliminar a Zenyatta y a RedWater por cualquier medio ` +
+        "necesario. Una vez completada la tarea, las acciones deben ocultarse al público general.",
     }),
     [BladeburnerBlackOpName.OperationZero]: new BlackOperation({
       name: BladeburnerBlackOpName.OperationZero,
@@ -65,12 +65,12 @@ export function createBlackOperations(): Record<BladeburnerBlackOpName, BlackOpe
       },
       isStealth: true,
       desc:
-        "AeroCorp is one of the world's largest defense contractors. Its leader, Steve Watataki, is thought to be " +
-        "a supporter of Synthoid rights. He must be removed.\n\n" +
-        `The goal of ${BladeburnerBlackOpName.OperationZero} is to covertly infiltrate AeroCorp and uncover any incriminating ` +
-        "evidence or information against Watataki that will cause him to be removed from his position at AeroCorp. " +
-        "Incriminating evidence can be fabricated as a last resort. Be warned that AeroCorp has some of the most advanced " +
-        "security measures in the world.",
+        "AeroCorp es uno de los mayores contratistas de defensa del mundo. Se cree que su líder, Steve Watataki, es " +
+        "un partidario de los derechos de los Synthoids. Debe ser destituido.\n\n" +
+        `El objetivo de ${BladeburnerBlackOpName.OperationZero} es infiltrarse encubiertamente en AeroCorp y descubrir cualquier ` +
+        "prueba o información incriminatoria contra Watataki que provoque su destitución de su puesto en AeroCorp. " +
+        "Las pruebas incriminatorias pueden fabricarse como último recurso. Ten en cuenta que AeroCorp cuenta con algunas de las medidas " +
+        "de seguridad más avanzadas del mundo.",
     }),
     [BladeburnerBlackOpName.OperationX]: new BlackOperation({
       name: BladeburnerBlackOpName.OperationX,
@@ -100,13 +100,13 @@ export function createBlackOperations(): Record<BladeburnerBlackOpName, BlackOpe
       },
       isKill: true,
       desc:
-        "We have recently discovered an underground publication group called Samizdat. Even though most of their " +
-        "publications are nonsensical conspiracy theories, the average human is gullible enough to believe them. Many of " +
-        "their works discuss Synthoids and pose a threat to society. The publications are spreading rapidly in China and " +
-        "other Eastern countries.\n\n" +
-        "Samizdat has done a good job of keeping hidden and anonymous. However, we've just received intelligence that " +
-        `their base of operations is in ${CityName.Ishima}'s underground sewer systems. Your task is to investigate the ` +
-        "sewer systems and eliminate Samizdat. They must never publish anything again.",
+        "Hace poco descubrimos un grupo editorial clandestino llamado Samizdat. Aunque la mayoría de sus " +
+        "publicaciones son teorías de conspiración sin sentido, el humano promedio es lo bastante crédulo para creerlas. Muchas de " +
+        "sus obras hablan de los Synthoids y representan una amenaza para la sociedad. Las publicaciones se están difundiendo rápidamente en China y " +
+        "otros países de Oriente.\n\n" +
+        "Samizdat ha hecho un buen trabajo manteniéndose oculto y anónimo. Sin embargo, acabamos de recibir información de que " +
+        `su base de operaciones está en los sistemas de alcantarillado subterráneos de ${CityName.Ishima}. Tu tarea es investigar los ` +
+        "sistemas de alcantarillado y eliminar a Samizdat. Nunca deben volver a publicar nada.",
     }),
     [BladeburnerBlackOpName.OperationTitan]: new BlackOperation({
       name: BladeburnerBlackOpName.OperationTitan,
@@ -136,13 +136,13 @@ export function createBlackOperations(): Record<BladeburnerBlackOpName, BlackOpe
       },
       isKill: true,
       desc:
-        "Several months ago, Titan Laboratories' Bioengineering department was infiltrated by Synthoids. As far as we " +
-        "know, Titan Laboratories' management has no knowledge about this. We don't know what the Synthoids are up to, " +
-        "but the research that they could be conducting using Titan Laboratories' vast resources is potentially very " +
-        "dangerous.\n\n" +
-        `Your goal is to enter and destroy the Bioengineering department's facility in ${CityName.Aevum}. The task is not ` +
-        "just to retire the Synthoids there, but also to destroy any information or research at the facility that is " +
-        "relevant to the Synthoids and their goals.",
+        "Hace varios meses, el departamento de Bioingeniería de Titan Laboratories fue infiltrado por Synthoids. Hasta donde " +
+        "sabemos, la dirección de Titan Laboratories no tiene conocimiento de esto. No sabemos qué planean los Synthoids, " +
+        "pero la investigación que podrían estar realizando con los vastos recursos de Titan Laboratories es potencialmente muy " +
+        "peligrosa.\n\n" +
+        `Tu objetivo es entrar y destruir las instalaciones del departamento de Bioingeniería en ${CityName.Aevum}. La tarea no ` +
+        "consiste solo en retirar a los Synthoids que están allí, sino también en destruir cualquier información o investigación en las instalaciones que sea " +
+        "relevante para los Synthoids y sus objetivos.",
     }),
     [BladeburnerBlackOpName.OperationAres]: new BlackOperation({
       name: BladeburnerBlackOpName.OperationAres,
@@ -172,10 +172,10 @@ export function createBlackOperations(): Record<BladeburnerBlackOpName, BlackOpe
       },
       isKill: true,
       desc:
-        "One of our undercover agents, Agent Carter, has informed us of a massive weapons deal going down in Dubai " +
-        "between rogue Russian militants and a radical Synthoid community. These weapons are next-gen plasma and energy " +
-        "weapons. It is critical for the safety of humanity that this deal does not happen.\n\n" +
-        "Your task is to intercept the deal. Leave no survivors.",
+        "Uno de nuestros agentes encubiertos, el agente Carter, nos ha informado de un enorme trato de armas que se está celebrando en Dubái " +
+        "entre militantes rusos renegados y una comunidad radical de Synthoids. Estas armas son de plasma y energía de última generación. " +
+        "Es fundamental para la seguridad de la humanidad que este trato no se lleve a cabo.\n\n" +
+        "Tu tarea es interceptar el trato. No dejes supervivientes.",
     }),
     [BladeburnerBlackOpName.OperationArchangel]: new BlackOperation({
       name: BladeburnerBlackOpName.OperationArchangel,
@@ -205,11 +205,11 @@ export function createBlackOperations(): Record<BladeburnerBlackOpName, BlackOpe
       },
       isKill: true,
       desc:
-        "Our analysts have discovered that the popular Red Rabbit brothel in Amsterdam is run and 'staffed' by MK-VI " +
-        "Synthoids. Intelligence suggests that the profit from this brothel is used to fund a large black market arms " +
-        "trafficking operation.\n\n" +
-        "The goal of this operation is to take out the leaders that are running the Red Rabbit brothel. Try to limit the " +
-        "number of other casualties, but do what you must to complete the mission.",
+        "Nuestros analistas han descubierto que el popular burdel Red Rabbit en Ámsterdam está dirigido y 'atendido' por Synthoids " +
+        "MK-VI. La inteligencia sugiere que las ganancias de este burdel se usan para financiar una gran operación de tráfico de armas " +
+        "en el mercado negro.\n\n" +
+        "El objetivo de esta operación es eliminar a los líderes que dirigen el burdel Red Rabbit. Intenta limitar el " +
+        "número de otras bajas, pero haz lo que debas para completar la misión.",
     }),
     [BladeburnerBlackOpName.OperationJuggernaut]: new BlackOperation({
       name: BladeburnerBlackOpName.OperationJuggernaut,
@@ -239,12 +239,12 @@ export function createBlackOperations(): Record<BladeburnerBlackOpName, BlackOpe
       },
       isKill: true,
       desc:
-        "The CIA has just encountered a new security threat. A new criminal group, led by a shadowy operative who calls " +
-        "himself Juggernaut, has been smuggling drugs and weapons (including suspected bioweapons) into " +
-        `${CityName.Sector12}. We also have reason to believe they tried to break into one of Universal Energy's ` +
-        "facilities in order to cause a city-wide blackout. The CIA suspects that Juggernaut is a heavily augmented " +
-        "Synthoid and has thus enlisted our help.\n\n" +
-        "Your mission is to eradicate Juggernaut and his followers.",
+        "La CIA acaba de encontrarse con una nueva amenaza a la seguridad. Un nuevo grupo criminal, liderado por un operativo sombrío que se hace " +
+        "llamar a sí mismo Juggernaut, ha estado introduciendo de contrabando drogas y armas (incluidas presuntas armas biológicas) en " +
+        `${CityName.Sector12}. También tenemos motivos para creer que intentaron irrumpir en una de las instalaciones de Universal Energy ` +
+        "para provocar un apagón en toda la ciudad. La CIA sospecha que Juggernaut es un Synthoid fuertemente aumentado " +
+        "y por eso ha solicitado nuestra ayuda.\n\n" +
+        "Tu misión es erradicar a Juggernaut y a sus seguidores.",
     }),
     [BladeburnerBlackOpName.OperationRedDragon]: new BlackOperation({
       name: BladeburnerBlackOpName.OperationRedDragon,
@@ -274,11 +274,11 @@ export function createBlackOperations(): Record<BladeburnerBlackOpName, BlackOpe
       },
       isKill: true,
       desc:
-        `The ${FactionName.Tetrads} criminal organization is suspected of reverse-engineering the MK-VI Synthoid design. ` +
-        "We believe they altered and possibly improved the design and began manufacturing their own Synthoid models in " +
-        "order to bolster their criminal activities.\n\n" +
-        `Your task is to infiltrate and destroy the ${FactionName.Tetrads}' base of operations in Los Angeles. ` +
-        "Intelligence tells us that their base houses one of their Synthoid manufacturing units.",
+        `Se sospecha que la organización criminal ${FactionName.Tetrads} está haciendo ingeniería inversa del diseño de Synthoid MK-VI. ` +
+        "Creemos que alteraron y posiblemente mejoraron el diseño y comenzaron a fabricar sus propios modelos de Synthoids " +
+        "para reforzar sus actividades criminales.\n\n" +
+        `Tu tarea es infiltrarte y destruir la base de operaciones de ${FactionName.Tetrads} en Los Ángeles. ` +
+        "La inteligencia nos dice que su base alberga una de sus unidades de fabricación de Synthoids.",
     }),
     [BladeburnerBlackOpName.OperationK]: new BlackOperation({
       name: BladeburnerBlackOpName.OperationK,
@@ -308,14 +308,14 @@ export function createBlackOperations(): Record<BladeburnerBlackOpName, BlackOpe
       },
       isKill: true,
       desc:
-        "CODE RED SITUATION. Our intelligence tells us that VitaLife has discovered a new android cloning technology. " +
-        "This technology is supposedly capable of cloning Synthoids, not only physically but also their advanced AI " +
-        "modules. We do not believe that VitaLife is trying to use this technology illegally or maliciously, but if any " +
-        "Synthoids were able to infiltrate the corporation and take advantage of this technology, then the results would " +
-        "be catastrophic.\n\n" +
-        "We do not have the power or jurisdiction to shut this down through legal or political means, so we must resort " +
-        "to a covert operation. Your goal is to destroy this technology and eliminate anyone who was involved in its " +
-        "creation.",
+        "SITUACIÓN DE CÓDIGO ROJO. Nuestra inteligencia nos dice que VitaLife ha descubierto una nueva tecnología de clonación de androides. " +
+        "Se supone que esta tecnología es capaz de clonar Synthoids, no solo físicamente sino también sus avanzados módulos de IA. " +
+        "No creemos que VitaLife intente usar esta tecnología de forma ilegal o maliciosa, pero si algún " +
+        "Synthoid lograra infiltrarse en la corporación y aprovechar esta tecnología, los resultados serían " +
+        "catastróficos.\n\n" +
+        "No tenemos el poder ni la jurisdicción para detener esto por medios legales o políticos, así que debemos recurrir " +
+        "a una operación encubierta. Tu objetivo es destruir esta tecnología y eliminar a cualquiera que haya participado en su " +
+        "creación.",
     }),
     [BladeburnerBlackOpName.OperationDeckard]: new BlackOperation({
       name: BladeburnerBlackOpName.OperationDeckard,
@@ -345,12 +345,12 @@ export function createBlackOperations(): Record<BladeburnerBlackOpName, BlackOpe
       },
       isKill: true,
       desc:
-        "Despite your success in eliminating VitaLife's new android-replicating technology in " +
-        `${BladeburnerBlackOpName.OperationK}, we've discovered that a small group of MK-VI Synthoids were able to make off with ` +
-        "the schematics and design of the technology before the operation. It is almost a certainty that these Synthoids " +
-        "are some of the rogue MK-VI ones from the Synthoid Uprising.\n\n" +
-        `The goal of ${BladeburnerBlackOpName.OperationDeckard} is to hunt down these Synthoids and retire them. I don't need to ` +
-        "tell you how critical this mission is.",
+        "A pesar de tu éxito al eliminar la nueva tecnología de replicación de androides de VitaLife en " +
+        `${BladeburnerBlackOpName.OperationK}, hemos descubierto que un pequeño grupo de Synthoids MK-VI logró huir con ` +
+        "los planos y el diseño de la tecnología antes de la operación. Es casi seguro que estos Synthoids " +
+        "son algunos de los MK-VI renegados del Levantamiento de los Synthoids.\n\n" +
+        `El objetivo de ${BladeburnerBlackOpName.OperationDeckard} es cazar a estos Synthoids y retirarlos. No necesito ` +
+        "decirte lo crítica que es esta misión.",
     }),
     [BladeburnerBlackOpName.OperationTyrell]: new BlackOperation({
       name: BladeburnerBlackOpName.OperationTyrell,
@@ -380,11 +380,11 @@ export function createBlackOperations(): Record<BladeburnerBlackOpName, BlackOpe
       },
       isKill: true,
       desc:
-        `A week ago, ${FactionName.BladeIndustries} reported a small break-in at one of their ${CityName.Aevum} ` +
-        `Augmentation storage facilities. We figured out that ${FactionName.TheDarkArmy} was behind the heist and didn't think ` +
-        "any more of it. However, we've just discovered that several known MK-VI Synthoids were part of that break-in group.\n\n" +
-        "We cannot have Synthoids upgrading their already-enhanced abilities with augmentations. Your task is to hunt " +
-        `down associated members of ${FactionName.TheDarkArmy} and eliminate them.`,
+        `Hace una semana, ${FactionName.BladeIndustries} informó de un pequeño allanamiento en una de sus instalaciones de almacenamiento de ` +
+        `Aumentos en ${CityName.Aevum}. Descubrimos que ${FactionName.TheDarkArmy} estaba detrás del robo y no le dimos ` +
+        "más importancia. Sin embargo, acabamos de descubrir que varios Synthoids MK-VI conocidos formaban parte de ese grupo de allanamiento.\n\n" +
+        "No podemos permitir que los Synthoids mejoren sus habilidades ya potenciadas con aumentos. Tu tarea es cazar " +
+        `a miembros asociados de ${FactionName.TheDarkArmy} y eliminarlos.`,
     }),
     [BladeburnerBlackOpName.OperationWallace]: new BlackOperation({
       name: BladeburnerBlackOpName.OperationWallace,
@@ -414,15 +414,15 @@ export function createBlackOperations(): Record<BladeburnerBlackOpName, BlackOpe
       },
       isKill: true,
       desc:
-        `Based on information gathered from ${BladeburnerBlackOpName.OperationTyrell}, we've discovered that ` +
-        `${FactionName.TheDarkArmy} was well aware that there were Synthoids amongst their ranks. Even worse, we believe ` +
-        `that ${FactionName.TheDarkArmy} is working together with other criminal organizations such as ` +
-        `${FactionName.TheSyndicate} and that they are planning some sort of large-scale takeover of multiple major ` +
-        `cities, most notably ${CityName.Aevum}. We suspect that Synthoids have infiltrated the ranks of these criminal ` +
-        "factions and are trying to stage another Synthoid uprising.\n\n" +
-        "The best way to deal with this is to prevent it before it even happens. The goal of " +
-        `${BladeburnerBlackOpName.OperationWallace} is to destroy ${FactionName.TheDarkArmy} and ${FactionName.TheSyndicate} factions in ` +
-        `${CityName.Aevum} immediately. Leave no survivors.`,
+        `Basándonos en la información recopilada de ${BladeburnerBlackOpName.OperationTyrell}, hemos descubierto que ` +
+        `${FactionName.TheDarkArmy} sabía perfectamente que había Synthoids entre sus filas. Peor aún, creemos ` +
+        `que ${FactionName.TheDarkArmy} está trabajando junto con otras organizaciones criminales como ` +
+        `${FactionName.TheSyndicate} y que planean algún tipo de toma de control a gran escala de varias grandes ` +
+        `ciudades, sobre todo ${CityName.Aevum}. Sospechamos que los Synthoids se han infiltrado en las filas de estas facciones criminales ` +
+        "y están intentando orquestar otro levantamiento de los Synthoids.\n\n" +
+        "La mejor forma de lidiar con esto es prevenirlo antes de que ocurra. El objetivo de " +
+        `${BladeburnerBlackOpName.OperationWallace} es destruir a las facciones ${FactionName.TheDarkArmy} y ${FactionName.TheSyndicate} en ` +
+        `${CityName.Aevum} de inmediato. No dejes supervivientes.`,
     }),
     [BladeburnerBlackOpName.OperationShoulderOfOrion]: new BlackOperation({
       name: BladeburnerBlackOpName.OperationShoulderOfOrion,
@@ -452,11 +452,11 @@ export function createBlackOperations(): Record<BladeburnerBlackOpName, BlackOpe
       },
       isStealth: true,
       desc:
-        "China's Solaris Space Systems is secretly launching the first manned spacecraft in over a decade using " +
-        "Synthoids. We believe China is trying to establish the first off-world colonies.\n\n" +
-        "The mission is to prevent this launch without instigating an international conflict. When you accept this " +
-        "mission, you will be officially disavowed by the NSA and the national government until after you successfully " +
-        "return. In the event of failure, all of the operation's team members must not let themselves be captured alive.",
+        "La Solaris Space Systems de China está lanzando en secreto la primera nave espacial tripulada en más de una década usando " +
+        "Synthoids. Creemos que China intenta establecer las primeras colonias fuera del planeta.\n\n" +
+        "La misión es impedir este lanzamiento sin desencadenar un conflicto internacional. Cuando aceptes esta " +
+        "misión, la NSA y el gobierno nacional te desautorizarán oficialmente hasta que regreses " +
+        "con éxito. En caso de fracaso, ningún miembro del equipo de la operación debe dejarse capturar con vida.",
     }),
     [BladeburnerBlackOpName.OperationHyron]: new BlackOperation({
       name: BladeburnerBlackOpName.OperationHyron,
@@ -486,14 +486,14 @@ export function createBlackOperations(): Record<BladeburnerBlackOpName, BlackOpe
       },
       isKill: true,
       desc:
-        `Our intelligence tells us that ${FactionName.FulcrumSecretTechnologies} is developing a quantum supercomputer ` +
-        "using human brains as core processors. This supercomputer is rumored to be able to store vast amounts of data " +
-        "and perform computations unmatched by any other supercomputer on the planet. But more importantly, the use of " +
-        "organic human brains means that the supercomputer may be able to reason abstractly and become self-aware.\n\n" +
-        "I do not need to remind you why sentient-level AIs pose a serious threat to all of mankind.\n\n" +
-        `The research for this project is being conducted at one of ${FactionName.FulcrumSecretTechnologies} secret ` +
-        `facilities in ${CityName.Aevum}, codenamed 'Alpha Ranch'. Infiltrate the compound, delete and destroy the work, ` +
-        "and then find and kill the project lead.",
+        `Nuestra inteligencia nos dice que ${FactionName.FulcrumSecretTechnologies} está desarrollando una supercomputadora cuántica ` +
+        "que usa cerebros humanos como procesadores centrales. Se rumorea que esta supercomputadora puede almacenar enormes cantidades de datos " +
+        "y realizar cálculos inigualables por cualquier otra supercomputadora del planeta. Pero lo más importante es que el uso de " +
+        "cerebros humanos orgánicos significa que la supercomputadora podría razonar de forma abstracta y volverse consciente de sí misma.\n\n" +
+        "No necesito recordarte por qué las IA de nivel consciente representan una amenaza grave para toda la humanidad.\n\n" +
+        `La investigación de este proyecto se lleva a cabo en una de las instalaciones secretas de ${FactionName.FulcrumSecretTechnologies} ` +
+        `en ${CityName.Aevum}, con el nombre en clave 'Alpha Ranch'. Infíltrate en el complejo, borra y destruye el trabajo, ` +
+        "y luego encuentra y mata al líder del proyecto.",
     }),
     [BladeburnerBlackOpName.OperationMorpheus]: new BlackOperation({
       name: BladeburnerBlackOpName.OperationMorpheus,
@@ -523,11 +523,11 @@ export function createBlackOperations(): Record<BladeburnerBlackOpName, BlackOpe
       },
       isStealth: true,
       desc:
-        "DreamSense Technologies is an advertising company that uses special technology to transmit their ads into the " +
-        "people's dreams and subconscious. They do this using broadcast transmitter towers. Based on information from our " +
-        `agents and informants in ${CityName.Chongqing}, we have reason to believe that one of the broadcast towers there ` +
-        "has been compromised by Synthoids and is being used to spread pro-Synthoid propaganda.\n\n" +
-        "The mission is to destroy this broadcast tower. Speed and stealth are of the utmost importance for this.",
+        "DreamSense Technologies es una empresa de publicidad que usa tecnología especial para transmitir sus anuncios en los " +
+        "sueños y el subconsciente de las personas. Lo hacen mediante torres transmisoras. Según información de nuestros " +
+        `agentes e informantes en ${CityName.Chongqing}, tenemos motivos para creer que una de las torres transmisoras de allí ` +
+        "ha sido comprometida por Synthoids y se está usando para difundir propaganda pro-Synthoid.\n\n" +
+        "La misión es destruir esta torre transmisora. La velocidad y el sigilo son de suma importancia para esto.",
     }),
     [BladeburnerBlackOpName.OperationIonStorm]: new BlackOperation({
       name: BladeburnerBlackOpName.OperationIonStorm,
@@ -557,11 +557,11 @@ export function createBlackOperations(): Record<BladeburnerBlackOpName, BlackOpe
       },
       isKill: true,
       desc:
-        "Our analysts have uncovered a gathering of MK-VI Synthoids that have taken up residence in the " +
-        `${CityName.Sector12} Slums. We don't know if they are rogue Synthoids from the Uprising, but we do know that they ` +
-        "have been stockpiling weapons, money, and other resources. This makes them dangerous.\n\n" +
-        `This is a full-scale assault operation to find and retire all of these Synthoids in the ${CityName.Sector12} ` +
-        "Slums.",
+        "Nuestros analistas han descubierto una reunión de Synthoids MK-VI que se han instalado en los " +
+        `Barrios marginales de ${CityName.Sector12}. No sabemos si son Synthoids renegados del Levantamiento, pero sí sabemos que ` +
+        "han estado acumulando armas, dinero y otros recursos. Esto los hace peligrosos.\n\n" +
+        `Esta es una operación de asalto a gran escala para encontrar y retirar a todos estos Synthoids en los ` +
+        `Barrios marginales de ${CityName.Sector12}.`,
     }),
     [BladeburnerBlackOpName.OperationAnnihilus]: new BlackOperation({
       name: BladeburnerBlackOpName.OperationAnnihilus,
@@ -591,10 +591,10 @@ export function createBlackOperations(): Record<BladeburnerBlackOpName, BlackOpe
       },
       isKill: true,
       desc:
-        "Our superiors have ordered us to eradicate everything and everyone in an underground facility located in " +
-        `${CityName.Aevum}. They tell us that the facility houses many dangerous Synthoids and belongs to a terrorist ` +
-        `organization called '${FactionName.TheCovenant}'. We have no prior intelligence about this organization, so you ` +
-        "are going in blind.",
+        "Nuestros superiores nos han ordenado erradicar todo y a todos en unas instalaciones subterráneas ubicadas en " +
+        `${CityName.Aevum}. Nos dicen que las instalaciones albergan muchos Synthoids peligrosos y pertenecen a una organización ` +
+        `terrorista llamada '${FactionName.TheCovenant}'. No tenemos inteligencia previa sobre esta organización, así que ` +
+        "entrarás a ciegas.",
     }),
     [BladeburnerBlackOpName.OperationUltron]: new BlackOperation({
       name: BladeburnerBlackOpName.OperationUltron,
@@ -624,16 +624,16 @@ export function createBlackOperations(): Record<BladeburnerBlackOpName, BlackOpe
       },
       isKill: true,
       desc:
-        `${FactionName.OmniTekIncorporated}, the original designer and manufacturer of Synthoids, has notified us of a ` +
-        "malfunction in their AI design. This malfunction, when triggered, causes MK-VI Synthoids to become radicalized " +
-        "and seek out the destruction of humanity. They say that this bug affects all MK-VI Synthoids, not just the rogue " +
-        "ones from the Uprising.\n\n" +
-        `${FactionName.OmniTekIncorporated} has also told us they believe someone has triggered this malfunction in a ` +
-        "large group of MK-VI Synthoids, and these newly radicalized Synthoids are now amassing in " +
-        `${CityName.Volhaven} to form a terrorist group called Ultron.\n\n` +
-        "Intelligence suggests Ultron is heavily armed and that their members are augmented. We believe Ultron is making " +
-        "moves to take control of and weaponize DeltaOne's Tactical High-Energy Satellite Laser Array (THESLA).\n\n" +
-        "Your task is to find and destroy Ultron.",
+        `${FactionName.OmniTekIncorporated}, el diseñador y fabricante original de los Synthoids, nos ha notificado una ` +
+        "falla en su diseño de IA. Esta falla, cuando se activa, hace que los Synthoids MK-VI se radicalicen " +
+        "y busquen la destrucción de la humanidad. Dicen que este error afecta a todos los Synthoids MK-VI, no solo a los " +
+        "renegados del Levantamiento.\n\n" +
+        `${FactionName.OmniTekIncorporated} también nos ha dicho que cree que alguien ha activado esta falla en un ` +
+        "gran grupo de Synthoids MK-VI, y estos Synthoids recién radicalizados se están reuniendo ahora en " +
+        `${CityName.Volhaven} para formar un grupo terrorista llamado Ultron.\n\n` +
+        "La inteligencia sugiere que Ultron está fuertemente armado y que sus miembros están aumentados. Creemos que Ultron está haciendo " +
+        "movimientos para tomar el control y convertir en arma el Conjunto de Satélites Láser Tácticos de Alta Energía (THESLA) de DeltaOne.\n\n" +
+        "Tu tarea es encontrar y destruir a Ultron.",
     }),
     [BladeburnerBlackOpName.OperationCenturion]: new BlackOperation({
       name: BladeburnerBlackOpName.OperationCenturion,
@@ -663,10 +663,10 @@ export function createBlackOperations(): Record<BladeburnerBlackOpName, BlackOpe
       },
       desc:
         "D)@#)($M)C0293c40($*)@#D0JUMP3Rm0C<*@#)*$)#02c94830c(#$*D)\n\n" +
-        "Throughout all of humanity's history, we have relied on technology to survive, conquer, and progress. Its " +
-        "advancement became our primary goal. And at the peak of human civilization, technology turned into power. Global, " +
-        "absolute power.\n\n" +
-        "It seems that the universe is not without a sense of irony.\n\n" +
+        "A lo largo de toda la historia de la humanidad, hemos dependido de la tecnología para sobrevivir, conquistar y progresar. Su " +
+        "avance se convirtió en nuestro objetivo principal. Y en la cima de la civilización humana, la tecnología se convirtió en poder. Poder " +
+        "global, absoluto.\n\n" +
+        "Parece que el universo no carece de sentido de la ironía.\n\n" +
         "D)@#)($M)C0293c40($*)@#D0JUMP3Rm0C<*@#)*$)#02c94830c(#$*D)",
     }),
     [BladeburnerBlackOpName.OperationVindictus]: new BlackOperation({
@@ -697,8 +697,8 @@ export function createBlackOperations(): Record<BladeburnerBlackOpName, BlackOpe
       },
       desc:
         "D)@#)($M)C0293c40($*)@#D0JUMP3Rm0C<*@#)*$)#02c94830c(#$*D)\n\n" +
-        "The bits are all around us. The daemons that hold the Node together can manifest themselves in many different " +
-        "ways.\n\n" +
+        "Los bits están por todas partes. Los demonios que mantienen unido al Nodo pueden manifestarse de muchas " +
+        "formas diferentes.\n\n" +
         "D)@#)($M)C0293c40($*)@#D0JUMP3Rm0C<*@#)*$)#02c94830c(#$*D)",
     }),
     [BladeburnerBlackOpName.OperationDaedalus]: new BlackOperation({
@@ -727,7 +727,7 @@ export function createBlackOperations(): Record<BladeburnerBlackOpName, BlackOpe
         charisma: 0,
         intelligence: 0.75,
       },
-      desc: "Yesterday we obeyed kings and bent our necks to emperors. Today we kneel only to truth.",
+      desc: "Ayer obedecimos a reyes e inclinamos el cuello ante emperadores. Hoy solo nos arrodillamos ante la verdad.",
     }),
   };
 }

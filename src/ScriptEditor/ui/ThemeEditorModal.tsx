@@ -82,7 +82,7 @@ export function ThemeEditorModal(props: ThemeEditorProps): React.ReactElement {
     } catch (error) {
       console.error(error);
       console.error("Theme data is invalid. Data:", event.target.value);
-      dialogBoxCreate(`Invalid theme. Errors: ${error}.`);
+      dialogBoxCreate(`Tema no válido. Errores: ${error}.`);
       return;
     }
     Object.assign(Settings.EditorTheme, themeData);
@@ -97,69 +97,69 @@ export function ThemeEditorModal(props: ThemeEditorProps): React.ReactElement {
 
   return (
     <Modal open={props.open} onClose={props.onClose}>
-      <Typography variant="h4">Customize Editor theme</Typography>
-      <Typography>Hover over input boxes for more information</Typography>
+      <Typography variant="h4">Personalizar tema del editor</Typography>
+      <Typography>Pasa el cursor sobre los campos para obtener más información</Typography>
       <Paper sx={{ p: 1, my: 1 }}>
         <OptionSwitch
           checked={Settings.EditorTheme.base === "vs"}
           onChange={(val) => {
             onThemePropChange("base", val ? "vs" : "vs-dark");
           }}
-          text="Use light theme as base"
+          text="Usar tema claro como base"
           tooltip={
             <>
-              If enabled, the <code>vs</code> light theme will be used as the theme base, otherwise,{" "}
-              <code>vs-dark</code> will be used.
+              Si está activado, se usará el tema claro <code>vs</code> como base; de lo contrario, se usará{" "}
+              <code>vs-dark</code>.
             </>
           }
         />
         <Grid container gap={1} columns={2}>
           <Grid item>
-            <Typography variant="h6">UI</Typography>
+            <Typography variant="h6">Interfaz</Typography>
             <ColorEditor
-              label="Background color"
+              label="Color de fondo"
               themePath="common.bg"
               onColorChange={onThemePropChange}
               color={Settings.EditorTheme.common.bg}
               defaultColor={defaultMonacoTheme.common.bg}
             />
             <ColorEditor
-              label="Current line and minimap background color"
+              label="Color de fondo de la línea actual y el minimapa"
               themePath="ui.line"
               onColorChange={onThemePropChange}
               color={Settings.EditorTheme.ui.line}
               defaultColor={defaultMonacoTheme.ui.line}
             />
             <ColorEditor
-              label="Base text color"
+              label="Color del texto base"
               themePath="common.fg"
               onColorChange={onThemePropChange}
               color={Settings.EditorTheme.common.fg}
               defaultColor={defaultMonacoTheme.common.fg}
             />
             <ColorEditor
-              label="Popup background color"
+              label="Color de fondo de las ventanas emergentes"
               themePath="ui.panel.bg"
               onColorChange={onThemePropChange}
               color={Settings.EditorTheme.ui.panel.bg}
               defaultColor={defaultMonacoTheme.ui.panel.bg}
             />
             <ColorEditor
-              label="Background color for selected item in popup"
+              label="Color de fondo del elemento seleccionado en la ventana emergente"
               themePath="ui.panel.selected"
               onColorChange={onThemePropChange}
               color={Settings.EditorTheme.ui.panel.selected}
               defaultColor={defaultMonacoTheme.ui.panel.selected}
             />
             <ColorEditor
-              label="Popup border color"
+              label="Color del borde de la ventana emergente"
               themePath="ui.panel.border"
               onColorChange={onThemePropChange}
               color={Settings.EditorTheme.ui.panel.border}
               defaultColor={defaultMonacoTheme.ui.panel.border}
             />
             <ColorEditor
-              label="Background color of highlighted text"
+              label="Color de fondo del texto resaltado"
               themePath="ui.selection.bg"
               onColorChange={onThemePropChange}
               color={Settings.EditorTheme.ui.selection.bg}
@@ -167,72 +167,72 @@ export function ThemeEditorModal(props: ThemeEditorProps): React.ReactElement {
             />
           </Grid>
           <Grid item>
-            <Typography variant="h6">Syntax</Typography>
+            <Typography variant="h6">Sintaxis</Typography>
             <ColorEditor
-              label="Numbers, function names, and other key vars"
+              label="Números, nombres de funciones y otras variables clave"
               themePath="common.accent"
               onColorChange={onThemePropChange}
               color={Settings.EditorTheme.common.accent}
               defaultColor={defaultMonacoTheme.common.accent}
             />
             <ColorEditor
-              label="Keywords"
+              label="Palabras clave"
               themePath="syntax.keyword"
               onColorChange={onThemePropChange}
               color={Settings.EditorTheme.syntax.keyword}
               defaultColor={defaultMonacoTheme.syntax.keyword}
             />
             <ColorEditor
-              label="Strings"
+              label="Cadenas"
               themePath="syntax.string"
               onColorChange={onThemePropChange}
               color={Settings.EditorTheme.syntax.string}
               defaultColor={defaultMonacoTheme.syntax.string}
             />
             <ColorEditor
-              label="Regexp literals as well as escapes within strings"
+              label="Literales de expresiones regulares y escapes dentro de cadenas"
               themePath="syntax.regexp"
               onColorChange={onThemePropChange}
               color={Settings.EditorTheme.syntax.regexp}
               defaultColor={defaultMonacoTheme.syntax.regexp}
             />
             <ColorEditor
-              label="Constants"
+              label="Constantes"
               themePath="syntax.constant"
               onColorChange={onThemePropChange}
               color={Settings.EditorTheme.syntax.constant}
               defaultColor={defaultMonacoTheme.syntax.constant}
             />
             <ColorEditor
-              label="Entities"
+              label="Entidades"
               themePath="syntax.entity"
               onColorChange={onThemePropChange}
               color={Settings.EditorTheme.syntax.entity}
               defaultColor={defaultMonacoTheme.syntax.entity}
             />
             <ColorEditor
-              label="'this', 'ns', types, and tags"
+              label="'this', 'ns', tipos y etiquetas"
               themePath="syntax.tag"
               onColorChange={onThemePropChange}
               color={Settings.EditorTheme.syntax.tag}
               defaultColor={defaultMonacoTheme.syntax.tag}
             />
             <ColorEditor
-              label="Netscript functions and constructors"
+              label="Funciones y constructores de Netscript"
               themePath="syntax.markup"
               onColorChange={onThemePropChange}
               color={Settings.EditorTheme.syntax.markup}
               defaultColor={defaultMonacoTheme.syntax.markup}
             />
             <ColorEditor
-              label="Errors"
+              label="Errores"
               themePath="syntax.error"
               onColorChange={onThemePropChange}
               color={Settings.EditorTheme.syntax.error}
               defaultColor={defaultMonacoTheme.syntax.error}
             />
             <ColorEditor
-              label="Comments"
+              label="Comentarios"
               themePath="syntax.comment"
               onColorChange={onThemePropChange}
               color={Settings.EditorTheme.syntax.comment}
@@ -246,13 +246,13 @@ export function ThemeEditorModal(props: ThemeEditorProps): React.ReactElement {
           multiline
           fullWidth
           maxRows={10}
-          label={"import / export theme"}
+          label={"Importar / exportar tema"}
           value={JSON.stringify(Settings.EditorTheme, undefined, 2)}
           onChange={onThemeChange}
         />
         <Box sx={{ mt: 1 }}>
           <Button onClick={onResetToDefault} startIcon={<History />}>
-            Reset to default
+            Restablecer valores predeterminados
           </Button>
         </Box>
       </Paper>

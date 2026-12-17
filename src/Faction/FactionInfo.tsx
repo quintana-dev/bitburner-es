@@ -118,15 +118,15 @@ export const FactionInfos: Record<FactionName, FactionInfo> = {
   [FactionName.Illuminati]: new FactionInfo({
     infoText: (
       <>
-        Humanity never changes. No matter how civilized society becomes, it will eventually fall back into chaos. And
-        from this chaos, we are the invisible hand that guides them to order.{" "}
+        La humanidad nunca cambia. Sin importar cuán civilizada se vuelva la sociedad, tarde o temprano volverá a caer
+        en el caos. Y desde este caos, somos la mano invisible que los guía hacia el orden.{" "}
       </>
     ),
     rumorText: (
       <>
-        “...the ancient secret society that controls the entire world from the shadows with their invisible hand. With
-        their personal wealth and skills they have penetrated every major government, financial agency, and
-        corporation...”
+        “...la antigua sociedad secreta que controla el mundo entero desde las sombras con su mano invisible. Con su
+        riqueza y habilidades personales se han infiltrado en cada gobierno, agencia financiera y corporación
+        importantes...”
       </>
     ),
     inviteReqs: [haveAugmentations(30), haveMoney(150e9), haveSkill("hacking", 1500), haveCombatSkills(1200)],
@@ -136,8 +136,8 @@ export const FactionInfos: Record<FactionName, FactionInfo> = {
   }),
 
   [FactionName.Daedalus]: new FactionInfo({
-    infoText: <>Yesterday we obeyed kings and bent our necks to emperors. Today we kneel only to truth.</>,
-    rumorText: <>Follow the thread. Take fl1ght.</>,
+    infoText: <>Ayer obedecimos a reyes e inclinamos el cuello ante emperadores. Hoy solo nos arrodillamos ante la verdad.</>,
+    rumorText: <>Sigue el hilo. Toma fl1ght.</>,
     inviteReqs: [
       delayedCondition(() => haveAugmentations(currentNodeMults.DaedalusAugsRequirement)),
       haveMoney(100e9),
@@ -151,17 +151,17 @@ export const FactionInfos: Record<FactionName, FactionInfo> = {
   [FactionName.TheCovenant]: new FactionInfo({
     infoText: (
       <>
-        Surrender yourself. Give up your empty individuality to become part of something great, something eternal.
-        Become a slave. Submit your mind, body, and soul. Only then can you set yourself free.
+        Ríndete. Abandona tu individualidad vacía para convertirte en parte de algo grande, algo eterno.
+        Conviértete en esclavo. Somete tu mente, tu cuerpo y tu alma. Solo entonces podrás liberarte.
         <br />
         <br />
-        Only then can you discover immortality.
+        Solo entonces podrás descubrir la inmortalidad.
       </>
     ),
     rumorText: (
       <>
-        {FactionName.TheCovenant} offers an exclusive service to those who have reached the limits of individual fitness
-        and wish to go further.
+        {FactionName.TheCovenant} ofrece un servicio exclusivo a quienes han alcanzado los límites de la aptitud
+        individual y desean ir más lejos.
       </>
     ),
     inviteReqs: [haveAugmentations(20), haveMoney(75e9), haveSkill("hacking", 850), haveCombatSkills(850)],
@@ -182,12 +182,12 @@ export const FactionInfos: Record<FactionName, FactionInfo> = {
   [FactionName.ECorp]: new FactionInfo({
     infoText: (
       <>
-        {FactionName.ECorp}'s mission is simple: to connect the world of today with the technology of tomorrow. With our
-        wide range of Internet-related software and commercial hardware, {FactionName.ECorp} makes the world's
-        information universally accessible.
+        La misión de {FactionName.ECorp} es simple: conectar el mundo de hoy con la tecnología del mañana. Con nuestra
+        amplia gama de software relacionado con Internet y hardware comercial, {FactionName.ECorp} hace que la
+        información del mundo sea universalmente accesible.
       </>
     ),
-    rumorText: <>High-ranking employees of {CompanyName.ECorp} can gain access to proprietary hacking augmentations.</>,
+    rumorText: <>Los empleados de alto rango de {CompanyName.ECorp} pueden obtener acceso a aumentos de hackeo patentados.</>,
     inviteReqs: [employedBy(CompanyName.ECorp), haveCompanyRep(CompanyName.ECorp, CONSTANTS.CorpFactionRepRequirement)],
     rumorReqs: [employedBy(CompanyName.ECorp)],
     offerHackingWork: true,
@@ -199,17 +199,17 @@ export const FactionInfos: Record<FactionName, FactionInfo> = {
   [FactionName.MegaCorp]: new FactionInfo({
     infoText: (
       <>
-        {FactionName.MegaCorp} does what no other dares to do. We imagine. We create. We invent. We create what others
-        have never even dreamed of. Our work fills the world's needs for food, water, power, and transportation on an
-        unprecedented scale, in ways that no other company can.
+        {FactionName.MegaCorp} hace lo que ninguna otra se atreve a hacer. Imaginamos. Creamos. Inventamos. Creamos lo
+        que otros ni siquiera han soñado. Nuestro trabajo satisface las necesidades mundiales de alimentos, agua, energía
+        y transporte a una escala sin precedentes, de formas que ninguna otra empresa puede.
         <br />
         <br />
-        In our labs and factories and on the ground with customers, {FactionName.MegaCorp} is ushering in a new era for
-        the world.
+        En nuestros laboratorios y fábricas y en el terreno con los clientes, {FactionName.MegaCorp} inaugura una nueva
+        era para el mundo.
       </>
     ),
     rumorText: (
-      <>High-ranking employees of {CompanyName.MegaCorp} can gain access to proprietary biotech augmentations.</>
+      <>Los empleados de alto rango de {CompanyName.MegaCorp} pueden obtener acceso a aumentos biotecnológicos patentados.</>
     ),
     inviteReqs: [
       employedBy(CompanyName.MegaCorp),
@@ -225,16 +225,16 @@ export const FactionInfos: Record<FactionName, FactionInfo> = {
   [FactionName.BachmanAndAssociates]: new FactionInfo({
     infoText: (
       <>
-        Where Law and Business meet - that's where we are.
+        Donde la ley y los negocios se encuentran: ahí estamos.
         <br />
         <br />
-        Legal Insight - Business Instinct - Innovative Experience.
+        Perspectiva legal - Instinto comercial - Experiencia innovadora.
       </>
     ),
     rumorText: (
       <>
-        High-ranking employees of {CompanyName.BachmanAndAssociates} can gain access to proprietary negotiation
-        augmentations.
+        Los empleados de alto rango de {CompanyName.BachmanAndAssociates} pueden obtener acceso a aumentos de negociación
+        patentados.
       </>
     ),
     inviteReqs: [
@@ -249,9 +249,9 @@ export const FactionInfos: Record<FactionName, FactionInfo> = {
   }),
 
   [FactionName.BladeIndustries]: new FactionInfo({
-    infoText: <>Augmentation is Salvation.</>,
+    infoText: <>El aumento es la salvación.</>,
     rumorText: (
-      <>High-ranking employees of {CompanyName.BladeIndustries} can gain access to proprietary bionic augmentations.</>
+      <>Los empleados de alto rango de {CompanyName.BladeIndustries} pueden obtener acceso a aumentos biónicos patentados.</>
     ),
     inviteReqs: [
       employedBy(CompanyName.BladeIndustries),
@@ -267,12 +267,12 @@ export const FactionInfos: Record<FactionName, FactionInfo> = {
   [FactionName.NWO]: new FactionInfo({
     infoText: (
       <>
-        Humans don't truly desire freedom. They want to be observed, understood, and judged. They want to be given
-        purpose and direction in life. That is why they created God. And that is why they created civilization - not
-        because of willingness, but because of a need to be incorporated into higher orders of structure and meaning.
+        Los humanos no desean realmente la libertad. Quieren ser observados, comprendidos y juzgados. Quieren recibir
+        un propósito y una dirección en la vida. Por eso crearon a Dios. Y por eso crearon la civilización: no por
+        voluntad, sino por la necesidad de ser incorporados a órdenes superiores de estructura y significado.
       </>
     ),
-    rumorText: <>High-ranking employees of {CompanyName.NWO} can gain access to proprietary nanotech augmentations.</>,
+    rumorText: <>Los empleados de alto rango de {CompanyName.NWO} pueden obtener acceso a aumentos nanotecnológicos patentados.</>,
     inviteReqs: [employedBy(CompanyName.NWO), haveCompanyRep(CompanyName.NWO, CONSTANTS.CorpFactionRepRequirement)],
     rumorReqs: [employedBy(CompanyName.NWO)],
     offerHackingWork: true,
@@ -282,11 +282,11 @@ export const FactionInfos: Record<FactionName, FactionInfo> = {
   }),
 
   [FactionName.ClarkeIncorporated]: new FactionInfo({
-    infoText: <>The Power of the Genome - Unlocked.</>,
+    infoText: <>El poder del genoma: desbloqueado.</>,
     rumorText: (
       <>
-        High-ranking employees of {CompanyName.ClarkeIncorporated} can gain access to proprietary neurotech
-        augmentations.
+        Los empleados de alto rango de {CompanyName.ClarkeIncorporated} pueden obtener acceso a aumentos neurotecnológicos
+        patentados.
       </>
     ),
     inviteReqs: [
@@ -301,11 +301,11 @@ export const FactionInfos: Record<FactionName, FactionInfo> = {
   }),
 
   [FactionName.OmniTekIncorporated]: new FactionInfo({
-    infoText: <>Simply put, our mission is to design and build robots that make a difference.</>,
+    infoText: <>En pocas palabras, nuestra misión es diseñar y construir robots que marquen la diferencia.</>,
     rumorText: (
       <>
-        High-ranking employees of {CompanyName.OmniTekIncorporated} can gain access to proprietary data-processing
-        augmentations.
+        Los empleados de alto rango de {CompanyName.OmniTekIncorporated} pueden obtener acceso a aumentos patentados de
+        procesamiento de datos.
       </>
     ),
     inviteReqs: [
@@ -322,12 +322,13 @@ export const FactionInfos: Record<FactionName, FactionInfo> = {
   [FactionName.FourSigma]: new FactionInfo({
     infoText: (
       <>
-        The scientific method is the best way to approach investing. Big strategies backed up with big data. Driven by
-        deep learning and innovative ideas. And improved by iteration. That's {FactionName.FourSigma}.
+        El método científico es la mejor forma de abordar la inversión. Grandes estrategias respaldadas por grandes
+        datos. Impulsadas por el aprendizaje profundo y las ideas innovadoras. Y mejoradas mediante la iteración. Eso es{" "}
+        {FactionName.FourSigma}.
       </>
     ),
     rumorText: (
-      <>High-ranking employees of {CompanyName.FourSigma} can gain access to a range of versatile augmentations.</>
+      <>Los empleados de alto rango de {CompanyName.FourSigma} pueden obtener acceso a una variedad de aumentos versátiles.</>
     ),
     inviteReqs: [
       employedBy(CompanyName.FourSigma),
@@ -341,11 +342,11 @@ export const FactionInfos: Record<FactionName, FactionInfo> = {
   }),
 
   [FactionName.KuaiGongInternational]: new FactionInfo({
-    infoText: <>Dream big. Work hard. Make history.</>,
+    infoText: <>Sueña en grande. Trabaja duro. Haz historia.</>,
     rumorText: (
       <>
-        High-ranking employees of {CompanyName.KuaiGongInternational} can gain access to proprietary dermatech
-        augmentations.
+        Los empleados de alto rango de {CompanyName.KuaiGongInternational} pueden obtener acceso a aumentos
+        dermatológicos patentados.
       </>
     ),
     inviteReqs: [
@@ -363,14 +364,14 @@ export const FactionInfos: Record<FactionName, FactionInfo> = {
   [FactionName.FulcrumSecretTechnologies]: new FactionInfo({
     infoText: (
       <>
-        The human organism has an innate desire to worship. That is why they created gods. If there were no gods, it
-        would be necessary to create them. And now we can.
+        El organismo humano tiene un deseo innato de adorar. Por eso crearon a los dioses. Si no existieran los dioses,
+        sería necesario crearlos. Y ahora podemos hacerlo.
       </>
     ),
     rumorText: (
       <>
-        High-ranking employees of {CompanyName.FulcrumTechnologies} may discover a company system with access to
-        proprietary neural network augmentations.
+        Los empleados de alto rango de {CompanyName.FulcrumTechnologies} pueden descubrir un sistema de la empresa con
+        acceso a aumentos patentados de redes neuronales.
       </>
     ),
     inviteReqs: [
@@ -388,17 +389,17 @@ export const FactionInfos: Record<FactionName, FactionInfo> = {
   [FactionName.BitRunners]: new FactionInfo({
     infoText: (
       <>
-        Our entire lives are controlled by bits. All of our actions, our thoughts, our personal information. It's all
-        transformed into bits, stored in bits, communicated through bits. It’s impossible for any person to move, to
-        live, to operate at any level without the use of bits. And when a person moves, lives, and operates, they leave
-        behind their bits, mere traces of seemingly meaningless fragments of information. But these bits can be
-        reconstructed. Transformed. Used.
+        Toda nuestra vida está controlada por bits. Todas nuestras acciones, nuestros pensamientos, nuestra información
+        personal. Todo se transforma en bits, se almacena en bits, se comunica mediante bits. Es imposible que cualquier
+        persona se mueva, viva o funcione a cualquier nivel sin usar bits. Y cuando una persona se mueve, vive y
+        funciona, deja atrás sus bits, meros rastros de fragmentos de información aparentemente sin sentido. Pero estos
+        bits pueden reconstruirse. Transformarse. Usarse.
         <br />
         <br />
-        Those who run the bits, run the world.
+        Quienes manejan los bits, manejan el mundo.
       </>
     ),
-    rumorText: <>Run for the hills.</>,
+    rumorText: <>Huye a las colinas.</>,
     inviteReqs: [haveBackdooredServer(SpecialServers.BitRunnersServer)],
     rumorReqs: [haveFile(MessageFilename.BitRunnersTest)],
     offerHackingWork: true,
@@ -407,12 +408,12 @@ export const FactionInfos: Record<FactionName, FactionInfo> = {
   [FactionName.TheBlackHand]: new FactionInfo({
     infoText: (
       <>
-        The world, so afraid of strong government, now has no government. Only power - Digital power. Financial power.
-        Technological power. And those at the top rule with an invisible hand. They built a society where the rich get
-        richer, and everyone else suffers.
+        El mundo, que tanto temía a un gobierno fuerte, ahora no tiene gobierno. Solo poder: poder digital. Poder
+        financiero. Poder tecnológico. Y quienes están arriba gobiernan con una mano invisible. Construyeron una
+        sociedad donde los ricos se hacen más ricos y todos los demás sufren.
         <br />
         <br />
-        So much pain. So many lives. Their darkness must end.
+        Tanto dolor. Tantas vidas. Su oscuridad debe terminar.
       </>
     ),
     rumorText: <>I.I.I.I</>,
@@ -460,7 +461,7 @@ export const FactionInfos: Record<FactionName, FactionInfo> = {
     {"        d      .dNITESEC          $   |  "}<br />
     {"       :bp.__.gNITESEC/$         :$   ;  "}<br />
     {"       NITESECNITESECNIT         /$b :   "}<br /></>),
-    rumorText: <>A hacking group known as {FactionName.NiteSec} may recruit you if you impress them with your hacking skills.</>,
+    rumorText: <>Un grupo de hackeo conocido como {FactionName.NiteSec} podría reclutarte si los impresionas con tus habilidades de hackeo.</>,
     inviteReqs: [
       haveBackdooredServer(SpecialServers.NiteSecServer)
     ],
@@ -475,15 +476,16 @@ export const FactionInfos: Record<FactionName, FactionInfo> = {
   [FactionName.CyberSec]: new FactionInfo({
     infoText: (
       <>
-        The Internet is the first thing that was built that we don't fully understand, the largest experiment in anarchy
-        that we have ever had. And as the world becomes increasingly dominated by it, society approaches the brink of
-        total chaos. We serve only to protect society, to protect humanity, to protect the world from imminent collapse.
+        Internet es lo primero que se construyó que no comprendemos del todo, el mayor experimento de anarquía que hemos
+        tenido. Y a medida que el mundo es cada vez más dominado por ella, la sociedad se acerca al borde del caos total.
+        Solo servimos para proteger a la sociedad, para proteger a la humanidad, para proteger al mundo de un colapso
+        inminente.
       </>
     ),
     rumorText: (
       <>
-        A hacking group known as {FactionName.CyberSec} will invite you to join them if you demonstrate your hacking
-        skills on their server.
+        Un grupo de hackeo conocido como {FactionName.CyberSec} te invitará a unirte si demuestras tus habilidades de
+        hackeo en su servidor.
       </>
     ),
     inviteReqs: [haveBackdooredServer(SpecialServers.CyberSecServer)],
@@ -493,8 +495,8 @@ export const FactionInfos: Record<FactionName, FactionInfo> = {
 
   // City factions, essentially governments
   [FactionName.Aevum]: new FactionInfo({
-    infoText: <>The Silicon City.</>,
-    rumorText: <>Wealthy residents of {CityName.Aevum} may be invited to work for the Silicon City.</>,
+    infoText: <>La Ciudad de Silicio.</>,
+    rumorText: <>Los residentes adinerados de {CityName.Aevum} pueden ser invitados a trabajar para la Ciudad de Silicio.</>,
     enemies: [FactionName.Chongqing, FactionName.NewTokyo, FactionName.Ishima, FactionName.Volhaven],
     inviteReqs: [locatedInCity(CityName.Aevum), haveMoney(40e6)],
     rumorReqs: [locatedInCity(CityName.Aevum), haveMoney(20e6)],
@@ -503,8 +505,8 @@ export const FactionInfos: Record<FactionName, FactionInfo> = {
     offerSecurityWork: true,
   }),
   [FactionName.Chongqing]: new FactionInfo({
-    infoText: <>Serve the People.</>,
-    rumorText: <>Wealthy residents of {CityName.Chongqing} may be invited to serve the people.</>,
+    infoText: <>Sirve al Pueblo.</>,
+    rumorText: <>Los residentes adinerados de {CityName.Chongqing} pueden ser invitados a servir al pueblo.</>,
     enemies: [FactionName.Sector12, FactionName.Aevum, FactionName.Volhaven],
     inviteReqs: [locatedInCity(CityName.Chongqing), haveMoney(20e6)],
     rumorReqs: [locatedInCity(CityName.Chongqing), haveMoney(10e6)],
@@ -513,9 +515,9 @@ export const FactionInfos: Record<FactionName, FactionInfo> = {
     offerSecurityWork: true,
   }),
   [FactionName.Ishima]: new FactionInfo({
-    infoText: <>The East Asian Order of the Future.</>,
+    infoText: <>El Orden de Asia Oriental del Futuro.</>,
     rumorText: (
-      <>Wealthy residents of {CityName.Ishima} may be invited to work for the East Asian Order of the Future.</>
+      <>Los residentes adinerados de {CityName.Ishima} pueden ser invitados a trabajar para el Orden de Asia Oriental del Futuro.</>
     ),
     enemies: [FactionName.Sector12, FactionName.Aevum, FactionName.Volhaven],
     inviteReqs: [locatedInCity(CityName.Ishima), haveMoney(30e6)],
@@ -525,8 +527,8 @@ export const FactionInfos: Record<FactionName, FactionInfo> = {
     offerSecurityWork: true,
   }),
   [FactionName.NewTokyo]: new FactionInfo({
-    infoText: <>Asia's World City.</>,
-    rumorText: <>Wealthy residents of {CityName.NewTokyo} may be invited to work for Asia's World City.</>,
+    infoText: <>La Ciudad Mundial de Asia.</>,
+    rumorText: <>Los residentes adinerados de {CityName.NewTokyo} pueden ser invitados a trabajar para la Ciudad Mundial de Asia.</>,
     enemies: [FactionName.Sector12, FactionName.Aevum, FactionName.Volhaven],
     inviteReqs: [locatedInCity(CityName.NewTokyo), haveMoney(20e6)],
     rumorReqs: [locatedInCity(CityName.NewTokyo), haveMoney(10e6)],
@@ -535,8 +537,8 @@ export const FactionInfos: Record<FactionName, FactionInfo> = {
     offerSecurityWork: true,
   }),
   [FactionName.Sector12]: new FactionInfo({
-    infoText: <>The City of the Future.</>,
-    rumorText: <>Wealthy residents of {CityName.Sector12} may be invited to work for the City of the Future.</>,
+    infoText: <>La Ciudad del Futuro.</>,
+    rumorText: <>Los residentes adinerados de {CityName.Sector12} pueden ser invitados a trabajar para la Ciudad del Futuro.</>,
     enemies: [FactionName.Chongqing, FactionName.NewTokyo, FactionName.Ishima, FactionName.Volhaven],
     inviteReqs: [locatedInCity(CityName.Sector12), haveMoney(15e6)],
     rumorReqs: [locatedInCity(CityName.Sector12), haveMoney(7.5e6)],
@@ -545,9 +547,9 @@ export const FactionInfos: Record<FactionName, FactionInfo> = {
     offerSecurityWork: true,
   }),
   [FactionName.Volhaven]: new FactionInfo({
-    infoText: <>Benefit, Honor, and Glory.</>,
+    infoText: <>Beneficio, Honor y Gloria.</>,
     rumorText: (
-      <>Wealthy residents of {CityName.Volhaven} may be invited to work for the city's Benefit, Honor, and Glory.</>
+      <>Los residentes adinerados de {CityName.Volhaven} pueden ser invitados a trabajar para el Beneficio, Honor y Gloria de la ciudad.</>
     ),
     enemies: [FactionName.Chongqing, FactionName.Sector12, FactionName.NewTokyo, FactionName.Aevum, FactionName.Ishima],
     inviteReqs: [locatedInCity(CityName.Volhaven), haveMoney(50e6)],
@@ -559,8 +561,8 @@ export const FactionInfos: Record<FactionName, FactionInfo> = {
 
   // Criminal Organizations/Gangs
   [FactionName.SpeakersForTheDead]: new FactionInfo({
-    infoText: <>It is better to reign in Hell than to serve in Heaven.</>,
-    rumorText: <>“We know.”</>,
+    infoText: <>Es mejor reinar en el Infierno que servir en el Cielo.</>,
+    rumorText: <>“Lo sabemos.”</>,
     inviteReqs: [
       notEmployedBy(CompanyName.CIA),
       notEmployedBy(CompanyName.NSA),
@@ -576,8 +578,8 @@ export const FactionInfos: Record<FactionName, FactionInfo> = {
   }),
 
   [FactionName.TheDarkArmy]: new FactionInfo({
-    infoText: <>The World doesn't care about right or wrong. It only cares about power.</>,
-    rumorText: <>A ruthless criminal organization based in {CityName.Chongqing}</>,
+    infoText: <>Al mundo no le importa el bien o el mal. Solo le importa el poder.</>,
+    rumorText: <>Una organización criminal despiadada con base en {CityName.Chongqing}</>,
     inviteReqs: [
       locatedInCity(CityName.Chongqing),
       notEmployedBy(CompanyName.CIA),
@@ -599,8 +601,8 @@ export const FactionInfos: Record<FactionName, FactionInfo> = {
   }),
 
   [FactionName.TheSyndicate]: new FactionInfo({
-    infoText: <>Honor holds you back.</>,
-    rumorText: <>An elite criminal organization that operates in the western hemisphere</>,
+    infoText: <>El honor te detiene.</>,
+    rumorText: <>Una organización criminal de élite que opera en el hemisferio occidental</>,
     inviteReqs: [
       locatedInSomeCity(CityName.Aevum, CityName.Sector12),
       notEmployedBy(CompanyName.CIA),
@@ -623,17 +625,18 @@ export const FactionInfos: Record<FactionName, FactionInfo> = {
   [FactionName.Silhouette]: new FactionInfo({
     infoText: (
       <>
-        Corporations have filled the void of power left behind by the collapse of Western government. The issue is
-        they've become so big that you don't know who they're working for. And if you're employed at one of these
-        corporations, you don't even know who you're working for.
+        Las corporaciones han llenado el vacío de poder dejado por el colapso del gobierno occidental. El problema es
+        que se han vuelto tan grandes que no sabes para quién trabajan. Y si trabajas en una de estas corporaciones, ni
+        siquiera sabes para quién trabajas.
         <br />
         <br />
-        That's terror. Terror, fear, and corruption. All born into the system, all propagated by the system.
+        Eso es terror. Terror, miedo y corrupción. Todo nacido en el sistema, todo propagado por el sistema.
       </>
     ),
     rumorText: (
       <>
-        Corporate executives with the right moral flexiblity may be invited to find out who they are truly working for.
+        Los ejecutivos corporativos con la flexibilidad moral adecuada pueden ser invitados a descubrir para quién
+        trabajan realmente.
       </>
     ),
     inviteReqs: [executiveEmployee(), haveMoney(15e6), haveKarma(-22)],
@@ -643,8 +646,8 @@ export const FactionInfos: Record<FactionName, FactionInfo> = {
   }),
 
   [FactionName.Tetrads]: new FactionInfo({
-    infoText: <>Following the mandate of Heaven and carrying out the way.</>,
-    rumorText: <>A notorious East Asian criminal organization</>,
+    infoText: <>Seguir el mandato del Cielo y llevar a cabo el camino.</>,
+    rumorText: <>Una organización criminal de Asia Oriental de mala reputación</>,
     inviteReqs: [
       locatedInSomeCity(CityName.Chongqing, CityName.NewTokyo, CityName.Ishima),
       haveCombatSkills(75),
@@ -660,8 +663,8 @@ export const FactionInfos: Record<FactionName, FactionInfo> = {
   }),
 
   [FactionName.SlumSnakes]: new FactionInfo({
-    infoText: <>{FactionName.SlumSnakes} rule!</>,
-    rumorText: <>Graffiti seen in the slums: “{FactionName.SlumSnakes} rule!”</>,
+    infoText: <>¡{FactionName.SlumSnakes} manda!</>,
+    rumorText: <>Grafiti visto en los barrios marginales: “¡{FactionName.SlumSnakes} manda!”</>,
     inviteReqs: [haveCombatSkills(30), haveMoney(1e6), haveKarma(-9)],
     rumorReqs: [haveCombatSkills(10), someCondition([haveKarma(-1), haveFile(LiteratureName.Sector12Crime)])],
     offerFieldWork: true,
@@ -678,8 +681,8 @@ export const FactionInfos: Record<FactionName, FactionInfo> = {
   }),
 
   [FactionName.TianDiHui]: new FactionInfo({
-    infoText: <>Obey Heaven and work righteously.</>,
-    rumorText: <>A Chinese honor society with the motto: “Obey Heaven and work righteously.”</>,
+    infoText: <>Obedecer al Cielo y obrar con rectitud.</>,
+    rumorText: <>Una sociedad de honor china cuyo lema es: “Obedecer al Cielo y obrar con rectitud.”</>,
     inviteReqs: [
       locatedInSomeCity(CityName.Chongqing, CityName.NewTokyo, CityName.Ishima),
       haveSkill("hacking", 50),
@@ -698,14 +701,15 @@ export const FactionInfos: Record<FactionName, FactionInfo> = {
   [FactionName.Bladeburners]: new FactionInfo({
     infoText: (
       <>
-        It's too bad they won't live. But then again, who does?
+        Es una lástima que no vivan. Pero, de nuevo, ¿quién vive siempre?
         <br />
         <br />
-        Note that for this faction, reputation can only be gained through {FactionName.Bladeburners} actions. Completing{" "}
-        {FactionName.Bladeburners} contracts/operations will increase your reputation.
+        Ten en cuenta que, para esta facción, la reputación solo puede obtenerse mediante acciones de{" "}
+        {FactionName.Bladeburners}. Completar contratos/operaciones de {FactionName.Bladeburners} aumentará tu
+        reputación.
       </>
     ),
-    rumorText: <>The {CompanyName.NSA} would like to have a word with you once you're ready.</>,
+    rumorText: <>La {CompanyName.NSA} quiere hablar contigo cuando estés listo.</>,
     inviteReqs: [haveSomeSourceFile(6, 7), haveBladeburnerRank(BladeburnerConstants.RankNeededForFaction)],
     rumorReqs: [haveSomeSourceFile(6, 7), notCondition(inBitNode(8))],
     offerHackingWork: false,
@@ -715,8 +719,8 @@ export const FactionInfos: Record<FactionName, FactionInfo> = {
     campaign: (): React.ReactElement => {
       return (
         <Option
-          buttonText={"Open Bladeburner headquarters"}
-          infoText={"You can gain reputation with bladeburner by completing contracts and operations."}
+          buttonText={"Abrir el cuartel general de Bladeburner"}
+          infoText={"Puedes ganar reputación con Bladeburner completando contratos y operaciones."}
           onClick={() => Router.toPage(Page.Bladeburner)}
         />
       );
@@ -754,14 +758,14 @@ export const FactionInfos: Record<FactionName, FactionInfo> = {
     {"    sNNo-.`.-omNy`           "}<br />
     {"     -smNNNNmdo-             "}<br />
     {"        `..`                 "}<br /><br />
-    Many cultures predict an end to humanity in the near future, a final
-    Armageddon that will end the world; but we disagree.</>),
-    rumorText: <>Trouble is brewing in {CityName.Chongqing}.</>,
+    Muchas culturas predicen el fin de la humanidad en un futuro cercano, un Armagedón final que acabará con el mundo;
+    pero no estamos de acuerdo.</>),
+    rumorText: <>Se están gestando problemas en {CityName.Chongqing}.</>,
     inviteReqs: [
       haveSourceFile(13),
       haveAugmentations(0),
       {
-        toString: () => `Investigate the dilapidated church in ${CityName.Chongqing}`,
+        toString: () => `Investiga la iglesia en ruinas en ${CityName.Chongqing}`,
         toJSON: () => ({ type: "location", location: LocationName.ChongqingChurchOfTheMachineGod }),
         isSatisfied: (p: PlayerObject) => {
           return [...p.factions, ...p.factionInvitations].includes(FactionName.ChurchOfTheMachineGod);
@@ -777,10 +781,10 @@ export const FactionInfos: Record<FactionName, FactionInfo> = {
     campaign: (): React.ReactElement => {
       return (
         <Option
-          buttonText={"Open Stanek's Gift"}
+          buttonText={"Abrir el Regalo de Stanek"}
           infoText={
-            "Stanek's Gift is a powerful augmentation that powers up the stat you chose to boost. " +
-            "Gaining reputation with the Church of the Machine God can only be done by charging the gift."
+            "El Regalo de Stanek es un poderoso aumento que potencia la estadística que elegiste mejorar. " +
+            "Solo puedes ganar reputación con la Iglesia de la Máquina cargando el regalo."
           }
           onClick={() => Router.toPage(Page.StaneksGift)}
         />
@@ -790,14 +794,14 @@ export const FactionInfos: Record<FactionName, FactionInfo> = {
   [FactionName.ShadowsOfAnarchy]: new FactionInfo({
     infoText: (
       <>
-        The government is ruled by the corporations that we have allowed to consume it. To release the world from its
-        shackles, the gods grant us their strength.
+        El gobierno está regido por las corporaciones que hemos permitido que lo consuman. Para liberar al mundo de sus
+        cadenas, los dioses nos otorgan su fuerza.
       </>
     ),
-    rumorText: <>Your infiltration activity has attracted attention.</>,
+    rumorText: <>Tu actividad de infiltración ha llamado la atención.</>,
     inviteReqs: [
       {
-        toString: () => `Complete an infiltration`,
+        toString: () => `Completa una infiltración`,
         toJSON: () => ({ type: "numInfiltrations", numInfiltrations: 1 }),
         isSatisfied: (p: PlayerObject) => {
           return [...p.factions, ...p.factionInvitations].includes(FactionName.ShadowsOfAnarchy);
@@ -810,7 +814,7 @@ export const FactionInfos: Record<FactionName, FactionInfo> = {
     special: true,
     keepOnInstall: true,
     campaign: (): React.ReactElement => {
-      return <Typography>{FactionName.ShadowsOfAnarchy} can only gain reputation by infiltrating.</Typography>;
+      return <Typography>{FactionName.ShadowsOfAnarchy} solo puede ganar reputación infiltrándose.</Typography>;
     },
   }),
 };

@@ -66,18 +66,18 @@ export class GraftingWork extends PlayerBaseWork {
       if (!this.singularity) {
         dialogBoxCreate(
           <>
-            You've finished grafting {augName}.<br />
-            The augmentation has been applied to your body
-            {Player.hasAugmentation(AugmentationName.CongruityImplant, true) ? "." : ", but you feel a bit off."}
+            Has terminado de injertar {augName}.<br />
+            El aumento se ha aplicado a tu cuerpo
+            {Player.hasAugmentation(AugmentationName.CongruityImplant, true) ? "." : ", pero te sientes un poco raro."}
           </>,
         );
       }
     } else if (cancelled && !this.singularity) {
       dialogBoxCreate(
         <>
-          You cancelled the grafting of {augName}.
+          Cancelaste el injerto de {augName}.
           <br />
-          Your money was not returned to you.
+          No se te devolvió el dinero.
         </>,
       );
     }

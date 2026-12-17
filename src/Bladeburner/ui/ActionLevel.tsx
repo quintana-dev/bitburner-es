@@ -42,20 +42,20 @@ export function ActionLevel({ action, isActive, bladeburner, rerender }: ActionL
   return (
     <Box display="flex" flexDirection="row" alignItems="center">
       <Box display="flex">
-        <Tooltip title={<Typography>{successesNeededForNextLevel} successes needed for next level</Typography>}>
+        <Tooltip title={<Typography>{successesNeededForNextLevel} éxitos necesarios para el siguiente nivel</Typography>}>
           <Typography>
-            Level: {action.level} / {action.maxLevel}
+            Nivel: {action.level} / {action.maxLevel}
           </Typography>
         </Tooltip>
       </Box>
-      <Tooltip title={isActive ? <Typography>WARNING: changing the level will restart the Operation</Typography> : ""}>
+      <Tooltip title={isActive ? <Typography>ADVERTENCIA: cambiar el nivel reiniciará la Operación</Typography> : ""}>
         <span>
           <IconButton disabled={!canIncrease} onClick={increaseLevel}>
             <ArrowDropUpIcon />
           </IconButton>
         </span>
       </Tooltip>
-      <Tooltip title={isActive ? <Typography>WARNING: changing the level will restart the Operation</Typography> : ""}>
+      <Tooltip title={isActive ? <Typography>ADVERTENCIA: cambiar el nivel reiniciará la Operación</Typography> : ""}>
         <span>
           <IconButton disabled={!canDecrease} onClick={decreaseLevel}>
             <ArrowDropDownIcon />

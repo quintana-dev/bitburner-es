@@ -18,11 +18,11 @@ const maxBet = 100e6;
 export const DECK_COUNT = 5; // 5-deck multideck
 
 enum Result {
-  Pending = "Pending",
-  PlayerWon = "You won!",
-  PlayerWonByBlackjack = "You Won! Blackjack!",
-  DealerWon = "You lost!",
-  Tie = "Push! (Tie)",
+  Pending = "Pendiente",
+  PlayerWon = "¡Ganaste!",
+  PlayerWonByBlackjack = "¡Ganaste! ¡Blackjack!",
+  DealerWon = "¡Perdiste!",
+  Tie = "¡Empate! (Push)",
 }
 
 interface State {
@@ -182,7 +182,7 @@ export class Blackjack extends React.Component<Record<string, never>, State> {
       // We expect nobody to have busted. If someone busted, there is an error
       // in our game logic
       if (dealerHandValue > 21 || playerHandValue > 21) {
-        throw new Error("Someone busted when not expected to");
+        throw new Error("Alguien se pasó cuando no se esperaba");
       }
 
       if (playerHandValue > dealerHandValue) {
@@ -223,7 +223,7 @@ export class Blackjack extends React.Component<Record<string, never>, State> {
          * Don't throw an error. Callers of this function are event handlers (onClick) of buttons. If we throw an error,
          * it won't be shown to the player.
          */
-        exceptionAlert(new Error(`Unexpected Blackjack result: ${result}.`));
+        exceptionAlert(new Error(`Resultado inesperado de Blackjack: ${result}.`));
         gains = 0;
         break;
     }
@@ -280,7 +280,7 @@ export class Blackjack extends React.Component<Record<string, never>, State> {
           />
 
           <Typography>
-            {"Total earnings this session: "}
+            {"Ganancias totales en esta sesión: "}
             <Money money={gains} />
           </Typography>
         </Box>
@@ -288,13 +288,13 @@ export class Blackjack extends React.Component<Record<string, never>, State> {
         {/* Buttons */}
         {!gameInProgress ? (
           <Button onClick={this.startOnClick} disabled={wagerInvalid}>
-            Start
+            Iniciar
           </Button>
         ) : (
           <>
-            <Button onClick={this.playerHit}>Hit</Button>
+            <Button onClick={this.playerHit}>Pedir</Button>
             <Button color="secondary" onClick={this.playerStay}>
-              Stay
+              Plantarse
             </Button>
           </>
         )}
@@ -305,16 +305,16 @@ export class Blackjack extends React.Component<Record<string, never>, State> {
           <>
             <Box display="flex">
               <Paper elevation={2}>
-                <Typography>Player</Typography>
+                <Typography>Jugador</Typography>
                 {playerHand.cards.map((card, i) => (
                   <ReactCard card={card} key={i} />
                 ))}
 
                 <Typography>
-                  Count:{" "}
+                  Total:{" "}
                   {playerHandValues
                     .map<React.ReactNode>((value, i) => <span key={i}>{value}</span>)
-                    .reduce((prev, curr) => [prev, " or ", curr])}
+                    .reduce((prev, curr) => [prev, " o ", curr])}
                 </Typography>
               </Paper>
             </Box>
@@ -323,7 +323,7 @@ export class Blackjack extends React.Component<Record<string, never>, State> {
 
             <Box display="flex">
               <Paper elevation={2}>
-                <Typography>Dealer</Typography>
+                <Typography>Crupier</Typography>
                 {dealerHand.cards.map((card, i) => (
                   // Hide every card except the first while game is in progress
                   <ReactCard card={card} hidden={gameInProgress && i !== 0} key={i} />
@@ -332,10 +332,10 @@ export class Blackjack extends React.Component<Record<string, never>, State> {
                 {!gameInProgress && (
                   <>
                     <Typography>
-                      Count:{" "}
+                      Total:{" "}
                       {dealerHandValues
                         .map<React.ReactNode>((value, i) => <span key={i}>{value}</span>)
-                        .reduce((prev, curr) => [prev, " or ", curr])}
+                        .reduce((prev, curr) => [prev, " o ", curr])}
                     </Typography>
                   </>
                 )}

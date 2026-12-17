@@ -17,6 +17,33 @@ interface IProps {
   onTaskChange: () => void;
 }
 
+const taskDisplayNames: Record<string, string> = {
+  Unassigned: "Sin asignar",
+  Ransomware: "Ransomware",
+  Phishing: "Phishing",
+  "Identity Theft": "Robo de identidad",
+  "DDoS Attacks": "Ataques DDoS",
+  "Plant Virus": "Plantar virus",
+  "Fraud & Counterfeiting": "Fraude y falsificación",
+  "Money Laundering": "Blanqueo de dinero",
+  Cyberterrorism: "Ciberterrorismo",
+  "Ethical Hacking": "Hackeo ético",
+  "Mug People": "Atracar personas",
+  "Deal Drugs": "Vender drogas",
+  "Strongarm Civilians": "Intimidar civiles",
+  "Run a Con": "Ejecutar una estafa",
+  "Armed Robbery": "Robo a mano armada",
+  "Traffick Illegal Arms": "Traficar armas ilegales",
+  "Threaten & Blackmail": "Amenazar y extorsionar",
+  "Human Trafficking": "Trata de personas",
+  Terrorism: "Terrorismo",
+  "Vigilante Justice": "Justicia vigilante",
+  "Train Combat": "Entrenar combate",
+  "Train Hacking": "Entrenar hackeo",
+  "Train Charisma": "Entrenar carisma",
+  "Territory Warfare": "Guerra por territorio",
+};
+
 export function TaskSelector(props: IProps): React.ReactElement {
   const gang = useGang();
   const [currentTask, setCurrentTask] = useState(props.member.task);
@@ -39,11 +66,11 @@ export function TaskSelector(props: IProps): React.ReactElement {
     <Box>
       <Select onChange={onChange} value={currentTask} sx={{ width: "100%" }}>
         <MenuItem key={0} value={"Unassigned"}>
-          Unassigned
+          Sin asignar
         </MenuItem>
         {tasks.map((task: string, i: number) => (
           <MenuItem key={i + 1} value={task}>
-            {task}
+            {taskDisplayNames[task] ?? task}
           </MenuItem>
         ))}
       </Select>

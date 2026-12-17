@@ -37,7 +37,7 @@ export const ServerDetailsModal = ({
   const ramBlock = server.blockedRam;
   const blockedRamString = ramBlock ? formatToMaxDigits(ramBlock, 1) + "+" : "";
   const usedRamString = formatToMaxDigits(server.ramUsed - ramBlock, 1);
-  const serverRamString = `RAM in use: ${blockedRamString}${usedRamString}/${server.maxRam} GB`;
+  const serverRamString = `RAM en uso: ${blockedRamString}${usedRamString}/${server.maxRam} GB`;
 
   const logContent = recentLogs.map((log, index) => (
     <pre
@@ -67,25 +67,25 @@ export const ServerDetailsModal = ({
             <Typography variant="h5" color={server.hasAdminRights ? "primary" : "secondary"} onClick={copyHostname}>
               {server.hostname}
             </Typography>
-            <Tooltip title={`Server Model: ${server.modelId}`}>
+            <Tooltip title={`Modelo de servidor: ${server.modelId}`}>
               <SvgIcon component={icon} color="secondary" />
             </Tooltip>
           </div>
           <br />
           {server.hasAdminRights ? (
             <>
-              <Typography>Password: "{server.password}"</Typography>
+              <Typography>Contraseña: "{server.password}"</Typography>
               <br />
               <Typography color="secondary">IP: {server.ip}</Typography>
-              <Typography color="secondary">Required charisma: {server.requiredCharismaSkill}</Typography>
+              <Typography color="secondary">Carisma requerido: {server.requiredCharismaSkill}</Typography>
               <Tooltip
-                title={`Ram blocked by server owner: ${ramBlock} GB. Ram in use by scripts: ${
+                title={`RAM bloqueada por el propietario del servidor: ${ramBlock} GB. RAM en uso por scripts: ${
                   server.ramUsed - ramBlock
                 } GB.`}
               >
                 <Typography color="secondary">{serverRamString}</Typography>
               </Tooltip>
-              <Typography color="secondary">Model: {server.modelId}</Typography>
+              <Typography color="secondary">Modelo: {server.modelId}</Typography>
               <br />
               <div style={{ maxWidth: "300px" }}>
                 <ServerSummary server={server} enableAuth={true} showDetails={true} classes={classes} />
@@ -94,7 +94,7 @@ export const ServerDetailsModal = ({
               {isLabServer && (
                 <>
                   <br />
-                  <Typography>You have successfully navigated the labyrinth! Congratulations!</Typography>
+                  <Typography>¡Has navegado el laberinto con éxito! ¡Felicidades!</Typography>
                 </>
               )}
             </>

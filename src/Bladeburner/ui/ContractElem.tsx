@@ -34,13 +34,13 @@ export function ContractElem({ bladeburner, action }: ContractElemProps): React.
         <br />
         <SuccessChance action={action} bladeburner={bladeburner} />
         <br />
-        Time Required: {convertTimeMsToTimeElapsedString(actionTime * 1000)}
+        Tiempo requerido: {convertTimeMsToTimeElapsedString(actionTime * 1000)}
         <br />
-        Contracts remaining: {formatBigNumber(Math.floor(action.count))}
+        Contratos restantes: {formatBigNumber(Math.floor(action.count))}
         <br />
-        Successes: {formatBigNumber(action.successes)}
+        Éxitos: {formatBigNumber(action.successes)}
         <br />
-        Failures: {formatBigNumber(action.failures)}
+        Fallos: {formatBigNumber(action.failures)}
       </Typography>
       <br />
       <Autolevel rerender={rerender} action={action} />

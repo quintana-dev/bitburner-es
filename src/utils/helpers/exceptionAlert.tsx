@@ -61,23 +61,23 @@ export function exceptionAlert(error: unknown, showOnlyOnce = false): void {
 
   dialogBoxCreate(
     <>
-      Caught an exception: {errorData.errorAsString}
+      Se detectó una excepción: {errorData.errorAsString}
       <br />
       <br />
       {errorData.stack && (
         <Typography component="div" style={{ whiteSpace: "pre-wrap" }}>
-          Stack: {errorData.stack}
+          Pila: {errorData.stack}
         </Typography>
       )}
       {errorData.causeAsString && (
         <>
           <br />
           <Typography component="div" style={{ whiteSpace: "pre-wrap" }}>
-            Error cause: {errorData.causeAsString}
+            Causa del error: {errorData.causeAsString}
             {errorData.causeStack && (
               <>
                 <br />
-                Cause stack: {errorData.causeStack}
+                Pila de la causa: {errorData.causeStack}
               </>
             )}
           </Typography>
@@ -89,7 +89,7 @@ export function exceptionAlert(error: unknown, showOnlyOnce = false): void {
       UserAgent: {navigator.userAgent}
       <br />
       <br />
-      This is a bug. Please contact developers.
+      Esto es un error. Contacta con los desarrolladores.
     </>,
   );
 }

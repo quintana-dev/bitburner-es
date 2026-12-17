@@ -15,8 +15,8 @@ export function Autolevel({ action, rerender }: AutoLevelProps): React.ReactElem
   }
   return (
     <Box display="flex" flexDirection="row" alignItems="center">
-      <Tooltip title={<Typography>Automatically increase operation level when possible</Typography>}>
-        <Typography> Autolevel:</Typography>
+      <Tooltip title={<Typography>Aumenta automáticamente el nivel de la operación cuando sea posible</Typography>}>
+        <Typography> Nivel automático:</Typography>
       </Tooltip>
       <Switch checked={action.autoLevel} onChange={onAutolevel} />
     </Box>

@@ -20,15 +20,15 @@ interface IProps {
 export function CreateGangModal(props: IProps): React.ReactElement {
   const combatGangText =
     props.facName +
-    " is a COMBAT gang and its members will have different tasks than in HACKING gangs. " +
-    "Compared to hacking gangs, progression with a combat gang can be more difficult as territory management " +
-    "is more important. However, well-managed combat gangs can progress faster than hacking ones.";
+    " es una pandilla de COMBATE y sus miembros tendrán tareas diferentes a las de las pandillas de HACKEO. " +
+    "En comparación con las pandillas de hackeo, progresar con una pandilla de combate puede ser más difícil, ya que la gestión del territorio " +
+    "es más importante. Sin embargo, las pandillas de combate bien gestionadas pueden progresar más rápido que las de hackeo.";
 
   const hackingGangText =
     props.facName +
-    " is a HACKING gang and its members will have different tasks than in COMBAT gangs. " +
-    "Compared to combat gangs, progression with a hacking gang is slower but more straightforward as territory warfare " +
-    "is not as important.";
+    " es una pandilla de HACKEO y sus miembros tendrán tareas diferentes a las de las pandillas de COMBATE. " +
+    "En comparación con las pandillas de combate, progresar con una pandilla de hackeo es más lento pero más sencillo, ya que la guerra por territorios " +
+    "no es tan importante.";
 
   function isHacking(): boolean {
     return [FactionName.NiteSec, FactionName.TheBlackHand].includes(props.facName);
@@ -52,22 +52,22 @@ export function CreateGangModal(props: IProps): React.ReactElement {
   return (
     <Modal open={props.open} onClose={props.onClose}>
       <Typography>
-        Would you like to create a new Gang with {props.facName}?
+        ¿Te gustaría crear una nueva Pandilla con {props.facName}?
         <br />
         <br />
-        This will prevent you from creating a Gang with any other Faction until the BitNode is destroyed or abandoned.
-        It will also reset your reputation with {props.facName}.
+        Esto te impedirá crear una Pandilla con cualquier otra Facción hasta que el BitNode sea destruido o abandonado.
+        También restablecerá tu reputación con {props.facName}.
         <br />
         <br />
         {isHacking() ? hackingGangText : combatGangText}
         <br />
         <br />
-        Other than hacking vs combat and name, there are no differences between gangs.
+        Aparte de hackeo frente a combate y del nombre, no hay diferencias entre pandillas.
       </Typography>
       <Button onClick={createGang} onKeyUp={onKeyUp} autoFocus>
-        Create Gang
+        Crear Pandilla
       </Button>
-      <Button onClick={props.onClose}>Cancel</Button>
+      <Button onClick={props.onClose}>Cancelar</Button>
     </Modal>
   );
 }

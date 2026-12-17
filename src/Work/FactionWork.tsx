@@ -59,9 +59,9 @@ export class FactionWork extends PlayerBaseWork {
     if (!this.singularity && !suppressDialog) {
       dialogBoxCreate(
         <>
-          You worked for {this.getFaction().name}.
+          Has trabajado para {this.getFaction().name}.
           <br />
-          They now have a total of <Reputation reputation={this.getFaction().playerReputation} /> reputation.
+          Ahora tienen un total de <Reputation reputation={this.getFaction().playerReputation} /> de reputación.
         </>,
       );
     }

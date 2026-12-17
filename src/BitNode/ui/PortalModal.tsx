@@ -99,7 +99,7 @@ export function PortalModal(props: IProps): React.ReactElement {
       <Typography variant="h5">{bitNode.tagline}</Typography>
       <br />
       <Typography>
-        Source-File Level: {props.level} / {maxSourceFileLevel}
+        Nivel del Source-File: {props.level} / {maxSourceFileLevel}
       </Typography>
       <br />
       <br />
@@ -127,7 +127,7 @@ export function PortalModal(props: IProps): React.ReactElement {
           props.onClose();
         }}
       >
-        Enter BN{props.n}.{newLevel}
+        Entrar a BN{props.n}.{newLevel}
       </Button>
     </Modal>
   );

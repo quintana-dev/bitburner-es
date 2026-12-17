@@ -24,10 +24,10 @@ export function AllPages({ bladeburner }: IProps): React.ReactElement {
     <>
       <Tabs variant="fullWidth" value={value} onChange={handleChange}>
         <Tab label="General" />
-        <Tab label="Contracts" />
-        <Tab label="Operations" />
-        <Tab label="BlackOps" />
-        <Tab label="Skills" />
+        <Tab label="Contratos" />
+        <Tab label="Operaciones" />
+        <Tab label="Operaciones Negras" />
+        <Tab label="Habilidades" />
       </Tabs>
       <Box sx={{ p: 1 }}>
         {value === 0 && <GeneralActionPage bladeburner={bladeburner} />}

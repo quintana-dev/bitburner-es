@@ -38,12 +38,12 @@ export function PurchaseServerModal(props: IProps): React.ReactElement {
   return (
     <Modal open={props.open} onClose={props.onClose}>
       <Typography>
-        Would you like to purchase a new cloud server with {formatRam(props.ram)} of RAM for{" "}
+        ¿Quieres adquirir un nuevo servidor en la nube con {formatRam(props.ram)} de RAM por{" "}
         <Money money={props.cost} forPurchase={true} />?
       </Typography>
       <br />
       <br />
-      <Typography> Please enter the server hostname below:</Typography>
+      <Typography> Ingresa el nombre de host del servidor a continuación:</Typography>
       <br />
 
       <TextField
@@ -51,11 +51,11 @@ export function PurchaseServerModal(props: IProps): React.ReactElement {
         onKeyUp={onKeyUp}
         onChange={onChange}
         type="text"
-        placeholder="Unique Hostname"
+        placeholder="Nombre de host único"
         InputProps={{
           endAdornment: (
             <Button onClick={tryToPurchaseServer} disabled={!Player.canAfford(props.cost) || hostname === ""}>
-              Buy
+              Comprar
             </Button>
           ),
         }}

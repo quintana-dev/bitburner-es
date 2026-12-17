@@ -29,7 +29,7 @@ export function Info(props: IProps): React.ReactElement {
       {props.factionInfo.enemies.length > 0 && (
         <Typography component="div">
           <br />
-          This faction is enemies with: {props.factionInfo.enemies.join(", ")}.
+          Esta facción está enemistada con: {props.factionInfo.enemies.join(", ")}.
         </Typography>
       )}
       <Typography>-------------------------</Typography>
@@ -39,20 +39,20 @@ export function Info(props: IProps): React.ReactElement {
       <Typography>-------------------------</Typography>
       <Typography variant="h5" style={{ display: "flex", alignItems: "center" }}>
         <Grade style={{ fontSize: "1.1em", marginRight: "10px" }} />
-        Special Campaign
+        Campaña especial
         <Tooltip
           title={
             <>
-              Some factions are developing special campaigns for researching breakthrough technology or executing
-              initiatives. Some campaigns may be complete, while others remain unfinished. Explore them now, and return
-              later if a campaign is not yet complete to see what unfolds.
+              Algunas facciones están desarrollando campañas especiales para investigar tecnología revolucionaria o
+              ejecutar iniciativas. Algunas campañas pueden estar completas, mientras que otras siguen sin terminar.
+              Explóralas ahora y vuelve más tarde si una campaña aún no está completa para ver qué sucede.
             </>
           }
         >
           <InfoIcon sx={{ fontSize: "0.8em", marginLeft: "10px" }} />
         </Tooltip>
       </Typography>
-      {props.factionInfo.campaign ? props.factionInfo.campaign() : <Typography>None</Typography>}
+      {props.factionInfo.campaign ? props.factionInfo.campaign() : <Typography>Ninguna</Typography>}
       <Typography>-------------------------</Typography>
     </>
   );

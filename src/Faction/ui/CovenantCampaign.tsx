@@ -11,21 +11,21 @@ function CovenantIncompleteCampaign() {
   return (
     <>
       <Option
-        buttonText={"Research"}
-        infoText={"The Beginning of True Immortality"}
+        buttonText={"Investigar"}
+        infoText={"El comienzo de la verdadera inmortalidad"}
         onClick={() => setOpen(true)}
       ></Option>
       <Modal open={open} onClose={() => setOpen(false)}>
         <Typography component="div">
-          You tried your best to help the research team, but this research isn't making any progress.
+          Hiciste todo lo posible por ayudar al equipo de investigación, pero esta investigación no avanza.
           <br />
           <br />
           {knowAboutBitverse() ? (
-            "Maybe this research can only be completed in BitNode 10?"
+            "¿Quizás esta investigación solo pueda completarse en el BitNode 10?"
           ) : (
             <>
-              Research data is always randomly corrupted for unknown reasons, and a weird message is sent to you every
-              time it happens:
+              Los datos de la investigación siempre se corrompen aleatoriamente por razones desconocidas, y se te envía un
+              mensaje extraño cada vez que sucede:
               <br />
               <br />
               #@)($*&@__Y0U__^%$#@&*()__HAV3__(&@#*$%(@
@@ -53,8 +53,8 @@ export function CovenantCampaign() {
   return (
     <>
       <Option
-        buttonText={"Purchase & Upgrade Duplicate Sleeves"}
-        infoText={"Purchase Duplicate Sleeves and upgrades. These are permanent!"}
+        buttonText={"Comprar y mejorar mangas duplicadas"}
+        infoText={"Compra mangas duplicadas y mejoras. ¡Estas son permanentes!"}
         onClick={() => setOpen(true)}
       ></Option>
       <CovenantPurchasesRoot open={open} onClose={() => setOpen(false)} />

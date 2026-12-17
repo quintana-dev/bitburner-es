@@ -19,13 +19,13 @@ export function SkillPage({ bladeburner }: SkillPageProps): React.ReactElement {
   return (
     <>
       <Typography>
-        <strong>Skill Points: {formatBigNumber(bladeburner.skillPoints)}</strong>
+        <strong>Puntos de habilidad: {formatBigNumber(bladeburner.skillPoints)}</strong>
       </Typography>
       <Typography>
-        You will gain one skill point every {BladeburnerConstants.RanksPerSkillPoint} ranks.
+        Ganarás un punto de habilidad cada {BladeburnerConstants.RanksPerSkillPoint} rangos.
         <br />
-        Note that when upgrading a skill, the benefit for that skill is additive. However, the effects of different
-        skills with each other is multiplicative.
+        Ten en cuenta que, al mejorar una habilidad, el beneficio de esa habilidad es aditivo. Sin embargo, los efectos
+        de las distintas habilidades entre sí son multiplicativos.
       </Typography>
       {multDisplays.map((multDisplay, i) => (
         <Typography key={i}>{multDisplay}</Typography>

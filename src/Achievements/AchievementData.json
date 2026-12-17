@@ -4,542 +4,542 @@
     "CYBERSEC": {
       "ID": "CYBERSEC",
       "Name": "CyberSec",
-      "Description": "Join CyberSec."
+      "Description": "Únete a CyberSec."
     },
     "NITESEC": {
       "ID": "NITESEC",
       "Name": "avmnite-02h",
-      "Description": "Join NiteSec."
+      "Description": "Únete a NiteSec."
     },
     "THE_BLACK_HAND": {
       "ID": "THE_BLACK_HAND",
       "Name": "I.I.I.I",
-      "Description": "Join The Black Hand."
+      "Description": "Únete a The Black Hand."
     },
     "BITRUNNERS": {
       "ID": "BITRUNNERS",
       "Name": "run4theh111z",
-      "Description": "Join the BitRunners."
+      "Description": "Únete a los BitRunners."
     },
     "DAEDALUS": {
       "ID": "DAEDALUS",
       "Name": "fl1ght.exe",
-      "Description": "Join Daedalus."
+      "Description": "Únete a Daedalus."
     },
     "THE_COVENANT": {
       "ID": "THE_COVENANT",
       "Name": "The Covenant",
-      "Description": "Join The Covenant."
+      "Description": "Únete a The Covenant."
     },
     "ILLUMINATI": {
       "ID": "ILLUMINATI",
       "Name": "Illuminati",
-      "Description": "Join the Illuminati."
+      "Description": "Únete a los Illuminati."
     },
     "BRUTESSH.EXE": {
       "ID": "BRUTESSH.EXE",
       "Name": "BruteSSH.exe",
-      "Description": "Acquire BruteSSH.exe"
+      "Description": "Adquiere BruteSSH.exe"
     },
     "FTPCRACK.EXE": {
       "ID": "FTPCRACK.EXE",
       "Name": "FTPCrack.exe",
-      "Description": "Acquire FTPCrack.exe"
+      "Description": "Adquiere FTPCrack.exe"
     },
     "RELAYSMTP.EXE": {
       "ID": "RELAYSMTP.EXE",
       "Name": "relaySMTP.exe",
-      "Description": "Acquire relaySMTP.exe"
+      "Description": "Adquiere relaySMTP.exe"
     },
     "HTTPWORM.EXE": {
       "ID": "HTTPWORM.EXE",
       "Name": "HTTPWorm.exe",
-      "Description": "Acquire HTTPWorm.exe"
+      "Description": "Adquiere HTTPWorm.exe"
     },
     "SQLINJECT.EXE": {
       "ID": "SQLINJECT.EXE",
       "Name": "SQLInject.exe",
-      "Description": "Acquire SQLInject.exe"
+      "Description": "Adquiere SQLInject.exe"
     },
     "FORMULAS.EXE": {
       "ID": "FORMULAS.EXE",
       "Name": "Formulas.exe",
-      "Description": "Acquire Formulas.exe"
+      "Description": "Adquiere Formulas.exe"
     },
     "SF1.1": {
       "ID": "SF1.1",
-      "Name": "Source Genesis",
-      "Description": "Acquire SF1.1"
+      "Name": "Génesis de la Fuente",
+      "Description": "Adquiere SF1.1"
     },
     "SF2.1": {
       "ID": "SF2.1",
-      "Name": "Rise of the Underworld",
-      "Description": "Acquire SF2.1"
+      "Name": "Ascenso del inframundo",
+      "Description": "Adquiere SF2.1"
     },
     "SF3.1": {
       "ID": "SF3.1",
-      "Name": "Corporatocracy",
-      "Description": "Acquire SF3.1"
+      "Name": "Corporatocracia",
+      "Description": "Adquiere SF3.1"
     },
     "SF4.1": {
       "ID": "SF4.1",
-      "Name": "The Singularity",
-      "Description": "Acquire SF4.1"
+      "Name": "La Singularidad",
+      "Description": "Adquiere SF4.1"
     },
     "SF5.1": {
       "ID": "SF5.1",
-      "Name": "Artificial Intelligence",
-      "Description": "Acquire SF5.1"
+      "Name": "Inteligencia artificial",
+      "Description": "Adquiere SF5.1"
     },
     "SF6.1": {
       "ID": "SF6.1",
       "Name": "Bladeburners",
-      "Description": "Acquire SF6.1"
+      "Description": "Adquiere SF6.1"
     },
     "SF7.1": {
       "ID": "SF7.1",
       "Name": "Bladeburners 2079",
-      "Description": "Acquire SF7.1"
+      "Description": "Adquiere SF7.1"
     },
     "SF8.1": {
       "ID": "SF8.1",
-      "Name": "Ghost of Wall Street",
-      "Description": "Acquire SF8.1"
+      "Name": "El fantasma de Wall Street",
+      "Description": "Adquiere SF8.1"
     },
     "SF9.1": {
       "ID": "SF9.1",
-      "Name": "Hacktocracy",
-      "Description": "Acquire SF9.1"
+      "Name": "Hacktocracia",
+      "Description": "Adquiere SF9.1"
     },
     "SF10.1": {
       "ID": "SF10.1",
-      "Name": "Digital Carbon",
-      "Description": "Acquire SF10.1"
+      "Name": "Carbono digital",
+      "Description": "Adquiere SF10.1"
     },
     "SF11.1": {
       "ID": "SF11.1",
-      "Name": "The Big Crash",
-      "Description": "Acquire SF11.1"
+      "Name": "El gran crac",
+      "Description": "Adquiere SF11.1"
     },
     "SF12.1": {
       "ID": "SF12.1",
-      "Name": "The Recursion",
-      "Description": "Acquire SF12.1"
+      "Name": "La recursión",
+      "Description": "Adquiere SF12.1"
     },
     "SF13.1": {
       "ID": "SF13.1",
-      "Name": "They're lunatics",
-      "Description": "Acquire SF13.1"
+      "Name": "Son unos lunáticos",
+      "Description": "Adquiere SF13.1"
     },
     "SF14.1": {
       "ID": "SF14.1",
-      "Name": "IPvGO Subnet Takeover",
-      "Description": "Acquire SF14.1"
+      "Name": "Toma de la subred IPvGO",
+      "Description": "Adquiere SF14.1"
     },
     "SF15.1": {
       "ID": "SF15.1",
-      "Name": "The Secrets of the Dark Net",
-      "Description": "Acquire SF15.1"
+      "Name": "Los secretos de la Dark Net",
+      "Description": "Adquiere SF15.1"
     },
     "MONEY_1Q": {
       "ID": "MONEY_1Q",
-      "Name": "Here comes the money!",
-      "Description": "Have $1Q on your home computer."
+      "Name": "¡Aquí viene el dinero!",
+      "Description": "Ten $1Q en tu computadora local."
     },
     "MONEY_M1B": {
       "ID": "MONEY_M1B",
-      "Name": "Massive debt",
-      "Description": "Be $1b in debt."
+      "Name": "Deuda masiva",
+      "Description": "Ten una deuda de $1b."
     },
     "INSTALL_1": {
       "ID": "INSTALL_1",
-      "Name": "I never asked for this.",
-      "Description": "Install your first augmentation."
+      "Name": "Yo nunca pedí esto.",
+      "Description": "Instala tu primer aumento."
     },
     "INSTALL_100": {
       "ID": "INSTALL_100",
-      "Name": "I asked for this.",
-      "Description": "Have 100 augmentation installed at once."
+      "Name": "Yo lo pedí.",
+      "Description": "Ten 100 aumentos instalados a la vez."
     },
     "QUEUE_40": {
       "ID": "QUEUE_40",
-      "Name": "It's time to install",
-      "Description": "Have 40 augmentation queued at once."
+      "Name": "Es hora de instalar",
+      "Description": "Ten 40 aumentos en cola a la vez."
     },
     "HACKING_100000": {
       "ID": "HACKING_100000",
-      "Name": "Power Overwhelming",
-      "Description": "Achieve 100 000 hacking skill."
+      "Name": "Poder abrumador",
+      "Description": "Alcanza 100 000 de habilidad de hackeo."
     },
     "COMBAT_3000": {
       "ID": "COMBAT_3000",
-      "Name": "One punch man",
-      "Description": "Achieve 3000 in all combat stats."
+      "Name": "El hombre de un solo puñetazo",
+      "Description": "Alcanza 3000 en todas las estadísticas de combate."
     },
     "NEUROFLUX_255": {
       "ID": "NEUROFLUX_255",
-      "Name": "Neuroflux is love, Neuroflux is live",
-      "Description": "Install Neuroflux Governor level 255"
+      "Name": "Neuroflux es amor, Neuroflux es vida",
+      "Description": "Instala NeuroFlux Governor nivel 255"
     },
     "NS2": {
       "ID": "NS2",
-      "Name": "Maximum speed!",
-      "Description": "Write an ns2 script."
+      "Name": "¡Velocidad máxima!",
+      "Description": "Escribe un script ns2."
     },
     "FROZE": {
       "ID": "FROZE",
       "Name": "while(true);",
-      "Description": "Restart the game using the reload & kill all option because you froze it with an infinite loop."
+      "Description": "Reinicia el juego con la opción de recargar y matar todo porque lo congelaste con un bucle infinito."
     },
     "RUNNING_SCRIPTS_1000": {
       "ID": "RUNNING_SCRIPTS_1000",
-      "Name": "Need more real life ram",
-      "Description": "Run 1000 scripts simultaneously."
+      "Name": "Necesito más RAM en la vida real",
+      "Description": "Ejecuta 1000 scripts simultáneamente."
     },
     "DRAIN_SERVER": {
       "ID": "DRAIN_SERVER",
-      "Name": "Big trouble",
-      "Description": "Drain a server of all its money."
+      "Name": "Grandes problemas",
+      "Description": "Vacía todo el dinero de un servidor."
     },
     "MAX_RAM": {
       "ID": "MAX_RAM",
-      "Name": "Download more ram",
-      "Description": "Maximize your home computer ram."
+      "Name": "Descarga más RAM",
+      "Description": "Maximiza la RAM de tu computadora local."
     },
     "MAX_CORES": {
       "ID": "MAX_CORES",
-      "Name": "Download more cores?",
-      "Description": "Maximize your home computer cores."
+      "Name": "¿Descargar más núcleos?",
+      "Description": "Maximiza los núcleos de tu computadora local."
     },
     "SCRIPTS_30": {
       "ID": "SCRIPTS_30",
-      "Name": "Thank you folders!",
-      "Description": "Have 30 scripts on your home computer."
+      "Name": "¡Gracias, carpetas!",
+      "Description": "Ten 30 scripts en tu computadora local."
     },
     "KARMA_1000000": {
       "ID": "KARMA_1000000",
-      "Name": "Wretched hive of scum and villainy",
-      "Description": "Reach -1m karma."
+      "Name": "Miserable colmena de escoria y villanía",
+      "Description": "Alcanza -1m de karma."
     },
     "STOCK_1q": {
       "ID": "STOCK_1q",
-      "Name": "Wolf of wall street.",
-      "Description": "Make 1q on the stock market."
+      "Name": "El lobo de Wall Street.",
+      "Description": "Gana 1q en la Bolsa de Valores."
     },
     "DISCOUNT": {
       "ID": "DISCOUNT",
-      "Name": "Discount!",
-      "Description": "Get a discount at Powerhouse Gym by backdooring their server."
+      "Name": "¡Descuento!",
+      "Description": "Consigue un descuento en Powerhouse Gym instalando un backdoor en su servidor."
     },
     "SCRIPT_32GB": {
       "ID": "SCRIPT_32GB",
-      "Name": "You'll need upgrade for this one.",
-      "Description": "Write a script that costs 32GB per thread."
+      "Name": "Necesitarás una mejora para esto.",
+      "Description": "Escribe un script que cueste 32GB por hilo."
     },
     "FIRST_HACKNET_NODE": {
       "ID": "FIRST_HACKNET_NODE",
-      "Name": "Free money!",
-      "Description": "Purchase your first hacknet node."
+      "Name": "¡Dinero gratis!",
+      "Description": "Compra tu primer nodo de Hacknet."
     },
     "30_HACKNET_NODE": {
       "ID": "30_HACKNET_NODE",
-      "Name": "Big network",
-      "Description": "Have 30 hacknet nodes."
+      "Name": "Gran red",
+      "Description": "Ten 30 nodos de Hacknet."
     },
     "MAX_HACKNET_NODE": {
       "ID": "MAX_HACKNET_NODE",
-      "Name": "That's the limit",
-      "Description": "Maximize a hacknet node."
+      "Name": "Ese es el límite",
+      "Description": "Maximiza un nodo de Hacknet."
     },
     "HACKNET_NODE_10M": {
       "ID": "HACKNET_NODE_10M",
-      "Name": "The original hacker",
-      "Description": "Make 10m from hacknet nodes."
+      "Name": "El hacker original",
+      "Description": "Gana 10m con los nodos de Hacknet."
     },
     "REPUTATION_10M": {
       "ID": "REPUTATION_10M",
-      "Name": "Well liked",
-      "Description": "Reach 10m reputation with a faction."
+      "Name": "Bien valorado",
+      "Description": "Alcanza 10m de reputación con una facción."
     },
     "DONATION": {
       "ID": "DONATION",
-      "Name": "Donate!",
-      "Description": "Unlock donations with a faction."
+      "Name": "¡Dona!",
+      "Description": "Desbloquea las donaciones con una facción."
     },
     "TRAVEL": {
       "ID": "TRAVEL",
-      "Name": "World explorer",
-      "Description": "Travel anywhere."
+      "Name": "Explorador del mundo",
+      "Description": "Viaja a cualquier lugar."
     },
     "WORKOUT": {
       "ID": "WORKOUT",
-      "Name": "Gains!",
-      "Description": "Workout at a gym."
+      "Name": "¡Ganancias!",
+      "Description": "Entrena en un gimnasio."
     },
     "TOR": {
       "ID": "TOR",
-      "Name": "The Onion Network",
-      "Description": "Purchase the TOR router."
+      "Name": "La red Onion",
+      "Description": "Compra el router TOR."
     },
     "HOSPITALIZED": {
       "ID": "HOSPITALIZED",
-      "Name": "Ouch!",
-      "Description": "Go to the hospital."
+      "Name": "¡Ay!",
+      "Description": "Ve al hospital."
     },
     "GANG": {
       "ID": "GANG",
-      "Name": "Gangster",
-      "Description": "Form a gang."
+      "Name": "Gánster",
+      "Description": "Forma una pandilla."
     },
     "FULL_GANG": {
       "ID": "FULL_GANG",
       "Name": "Don",
-      "Description": "Recruit all gang members."
+      "Description": "Recluta a todos los miembros de la pandilla."
     },
     "GANG_TERRITORY": {
       "ID": "GANG_TERRITORY",
-      "Name": "Stay out of my territory",
-      "Description": "Have 100% of the territory."
+      "Name": "Mantente fuera de mi territorio",
+      "Description": "Ten el 100% del territorio."
     },
     "GANG_MEMBER_POWER": {
       "ID": "GANG_MEMBER_POWER",
-      "Name": "One punch guy",
-      "Description": "Have a gang member with 10 000 in 1 skill."
+      "Name": "El tipo de un solo puñetazo",
+      "Description": "Ten un miembro de pandilla con 10 000 en 1 habilidad."
     },
     "CORPORATION": {
       "ID": "CORPORATION",
-      "Name": "A small 150b loan.",
-      "Description": "Create a corporation."
+      "Name": "Un pequeño préstamo de 150b.",
+      "Description": "Crea una corporación."
     },
     "CORPORATION_BRIBE": {
       "ID": "CORPORATION_BRIBE",
-      "Name": "Lobbying is great!",
-      "Description": "Lower your tribute through lobbying."
+      "Name": "¡El lobby es genial!",
+      "Description": "Reduce tu tributo mediante el lobby."
     },
     "CORPORATION_PROD_1000": {
       "ID": "CORPORATION_PROD_1000",
-      "Name": "Streamlined manufacturing",
-      "Description": "Have a division with a production multiplier of 1000."
+      "Name": "Fabricación optimizada",
+      "Description": "Ten una división con un multiplicador de producción de 1000."
     },
     "CORPORATION_EMPLOYEE_3000": {
       "ID": "CORPORATION_EMPLOYEE_3000",
-      "Name": "Small town",
-      "Description": "Have a division with 3000 employee."
+      "Name": "Pueblo pequeño",
+      "Description": "Ten una división con 3000 empleados."
     },
     "CORPORATION_REAL_ESTATE": {
       "ID": "CORPORATION_REAL_ESTATE",
-      "Name": "Own the land",
-      "Description": "Expand to the Real Estate division."
+      "Name": "Dueño de la tierra",
+      "Description": "Expande a la división de Bienes Raíces."
     },
     "INTELLIGENCE_255": {
       "ID": "INTELLIGENCE_255",
-      "Name": "Smart!",
-      "Description": "Reach intelligence 255"
+      "Name": "¡Inteligente!",
+      "Description": "Alcanza 255 de inteligencia"
     },
     "BLADEBURNER_DIVISION": {
       "ID": "BLADEBURNER_DIVISION",
       "Name": "Bladeburners",
-      "Description": "Join the Bladeburner division."
+      "Description": "Únete a la división de Bladeburner."
     },
     "BLADEBURNER_OVERCLOCK": {
       "ID": "BLADEBURNER_OVERCLOCK",
-      "Name": "Overclock!",
-      "Description": "Reach maximum level of Overclock"
+      "Name": "¡Overclock!",
+      "Description": "Alcanza el nivel máximo de Overclock"
     },
     "BLADEBURNER_UNSPENT_100000": {
       "ID": "BLADEBURNER_UNSPENT_100000",
-      "Name": "You should really spend those.",
-      "Description": "Have 100 000 unspent bladeburner skill points."
+      "Name": "De verdad deberías gastar esos puntos.",
+      "Description": "Ten 100 000 puntos de habilidad de Bladeburner sin gastar."
     },
     "4S": {
       "ID": "4S",
       "Name": "4S",
-      "Description": "Purchase the 4S market data."
+      "Description": "Compra los datos de mercado 4S."
     },
     "FIRST_HACKNET_SERVER": {
       "ID": "FIRST_HACKNET_SERVER",
-      "Name": "The improved hacker.",
-      "Description": "Purchase your first hacknet server."
+      "Name": "El hacker mejorado.",
+      "Description": "Compra tu primer servidor de Hacknet."
     },
     "ALL_HACKNET_SERVER": {
       "ID": "ALL_HACKNET_SERVER",
-      "Name": "Full network",
-      "Description": "Buy all hacknet servers."
+      "Name": "Red completa",
+      "Description": "Compra todos los servidores de Hacknet."
     },
     "MAX_HACKNET_SERVER": {
       "ID": "MAX_HACKNET_SERVER",
-      "Name": "That's the new limit.",
-      "Description": "Maximize a hacknet server."
+      "Name": "Ese es el nuevo límite.",
+      "Description": "Maximiza un servidor de Hacknet."
     },
     "HACKNET_SERVER_1B": {
       "ID": "HACKNET_SERVER_1B",
-      "Name": "Not passive anymore",
-      "Description": "Make $1b with hacknet servers."
+      "Name": "Ya no es pasivo",
+      "Description": "Gana $1b con los servidores de Hacknet."
     },
     "MAX_CACHE": {
       "ID": "MAX_CACHE",
-      "Name": "What a waste.",
-      "Description": "Cap your hashes."
+      "Name": "Qué desperdicio.",
+      "Description": "Llena al máximo tus hashes."
     },
     "SLEEVE_8": {
       "ID": "SLEEVE_8",
-      "Name": "You and what army?",
-      "Description": "Acquire all 8 sleeves."
+      "Name": "¿Tú y qué ejército?",
+      "Description": "Adquiere las 8 mangas."
     },
     "INDECISIVE": {
       "ID": "INDECISIVE",
-      "Name": "Too many options.",
-      "Description": "Spend 1h straight on the bitverse."
+      "Name": "Demasiadas opciones.",
+      "Description": "Pasa 1h seguida en el BitVerse."
     },
     "FAST_BN": {
       "ID": "FAST_BN",
-      "Name": "Speed demon.",
-      "Description": "Destroy a bitnode in under 2 days."
+      "Name": "Demonio de la velocidad.",
+      "Description": "Destruye un BitNode en menos de 2 días."
     },
     "BN_DESTROYER": {
       "ID": "BN_DESTROYER",
-      "Name": "More BitNodes, please!",
-      "Description": "Reach SF x.3 in each BitNode."
+      "Name": "¡Más BitNodes, por favor!",
+      "Description": "Alcanza SF x.3 en cada BitNode."
     },
     "IPVGO_ANTICHEAT": {
       "ID": "IPVGO_ANTICHEAT",
-      "Name": "IPvGO anticheat",
-      "Description": "Fail to cheat an IPvGO game and be ejected from the subnet."
+      "Name": "Antitrampas de IPvGO",
+      "Description": "Falla al intentar hacer trampa en una partida de IPvGO y sé expulsado de la subred."
     },
     "IPVGO_WINNING_STREAK": {
       "ID": "IPVGO_WINNING_STREAK",
-      "Name": "Ten Steps Ahead",
-      "Description": "Get a winning streak of 10 against Illuminati."
+      "Name": "Diez pasos por delante",
+      "Description": "Consigue una racha de 10 victorias contra los Illuminati."
     },
     "DARKNET_BACKDOOR": {
       "ID": "DARKNET_BACKDOOR",
-      "Name": "Make your Own Network",
-      "Description": "Install a backdoor on 50 or more darknet servers at once."
+      "Name": "Crea tu propia red",
+      "Description": "Instala un backdoor en 50 o más servidores de la Dark Net a la vez."
     },
     "DARKNET_DEPTHS": {
       "ID": "DARKNET_DEPTHS",
-      "Name": "Into the Depths",
-      "Description": "Install the augment from the deepest server."
+      "Name": "Hacia las profundidades",
+      "Description": "Instala el aumento del servidor más profundo."
     },
     "CHALLENGE_BN1": {
       "ID": "CHALLENGE_BN1",
-      "Name": "BN1: Challenge",
-      "Description": "Destroy BN1 with at most 128GB and 1 core."
+      "Name": "BN1: Desafío",
+      "Description": "Destruye BN1 con como máximo 128GB y 1 núcleo."
     },
     "CHALLENGE_BN2": {
       "ID": "CHALLENGE_BN2",
-      "Name": "BN2: Challenge",
-      "Description": "Destroy BN2 without forming a gang."
+      "Name": "BN2: Desafío",
+      "Description": "Destruye BN2 sin formar una pandilla."
     },
     "CHALLENGE_BN3": {
       "ID": "CHALLENGE_BN3",
-      "Name": "BN3: Challenge",
-      "Description": "Destroy BN3 without creating corporation."
+      "Name": "BN3: Desafío",
+      "Description": "Destruye BN3 sin crear una corporación."
     },
     "CHALLENGE_BN6": {
       "ID": "CHALLENGE_BN6",
-      "Name": "BN6: Challenge",
-      "Description": "Destroy BN6 without joining the bladeburner division."
+      "Name": "BN6: Desafío",
+      "Description": "Destruye BN6 sin unirte a la división de Bladeburner."
     },
     "CHALLENGE_BN7": {
       "ID": "CHALLENGE_BN7",
-      "Name": "BN7: Challenge",
-      "Description": "Destroy BN7 without joining the bladeburner division."
+      "Name": "BN7: Desafío",
+      "Description": "Destruye BN7 sin unirte a la división de Bladeburner."
     },
     "CHALLENGE_BN8": {
       "ID": "CHALLENGE_BN8",
-      "Name": "BN8: Challenge",
-      "Description": "Destroy BN8 without purchasing the 4s market data."
+      "Name": "BN8: Desafío",
+      "Description": "Destruye BN8 sin comprar los datos de mercado 4S."
     },
     "CHALLENGE_BN9": {
       "ID": "CHALLENGE_BN9",
-      "Name": "BN9: Challenge",
-      "Description": "Destroy BN9 without using hacknet servers or hacknet nodes."
+      "Name": "BN9: Desafío",
+      "Description": "Destruye BN9 sin usar servidores de Hacknet ni nodos de Hacknet."
     },
     "CHALLENGE_BN10": {
       "ID": "CHALLENGE_BN10",
-      "Name": "BN10: Challenge",
-      "Description": "Destroy BN10 without using sleeves."
+      "Name": "BN10: Desafío",
+      "Description": "Destruye BN10 sin usar mangas."
     },
     "CHALLENGE_BN12": {
       "ID": "CHALLENGE_BN12",
-      "Name": "BN12: Challenge",
-      "Description": "Destroy BN12 50 times."
+      "Name": "BN12: Desafío",
+      "Description": "Destruye BN12 50 veces."
     },
     "CHALLENGE_BN13": {
       "ID": "CHALLENGE_BN13",
-      "Name": "BN13: Challenge",
-      "Description": "Complete BN13 without Stanek's Gift."
+      "Name": "BN13: Desafío",
+      "Description": "Completa BN13 sin el Regalo de Stanek."
     },
     "CHALLENGE_BN14": {
       "ID": "CHALLENGE_BN14",
-      "Name": "BN14: Challenge",
-      "Description": "Destroy BN14 without making a move or cheating via IPvGO APIs."
+      "Name": "BN14: Desafío",
+      "Description": "Destruye BN14 sin hacer un movimiento ni hacer trampa mediante las API de IPvGO."
     },
     "CHALLENGE_BN15": {
       "ID": "CHALLENGE_BN15",
-      "Name": "BN15: Challenge",
-      "Description": "Complete BN15 without ever calling dnet.heartbleed."
+      "Name": "BN15: Desafío",
+      "Description": "Completa BN15 sin llamar nunca a dnet.heartbleed."
     },
     "BYPASS": {
       "ID": "BYPASS",
       "Name": "Exploit: bypass",
-      "Description": "Circumventing the ram cost of document."
+      "Description": "Eludir el coste de RAM de document."
     },
     "PROTOTYPETAMPERING": {
       "ID": "PROTOTYPETAMPERING",
-      "Name": "Exploit: prototype tampering",
-      "Description": "Tamper with the Numbers prototype."
+      "Name": "Exploit: manipulación del prototipo",
+      "Description": "Manipula el prototipo de Numbers."
     },
     "UNCLICKABLE": {
       "ID": "UNCLICKABLE",
-      "Name": "Exploit: unclickable",
-      "Description": "Click the unclickable."
+      "Name": "Exploit: no clicable",
+      "Description": "Haz clic en lo no clicable."
     },
     "UNDOCUMENTEDFUNCTIONCALL": {
       "ID": "UNDOCUMENTEDFUNCTIONCALL",
-      "Name": "Exploit: undocumented",
-      "Description": "Call the undocumented function."
+      "Name": "Exploit: no documentado",
+      "Description": "Llama a la función no documentada."
     },
     "TIMECOMPRESSION": {
       "ID": "TIMECOMPRESSION",
-      "Name": "Exploit: time compression",
-      "Description": "Compress time."
+      "Name": "Exploit: compresión del tiempo",
+      "Description": "Comprime el tiempo."
     },
     "REALITYALTERATION": {
       "ID": "REALITYALTERATION",
-      "Name": "Exploit: reality alteration",
-      "Description": "Alter reality."
+      "Name": "Exploit: alteración de la realidad",
+      "Description": "Altera la realidad."
     },
     "N00DLES": {
       "ID": "N00DLES",
       "Name": "Exploit: noodles",
-      "Description": "Harness the power of the noodles."
+      "Description": "Aprovecha el poder de los noodles."
     },
     "EDITSAVEFILE": {
       "ID": "EDITSAVEFILE",
-      "Name": "Exploit: edit",
-      "Description": "Acquire the EditSaveFile Source-File -1"
+      "Name": "Exploit: edición",
+      "Description": "Adquiere el Source-File EditSaveFile -1"
     },
     "UNACHIEVABLE": {
       "ID": "UNACHIEVABLE",
       "Name": "UNACHIEVABLE",
-      "Description": "This achievement cannot be unlocked."
+      "Description": "Este logro no se puede desbloquear."
     },
     "DEVMENU": {
       "ID": "DEVMENU",
-      "Name": "Exploit: you're not meant to access this",
-      "Description": "Open the dev menu."
+      "Name": "Exploit: no deberías tener acceso a esto",
+      "Description": "Abre el menú de desarrollo."
     },
     "RAINBOW": {
       "ID": "RAINBOW",
-      "Name": "Exploit: rainbow",
-      "Description": "Make good use of the rainbow."
+      "Name": "Exploit: arcoíris",
+      "Description": "Aprovecha bien el arcoíris."
     },
     "TRUE_RECURSION": {
       "ID": "TRUE_RECURSION",
-      "Name": "Exploit: true recursion",
-      "Description": "Beat BN1 in megabyteburner 2000."
+      "Name": "Exploit: recursión verdadera",
+      "Description": "Vence BN1 en megabyteburner 2000."
     }
   }
 }

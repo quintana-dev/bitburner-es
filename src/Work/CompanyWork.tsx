@@ -53,9 +53,9 @@ export class CompanyWork extends PlayerBaseWork {
     if (!this.singularity && !suppressDialog) {
       dialogBoxCreate(
         <>
-          You finished working for {this.companyName}
+          Has terminado de trabajar para {this.companyName}
           <br />
-          You have <Reputation reputation={this.getCompany().playerReputation} /> reputation with them.
+          Tienes <Reputation reputation={this.getCompany().playerReputation} /> de reputación con ellos.
         </>,
       );
     }

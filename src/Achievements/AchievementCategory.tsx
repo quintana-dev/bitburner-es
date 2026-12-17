@@ -28,11 +28,11 @@ export function AchievementCategory({
         {allAchievements ? (
           <Typography variant="h5" sx={{ my: 1 }}>
             {title} ({achievements.length}/{allAchievements.length}, {steamCount(achievements)}/
-            {steamCount(allAchievements)} for Steam)
+            {steamCount(allAchievements)} para Steam)
           </Typography>
         ) : (
           <Typography variant="h5" color="secondary">
-            {title} ({achievements.length} remaining, {steamCount(achievements)} for Steam)
+            {title} ({achievements.length} restantes, {steamCount(achievements)} para Steam)
           </Typography>
         )}
       </AccordionSummary>

@@ -24,10 +24,10 @@ export function ServerSummary({
   showDetails = false,
 }: ServerSummaryProps): React.ReactElement {
   if (!server.hasAdminRights && enableAuth) {
-    return <Typography>[ auth required ]</Typography>;
+    return <Typography>[ autenticación requerida ]</Typography>;
   }
   if (!server.hasAdminRights && !enableAuth) {
-    return <Typography color="secondary">(no connection)</Typography>;
+    return <Typography color="secondary">(sin conexión)</Typography>;
   }
 
   const cacheCount = server.caches.length;
@@ -36,19 +36,19 @@ export function ServerSummary({
   const fileCount = textFiles.length;
   const textFilesTooltip =
     textFiles.length > 0
-      ? `Data files on server: ${textFiles.slice(0, 3).join(", ")}${
+      ? `Archivos de datos en el servidor: ${textFiles.slice(0, 3).join(", ")}${
           textFiles.length > 3 ? ` +${textFiles.length - 3}` : ""
         }`
-      : "No data files on server";
+      : "No hay archivos de datos en el servidor";
   const contractCount = server.contracts.length;
   const runningScriptNames = Array.from(server.runningScriptMap.keys()).map((script) => script.replace("*[]", ""));
   const runningScriptsTooltip =
     runningScriptNames.length > 0
-      ? `Running scripts on server: ${runningScriptNames.slice(0, 3).join(", ")}${
+      ? `Scripts en ejecución en el servidor: ${runningScriptNames.slice(0, 3).join(", ")}${
           runningScriptNames.length > 3 ? ` +${runningScriptNames.length - 3}` : ""
         }`
-      : "No running scripts on server";
-  const dataCacheTooltip = `Reward caches on server: ${server.caches.slice(0, 3).join(", ")}${
+      : "No hay scripts en ejecución en el servidor";
+  const dataCacheTooltip = `Cachés de recompensa en el servidor: ${server.caches.slice(0, 3).join(", ")}${
     server.caches.length > 3 ? ` +${server.caches.length - 3}` : ""
   }`;
   const hasStormSeed = server.programs.includes(CompletedProgramName.stormSeed);
@@ -78,7 +78,7 @@ export function ServerSummary({
   }
   if (hasStormSeed) {
     components.push(
-      <Tooltip key="stormSeed" title={<>A mysterious executable has been found here...</>}>
+      <Tooltip key="stormSeed" title={<>Se ha encontrado un ejecutable misterioso aquí...</>}>
         <Typography>
           <SvgIcon component={Bolt} className={`${classes.gold} ${classes.serverStatusIcon}`} />?
         </Typography>
@@ -87,7 +87,7 @@ export function ServerSummary({
   }
   if (hasBackdoor) {
     components.push(
-      <Tooltip key="backdoor" title={<>Backdoor installed. Warning: this increases darknet instability.</>}>
+      <Tooltip key="backdoor" title={<>Backdoor instalado. Advertencia: esto aumenta la inestabilidad de Dark Net.</>}>
         <Typography>
           <SvgIcon component={DoorBackSharp} className={`${classes.red} ${classes.serverStatusIcon}`} />
         </Typography>
@@ -100,7 +100,7 @@ export function ServerSummary({
         key="backdoor"
         title={
           <>
-            Stasis link installed. This allows connecting to the server remotely, as well as ns.exec from any distance.
+            Enlace de estasis instalado. Esto permite conectarse al servidor de forma remota, así como usar ns.exec desde cualquier distancia.
           </>
         }
       >
@@ -112,7 +112,7 @@ export function ServerSummary({
   }
   if (contractCount) {
     components.push(
-      <Tooltip key="contract" title={<>Coding contract count: {contractCount}</>}>
+      <Tooltip key="contract" title={<>Cantidad de Contratos de Programación: {contractCount}</>}>
         <Typography>
           <SvgIcon component={Code} className={classes.serverStatusIcon} />
           {contractCount}
@@ -134,7 +134,7 @@ export function ServerSummary({
     components.push(
       <Tooltip
         key="ramBlocked"
-        title={<>Ram blocked by owner: {ramBlockedDetails}. This can be freed up using ns.dnet.memoryReallocation()</>}
+        title={<>RAM bloqueada por el propietario: {ramBlockedDetails}. Se puede liberar usando ns.dnet.memoryReallocation()</>}
       >
         <Typography color={"secondary"}>
           <SvgIcon component={LockPerson} className={classes.serverStatusIcon} />

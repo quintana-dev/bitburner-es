@@ -7,15 +7,15 @@ export const mergeOverlappingIntervals: Pick<CodingContractTypes, CodingContract
   [CodingContractName.MergeOverlappingIntervals]: {
     desc: (arr: number[][]): string => {
       return [
-        "Given the following array of arrays of numbers representing a list of",
-        "intervals, merge all overlapping intervals.\n\n",
+        "Dado el siguiente arreglo de arreglos de números que representa una lista de",
+        "intervalos, fusiona todos los intervalos que se superpongan.\n\n",
         `[${convert2DArrayToString(arr)}]\n\n`,
-        "Example:\n\n",
+        "Ejemplo:\n\n",
         "[[1, 3], [8, 10], [2, 6], [10, 16]]\n\n",
-        "would merge into [[1, 6], [8, 16]].\n\n",
-        "The intervals must be returned in ASCENDING order.",
-        "You can assume that in an interval, the first number will always be",
-        "smaller than the second.",
+        "se fusionaría en [[1, 6], [8, 16]].\n\n",
+        "Los intervalos deben devolverse en orden ASCENDENTE.",
+        "Puedes suponer que en un intervalo, el primer número siempre será",
+        "menor que el segundo.",
       ].join(" ");
     },
     difficulty: 3,

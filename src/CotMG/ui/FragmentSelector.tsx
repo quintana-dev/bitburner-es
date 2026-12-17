@@ -18,7 +18,7 @@ interface IOptionProps {
 
 function FragmentOption(props: IOptionProps): React.ReactElement {
   const left = props.fragment.limit - props.gift.count(props.fragment);
-  const remaining = props.fragment.limit !== Infinity ? <>{left} remaining</> : <></>;
+  const remaining = props.fragment.limit !== Infinity ? <>{left} restantes</> : <></>;
   return (
     <Box display="flex">
       <Box sx={{ mx: 2 }}>
@@ -34,10 +34,10 @@ function FragmentOption(props: IOptionProps): React.ReactElement {
       </Box>
       <Typography>
         {props.fragment.type === FragmentTypeEnum.Booster
-          ? `${props.fragment.power}x adjacent fragment power`
+          ? `${props.fragment.power}x poder de fragmentos adyacentes`
           : Effect(props.fragment.type)}
         <br />
-        power: {formatStaneksGiftPower(props.fragment.power)}
+        poder: {formatStaneksGiftPower(props.fragment.power)}
         <br />
         {remaining}
       </Typography>
@@ -80,10 +80,10 @@ export function FragmentSelector(props: IProps): React.ReactElement {
   return (
     <Select sx={{ width: "100%" }} onChange={onChange} value={value}>
       <MenuItem value="None">
-        <Typography>None</Typography>
+        <Typography>Ninguno</Typography>
       </MenuItem>
       <MenuItem value="Delete">
-        <Typography>Delete</Typography>
+        <Typography>Eliminar</Typography>
       </MenuItem>
       {Fragments.map((fragment) => (
         <MenuItem key={fragment.id} value={fragment.id}>

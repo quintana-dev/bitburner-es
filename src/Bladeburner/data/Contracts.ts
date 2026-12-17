@@ -8,11 +8,11 @@ export function createContracts(): Record<BladeburnerContractName, Contract> {
     [BladeburnerContractName.Tracking]: new Contract({
       name: BladeburnerContractName.Tracking,
       desc:
-        "Identify and locate Synthoids. This contract involves reconnaissance and information-gathering ONLY. Do NOT " +
-        "engage. Stealth is of the utmost importance.\n" +
-        "Successfully completing this contract will slightly improve the Synthoid population estimate of your current city.",
+        "Identifica y localiza Synthoids. Este contrato implica SOLO reconocimiento y recopilación de información. NO " +
+        "entables combate. El sigilo es de suma importancia.\n" +
+        "Completar este contrato con éxito mejorará ligeramente la estimación de población de Synthoids de tu ciudad actual.",
       successScaling:
-        "Significantly affected by Dexterity and Agility. Minor bonus from combat stats and Charisma. Unaffected by Hacking skill.",
+        "Se ve afectado significativamente por Destreza y Agilidad. Bono menor por estadísticas de combate y Carisma. No le afecta la habilidad de Hackeo.",
       baseDifficulty: 125,
       difficultyFac: 1.02,
       rewardFac: 1.041,
@@ -43,10 +43,10 @@ export function createContracts(): Record<BladeburnerContractName, Contract> {
     [BladeburnerContractName.BountyHunter]: new Contract({
       name: BladeburnerContractName.BountyHunter,
       desc:
-        "Hunt down and capture fugitive Synthoids. These Synthoids are wanted alive.\n" +
-        "Successfully completing this contract will decrease the Synthoid population of your current city and increase its chaos level.",
+        "Persigue y captura Synthoids fugitivos. A estos Synthoids se les busca con vida.\n" +
+        "Completar este contrato con éxito disminuirá la población de Synthoids de tu ciudad actual y aumentará su nivel de caos.",
       successScaling:
-        "Significantly affected by Dexterity and Agility. Minor bonus from combat stats and Charisma. Unaffected by Hacking skill.",
+        "Se ve afectado significativamente por Destreza y Agilidad. Bono menor por estadísticas de combate y Carisma. No le afecta la habilidad de Hackeo.",
       baseDifficulty: 250,
       difficultyFac: 1.04,
       rewardFac: 1.085,
@@ -77,9 +77,9 @@ export function createContracts(): Record<BladeburnerContractName, Contract> {
     [BladeburnerContractName.Retirement]: new Contract({
       name: BladeburnerContractName.Retirement,
       desc:
-        "Hunt down and retire (kill) rogue Synthoids.\n" +
-        "Successfully completing this contract will decrease the Synthoid population of your current city and increase its chaos level.",
-      successScaling: "Affected by combat stats. Minor bonus from Charisma. Unaffected by Hacking skill.",
+        "Persigue y retira (elimina) Synthoids renegados.\n" +
+        "Completar este contrato con éxito disminuirá la población de Synthoids de tu ciudad actual y aumentará su nivel de caos.",
+      successScaling: "Se ve afectado por estadísticas de combate. Bono menor por Carisma. No le afecta la habilidad de Hackeo.",
       baseDifficulty: 200,
       difficultyFac: 1.03,
       rewardFac: 1.065,

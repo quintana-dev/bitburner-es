@@ -5,7 +5,7 @@ import { getRandomIntInclusive } from "../../utils/helpers/getRandomIntInclusive
 export const findLargestPrimeFactor: Pick<CodingContractTypes, CodingContractName.FindLargestPrimeFactor> = {
   [CodingContractName.FindLargestPrimeFactor]: {
     desc: (n: number): string => {
-      return ["A prime factor is a factor that is a prime number.", `What is the largest prime factor of ${n}?`].join(
+      return ["Un factor primo es un factor que es un número primo.", `¿Cuál es el mayor factor primo de ${n}?`].join(
         " ",
       );
     },

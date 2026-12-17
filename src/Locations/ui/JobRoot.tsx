@@ -27,7 +27,7 @@ export function JobRoot(): React.ReactElement {
   if (jobs.length === 0) {
     return (
       <Typography sx={{ height: "100%", display: "flex", justifyContent: "center", alignItems: "center" }}>
-        No jobs
+        Sin empleos
       </Typography>
     );
   }

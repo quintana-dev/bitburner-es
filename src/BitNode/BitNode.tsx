@@ -41,28 +41,27 @@ export function initBitNodes() {
   BitNodes.BitNode1 = new BitNode(
     1,
     "Source Genesis",
-    "The original BitNode",
+    "El BitNode original",
     (
       <>
-        This is the first BitNode created by the Enders to imprison the minds of humans. It became the prototype and
-        testing ground for all of the BitNodes that followed.
+        Este es el primer BitNode creado por los Enders para encarcelar las mentes de los humanos. Se convirtió en el
+        prototipo y campo de pruebas de todos los BitNodes que vinieron después.
         <br />
         <br />
-        This is the first BitNode that you play through. It has no special modifications or mechanics.
+        Este es el primer BitNode que juegas. No tiene modificaciones ni mecánicas especiales.
         <br />
         <br />
-        Destroying this BitNode will give you Source-File 1, or if you already have this Source-File, it will upgrade
-        its level up to a maximum of 3.
+        Destruir este BitNode te dará el Source-File 1 o, si ya lo tienes, subirá su nivel hasta un máximo de 3.
       </>
     ),
     (
       <>
-        This Source-File lets the player start with 32GB of RAM on their home computer when entering a new BitNode and
-        increases all of the player's multipliers by:
+        Este Source-File permite que el jugador empiece con 32 GB de RAM en su computadora local al entrar en un nuevo
+        BitNode y aumenta todos los multiplicadores del jugador en:
         <ul>
-          <li>Level 1: 16%</li>
-          <li>Level 2: 24%</li>
-          <li>Level 3: 28%</li>
+          <li>Nivel 1: 16 %</li>
+          <li>Nivel 2: 24 %</li>
+          <li>Nivel 3: 28 %</li>
         </ul>
       </>
     ),
@@ -70,33 +69,34 @@ export function initBitNodes() {
   BitNodes.BitNode2 = new BitNode(
     2,
     "Rise of the Underworld",
-    "From the shadows, they rose",
+    "Desde las sombras, se alzaron",
     (
       <>
-        Organized crime groups quickly filled the void of power left behind from the collapse of Western government in
-        the 2050s. As society and civilization broke down, people quickly succumbed to the innate human impulse of evil
-        and savagery. The organized crime factions quickly rose to the top of the modern world.
+        Los grupos de crimen organizado llenaron rápidamente el vacío de poder que dejó el colapso del gobierno
+        occidental en la década de 2050. A medida que la sociedad y la civilización se desmoronaban, la gente sucumbió
+        pronto al impulso humano innato de maldad y salvajismo. Las facciones del crimen organizado ascendieron
+        rápidamente a la cima del mundo moderno.
         <br />
         <br />
-        Certain factions ({FactionName.SlumSnakes}, {FactionName.Tetrads}, {FactionName.TheSyndicate},{" "}
-        {FactionName.TheDarkArmy}, {FactionName.SpeakersForTheDead}, {FactionName.NiteSec}, and{" "}
-        {FactionName.TheBlackHand}) give the player the ability to form and manage their own gang, which can earn the
-        player money and reputation with the corresponding faction. The gang faction offers more augmentations than
-        other factions, and in BitNode-2, it offers The Red Pill.
+        Ciertas facciones ({FactionName.SlumSnakes}, {FactionName.Tetrads}, {FactionName.TheSyndicate},{" "}
+        {FactionName.TheDarkArmy}, {FactionName.SpeakersForTheDead}, {FactionName.NiteSec} y{" "}
+        {FactionName.TheBlackHand}) permiten al jugador formar y gestionar su propia pandilla, que puede reportarle
+        dinero y reputación con la facción correspondiente. La facción de pandillas ofrece más aumentos que las demás
+        y, en el BitNode 2, ofrece The Red Pill.
         <br />
         <br />
-        Destroying this BitNode will give you Source-File 2, or if you already have this Source-File, it will upgrade
-        its level up to a maximum of 3.
+        Destruir este BitNode te dará el Source-File 2 o, si ya lo tienes, subirá su nivel hasta un máximo de 3.
       </>
     ),
     (
       <>
-        This Source-File allows you to form gangs in other BitNodes once your karma decreases to a certain value. It
-        also increases your crime success rate, crime money, and charisma multipliers by:
+        Este Source-File te permite formar pandillas en otros BitNodes cuando tu karma descienda hasta cierto valor.
+        También aumenta tu probabilidad de éxito en crímenes, el dinero obtenido en crímenes y los multiplicadores de
+        carisma en:
         <ul>
-          <li>Level 1: 24%</li>
-          <li>Level 2: 36%</li>
-          <li>Level 3: 42%</li>
+          <li>Nivel 1: 24 %</li>
+          <li>Nivel 2: 36 %</li>
+          <li>Nivel 3: 42 %</li>
         </ul>
       </>
     ),
@@ -104,34 +104,34 @@ export function initBitNodes() {
   BitNodes.BitNode3 = new BitNode(
     3,
     "Corporatocracy",
-    "The Price of Civilization",
+    "El precio de la civilización",
     (
       <>
-        Our greatest illusion is that a healthy society can revolve around a single-minded pursuit of wealth.
+        Nuestra mayor ilusión es creer que una sociedad sana puede girar en torno a la búsqueda obstinada de riqueza.
         <br />
         <br />
-        Sometime in the early 21st century, economic and political globalization turned the world into a corporatocracy,
-        and it never looked back. Now, the privileged elite will happily bankrupt their own countrymen, decimate their
-        own community, and evict their neighbors from houses in their desperate bid to increase their wealth.
+        En algún momento de principios del siglo XXI, la globalización económica y política convirtió el mundo en una
+        corporatocracia, y nunca miró atrás. Ahora, la élite privilegiada arruinará con gusto a sus propios
+        compatriotas, diezmará su propia comunidad y desalojará a sus vecinos de sus casas en su desesperada carrera
+        por aumentar su riqueza.
         <br />
         <br />
-        In this BitNode, you can create and manage your own corporation. Running a successful corporation has the
-        potential to generate massive profits.
+        En este BitNode puedes crear y gestionar tu propia corporación. Dirigir una corporación exitosa puede generar
+        beneficios enormes.
         <br />
         <br />
-        Destroying this BitNode will give you Source-File 3, or if you already have this Source-File, it will upgrade
-        its level up to a maximum of 3.
+        Destruir este BitNode te dará el Source-File 3 o, si ya lo tienes, subirá su nivel hasta un máximo de 3.
       </>
     ),
     (
       <>
-        This Source-File lets you create corporations on other BitNodes (although some BitNodes will disable this
-        mechanic) and level 3 permanently unlocks the full API. This Source-File also increases your charisma and
-        company salary multipliers by:
+        Este Source-File te permite crear corporaciones en otros BitNodes (aunque algunos BitNodes desactivan esta
+        mecánica) y el nivel 3 desbloquea permanentemente la API completa. Este Source-File también aumenta tus
+        multiplicadores de carisma y de salario en empresas en:
         <ul>
-          <li>Level 1: 8%</li>
-          <li>Level 2: 12%</li>
-          <li>Level 3: 14%</li>
+          <li>Nivel 1: 8 %</li>
+          <li>Nivel 2: 12 %</li>
+          <li>Nivel 3: 14 %</li>
         </ul>
       </>
     ),
@@ -139,30 +139,29 @@ export function initBitNodes() {
   BitNodes.BitNode4 = new BitNode(
     4,
     "The Singularity",
-    "The Man and the Machine",
+    "El hombre y la máquina",
     (
       <>
-        The Singularity has arrived. The human race is gone, replaced by artificially super intelligent beings that are
-        more machine than man.
+        La Singularidad ha llegado. La raza humana ha desaparecido, reemplazada por seres artificialmente
+        superinteligentes que son más máquina que hombre.
         <br />
         <br />
-        In this BitNode, you will gain access to a new set of Netscript functions known as Singularity functions. These
-        functions allow you to control most aspects of the game through scripts, including working for
-        factions/companies, purchasing/installing augmentations, and creating programs.
+        En este BitNode obtendrás acceso a un nuevo conjunto de funciones de Netscript conocidas como funciones de
+        Singularity. Estas funciones te permiten controlar la mayoría de los aspectos del juego mediante scripts,
+        incluido trabajar para facciones y empresas, comprar e instalar aumentos y crear programas.
         <br />
         <br />
-        Destroying this BitNode will give you Source-File 4, or if you already have this Source-File, it will upgrade
-        its level up to a maximum of 3.
+        Destruir este BitNode te dará el Source-File 4 o, si ya lo tienes, subirá su nivel hasta un máximo de 3.
       </>
     ),
     (
       <>
-        This Source-File lets you access and use the Singularity functions outside of this BitNode. Each level of this
-        Source-File reduces the RAM cost of singularity functions in other BitNodes:
+        Este Source-File te permite acceder y usar las funciones de Singularity fuera de este BitNode. Cada nivel de
+        este Source-File reduce el coste de RAM de las funciones de singularity en otros BitNodes:
         <ul>
-          <li>Level 1: 16x</li>
-          <li>Level 2: 4x</li>
-          <li>Level 3: 1x</li>
+          <li>Nivel 1: 16x</li>
+          <li>Nivel 2: 4x</li>
+          <li>Nivel 3: 1x</li>
         </ul>
       </>
     ),
@@ -170,40 +169,40 @@ export function initBitNodes() {
   BitNodes.BitNode5 = new BitNode(
     5,
     "Artificial Intelligence",
-    "Posthuman",
+    "Posthumano",
     (
       <>
-        They said it couldn't be done. They said the human brain, along with its consciousness and intelligence,
-        couldn't be replicated. They said the complexity of the brain results from unpredictable, nonlinear interactions
-        that couldn't be modeled by 1's and 0's. They were wrong.
+        Decían que no se podía hacer. Decían que el cerebro humano, junto con su conciencia e inteligencia, no podía
+        replicarse. Decían que la complejidad del cerebro era el resultado de interacciones no lineales e impredecibles
+        que no podían modelarse con unos y ceros. Se equivocaban.
         <br />
         <br />
-        Destroying this BitNode will give you Source-File 5, or if you already have this Source-File, it will upgrade
-        its level up to a maximum of 3.
+        Destruir este BitNode te dará el Source-File 5 o, si ya lo tienes, subirá su nivel hasta un máximo de 3.
       </>
     ),
     (
       <>
-        This Source-File grants you a new stat called Intelligence. Intelligence is unique because it is permanent and
-        persistent (it never gets reset back to 1). However, gaining Intelligence experience is much slower than other
-        stats. Higher Intelligence levels will boost your production for many actions in the game.
+        Este Source-File te otorga una nueva estadística llamada Inteligencia. La Inteligencia es única porque es
+        permanente y persistente (nunca vuelve a 1). Sin embargo, ganar experiencia de Inteligencia es mucho más lento
+        que en otras estadísticas. Los niveles más altos de Inteligencia potencian tu producción en muchas acciones del
+        juego.
         <br />
         <br />
-        In addition, this Source-File will unlock:
+        Además, este Source-File desbloqueará:
         <ul>
           <li>
-            <code>getBitNodeMultipliers()</code> Netscript function
+            la función de Netscript <code>getBitNodeMultipliers()</code>
           </li>
-          <li>Permanent access to {CompletedProgramName.formulas}</li>
+          <li>acceso permanente a {CompletedProgramName.formulas}</li>
           <li>
-            Access to BitNode multiplier information on the <b>Stats</b> page
+            la información de multiplicadores de BitNode en la página de <b>Estadísticas</b>
           </li>
         </ul>
-        It will also raise all of your hacking-related multipliers by:
+        También aumentará todos tus multiplicadores relacionados con el hackeo en:
         <ul>
-          <li>Level 1: 8%</li>
-          <li>Level 2: 12%</li>
-          <li>Level 3: 14%</li>
+          <li>Nivel 1: 8 %</li>
+          <li>Nivel 2: 12 %</li>
+          <li>Nivel 3: 14 %</li>
         </ul>
       </>
     ),
@@ -211,32 +210,31 @@ export function initBitNodes() {
   BitNodes.BitNode6 = new BitNode(
     6,
     FactionName.Bladeburners,
-    "Like Tears in Rain",
+    "Como lágrimas en la lluvia",
     (
       <>
-        In the middle of the 21st century, {FactionName.OmniTekIncorporated} began designing and manufacturing advanced
-        synthetic androids, or Synthoids for short. They achieved a major technological breakthrough in the sixth
-        generation of their Synthoid design, called MK-VI, by developing a hyper-intelligent AI. Many argue that this
-        was the first sentient AI ever created. This resulted in Synthoid models that were stronger, faster, and more
-        intelligent than the humans that had created them.
+        A mediados del siglo XXI, {FactionName.OmniTekIncorporated} comenzó a diseñar y fabricar androides sintéticos
+        avanzados, o Synthoids para abreviar. Lograron un gran avance tecnológico en la sexta generación de su diseño
+        Synthoid, llamada MK-VI, al desarrollar una IA hiperinteligente. Muchos sostienen que fue la primera IA
+        consciente jamás creada. Esto dio lugar a modelos Synthoid más fuertes, rápidos e inteligentes que los humanos
+        que los habían creado.
         <br />
         <br />
-        In this BitNode, you will be able to access the Bladeburner division at the NSA, which provides a new mechanic
-        for progression.
+        En este BitNode podrás acceder a la división Bladeburner de la NSA, que proporciona una nueva mecánica de
+        progresión.
         <br />
         <br />
-        Destroying this BitNode will give you Source-File 6, or if you already have this Source-File, it will upgrade
-        its level up to a maximum of 3.
+        Destruir este BitNode te dará el Source-File 6 o, si ya lo tienes, subirá su nivel hasta un máximo de 3.
       </>
     ),
     (
       <>
-        This Source-File allows you to access the NSA's Bladeburner division in other BitNodes. In addition, this
-        Source-File will raise both the level and experience gain rate of all your combat stats by:
+        Este Source-File te permite acceder a la división Bladeburner de la NSA en otros BitNodes. Además, este
+        Source-File aumentará tanto el nivel como la tasa de experiencia de todas tus estadísticas de combate en:
         <ul>
-          <li>Level 1: 8%</li>
-          <li>Level 2: 12%</li>
-          <li>Level 3: 14%</li>
+          <li>Nivel 1: 8 %</li>
+          <li>Nivel 2: 12 %</li>
+          <li>Nivel 3: 14 %</li>
         </ul>
       </>
     ),
@@ -244,34 +242,33 @@ export function initBitNodes() {
   BitNodes.BitNode7 = new BitNode(
     7,
     `${FactionName.Bladeburners} 2079`,
-    "More human than humans",
+    "Más humanos que los humanos",
     (
       <>
-        In the middle of the 21st century, you were doing cutting-edge work at {FactionName.OmniTekIncorporated} as part
-        of the AI design team for advanced synthetic androids, or Synthoids for short. You helped achieve a major
-        technological breakthrough in the sixth generation of the company's Synthoid design, called MK-VI, by developing
-        a hyper-intelligent AI. Many argue that this was the first sentient AI ever created. This resulted in Synthoid
-        models that were stronger, faster, and more intelligent than the humans that had created them.
+        A mediados del siglo XXI trabajabas en la vanguardia de {FactionName.OmniTekIncorporated} como parte del
+        equipo de diseño de IA para androides sintéticos avanzados, o Synthoids para abreviar. Ayudaste a lograr un
+        gran avance tecnológico en la sexta generación del diseño Synthoid de la compañía, llamada MK-VI, al
+        desarrollar una IA hiperinteligente. Muchos sostienen que fue la primera IA consciente jamás creada. Esto dio
+        lugar a modelos Synthoid más fuertes, rápidos e inteligentes que los humanos que los habían creado.
         <br />
         <br />
-        In this BitNode, you will be able to access the Bladeburner division at the NSA, which provides a new mechanic
-        for progression.
+        En este BitNode podrás acceder a la división Bladeburner de la NSA, que proporciona una nueva mecánica de
+        progresión.
         <br />
         <br />
-        Destroying this BitNode will give you Source-File 7, or if you already have this Source-File, it will upgrade
-        its level up to a maximum of 3.
+        Destruir este BitNode te dará el Source-File 7 o, si ya lo tienes, subirá su nivel hasta un máximo de 3.
       </>
     ),
     (
       <>
-        This Source-File allows you to access the NSA's Bladeburner division in other BitNodes. In addition, this
-        Source-File will increase all of your Bladeburner multipliers by:
+        Este Source-File te permite acceder a la división Bladeburner de la NSA en otros BitNodes. Además, este
+        Source-File aumentará todos tus multiplicadores de Bladeburner en:
         <ul>
-          <li>Level 1: 8%</li>
-          <li>Level 2: 12%</li>
+          <li>Nivel 1: 8 %</li>
+          <li>Nivel 2: 12 %</li>
           <li>
-            Level 3: 14% and immediately receive "{AugmentationName.BladesSimulacrum}" augmentation after joining the
-            Bladeburner division
+            Nivel 3: 14 % y recibirás inmediatamente el aumento "{AugmentationName.BladesSimulacrum}" tras unirte a
+            la división Bladeburner
           </li>
         </ul>
       </>
@@ -280,35 +277,34 @@ export function initBitNodes() {
   BitNodes.BitNode8 = new BitNode(
     8,
     "Ghost of Wall Street",
-    "Money never sleeps",
+    "El dinero nunca duerme",
     (
       <>
-        You are trying to make a name for yourself as an up-and-coming hedge fund manager on Wall Street.
+        Estás intentando hacerte un nombre como joven promesa de la gestión de fondos de inversión en Wall Street.
         <br />
         <br />
-        In this BitNode:
+        En este BitNode:
         <ul>
-          <li>Your starting money is 250e6.</li>
-          <li>You start with a WSE membership and access to the TIX API.</li>
-          <li>You can short stocks and place different types of orders (limit/stop).</li>
+          <li>Tu dinero inicial es 250e6.</li>
+          <li>Empiezas con una membresía de la WSE y acceso a la API TIX.</li>
+          <li>Puedes vender acciones en corto y colocar distintos tipos de órdenes (límite/stop).</li>
         </ul>
-        Destroying this BitNode will give you Source-File 8, or if you already have this Source-File, it will upgrade
-        its level up to a maximum of 3.
+        Destruir este BitNode te dará el Source-File 8 o, si ya lo tienes, subirá su nivel hasta un máximo de 3.
       </>
     ),
     (
       <>
-        This Source-File grants the following benefits:
+        Este Source-File otorga los siguientes beneficios:
         <ul>
-          <li>Level 1: Permanent access to WSE and TIX API</li>
-          <li>Level 2: Ability to short stocks in other BitNodes</li>
-          <li>Level 3: Ability to use limit/stop orders in other BitNodes</li>
+          <li>Nivel 1: acceso permanente a la WSE y a la API TIX</li>
+          <li>Nivel 2: capacidad de vender acciones en corto en otros BitNodes</li>
+          <li>Nivel 3: capacidad de usar órdenes límite/stop en otros BitNodes</li>
         </ul>
-        This Source-File also increases your hacking growth multipliers by:
+        Este Source-File también aumenta tus multiplicadores de crecimiento de hackeo en:
         <ul>
-          <li>Level 1: 12%</li>
-          <li>Level 2: 18%</li>
-          <li>Level 3: 21%</li>
+          <li>Nivel 1: 12 %</li>
+          <li>Nivel 2: 18 %</li>
+          <li>Nivel 3: 21 %</li>
         </ul>
       </>
     ),
@@ -316,40 +312,39 @@ export function initBitNodes() {
   BitNodes.BitNode9 = new BitNode(
     9,
     "Hacktocracy",
-    "Hacknet Unleashed",
+    "Hacknet desatado",
     (
       <>
-        When {FactionName.FulcrumSecretTechnologies} released their open-source Linux distro Chapeau, it quickly became
-        the OS of choice for the underground hacking community. Chapeau became especially notorious for powering the
-        Hacknet, which is a global, decentralized network used for nefarious purposes.{" "}
-        {FactionName.FulcrumSecretTechnologies} quickly abandoned the project and dissociated themselves from it.
+        Cuando {FactionName.FulcrumSecretTechnologies} publicó su distribución Linux de código abierto Chapeau, se
+        convirtió rápidamente en el sistema operativo preferido de la comunidad de hackers subterránea. Chapeau se
+        hizo especialmente famosa por impulsar la Hacknet, una red global y descentralizada utilizada para fines
+        ilícitos. {FactionName.FulcrumSecretTechnologies} abandonó pronto el proyecto y se desvinculó de él.
         <br />
         <br />
-        This BitNode unlocks the Hacknet Server, which is an upgraded version of the Hacknet Node. Hacknet Servers
-        generate hashes, which can be spent on a variety of different upgrades.
+        Este BitNode desbloquea el Servidor de Hacknet, una versión mejorada del Nodo de Hacknet. Los Servidores de
+        Hacknet generan hashes, que pueden gastarse en una variedad de mejoras diferentes.
         <br />
         <br />
-        Destroying this BitNode will give you Source-File 9, or if you already have this Source-File, it will upgrade
-        its level up to a maximum of 3.
+        Destruir este BitNode te dará el Source-File 9 o, si ya lo tienes, subirá su nivel hasta un máximo de 3.
       </>
     ),
     (
       <>
-        This Source-File grants the following benefits:
+        Este Source-File otorga los siguientes beneficios:
         <ul>
-          <li>Level 1: Permanently unlocks the Hacknet Server in other BitNodes</li>
-          <li>Level 2: You start with 128GB of RAM on your home computer when entering a new BitNode</li>
-          <li>Level 3: Grants a highly-upgraded Hacknet Server when entering a new BitNode</li>
+          <li>Nivel 1: desbloquea permanentemente el Servidor de Hacknet en otros BitNodes</li>
+          <li>Nivel 2: empiezas con 128 GB de RAM en tu computadora local al entrar en un nuevo BitNode</li>
+          <li>Nivel 3: otorga un Servidor de Hacknet muy mejorado al entrar en un nuevo BitNode</li>
         </ul>
-        (Note that the Level 3 effect of this Source-File only applies when entering a new BitNode, NOT when installing
-        augmentations)
+        (Ten en cuenta que el efecto de nivel 3 de este Source-File solo se aplica al entrar en un nuevo BitNode, NO al
+        instalar aumentos)
         <br />
         <br />
-        This Source-File also increases hacknet production and reduces hacknet costs by:
+        Este Source-File también aumenta la producción de Hacknet y reduce sus costes en:
         <ul>
-          <li>Level 1: 12%</li>
-          <li>Level 2: 18%</li>
-          <li>Level 3: 21%</li>
+          <li>Nivel 1: 12 %</li>
+          <li>Nivel 2: 18 %</li>
+          <li>Nivel 3: 21 %</li>
         </ul>
       </>
     ),
@@ -357,74 +352,74 @@ export function initBitNodes() {
   BitNodes.BitNode10 = new BitNode(
     10,
     "Digital Carbon",
-    "Your body is not who you are",
+    "Tu cuerpo no es quien eres",
     (
       <>
-        In 2084, VitaLife unveiled to the world the Persona Core, a technology that allowed people to digitize their
-        consciousness. Their consciousness could then be transferred into Synthoids or other bodies by transmitting the
-        digitized data. Human bodies became nothing more than 'sleeves' for the human consciousness. Mankind had finally
-        achieved immortality - at least for those that could afford it.
+        En 2084, VitaLife presentó al mundo el Persona Core, una tecnología que permitía a las personas digitalizar su
+        conciencia. Después, esa conciencia podía transferirse a Synthoids u otros cuerpos transmitiendo los datos
+        digitalizados. Los cuerpos humanos se convirtieron en simples "mangas" para la conciencia humana. La humanidad
+        había alcanzado por fin la inmortalidad, al menos para quienes podían permitírsela.
         <br />
         <br />
-        This BitNode unlocks Sleeve and Grafting technology:
+        Este BitNode desbloquea la tecnología de Mangas e Injertos:
         <ul>
           <li>
-            Sleeve: Duplicate your consciousness into Synthoids, allowing you to perform different tasks asynchronously.
-            You cannot buy Sleeves or upgrade them outside this BitNode.
+            Manga: duplica tu conciencia en Synthoids, lo que te permite realizar distintas tareas de forma
+            asincrónica. No puedes comprar ni mejorar Mangas fuera de este BitNode.
           </li>
           <li>
-            Grafting: Visit VitaLife in New Tokyo to get access to this technology. It allows you to graft
-            augmentations, which is an alternative way of installing augmentations.
+            Injertos: visita VitaLife en New Tokyo para acceder a esta tecnología. Permite injertar aumentos, una
+            forma alternativa de instalarlos.
           </li>
         </ul>
-        Destroying this BitNode will give you Source-File 10, or if you already have this Source-File, it will upgrade
-        its level up to a maximum of 3.
+        Destruir este BitNode te dará el Source-File 10 o, si ya lo tienes, subirá su nivel hasta un máximo de 3.
       </>
     ),
     (
       <>
-        This Source-File unlocks Sleeve and Grafting API in other BitNodes. Each level of this Source-File also grants
-        you a Sleeve.
+        Este Source-File desbloquea la API de Mangas e Injertos en otros BitNodes. Cada nivel de este Source-File también
+        te otorga una Manga.
       </>
     ),
   );
   BitNodes.BitNode11 = new BitNode(
     11,
     "The Big Crash",
-    "Okay. Sell it all.",
+    "Está bien. Véndelo todo.",
     (
       <>
-        The 2050s was defined by the massive amounts of violent civil unrest and anarchic rebellion that rose all around
-        the world. It was this period of disorder that eventually led to the governmental reformation of many global
-        superpowers, most notably the USA and China. But just as the world was slowly beginning to recover from these
-        dark times, financial catastrophes hit.
+        La década de 2050 estuvo marcada por la enorme cantidad de disturbios civiles violentos y rebeliones anárquicas
+        que surgieron por todo el mundo. Fue este periodo de desorden el que finalmente condujo a la reforma
+        gubernamental de muchas superpotencias mundiales, sobre todo Estados Unidos y China. Pero justo cuando el mundo
+        comenzaba lentamente a recuperarse de aquellos tiempos oscuros, llegaron las catástrofes financieras.
         <br />
         <br />
-        In many countries, the high cost of trying to deal with the civil disorder bankrupted the governments. In all of
-        this chaos and confusion, hackers were able to steal billions of dollars from the world's largest electronic
-        banks, prompting an international banking crisis as governments were unable to bail out insolvent banks. Now,
-        the world is slowly crumbling in the middle of the biggest economic crisis of all time.
+        En muchos países, el alto coste de intentar hacer frente al desorden civil llevó a los gobiernos a la
+        bancarrota. En medio de todo este caos y confusión, los hackers lograron robar miles de millones de dólares a
+        los mayores bancos electrónicos del mundo, provocando una crisis bancaria internacional mientras los gobiernos
+        eran incapaces de rescatar a los bancos insolventes. Ahora, el mundo se desmorona lentamente en medio de la
+        mayor crisis económica de todos los tiempos.
         <br />
         <br />
-        Destroying this BitNode will give you Source-File 11, or if you already have this Source-File, it will upgrade
-        its level up to a maximum of 3.
+        Destruir este BitNode te dará el Source-File 11 o, si ya lo tienes, subirá su nivel hasta un máximo de 3.
       </>
     ),
     (
       <>
-        This Source-File makes it so that company favor increases BOTH the player's salary and reputation gain rate at
-        that company by 1% per favor (rather than just the reputation gain). This Source-File also increases the
-        player's company salary and reputation gain multipliers by:
+        Este Source-File hace que el favor de una empresa aumente TANTO el salario del jugador como la tasa de ganancia
+        de reputación en esa empresa en un 1 % por punto de favor (en lugar de solo la ganancia de reputación). Este
+        Source-File también aumenta los multiplicadores de salario y de ganancia de reputación en empresas del jugador
+        en:
         <ul>
-          <li>Level 1: 32%</li>
-          <li>Level 2: 48%</li>
-          <li>Level 3: 56%</li>
+          <li>Nivel 1: 32 %</li>
+          <li>Nivel 2: 48 %</li>
+          <li>Nivel 3: 56 %</li>
         </ul>
-        It also reduces the price increase for every augmentation bought by:
+        También reduce el aumento de precio por cada aumento comprado en:
         <ul>
-          <li>Level 1: 4%</li>
-          <li>Level 2: 6%</li>
-          <li>Level 3: 7%</li>
+          <li>Nivel 1: 4 %</li>
+          <li>Nivel 2: 6 %</li>
+          <li>Nivel 3: 7 %</li>
         </ul>
       </>
     ),
@@ -432,86 +427,84 @@ export function initBitNodes() {
   BitNodes.BitNode12 = new BitNode(
     12,
     "The Recursion",
-    "Repeat.",
+    "Repite.",
     (
       <>
-        To iterate is human; to recurse, divine.
+        Iterar es humano; recurrir es divino.
         <br />
         <br />
-        Every time this BitNode is destroyed, it becomes slightly harder. Destroying this BitNode will give you
-        Source-File 12, or if you already have this Source-File, it will upgrade its level. There is no maximum level
-        for Source-File 12.
+        Cada vez que se destruye este BitNode, se vuelve un poco más difícil. Destruirlo te dará el Source-File 12 o,
+        si ya lo tienes, subirá su nivel. No hay nivel máximo para el Source-File 12.
       </>
     ),
-    <>This Source-File lets you start any BitNodes with Neuroflux Governor equal to the level of this Source-File.</>,
+    <>Este Source-File te permite empezar cualquier BitNode con un Neuroflux Governor igual al nivel de este Source-File.</>,
   );
   BitNodes.BitNode13 = new BitNode(
     13,
     "They're lunatics",
-    "1 step back, 2 steps forward",
+    "Un paso atrás, dos adelante",
     (
       <>
-        With the invention of augmentations in the 2040s, a religious group known as the{" "}
-        {FactionName.ChurchOfTheMachineGod} has rallied far more support than anyone would have hoped.
+        Con la invención de los aumentos en la década de 2040, un grupo religioso conocido como{" "}
+        {FactionName.ChurchOfTheMachineGod} reunió mucho más apoyo del que nadie habría esperado.
         <br />
         <br />
-        Their leader, Allison "Mother" Stanek is said to have created her own augmentation whose power goes beyond any
-        other. Find her in {CityName.Chongqing} and gain her trust.
+        Se dice que su líder, Allison "Mother" Stanek, creó su propio aumento cuyo poder supera a cualquier otro.
+        Encuéntrala en {CityName.Chongqing} y gánate su confianza.
         <br />
         <br />
-        Destroying this BitNode will give you Source-File 13, or if you already have this Source-File, it will upgrade
-        its level up to a maximum of 3.
+        Destruir este BitNode te dará el Source-File 13 o, si ya lo tienes, subirá su nivel hasta un máximo de 3.
       </>
     ),
     (
       <>
-        This Source-File lets the {FactionName.ChurchOfTheMachineGod} appear in other BitNodes.
+        Este Source-File permite que {FactionName.ChurchOfTheMachineGod} aparezca en otros BitNodes.
         <br />
         <br />
-        Each level of this Source-File increases the size of Stanek's Gift.
+        Cada nivel de este Source-File aumenta el tamaño del Regalo de Stanek.
         <br />
         <br />
-        Due to the effect of Source-File 7.3, you must accept Stanek's Gift before joining the Bladeburner division if
-        you have that Source-File.
+        Debido al efecto del Source-File 7.3, si lo tienes, debes aceptar el Regalo de Stanek antes de unirte a la
+        división Bladeburner.
       </>
     ),
   );
   BitNodes.BitNode14 = new BitNode(
     14,
     "IPvGO Subnet Takeover",
-    "Territory exists only in the 'net",
+    "El territorio solo existe en la red",
     (
       <>
-        In late 2070, the .org bubble burst, and most of the newly-implemented IPvGO 'net collapsed overnight. Since
-        then, various factions have been fighting over small subnets to control their computational power. These subnets
-        are very valuable in the right hands, if you can wrest them from their current owners. You will be opposed by
-        the other factions, but you can overcome them with careful choices. Prevent their attempts to destroy your
-        networks by controlling the open space in the 'net!
+        A finales de 2070, la burbuja de .org estalló y la mayor parte de la recién implantada red IPvGO colapsó de la
+        noche a la mañana. Desde entonces, varias facciones han luchado por pequeñas subredes para controlar su potencia
+        computacional. Estas subredes son muy valiosas en las manos correctas, si consigues arrebatárselas a sus
+        actuales dueños. Te enfrentarás a las demás facciones, pero puedes superarlas con decisiones cuidadosas.
+        ¡Impide sus intentos de destruir tus redes controlando el espacio abierto en la red!
         <br />
         <br />
-        Destroying this BitNode will give you Source-File 14, or if you already have this Source-File, it will upgrade
-        its level up to a maximum of 3.
+        Destruir este BitNode te dará el Source-File 14 o, si ya lo tienes, subirá su nivel hasta un máximo de 3.
       </>
     ),
     (
       <>
-        This Source-File grants the following benefits:
+        Este Source-File otorga los siguientes beneficios:
         <ul>
-          <li>Level 1: 100% increased stat multipliers from Node Power</li>
-          <li>Level 2: Permanently unlocks the go.cheat API</li>
-          <li>Level 3: 25% additive increased success rate for the go.cheat API</li>
+          <li>Nivel 1: 100 % de multiplicadores de estadísticas adicionales por el Poder de los Nodos</li>
+          <li>Nivel 2: desbloquea permanentemente la API go.cheat</li>
+          <li>Nivel 3: 25 % adicional de tasa de éxito para la API go.cheat</li>
         </ul>
-        This Source-File also increases the maximum favor from winstreaks you can gain for each faction to:
+        Este Source-File también aumenta el favor máximo que puedes obtener por rachas de victorias para cada facción
+        hasta:
         <ul>
-          <li>Level 1: 200k rep equivalent</li>
-          <li>Level 2: 300k rep equivalent</li>
-          <li>Level 3: 400k rep equivalent</li>
+          <li>Nivel 1: equivalente a 200k de reputación</li>
+          <li>Nivel 2: equivalente a 300k de reputación</li>
+          <li>Nivel 3: equivalente a 400k de reputación</li>
         </ul>
-        and increases the reputation converted to favor for winning two games in a row to:
+        y aumenta la reputación convertida en favor por ganar dos partidas seguidas hasta:
         <ul>
-          <li>Level 1: 1000 rep to favor</li>
-          <li>Level 2: 1500 rep to favor</li>
-          <li>Level 3: 2000 rep to favor</li>
+          <li>Nivel 1: 1000 de reputación a favor</li>
+          <li>Nivel 2: 1500 de reputación a favor</li>
+          <li>Nivel 3: 2000 de reputación a favor</li>
         </ul>
       </>
     ),
@@ -519,44 +512,44 @@ export function initBitNodes() {
   BitNodes.BitNode15 = new BitNode(
     15,
     "The Secrets of the Dark Net",
-    "The rules have changed",
+    "Las reglas han cambiado",
     (
       <>
         <br />
-        Delving into the uncharted and secretive parts of the internet comes with the promise of freedom from oppressive
-        authority and surveillance. Leaving stability behind and turning to the dark web comes with risks... but also
-        rewards.
+        Adentrarse en las zonas desconocidas y secretas de internet conlleva la promesa de libertad frente a la
+        autoridad opresiva y la vigilancia. Dejar atrás la estabilidad y pasarse a la dark web conlleva riesgos... pero
+        también recompensas.
         <br />
         <br />
-        Unlike the traditional network of servers, the "dark" net is a constantly shifting, complex, unreliable place
-        where servers can move or disappear at any moment. Long-distance communication is often impossible, requiring
-        scripts to be self-sufficient and durable, and spread themselves to stay alive. If you can take advantage of the
-        darknet servers' weak passwords and leaky logs, you will be able to gain access to the deepest parts of the
-        darknet and its secrets.
+        A diferencia de la red tradicional de servidores, la red "oscura" es un lugar en constante cambio, complejo e
+        inestable, donde los servidores pueden moverse o desaparecer en cualquier momento. A menudo la comunicación a
+        larga distancia es imposible, lo que obliga a los scripts a ser autosuficientes y duraderos, y a replicarse
+        para mantenerse vivos. Si aprovechas las contraseñas débiles y los registros filtrados de los servidores de la
+        darknet, podrás acceder a las partes más profundas de la red y a sus secretos.
         <br />
         <br />
-        In this BitNode, the Daedalus faction has not yet found and monopolized the fabled Red Pill augmentation.
-        Legends say it can be found somewhere, out there in the dark...
+        En este BitNode, la facción Daedalus aún no ha encontrado ni monopolizado el legendario aumento The Red Pill.
+        Las leyendas dicen que puede encontrarse en algún lugar, ahí fuera, en la oscuridad...
         <br />
         <br />
-        Destroying this BitNode will give you Source-File 15, or if you already have this Source-File, it will upgrade
-        its level up to a maximum of 3.
+        Destruir este BitNode te dará el Source-File 15 o, si ya lo tienes, subirá su nivel hasta un máximo de 3.
       </>
     ),
     (
       <>
-        This Source-File grants the following benefits:
+        Este Source-File otorga los siguientes beneficios:
         <ul>
           <li>
-            Level 1: Permanently start with the TOR router and {CompletedProgramName.darkscape}, and unlock the full
-            dark web on all BitNodes.
+            Nivel 1: empiezas permanentemente con el router TOR y {CompletedProgramName.darkscape}, y desbloqueas toda
+            la dark web en todos los BitNodes.
           </li>
           <li>
-            Level 2: Your charisma level increases job salary and rep gain. Also increases authentication speed by 20%
+            Nivel 2: tu nivel de carisma aumenta el salario y la ganancia de reputación de los empleos. También aumenta
+            la velocidad de autenticación en un 20 %.
           </li>
           <li>
-            Level 3: Your charisma level increases faction work rep gain. Also increases the xp and money gained from
-            .cache files by 50%.
+            Nivel 3: tu nivel de carisma aumenta la ganancia de reputación del trabajo de facción. También aumenta la
+            experiencia y el dinero obtenidos de los archivos .cache en un 50 %.
           </li>
         </ul>
       </>

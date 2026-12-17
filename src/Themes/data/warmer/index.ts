@@ -4,7 +4,7 @@ import img1 from "./screenshot.png";
 export const Theme: IPredefinedTheme = {
   name: "Warmer",
   credit: "hexnaught",
-  description: "Warmer, softer theme",
+  description: "Tema m?s c?lido y suave",
   reference: "https://discord.com/channels/415207508303544321/921991895230611466/921999581020028938",
   screenshot: img1,
   colors: {

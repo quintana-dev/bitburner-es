@@ -13,17 +13,17 @@ export const V2Modal = (): React.ReactElement => {
   const [open, setOpen] = useState(v2ModalOpen);
   return (
     <Modal open={open} onClose={() => undefined}>
-      <Typography>NOTICE FOR BREAKING CHANGES IN V2</Typography>
+      <Typography>AVISO SOBRE CAMBIOS INCOMPATIBLES EN V2</Typography>
       <Typography>
-        A file was added to your home computer called V2_0_0_API_BREAK.txt and it is highly recommended you take a look
-        at this file. It explains where most of the API break have occurred.
+        Se agregó un archivo a tu computadora local llamado V2_0_0_API_BREAK.txt y se recomienda encarecidamente que lo
+        revises. Explica dónde ocurrieron la mayoría de los cambios incompatibles de la API.
       </Typography>{" "}
       <Typography>
-        You should also take a look at{" "}
-        <DocumentationLink page="migrations/v2.md">the migration guide</DocumentationLink> as well as{" "}
-        <DocumentationLink page="changelog.md">the changelog</DocumentationLink>.
+        También deberías revisar{" "}
+        <DocumentationLink page="migrations/v2.md">la guía de migración</DocumentationLink> así como{" "}
+        <DocumentationLink page="changelog.md">el registro de cambios</DocumentationLink>.
       </Typography>
-      <Button onClick={() => setOpen(false)}>I understand</Button>
+      <Button onClick={() => setOpen(false)}>Entendido</Button>
     </Modal>
   );
 };

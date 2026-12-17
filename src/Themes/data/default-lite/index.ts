@@ -3,7 +3,7 @@ import img1 from "./screenshot.png";
 
 export const Theme: IPredefinedTheme = {
   name: "Default-lite",
-  description: "Less eye-straining default theme",
+  description: "Tema predeterminado menos cansado para la vista",
   credit: "NmuGmu",
   reference: "https://discord.com/channels/415207508303544321/921991895230611466/925263801564151888",
   screenshot: img1,

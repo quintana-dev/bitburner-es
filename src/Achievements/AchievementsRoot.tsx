@@ -8,11 +8,11 @@ import { Player } from "@player";
 export function AchievementsRoot(): JSX.Element {
   return (
     <div style={{ width: "100%" }}>
-      <Typography variant="h4">Achievements</Typography>
+      <Typography variant="h4">Logros</Typography>
       <Box mx={2}>
         <Typography>
-          Achievements are persistent rewards for various actions and challenges. A limited number of Bitburner
-          achievements have corresponding achievements in Steam.
+          Los logros son recompensas persistentes por diversas acciones y desafíos. Un número limitado de logros de
+          Bitburner tienen logros correspondientes en Steam.
         </Typography>
         <AchievementList achievements={Object.values(achievements)} playerAchievements={Player.achievements} />
       </Box>

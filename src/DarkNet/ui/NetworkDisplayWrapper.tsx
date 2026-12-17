@@ -29,7 +29,7 @@ import { Settings } from "../../Settings/Settings";
 
 const DW_NET_WIDTH = 6000;
 const DW_NET_HEIGHT = 12000;
-const initialSearchLabel = `Search:`;
+const initialSearchLabel = `Buscar:`;
 
 export function NetworkDisplayWrapper(): React.ReactElement {
   const rerender = useRerender();
@@ -184,7 +184,7 @@ export function NetworkDisplayWrapper(): React.ReactElement {
       servers.find((s) => s.hostname.toLowerCase() === options[0]?.toLowerCase());
 
     if (!foundServer) {
-      setSearchLabel(`(No results)`);
+      setSearchLabel(`(Sin resultados)`);
       return;
     } else {
       setSearchLabel(initialSearchLabel);
@@ -229,7 +229,7 @@ export function NetworkDisplayWrapper(): React.ReactElement {
       )}
       {DarknetState.mutationLock ? (
         <Typography variant={"h6"} className={classes.gold}>
-          [WEBSTORM WARNING]
+          [ADVERTENCIA DE WEBSTORM]
         </Typography>
       ) : (
         <Box className={`${classes.inlineFlexBox}`}>
@@ -240,15 +240,15 @@ export function NetworkDisplayWrapper(): React.ReactElement {
             <Tooltip
               title={
                 <>
-                  If too many darknet servers are backdoored, it will increase the chance that authentication <br />
-                  attempts will return a 408 Request Timeout error (even if the password is correct). <br />
-                  Most servers will eventually restart or go offline, which removes backdoors over time.
+                  Si demasiados servidores de Dark Net tienen backdoor, aumentará la probabilidad de que los <br />
+                  intentos de autenticación devuelvan un error 408 Request Timeout (incluso si la contraseña es correcta). <br />
+                  La mayoría de los servidores eventualmente se reiniciarán o se desconectarán, lo que elimina las backdoors con el tiempo.
                 </>
               }
             >
               <Typography variant={"subtitle1"} sx={{ fontStyle: "italic" }}>
                 {" "}
-                Instability: {instabilityText}
+                Inestabilidad: {instabilityText}
               </Typography>
             </Tooltip>
           )}
@@ -308,7 +308,7 @@ export function NetworkDisplayWrapper(): React.ReactElement {
             {searchLabel}
           </Typography>
           <AutoCompleteSearchBox
-            placeholder="Search for server"
+            placeholder="Buscar servidor"
             maxSuggestions={6}
             suggestionList={getAutocompleteSuggestionList}
             ignoredTextRegex={/ /g}
@@ -327,7 +327,7 @@ export function NetworkDisplayWrapper(): React.ReactElement {
             backgroundColor: Settings.theme.well,
           }}
         >
-          Darknet Docs
+          Documentación de Darknet
         </DocumentationLink>
       </Box>
     </Container>

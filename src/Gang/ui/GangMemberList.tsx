@@ -38,14 +38,14 @@ export function GangMemberList(): React.ReactElement {
           startAdornment: <SearchIcon />,
           spellCheck: false,
         }}
-        placeholder="Filter by member name"
+        placeholder="Filtrar por nombre de miembro"
         sx={{ m: 1, width: "15%" }}
       />
       <OptionSwitch
         checked={ascendOnly}
         onChange={(newValue) => setAscendOnly(newValue)}
-        text="Show only ascendable"
-        tooltip={<>Filter the members list by whether or not the member can be ascended.</>}
+        text="Mostrar solo ascensibles"
+        tooltip={<>Filtra la lista de miembros según si el miembro puede ascender o no.</>}
       />
       <Box display="grid" sx={{ gridTemplateColumns: "repeat(2, 1fr)" }}>
         {members.map((member: GangMember) => (

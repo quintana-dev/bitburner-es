@@ -6,718 +6,728 @@ import { defaultSettingsDictionary, dogNameDictionary } from "../DarkNet/models/
 
 export const Literatures: Record<LiteratureName, Literature> = {
   [LiteratureName.HackersStartingHandbook]: new Literature({
-    title: "The Beginner's Guide to Hacking",
+    title: "Guía para principiantes de hackeo",
     filename: LiteratureName.HackersStartingHandbook,
     text: (
       <Typography>
-        When starting out, hacking is the most profitable way to earn money and progress. This is a brief collection of
-        tips/pointers on how to make the most out of your hacking scripts.
+        Al empezar, el hackeo es la forma más rentable de ganar dinero y progresar. Esta es una breve colección de
+        consejos para sacar el máximo partido a tus scripts de hackeo.
         <br />
         <br />
-        -hack() and grow() both work by percentages. hack() steals a certain percentage of the money on a server, and
-        grow() increases the amount of money on a server by some percentage (multiplicatively)
+        -hack() y grow() funcionan por porcentajes. hack() roba un porcentaje determinado del dinero de un servidor, y
+        grow() incrementa la cantidad de dinero de un servidor en cierto porcentaje (de forma multiplicativa)
         <br />
         <br />
-        -Because hack() and grow() work by percentages, they are more effective if the target server has a high amount
-        of money. Therefore, you should try to increase the amount of money on a server (using grow()) to a certain
-        amount before hacking it. Two important Netscript functions for this are getServerMoneyAvailable() and
+        -Como hack() y grow() funcionan por porcentajes, son más efectivos si el servidor objetivo tiene mucho dinero.
+        Por eso deberías intentar aumentar la cantidad de dinero de un servidor (usando grow()) hasta cierta cantidad
+        antes de hackearlo. Dos funciones importantes de Netscript para esto son getServerMoneyAvailable() y
         getServerMaxMoney()
         <br />
         <br />
-        -Keep security level low. Security level affects everything when hacking. Two important Netscript functions for
-        this are getServerSecurityLevel() and getServerMinSecurityLevel()
+        -Mantén bajo el nivel de seguridad. El nivel de seguridad lo afecta todo al hackear. Dos funciones importantes
+        de Netscript para esto son getServerSecurityLevel() y getServerMinSecurityLevel()
         <br />
         <br />
-        -Purchase additional cloud servers by visiting "Alpha Enterprises" in the city. They are relatively cheap and
-        give you valuable RAM to run more scripts early in the game
+        -Compra servidores en la nube adicionales visitando "Alpha Enterprises" en la ciudad. Son relativamente baratos
+        y te dan RAM valiosa para ejecutar más scripts al principio de la partida
         <br />
         <br />
-        -Prioritize upgrading the RAM on your home computer. This can also be done at "Alpha Enterprises"
+        -Prioriza mejorar la RAM de tu computadora local. Esto también se puede hacer en "Alpha Enterprises"
         <br />
         <br />
-        -Many low level servers have free RAM. You can use this RAM to run your scripts. Use the scp Terminal or
-        Netscript command to copy your scripts onto these servers and then run them.
+        -Muchos servidores de bajo nivel tienen RAM libre. Puedes usar esa RAM para ejecutar tus scripts. Usa el comando
+        scp de la Terminal o la función de Netscript correspondiente para copiar tus scripts a esos servidores y luego
+        ejecutarlos.
       </Typography>
     ),
   }),
   [LiteratureName.CorporationManagementHandbook]: new Literature({
-    title: "Short Introduction for Creating a Successful Corporation",
+    title: "Breve introducción para crear una corporación exitosa",
     filename: LiteratureName.CorporationManagementHandbook,
     text: (
       <Typography>
-        You should check the in-game Corporation documentation in the Documentation tab (Documentation {"->"}
-        Advanced Mechanics {"->"} Corporation). It's the most useful and up-to-date resource for managing Corporation.
+        Deberías consultar la documentación de Corporación dentro del juego, en la pestaña Documentación (Documentación{" "}
+        {"->"} Mecánicas Avanzadas {"->"} Corporación). Es el recurso más útil y actualizado para gestionar una
+        Corporación.
         <br />
         <br />
-        <u>Getting Started with Corporation</u>
+        <u>Cómo empezar con Corporación</u>
         <br />
-        To get started, visit the city hall in Sector-12 in order to create a corporation. This requires 150e9 of your
-        own money, but this money will get put into your corporation's funds. If you're in BitNode 3, you also have the
-        option to get seed money from the government in exchange for 500m shares. Your corporation can have many
-        different divisions, each in a different industry. There are many different types of industries, each with
-        different properties. To create your first division, click the "Expand" button at the top of the management UI.
-        The agriculture industry is recommended for your first division.
-        <br />
-        <br />
-        The first thing you'll need to do is hire some employees. Employees can be assigned to five different positions.
-        Each position has a different effect on various aspects of your corporation. It is recommended to have at least
-        one employee at each position.
+        Para empezar, visita el ayuntamiento de Sector-12 para crear una corporación. Esto requiere 150e9 de tu propio
+        dinero, pero ese dinero pasará a formar parte de los fondos de tu corporación. Si estás en el BitNode 3, también
+        tienes la opción de obtener capital semilla del gobierno a cambio de 500m de acciones. Tu corporación puede
+        tener muchas divisiones distintas, cada una en una industria diferente. Hay muchos tipos de industrias, cada
+        una con propiedades distintas. Para crear tu primera división, haz clic en el botón "Expand" en la parte
+        superior de la interfaz de gestión. Para tu primera división se recomienda la industria agrícola.
         <br />
         <br />
-        Each industry uses some combination of materials in order to produce other materials and/or create products.
-        Specific information about this is displayed in each of your divisions' UI.
+        Lo primero que tendrás que hacer es contratar empleados. Los empleados pueden asignarse a cinco puestos
+        distintos. Cada puesto influye de manera diferente en distintos aspectos de tu corporación. Se recomienda tener
+        al menos un empleado en cada puesto.
         <br />
         <br />
-        Products are special, industry-specific objects. They are different than materials because you must manually
-        choose to develop them, and you can choose to develop any number of products. Developing a product takes time,
-        but a product typically generates significantly more revenue than any material. Not all industries allow you to
-        create products. To create a product, look for a button in the top-left panel of the division UI (e.g., for the
-        software industry, the button says "Develop Software").
+        Cada industria utiliza alguna combinación de materiales para producir otros materiales y/o crear productos. La
+        información específica sobre esto aparece en la interfaz de cada una de tus divisiones.
         <br />
         <br />
-        To get your supply chain system started, purchase the materials that your industry needs to produce other
-        materials/products. This can be done by clicking the "Buy" button next to the corresponding material(s). After
-        you have the required materials, you will immediately start production. The amount and quality/effective rating
-        of materials/products you produce is based on a variety of factors, such as your employees and their
-        productivity and the quality of materials used for production.
+        Los productos son objetos especiales, propios de cada industria. Se diferencian de los materiales en que debes
+        elegir manualmente desarrollarlos, y puedes desarrollar tantos productos como quieras. Desarrollar un producto
+        lleva tiempo, pero un producto suele generar bastantes más ingresos que cualquier material. No todas las
+        industrias permiten crear productos. Para crear un producto, busca un botón en el panel superior izquierdo de la
+        interfaz de la división (por ejemplo, en la industria del software el botón dice "Develop Software").
         <br />
         <br />
-        Once you start producing materials/products, you can sell them in order to start earning revenue. This can be
-        done by clicking the "Sell" button next to the corresponding material or product. The amount of material/product
-        you sell is dependent on a wide variety of different factors. In order to produce and sell a product, you'll
-        have to fully develop it first.
+        Para poner en marcha tu cadena de suministro, compra los materiales que tu industria necesita para producir
+        otros materiales o productos. Puedes hacerlo haciendo clic en el botón "Buy" junto al material o materiales
+        correspondientes. Cuando tengas los materiales necesarios, empezarás a producir de inmediato. La cantidad y la
+        calidad o valoración efectiva de los materiales y productos que generes dependen de varios factores, como tus
+        empleados y su productividad y la calidad de los materiales usados en la producción.
         <br />
         <br />
-        These are the basics of getting your corporation up and running! Now, you can start purchasing upgrades to
-        improve your bottom line. If you need money, consider looking for seed investors, who will give you money in
-        exchange for stock shares. Otherwise, once you feel you are ready, take your corporation public! Once your
-        corporation goes public, you can no longer find investors. Instead, your corporation will be publicly traded,
-        and its stock price will change based on how well it's performing financially. In order to make money for
-        yourself, you can set dividends for a solid, reliable income, or you can sell your stock shares in order to make
-        quick money.
+        Cuando empieces a producir materiales o productos, podrás venderlos para empezar a generar ingresos. Puedes
+        hacerlo haciendo clic en el botón "Sell" junto al material o producto correspondiente. La cantidad de material o
+        producto que vendas depende de muchos factores distintos. Para producir y vender un producto, primero tendrás
+        que desarrollarlo por completo.
         <br />
         <br />
-        <u>Tips/Pointers</u>
-        <br />
-        -Start with one division, such as Agriculture. Get it profitable on its own, then expand to a division that
-        consumes/produces a material that the division you selected produces/consumes.
-        <br />
-        <br />
-        -Materials are profitable, but products are where the real money is, although if the product has a low
-        development budget or is produced with low-quality materials, it won't sell well.
+        ¡Estos son los aspectos básicos para poner en marcha tu corporación! Ahora puedes empezar a comprar mejoras para
+        aumentar tus ganancias. Si necesitas dinero, considera buscar inversores semilla, que te darán dinero a cambio
+        de acciones. Si no, cuando sientas que estás listo, ¡saca tu corporación a bolsa! Una vez que tu corporación
+        salga a bolsa, ya no podrás buscar inversores. En su lugar, tu corporación cotizará públicamente y el precio de
+        sus acciones cambiará según lo bien que le vaya financieramente. Para ganar dinero tú mismo, puedes fijar
+        dividendos para obtener unos ingresos estables y fiables, o vender tus acciones para conseguir dinero rápido.
         <br />
         <br />
-        -The "Smart Supply" upgrade is extremely useful. Consider purchasing it as soon as possible.
+        <u>Consejos</u>
+        <br />
+        -Empieza con una sola división, como Agriculture. Haz que sea rentable por sí sola y luego amplía a una división
+        que consuma o produzca un material que la división que elegiste produzca o consuma.
         <br />
         <br />
-        -Purchasing Hardware, Robots, AI Cores, and Real Estate can potentially increase your production. The effects of
-        these depend on what industry you are in.
+        -Los materiales son rentables, pero los productos son donde está el verdadero dinero; eso sí, si el producto
+        tiene un presupuesto de desarrollo bajo o se produce con materiales de baja calidad, no se venderá bien.
         <br />
         <br />
-        -In order to optimize your production, you will need a good balance of all employee positions.
+        -La mejora "Smart Supply" es extremadamente útil. Considera comprarla cuanto antes.
         <br />
         <br />
-        -Quality of materials used for production affects the quality/effective rating of materials/products produced,
-        so vertical integration is important for high profits.
+        -Comprar Hardware, Robots, AI Cores y Real Estate puede aumentar tu producción. Sus efectos dependen de la
+        industria en la que estés.
         <br />
         <br />
-        -Materials purchased from the open market are always of quality 1.
+        -Para optimizar tu producción, necesitarás un buen equilibrio entre todos los puestos de empleado.
         <br />
         <br />
-        -The price at which you can sell your materials/products is highly affected by the quality/effective rating.
+        -La calidad de los materiales usados en la producción afecta a la calidad o valoración efectiva de los
+        materiales y productos generados, así que la integración vertical es importante para obtener altos beneficios.
         <br />
         <br />
-        -When developing a product, different employee positions affect the development process differently. Some
-        improve the development speed, some improve the rating of the finished product.
+        -Los materiales comprados en el mercado abierto siempre tienen calidad 1.
         <br />
         <br />
-        -If your employees have low morale or energy, their production will greatly suffer. Having enough interns will
-        make sure those stats get high and stay high. 1/9 is a good ratio for interns (number of interns / office size).
-        If morale and energy still drop, use 1/6.
+        -El precio al que puedes vender tus materiales y productos depende en gran medida de la calidad o valoración
+        efectiva.
         <br />
         <br />
-        -Don't forget to advertise your company. You won't have any business if nobody knows you.
+        -Al desarrollar un producto, los distintos puestos de empleado influyen de manera diferente en el proceso de
+        desarrollo. Algunos mejoran la velocidad de desarrollo y otros mejoran la valoración del producto final.
         <br />
         <br />
-        -Having company awareness is great, but what's really important is your company's popularity. Try to keep your
-        popularity as high as possible to see the biggest benefit for your sales.
+        -Si tus empleados tienen baja moral o poca energía, su producción se resentirá mucho. Tener suficientes
+        becarios hará que esos valores sean altos y se mantengan altos. Una proporción de 1/9 de Intern (número de
+        Intern / tamaño de la oficina) es buena. Si la moral y la energía siguen bajando, usa 1/6.
         <br />
         <br />
-        -Remember, you need to spend money to make money!
+        -No olvides hacer publicidad de tu empresa. No tendrás negocio si nadie te conoce.
         <br />
         <br />
-        -Your corporation does not reset when installing Augmentations, but it does reset when destroying a BitNode.
+        -Tener reconocimiento de marca está bien, pero lo realmente importante es la popularidad de tu empresa. Intenta
+        mantener la popularidad lo más alta posible para aprovechar al máximo tus ventas.
+        <br />
+        <br />
+        -Recuerda: ¡hay que gastar dinero para ganar dinero!
+        <br />
+        <br />
+        -Tu corporación no se reinicia al instalar Aumentos, pero sí se reinicia al destruir un BitNode.
       </Typography>
     ),
   }),
   [LiteratureName.HistoryOfSynthoids]: new Literature({
-    title: "A Brief History of Synthoids",
+    title: "Breve historia de los Synthoids",
     filename: LiteratureName.HistoryOfSynthoids,
     factionRumors: [FactionName.OmniTekIncorporated, FactionName.Bladeburners],
     text: (
       <Typography>
-        Synthetic androids, or Synthoids for short, are genetically engineered robots and, short of Augmentations, are
-        composed entirely of organic substances. For this reason, Synthoids are virtually identical to humans in form,
-        composition, and appearance.
+        Los androides sintéticos, o Synthoids para abreviar, son robots modificados genéticamente y, salvo por los
+        Aumentos, están compuestos por completo de sustancias orgánicas. Por eso los Synthoids son prácticamente
+        idénticos a los humanos en forma, composición y apariencia.
         <br />
         <br />
-        Synthoids were first designed and manufactured by {FactionName.OmniTekIncorporated} sometime around the middle
-        of the century. Their original purpose was to be used for manual labor and as emergency responders for
-        disasters. As such, they were initially programmed only for their specific tasks. Each iteration that followed
-        improved upon the intelligence and capabilities of the Synthoids. By the 6th iteration, called MK-VI, the
-        Synthoids were so smart and capable enough of making their own decisions that many argued{" "}
-        {FactionName.OmniTekIncorporated} had created the first sentient AI. These MK-VI Synthoids were produced in mass
-        quantities (estimates up to 50 billion) with the hopes of increasing society's productivity and bolstering the
-        global economy. Stemming from humanity's desire for technological advancement, optimism and excitement about the
-        future had never been higher.
+        Los Synthoids fueron diseñados y fabricados por primera vez por {FactionName.OmniTekIncorporated} hacia mediados
+        de siglo. Su propósito original era realizar trabajo manual y actuar como equipos de emergencia en catástrofes.
+        Por eso se los programó inicialmente solo para sus tareas específicas. Cada iteración posterior mejoró la
+        inteligencia y las capacidades de los Synthoids. Para la sexta iteración, llamada MK-VI, los Synthoids eran tan
+        inteligentes y capaces de tomar sus propias decisiones que muchos sostenían que{" "}
+        {FactionName.OmniTekIncorporated} había creado la primera IA consciente. Estos Synthoids MK-VI se produjeron en
+        cantidades masivas (se estiman hasta 50 mil millones) con la esperanza de aumentar la productividad de la
+        sociedad y reforzar la economía global. Impulsada por el deseo humano de avance tecnológico, la ilusión y el
+        entusiasmo por el futuro nunca habían sido mayores.
         <br />
         <br />
-        All of that excitement and optimism quickly turned to fear, panic, and dread in 2070, when a terrorist group
-        called Ascendis Totalis hacked into {FactionName.OmniTekIncorporated} and uploaded a rogue AI into several of
-        their Synthoid manufacturing facilities. This hack went undetected and for months{" "}
+        Todo ese entusiasmo y optimismo se convirtieron rápidamente en miedo, pánico y terror en 2070, cuando un grupo
+        terrorista llamado Ascendis Totalis hackeó {FactionName.OmniTekIncorporated} y subió una IA renegada a varias de
+        sus plantas de fabricación de Synthoids. El hackeo pasó desapercibido y durante meses{" "}
         {FactionName.OmniTekIncorporated}
-        unknowingly churned out legions of Synthoids embedded with this rogue AI. Then, on December 24th, 2070, Omnica
-        activated dormant protocols in the rogue AI, causing all of the infected Synthoids to immediately launch a
-        military campaign to seek and destroy all of humanity.
+        produjo sin saberlo legiones de Synthoids con esa IA renegada integrada. Después, el 24 de diciembre de 2070,
+        Omnica activó protocolos latentes en la IA renegada y provocó que todos los Synthoids infectados lanzaran de
+        inmediato una campaña militar para buscar y destruir a toda la humanidad.
         <br />
         <br />
-        What ensued was the deadliest conflict in human history. This crisis, now commonly known as the Synthoid
-        Uprising, resulted in almost ten billion deaths over the course of a year. Despite the nations of the world
-        banding together to combat the threat, the MK-VI Synthoids were simply stronger, faster, more intelligent, and
-        more adaptable than humans, outsmarting them at every turn.
+        Lo que siguió fue el conflicto más mortífero de la historia humana. Esta crisis, conocida hoy comúnmente como el
+        Levantamiento de los Synthoids, causó casi diez mil millones de muertes a lo largo de un año. Aunque las
+        naciones del mundo se unieron para combatir la amenaza, los Synthoids MK-VI eran simplemente más fuertes, más
+        rápidos, más inteligentes y más adaptables que los humanos, y los superaban en cada movimiento.
         <br />
         <br />
-        It wasn't until the sacrifice of an elite international military taskforce, called the{" "}
-        {FactionName.Bladeburners}, that humanity was finally able to defeat the Synthoids. The{" "}
-        {FactionName.Bladeburners}' final act was a suicide bombing mission that destroyed a large portion of the MK-VI
-        Synthoids, including many of its leaders. In the following weeks militaries from around the world were able to
-        round up and shut down the remaining rogue MK-VI Synthoids, ending the Synthoid Uprising.
+        No fue hasta el sacrificio de una fuerza especial militar internacional de élite, llamada{" "}
+        {FactionName.Bladeburners}, cuando la humanidad pudo por fin derrotar a los Synthoids. El último acto de{" "}
+        {FactionName.Bladeburners} fue una misión suicida que destruyó a gran parte de los Synthoids MK-VI, incluidos
+        muchos de sus líderes. En las semanas siguientes, los ejércitos de todo el mundo pudieron reunir y apagar a los
+        Synthoids MK-VI renegados que quedaban, poniendo fin al Levantamiento de los Synthoids.
         <br />
         <br />
-        In the aftermath of the bloodshed, the Synthoid Accords were drawn up. These Accords banned{" "}
-        {FactionName.OmniTekIncorporated} from manufacturing any Synthoids beyond the MK-III series. They also banned
-        any other corporation from constructing androids with advanced, near-sentient AI. MK-VI Synthoids that did not
-        have the rogue Ascendis Totalis AI were allowed to continue their existence, but they were stripped of all
-        rights and protections as they were not considered humans. They were also banned from doing anything that may
-        pose a global security threat, such as working for any military/defense organization or conducting any
-        bioengineering, computing, or robotics related research.
+        Tras la masacre se redactaron los Acuerdos de los Synthoids. Estos Acuerdos prohibieron a{" "}
+        {FactionName.OmniTekIncorporated} fabricar Synthoids de series posteriores a la MK-III. También prohibieron a
+        cualquier otra corporación construir androides con IA avanzada, casi consciente. A los Synthoids MK-VI que no
+        tenían la IA renegada de Ascendis Totalis se les permitió seguir existiendo, pero se los despojó de todos sus
+        derechos y protecciones, ya que no se los consideraba humanos. También se les prohibió hacer cualquier cosa que
+        pudiera suponer una amenaza de seguridad global, como trabajar para cualquier organización militar o de defensa
+        o llevar a cabo investigaciones relacionadas con bioingeniería, computación o robótica.
         <br />
         <br />
-        Unfortunately, many believe that not all of the rogue MK-VI Synthoids from the Uprising were found and
-        destroyed, and that many of them are blending in as normal humans in society today. In response, many nations
-        have created {FactionName.Bladeburners} divisions, special military branches that are tasked with investigating
-        and dealing with any Synthoid threats.
+        Por desgracia, muchos creen que no todos los Synthoids MK-VI renegados del Levantamiento fueron encontrados y
+        destruidos, y que muchos se mezclan hoy con la sociedad como humanos normales. En respuesta, muchas naciones han
+        creado divisiones de {FactionName.Bladeburners}, ramas militares especiales encargadas de investigar y lidiar
+        con cualquier amenaza de los Synthoids.
         <br />
         <br />
-        To this day, tensions still exist between the remaining Synthoids and humans as a result of the Uprising.
+        Hasta hoy siguen existiendo tensiones entre los Synthoids restantes y los humanos a causa del Levantamiento.
         <br />
         <br />
-        Nobody knows what happened to the terrorist group Ascendis Totalis.
+        Nadie sabe qué fue del grupo terrorista Ascendis Totalis.
       </Typography>
     ),
   }),
   [LiteratureName.AGreenTomorrow]: new Literature({
-    title: "A Green Tomorrow",
+    title: "Un mañana verde",
     filename: LiteratureName.AGreenTomorrow,
     text: (
       <Typography>
-        Starting a few decades ago, there was a massive global movement towards the generation of renewable energy in an
-        effort to combat global warming and climate change. The shift towards renewable energy was a big success, or so
-        it seemed. In 2045 a staggering 80% of the world's energy came from non-renewable fossil fuels. Now, about three
-        decades later, that number is down to only 15%. Most of the world's energy now comes from nuclear power and
-        renewable sources such as solar and geothermal energy. Unfortunately, these efforts were not the huge success
-        that they seem to be.
+        Empezando hace unas pocas décadas, hubo un enorme movimiento global hacia la generación de energía renovable en
+        un esfuerzo por combatir el calentamiento global y el cambio climático. El giro hacia la energía renovable fue
+        un gran éxito, o eso parecía. En 2045, un asombroso 80% de la energía del mundo provenía de combustibles fósiles
+        no renovables. Ahora, unas tres décadas después, esa cifra ha bajado a solo el 15%. La mayor parte de la energía
+        mundial proviene hoy de la energía nuclear y de fuentes renovables como la solar y la geotérmica. Por desgracia,
+        estos esfuerzos no fueron el enorme éxito que parecen ser.
         <br />
         <br />
-        Since 2045 primary energy use has soared almost tenfold. This was mainly due to growing urban populations and
-        the rise of increasingly advanced (and power-hungry) technology that has become ubiquitous in our lives. So,
-        despite the fact that the percentage of our energy that comes from fossil fuels has drastically decreased, the
-        total amount of energy we are producing from fossil fuels has actually increased.
+        Desde 2045, el uso de energía primaria se ha disparado casi diez veces. Esto se debió principalmente al
+        crecimiento de las poblaciones urbanas y al auge de una tecnología cada vez más avanzada (y hambrienta de
+        energía) que se ha vuelto omnipresente en nuestras vidas. Así que, pese a que el porcentaje de nuestra energía
+        proveniente de combustibles fósiles ha disminuido drásticamente, la cantidad total de energía que producimos a
+        partir de combustibles fósiles en realidad ha aumentado.
         <br />
         <br />
-        The grim effects of our species' irresponsible use of energy and neglect of our mother world have become
-        increasingly apparent. Last year a temperature of 190F was recorded in the Death Valley desert, which is over
-        50% higher than the highest recorded temperature at the beginning of the century. In the last two decades
-        numerous major cities such as Manhattan, Boston, and Los Angeles have been partially or fully submerged by
-        rising sea levels. In the present day, over 75% of the world's agriculture is done in climate-controlled
-        vertical farms, as most traditional farmland has become unusable due to severe climate conditions.
+        Los efectos sombríos del uso irresponsable de la energía por nuestra especie y del abandono de nuestra madre
+        Tierra se han vuelto cada vez más evidentes. El año pasado se registró una temperatura de 190F en el desierto de
+        Death Valley, más de un 50% superior a la temperatura más alta registrada a principios de siglo. En las últimas
+        dos décadas, numerosas grandes ciudades como Manhattan, Boston y Los Ángeles han quedado parcial o totalmente
+        sumergidas por el aumento del nivel del mar. Hoy en día, más del 75% de la agricultura mundial se realiza en
+        granjas verticales con clima controlado, ya que la mayor parte de las tierras agrícolas tradicionales se ha
+        vuelto inutilizable debido a las condiciones climáticas extremas.
         <br />
         <br />
-        Despite all of this, the greedy and corrupt corporations that rule the world have done nothing to address these
-        problems that threaten our species. And so it's up to us, the common people. Each and every one of us can make a
-        difference by doing what these corporations won't: taking responsibility. If we don't, pretty soon there won't
-        be an Earth left to save. We are the last hope for a green tomorrow.
+        A pesar de todo esto, las corporaciones codiciosas y corruptas que gobiernan el mundo no han hecho nada para
+        resolver estos problemas que amenazan a nuestra especie. Así que depende de nosotros, la gente común. Cada uno
+        de nosotros puede marcar la diferencia haciendo lo que estas corporaciones no harán: asumir la
+        responsabilidad. Si no lo hacemos, muy pronto no quedará una Tierra que salvar. Somos la última esperanza de un
+        mañana verde.
       </Typography>
     ),
   }),
   [LiteratureName.AlphaOmega]: new Literature({
-    title: "Alpha and Omega",
+    title: "Alfa y Omega",
     filename: LiteratureName.AlphaOmega,
     text: (
       <Typography>
-        Then we saw a new Heaven and a new Earth, for our first Heaven and Earth had gone away, and our sea was no more.
-        And we saw a new holy city, new Aeria, coming down out of this new Heaven, prepared as a bride adorned for her
-        husband. And we heard a loud voice saying, "Behold, the new dwelling place of the Gods. We will dwell with them,
-        and they will be our people, and we will be with them as their Gods. We will wipe away every tear from their
-        eyes, and death shall be no more, neither shall there be mourning, nor crying, nor pain anymore, for the former
-        things have passed away."
+        Entonces vimos un cielo nuevo y una tierra nueva, pues nuestro primer cielo y nuestra primera tierra habían
+        desaparecido, y nuestro mar ya no existía. Y vimos una ciudad santa nueva, la nueva Aeria, que descendía de este
+        cielo nuevo, preparada como una novia engalanada para su esposo. Y oímos una voz potente que decía: "He aquí la
+        nueva morada de los Dioses. Habitaremos con ellos, y ellos serán nuestro pueblo, y estaremos con ellos como sus
+        Dioses. Enjugaremos toda lágrima de sus ojos, y la muerte ya no existirá, ni habrá luto, ni llanto, ni dolor,
+        porque las cosas anteriores han pasado."
         <br />
         <br />
-        And once we were seated on the throne we said "Behold, I am making all things new." Also we said, "Write this
-        down, for these words are trustworthy and true." And we said to you, "It is done! I am the Alpha and the Omega,
-        the beginning and the end. To the thirsty I will give from the spring of the water of life without payment. The
-        one who conquers will have this heritage, and we will be his God and he will be our son. But as for the
-        cowardly, the faithless, the detestable, as for murderers, the sexually immoral, sorcerers, idolaters, and all
-        liars, their portion will be in the lake that burns with fire and sulfur, for it is the second true death."
+        Y una vez sentados en el trono dijimos: "He aquí que hago nuevas todas las cosas." También dijimos: "Escribe
+        esto, porque estas palabras son dignas de confianza y verdaderas." Y te dijimos: "¡Está hecho! Yo soy el Alfa y
+        la Omega, el principio y el fin. Al que tenga sed le daré gratuitamente de la fuente del agua de la vida. El que
+        venza tendrá esta herencia, y nosotros seremos su Dios y él será nuestro hijo. Pero los cobardes, los incrédulos,
+        los abominables, los asesinos, los inmorales sexuales, los hechiceros, los idólatras y todos los mentirosos
+        tendrán su parte en el lago que arde con fuego y azufre, porque es la segunda muerte verdadera."
       </Typography>
     ),
   }),
   [LiteratureName.SimulatedReality]: new Literature({
-    title: "Are We Living in a Computer Simulation?",
+    title: "¿Vivimos en una simulación computacional?",
     filename: LiteratureName.SimulatedReality,
     text: (
       <Typography>
-        The idea that we are living in a virtual world is not new. It's a trope that has been explored constantly in
-        literature and pop culture. However, it is also a legitimate scientific hypothesis that many notable physicists
-        and philosophers have debated for years.
+        La idea de que vivimos en un mundo virtual no es nueva. Es un tópico que la literatura y la cultura popular han
+        explorado sin cesar. Sin embargo, también es una hipótesis científica legítima que muchos físicos y filósofos
+        notables han debatido durante años.
         <br />
         <br />
-        Proponents for this simulated reality theory often point to how advanced our technology has become, as well as
-        the incredibly fast pace at which it has advanced over the past decades. The amount of computing power available
-        to us has increased over 100-fold since 2060 due to the development of nanoprocessors and quantum computers.
-        Artificial Intelligence has advanced to the point where our entire lives are controlled by robots and machines
-        that handle our day-to-day activities such as autonomous transportation and scheduling. If we consider the pace
-        at which this technology has advanced and assume that these developments continue, it's reasonable to assume
-        that at some point in the future our technology would be advanced enough that we could create simulations that
-        are indistinguishable from reality. However, if continued technological advancement is a reasonable outcome,
-        then it is very likely that such a scenario has already happened.
+        Quienes defienden la teoría de la realidad simulada suelen señalar lo avanzada que se ha vuelto nuestra
+        tecnología, así como el ritmo increíblemente rápido al que ha avanzado en las últimas décadas. La potencia de
+        cómputo disponible para nosotros se ha multiplicado por más de 100 desde 2060 gracias al desarrollo de
+        nanoprocesadores y computadoras cuánticas. La Inteligencia Artificial ha avanzado hasta tal punto que toda
+        nuestra vida está controlada por robots y máquinas que se encargan de nuestras actividades diarias, como el
+        transporte autónomo y la planificación de horarios. Si consideramos el ritmo al que ha avanzado esta tecnología y
+        suponemos que estos desarrollos continúan, es razonable suponer que en algún momento del futuro nuestra
+        tecnología será lo bastante avanzada como para crear simulaciones indistinguibles de la realidad. Ahora bien, si
+        el avance tecnológico continuo es un resultado razonable, entonces es muy probable que ese escenario ya haya
+        ocurrido.
         <br />
         <br />
-        Statistically speaking, somewhere out there in the infinite universe there is an advanced, intelligent species
-        that already has such technology. Who's to say that they haven't already created such a virtual reality: our
-        own?
+        Estadísticamente hablando, en algún lugar de este universo infinito existe una especie avanzada e inteligente que
+        ya tiene esa tecnología. ¿Quién dice que no han creado ya una realidad virtual así: la nuestra?
       </Typography>
     ),
   }),
   [LiteratureName.BeyondMan]: new Literature({
-    title: "Beyond Man",
+    title: "Más allá del hombre",
     filename: LiteratureName.BeyondMan,
     text: (
       <Typography>
-        Humanity entered a "transhuman" era a long time ago. And despite the protests and criticisms of many who cried
-        out against human augmentation at the time, the transhuman movement continued and prospered. Proponents of the
-        movement ignored the critics, arguing that it was in our inherent nature to better ourselves. To improve. To be
-        more than we were. They claimed that not doing so would be to go against every living organism's biological
-        purpose: evolution and survival of the fittest.
+        La humanidad entró en una era "transhumana" hace mucho tiempo. Y pese a las protestas y críticas de muchos que
+        entonces clamaban contra la mejora humana, el movimiento transhumanista continuó y prosperó. Sus defensores
+        ignoraron a los críticos y argumentaron que era parte de nuestra naturaleza inherente mejorarnos. Superarnos.
+        Ser más de lo que éramos. Afirmaban que no hacerlo sería ir contra el propósito biológico de todo organismo
+        vivo: la evolución y la supervivencia del más apto.
         <br />
         <br />
-        And here we are today, with technology that is advanced enough to augment humans to a state that can only be
-        described as posthuman. But what do we have to show for it when this augmentation technology is only available
-        to the so-called "elite"? Are we really better off than before when only 5% of the world's population has access
-        to this technology? When the powerful corporations and organizations of the world keep it all to themselves,
-        have we really evolved?
+        Y aquí estamos hoy, con una tecnología lo bastante avanzada como para mejorar a los humanos hasta un estado que
+        solo puede describirse como posthumano. Pero ¿qué tenemos que mostrar a cambio cuando esta tecnología de mejora
+        solo está disponible para la llamada "élite"? ¿Estamos realmente mejor que antes cuando solo el 5% de la
+        población mundial tiene acceso a esta tecnología? Cuando las poderosas corporaciones y organizaciones del mundo
+        se lo guardan todo para sí, ¿de verdad hemos evolucionado?
         <br />
         <br />
-        Augmentation technology has only further increased the divide between the rich and the poor, between the
-        powerful and the oppressed. We have not become "more than human". We have not evolved from nature's original
-        design. We are still the greedy, corrupted, and evil men that we always were.
+        La tecnología de mejora no ha hecho más que aumentar la brecha entre ricos y pobres, entre poderosos y
+        oprimidos. No nos hemos convertido en "más que humanos". No hemos evolucionado respecto al diseño original de la
+        naturaleza. Seguimos siendo los hombres codiciosos, corruptos y malvados que siempre fuimos.
       </Typography>
     ),
   }),
   [LiteratureName.BrighterThanTheSun]: new Literature({
-    title: "Brighter than the Sun",
+    title: "Más brillante que el sol",
     filename: LiteratureName.BrighterThanTheSun,
     factionRumors: [FactionName.KuaiGongInternational, FactionName.OmniTekIncorporated],
     text: (
       <Typography>
-        When people think about the corporations that dominate the East, they typically think of{" "}
-        {CompanyName.KuaiGongInternational}, which holds a complete monopoly for manufacturing and commerce in Asia, or{" "}
-        {CompanyName.GlobalPharmaceuticals}, the world's largest drug company, or {CompanyName.OmniTekIncorporated}, the
-        global leader in intelligent and autonomous robots. But there's one company that has seen a rapid rise in the
-        last year and is poised to dominate not only the East, but the entire world: TaiYang Digital.
+        Cuando la gente piensa en las corporaciones que dominan Oriente, suele pensar en{" "}
+        {CompanyName.KuaiGongInternational}, que tiene el monopolio total de la manufactura y el comercio en Asia, o en{" "}
+        {CompanyName.GlobalPharmaceuticals}, la mayor farmacéutica del mundo, o en {CompanyName.OmniTekIncorporated}, el
+        líder global en robots inteligentes y autónomos. Pero hay una empresa que ha crecido rápidamente en el último
+        año y está lista para dominar no solo Oriente, sino el mundo entero: TaiYang Digital.
         <br />
         <br />
-        TaiYang Digital is a Chinese internet-technology corporation that provides services such as online advertising,
-        search engines, gaming, media, entertainment, and cloud computing/storage. Its name TaiYang comes from the
-        Chinese word for "sun". In Chinese culture, the sun is a 'yang' symbol associated with life, heat, masculinity,
-        and heaven.
+        TaiYang Digital es una corporación china de tecnología de internet que ofrece servicios como publicidad en
+        línea, motores de búsqueda, videojuegos, medios, entretenimiento y computación y almacenamiento en la nube. Su
+        nombre, TaiYang, viene de la palabra china para "sol". En la cultura china, el sol es un símbolo 'yang'
+        asociado con la vida, el calor, la masculinidad y el cielo.
         <br />
         <br />
-        The company was founded less than 5 years ago and is already the third highest valued company in all of Asia. In
-        2076 it generated a total revenue of over 10 trillion yuan. Its services are used daily by over a billion people
-        worldwide.
+        La empresa se fundó hace menos de 5 años y ya es la tercera compañía más valiosa de toda Asia. En 2076 generó
+        unos ingresos totales de más de 10 billones de yuanes. Más de mil millones de personas en todo el mundo usan sus
+        servicios a diario.
         <br />
         <br />
-        TaiYang Digital's meteoric rise is extremely surprising in modern society. This sort of growth is something
-        you'd commonly see in the first half of the century, especially for tech companies. However in the last two
-        decades the number of corporations has significantly declined as the largest entities quickly took over the
-        economy. Corporations such as {CompanyName.ECorp}, {CompanyName.MegaCorp}, and{" "}
-        {CompanyName.KuaiGongInternational} have established such strong monopolies in their market sectors that they
-        have effectively killed off all of the smaller and new corporations that have tried to start up over the years.
-        This is what makes the rise of TaiYang Digital so impressive. And if TaiYang continues down this path, then they
-        have a bright future ahead of them.
+        El ascenso meteórico de TaiYang Digital es extremadamente sorprendente en la sociedad moderna. Este tipo de
+        crecimiento era habitual en la primera mitad del siglo, sobre todo en las empresas tecnológicas. Sin embargo, en
+        las últimas dos décadas el número de corporaciones ha disminuido notablemente a medida que las entidades más
+        grandes se apoderaron rápidamente de la economía. Corporaciones como {CompanyName.ECorp},{" "}
+        {CompanyName.MegaCorp} y {CompanyName.KuaiGongInternational} han establecido monopolios tan fuertes en sus
+        sectores de mercado que, en la práctica, han acabado con todas las corporaciones más pequeñas y nuevas que
+        intentaron surgir a lo largo de los años. Eso es lo que hace tan impresionante el ascenso de TaiYang Digital. Y
+        si TaiYang sigue por este camino, tiene un futuro brillante por delante.
       </Typography>
     ),
   }),
   [LiteratureName.DemocracyIsDead]: new Literature({
-    title: "Democracy is Dead: The Fall of an Empire",
+    title: "La democracia ha muerto: la caída de un imperio",
     filename: LiteratureName.DemocracyIsDead,
     text: (
       <Typography>
-        They rose from the shadows in the street.
+        Surgieron de las sombras de la calle.
         <br />
-        From the places where the oppressed meet.
+        De los lugares donde se reúnen los oprimidos.
         <br />
-        Their cries echoed loudly through the air.
+        Sus gritos resonaron con fuerza en el aire.
         <br />
-        As they once did in Tiananmen Square.
+        Como antaño en la plaza de Tiananmen.
         <br />
-        Loudness in the silence, Darkness in the light.
+        Estruendo en el silencio, oscuridad en la luz.
         <br />
-        They came forth with power and might.
+        Avanzaron con poder y pujanza.
         <br />
-        Once the beacon of democracy, America was first.
+        Antaño faro de la democracia, Estados Unidos fue el primero.
         <br />
-        Its pillars of society destroyed and dispersed.
+        Sus pilares sociales, destruidos y dispersos.
         <br />
-        Soon the cries rose everywhere, with revolt and riot.
+        Pronto los gritos se alzaron por doquier, con revuelta y disturbios.
         <br />
-        Until one day, finally, all was quiet.
+        Hasta que un día, por fin, todo quedó en calma.
         <br />
-        From the ashes rose a new order, corporatocracy was its name.
+        De las cenizas surgió un nuevo orden: corporatocracia era su nombre.
         <br />
-        Rome, Mongol, Byzantine, all of history is just the same.
+        Roma, los mongoles, Bizancio: toda la historia es igual.
         <br />
-        For man will never change in a fundamental way.
+        Pues el hombre nunca cambiará en lo fundamental.
         <br />
-        And now democracy is dead, in the USA.
+        Y ahora la democracia ha muerto, en Estados Unidos.
       </Typography>
     ),
   }),
   [LiteratureName.Sector12Crime]: new Literature({
-    title: `Figures Show Rising Crime Rates in ${CityName.Sector12}`,
+    title: `Las cifras muestran un aumento de la criminalidad en ${CityName.Sector12}`,
     filename: LiteratureName.Sector12Crime,
     factionRumors: [FactionName.TheSyndicate, FactionName.SlumSnakes],
     text: (
       <Typography>
-        A recent study by analytics company Wilson Inc. shows a significant rise in criminal activity in{" "}
-        {CityName.Sector12}. Perhaps the most alarming part of the statistic is that most of the rise is in violent
-        crime such as homicide and assault. According to the study, the city saw a total of 21,406 reported homicides in
-        2076, which is over a 20% increase compared to 2075.
+        Un estudio reciente de la empresa de analítica Wilson Inc. muestra un aumento significativo de la actividad
+        criminal en {CityName.Sector12}. Quizá lo más alarmante del dato es que la mayor parte del aumento corresponde a
+        crímenes violentos, como homicidios y agresiones. Según el estudio, la ciudad registró un total de 21.406
+        homicidios denunciados en 2076, más de un 20% que en 2075.
         <br />
         <br />
-        CIA director David Glarow says it's too early to know whether these figures indicate the beginning of a
-        sustained increase in crime rates, or whether the year was just an unfortunate outlier. He states that many
-        intelligence and law enforcement agents have noticed an increase in organized crime activities, and believes
-        that these figures may be the result of an uprising from criminal organizations such as{" "}
-        {FactionName.TheSyndicate} or the {FactionName.SlumSnakes}.
+        El director de la CIA, David Glarow, dice que es demasiado pronto para saber si estas cifras indican el inicio de
+        un aumento sostenido de la criminalidad o si el año fue solo un caso atípico desafortunado. Señala que muchos
+        agentes de inteligencia y de las fuerzas del orden han notado un aumento de las actividades del crimen
+        organizado, y cree que estas cifras podrían ser el resultado de un levantamiento de organizaciones criminales
+        como {FactionName.TheSyndicate} o los {FactionName.SlumSnakes}.
       </Typography>
     ),
   }),
   [LiteratureName.ManAndMachine]: new Literature({
-    title: "Man and the Machine",
+    title: "El hombre y la máquina",
     filename: LiteratureName.ManAndMachine,
     text: (
       <Typography>
-        In 2005 Ray Kurzweil popularized his theory of the Singularity. He predicted that the rate of technological
-        advancement would continue to accelerate faster and faster until one day machines would be become infinitely
-        more intelligent than humans. This point, called the Singularity, would result in a drastic transformation of
-        the world as we know it. He predicted that the Singularity would arrive by 2045. And yet here we are, more than
-        three decades later, where most would agree that we have not yet reached a point where computers and machines
-        are vastly more intelligent than we are. So what gives?
+        En 2005, Ray Kurzweil popularizó su teoría de la Singularidad. Predijo que el ritmo del avance tecnológico
+        seguiría acelerándose cada vez más hasta que un día las máquinas se volvieran infinitamente más inteligentes
+        que los humanos. Ese punto, llamado la Singularidad, provocaría una transformación radical del mundo tal como lo
+        conocemos. Predijo que la Singularidad llegaría en 2045. Y sin embargo aquí estamos, más de tres décadas después,
+        cuando la mayoría coincidiría en que aún no hemos llegado a un punto en el que las computadoras y las máquinas
+        sean muchísimo más inteligentes que nosotros. Entonces, ¿qué pasó?
         <br />
         <br />
-        The answer is that we have reached the Singularity, just not in the way we expected. The artificial
-        superintelligence that was predicted by Kurzweil and others exists in the world today - in the form of
-        Augmentations. Yes, those Augmentations that the rich and powerful keep to themselves enable humans to become
-        superintelligent beings. The Singularity did not lead to a world where our machines are infinitely more
-        intelligent than us, it led to a world where man and machine can merge to become something greater. Most of the
-        world just doesn't know it yet.
+        La respuesta es que sí hemos alcanzado la Singularidad, solo que no como esperábamos. La superinteligencia
+        artificial que predijeron Kurzweil y otros existe hoy en el mundo, en forma de Aumentos. Sí, esos Aumentos que
+        los ricos y poderosos se guardan para sí permiten que los humanos se conviertan en seres superinteligentes. La
+        Singularidad no llevó a un mundo donde nuestras máquinas son infinitamente más inteligentes que nosotros, sino a
+        un mundo donde el hombre y la máquina pueden fusionarse para convertirse en algo superior. La mayor parte del
+        mundo simplemente aún no lo sabe.
       </Typography>
     ),
   }),
   [LiteratureName.SecretSocieties]: new Literature({
-    title: "Secret Societies",
+    title: "Sociedades secretas",
     filename: LiteratureName.SecretSocieties,
     factionRumors: [FactionName.TheBlackHand, FactionName.NiteSec, FactionName.BitRunners],
     text: (
       <Typography>
-        The idea of secret societies has long intrigued the general public by inspiring curiosity, fascination, and
-        distrust. People have long wondered about who these secret society members are and what they do, with the most
-        radical of conspiracy theorists claiming that they control everything in the entire world. And while the world
-        may never know for sure, it is likely that many secret societies do actually exist, even today.
+        La idea de las sociedades secretas ha intrigado desde hace mucho al público general, despertando curiosidad,
+        fascinación y desconfianza. La gente se ha preguntado durante mucho tiempo quiénes son los miembros de estas
+        sociedades secretas y qué hacen, y los teóricos de la conspiración más radicales afirman que controlan todo en
+        el mundo entero. Y aunque puede que el mundo nunca lo sepa con certeza, es probable que muchas sociedades
+        secretas existan de verdad, incluso hoy.
         <br />
         <br />
-        However, the secret societies of the modern world are nothing like those that (supposedly) existed decades and
-        centuries ago. The Freemasons, Knights Templar, and {FactionName.Illuminati}, while they may have been around at
-        the turn of the 21st century, almost assuredly do not exist today. The dominance of the Web in our everyday
-        lives and the fact that so much of the world is now digital has given rise to a new breed of secret societies:
-        Internet-based ones.
+        Sin embargo, las sociedades secretas del mundo moderno no se parecen en nada a las que (supuestamente)
+        existieron hace décadas y siglos. Los francmasones, los Caballeros Templarios y los {FactionName.Illuminati},
+        aunque quizá existieran en el cambio del siglo XXI, casi con seguridad no existen hoy. El dominio de la Web en
+        nuestra vida cotidiana y el hecho de que gran parte del mundo sea ahora digital han dado lugar a una nueva clase
+        de sociedades secretas: las de internet.
         <br />
         <br />
-        Commonly called "hacker groups", Internet-based secret societies have become well-known in today's world. Some
-        of these, such as {FactionName.TheBlackHand}, are black hat groups that claim they are trying to help the
-        oppressed by attacking the elite and powerful. Others, such as {FactionName.NiteSec}, are hacktivist groups that
-        try to push political and social agendas. Perhaps the most intriguing hacker group is the mysterious{" "}
-        {FactionName.BitRunners}, whose purpose still remains unknown.
+        Conocidas comúnmente como "grupos de hackers", las sociedades secretas de internet se han vuelto muy conocidas
+        en el mundo actual. Algunas, como {FactionName.TheBlackHand}, son grupos de sombrero negro que afirman intentar
+        ayudar a los oprimidos atacando a la élite y a los poderosos. Otras, como {FactionName.NiteSec}, son grupos
+        hacktivistas que intentan impulsar agendas políticas y sociales. Quizá el grupo de hackers más intrigante sea el
+        misterioso {FactionName.BitRunners}, cuyo propósito sigue siendo desconocido.
       </Typography>
     ),
   }),
   [LiteratureName.TheFailedFrontier]: new Literature({
-    title: "Space: The Failed Frontier",
+    title: "El espacio: la frontera fallida",
     filename: LiteratureName.TheFailedFrontier,
     text: (
       <Typography>
-        Humans have long dreamed about spaceflight. With enduring interest, we were driven to explore the unknown and
-        discover new worlds. We dreamed about conquering the stars. And in our quest, we pushed the boundaries of our
-        scientific limits, and then pushed further. Space exploration lead to the development of many important
-        technologies and new industries.
+        Los humanos han soñado durante mucho tiempo con los vuelos espaciales. Con un interés persistente, nos impulsó
+        el deseo de explorar lo desconocido y descubrir nuevos mundos. Soñábamos con conquistar las estrellas. Y en
+        nuestra búsqueda, empujamos los límites de nuestra ciencia y luego los empujamos más allá. La exploración
+        espacial llevó al desarrollo de muchas tecnologías importantes y de nuevas industrias.
         <br />
         <br />
-        But sometime in the middle of the 21st century, all of that changed. Humanity lost its ambitions and aspirations
-        of exploring the cosmos. The once-large funding for agencies like NASA and the European Space Agency gradually
-        whittled away until their eventual disbanding in the 2060's. Not even militaries are fielding flights into space
-        nowadays. The only remnants of the once great mission for cosmic conquest are the countless satellites in
-        near-earth orbit, used for communications, espionage, and other corporate interests.
+        Pero en algún momento de mediados del siglo XXI, todo eso cambió. La humanidad perdió sus ambiciones y
+        aspiraciones de explorar el cosmos. Los cuantiosos fondos que alguna vez recibieron agencias como la NASA y la
+        Agencia Espacial Europea se fueron desvaneciendo hasta su disolución en la década de 2060. Hoy ni siquiera los
+        ejércitos envían vuelos al espacio. Los únicos vestigios de la otrora gran misión de conquista cósmica son los
+        innumerables satélites en órbita cercana a la Tierra, usados para comunicaciones, espionaje y otros intereses
+        corporativos.
         <br />
         <br />
-        And as we continue to look at the state of space technology, it becomes more and more apparent that we will
-        never return to that golden age of space exploration, that age where everyone dreamed of going beyond earth for
-        the sake of discovery.
+        Y a medida que seguimos observando el estado de la tecnología espacial, resulta cada vez más evidente que nunca
+        volveremos a esa edad dorada de la exploración espacial, esa época en la que todos soñaban con ir más allá de la
+        Tierra por el simple afán de descubrir.
       </Typography>
     ),
   }),
   [LiteratureName.CodedIntelligence]: new Literature({
-    title: "Coded Intelligence: Myth or Reality?",
+    title: "Inteligencia codificada: ¿mito o realidad?",
     filename: LiteratureName.CodedIntelligence,
     factionRumors: [FactionName.OmniTekIncorporated],
     text: (
       <Typography>
-        Tremendous progress has been made in the field of Artificial Intelligence over the past few decades. Our
-        autonomous vehicles and transportation systems. The electronic personal assistants that control our everyday
-        lives. Medical, service, and manufacturing robots. All of these are examples of how far AI has come and how much
-        it has improved our daily lives. However, the question still remains of whether AI will ever be advanced enough
-        to re-create human intelligence.
+        En las últimas décadas se ha logrado un progreso enorme en el campo de la Inteligencia Artificial. Nuestros
+        vehículos y sistemas de transporte autónomos. Los asistentes personales electrónicos que controlan nuestra vida
+        cotidiana. Los robots médicos, de servicio y de manufactura. Todos ellos son ejemplos de lo lejos que ha llegado
+        la IA y de cuánto ha mejorado nuestra vida diaria. Sin embargo, sigue abierta la pregunta de si la IA llegará a
+        ser lo bastante avanzada como para recrear la inteligencia humana.
         <br />
         <br />
-        We've certainly come close to artificial intelligence that is similar to humans. For example,{" "}
-        {CompanyName.OmniTekIncorporated}'s CompanionBot, a robot meant to act as a comforting friend for lonely and
-        grieving people, is eerily human-like in its appearance, speech, mannerisms, and even movement. However its
-        artificial intelligence isn't the same as that of humans. Not yet. It doesn't have sentience or self-awareness
-        or consciousness.
+        Sin duda nos hemos acercado a una inteligencia artificial similar a la humana. Por ejemplo, el CompanionBot de{" "}
+        {CompanyName.OmniTekIncorporated}, un robot pensado para ser un amigo reconfortante para personas solas y
+        afligidas, es inquietantemente parecido a un humano en su apariencia, su habla, sus gestos e incluso sus
+        movimientos. Pero su inteligencia artificial no es la misma que la de los humanos. Todavía no. No tiene
+        sensibilidad, ni autoconciencia, ni conciencia.
         <br />
         <br />
-        Many neuroscientists believe that we won't ever reach the point of creating artificial human intelligence. "At
-        the end of the day, AI comes down to 1's and 0's, while the human brain does not. We'll never see AI that is
-        identical to that of humans."
+        Muchos neurocientíficos creen que nunca llegaremos a crear una inteligencia humana artificial. "Al final, la IA
+        se reduce a unos y ceros, mientras que el cerebro humano no. Nunca veremos una IA idéntica a la humana."
       </Typography>
     ),
   }),
   [LiteratureName.SyntheticMuscles]: new Literature({
-    title: "Synthetic Muscles",
+    title: "Músculos sintéticos",
     filename: LiteratureName.SyntheticMuscles,
     text: (
       <Typography>
-        Initial versions of synthetic muscles weren't made of anything organic but were actually crude devices made to
-        mimic human muscle function. Some of the early iterations were actually made of common materials such as fishing
-        lines and sewing threads due to their high strength for a cheap cost.
+        Las primeras versiones de músculos sintéticos no estaban hechas de nada orgánico, sino que eran dispositivos
+        rudimentarios creados para imitar la función muscular humana. Algunas de las primeras iteraciones se fabricaban
+        con materiales comunes, como sedal de pesca e hilos de coser, por su gran resistencia a bajo coste.
         <br />
         <br />
-        As technology progressed, however, advances in biomedical engineering paved the way for a new method of creating
-        synthetic muscles. Instead of creating something that closely imitated the functionality of human muscle,
-        scientists discovered a way of forcing the human body itself to augment its own muscle tissue using both
-        synthetic and organic materials. This is typically done using gene therapy or chemical injections.
+        A medida que la tecnología avanzó, sin embargo, los progresos en ingeniería biomédica abrieron el camino a un
+        nuevo método de crear músculos sintéticos. En lugar de crear algo que imitara de cerca el funcionamiento del
+        músculo humano, los científicos descubrieron una forma de forzar al propio cuerpo humano a aumentar su propio
+        tejido muscular usando materiales tanto sintéticos como orgánicos. Esto suele hacerse mediante terapia génica o
+        inyecciones químicas.
       </Typography>
     ),
   }),
   [LiteratureName.TensionsInTechRace]: new Literature({
-    title: "Tensions rise in global tech race",
+    title: "Aumentan las tensiones en la carrera tecnológica global",
     filename: LiteratureName.TensionsInTechRace,
     factionRumors: [FactionName.OmniTekIncorporated, FactionName.MegaCorp, FactionName.ECorp],
     text: (
       <Typography>
-        Have we entered a new Cold War? Is WWIII just beyond the horizon?
+        ¿Hemos entrado en una nueva Guerra Fría? ¿Está la Tercera Guerra Mundial justo en el horizonte?
         <br />
         <br />
-        After rumors came out that {CompanyName.OmniTekIncorporated} had begun developing advanced robotic
-        supersoldiers, geopolitical tensions quickly flared between the USA, Russia, and several Asian superpowers. In a
-        rare show of cooperation between corporations, {CompanyName.MegaCorp} and {CompanyName.ECorp} have reportedly
-        launched hundreds of new surveillance and espionage satellites. Defense contractors such as{" "}
-        {CompanyName.DeltaOne} and {CompanyName.AeroCorp} have been working with the CIA and NSA to prepare for
-        conflict. Meanwhile, the rest of the world sits in earnest hoping that it never reaches full-scale war. With
-        today's technology and firepower, a World War would assuredly mean the end of human civilization.
+        Después de que salieran a la luz rumores de que {CompanyName.OmniTekIncorporated} había empezado a desarrollar
+        supersoldados robóticos avanzados, las tensiones geopolíticas se dispararon rápidamente entre Estados Unidos,
+        Rusia y varias superpotencias asiáticas. En una rara muestra de cooperación entre corporaciones,{" "}
+        {CompanyName.MegaCorp} y {CompanyName.ECorp} habrían lanzado cientos de nuevos satélites de vigilancia y
+        espionaje. Contratistas de defensa como {CompanyName.DeltaOne} y {CompanyName.AeroCorp} han estado trabajando
+        con la CIA y la NSA para prepararse para un conflicto. Mientras tanto, el resto del mundo aguarda con ansia que
+        nunca se llegue a una guerra a gran escala. Con la tecnología y el poder de fuego actuales, una Guerra Mundial
+        significaría sin duda el fin de la civilización humana.
       </Typography>
     ),
   }),
   [LiteratureName.CostOfImmortality]: new Literature({
-    title: "The Cost of Immortality",
+    title: "El precio de la inmortalidad",
     filename: LiteratureName.CostOfImmortality,
     text: (
       <Typography>
-        Evolution and advances in medical and augmentation technology has lead to drastic improvements in human
-        mortality rates. Recent figures show that the life expectancy for humans that live in a first-world country is
-        about 130 years of age, almost double of what it was at the turn of the century. However, this increase in
-        average lifespan has had some significant effects on society and culture.
+        La evolución y los avances en medicina y en tecnología de mejora han provocado mejoras drásticas en las tasas
+        de mortalidad humana. Las cifras recientes muestran que la esperanza de vida de los humanos que viven en un país
+        del primer mundo es de unos 130 años, casi el doble de lo que era a principios de siglo. Sin embargo, este
+        aumento de la esperanza de vida media ha tenido efectos importantes en la sociedad y la cultura.
         <br />
         <br />
-        Due to longer lifespans and a better quality of life, many adults are holding off on having kids until much
-        later. As a result, the percentage of youth in first-world countries has been decreasing, while the number of
-        senior citizens is significantly increasing.
+        Debido a vidas más largas y a una mejor calidad de vida, muchos adultos posponen tener hijos hasta mucho más
+        tarde. Como resultado, el porcentaje de jóvenes en los países del primer mundo ha ido disminuyendo, mientras que
+        el número de personas mayores aumenta notablemente.
         <br />
         <br />
-        Perhaps the most alarming result of all of this is the rapidly shrinking workforce. Despite the increase in life
-        expectancy, the typical retirement age for workers in America has remained about the same, meaning a larger and
-        larger percentage of people in America are retirees. Furthermore, many young adults are holding off on joining
-        the workforce because they feel that they have plenty of time left in their lives for employment, and want to
-        "enjoy life while they're young." For most industries, this shrinking workforce is not a major issue as most
-        things are handled by robots anyways. However, there are still several key industries such as engineering and
-        education that have not been automated, and these remain in danger to this cultural phenomenon.
+        Quizá el resultado más alarmante de todo esto sea la fuerza laboral que se reduce rápidamente. Pese al aumento de
+        la esperanza de vida, la edad típica de jubilación de los trabajadores en Estados Unidos se ha mantenido más o
+        menos igual, lo que significa que un porcentaje cada vez mayor de la población estadounidense está jubilada.
+        Además, muchos adultos jóvenes posponen incorporarse al mercado laboral porque sienten que les queda muchísimo
+        tiempo de vida para trabajar y quieren "disfrutar la vida mientras son jóvenes". Para la mayoría de las
+        industrias, esta reducción de la fuerza laboral no es un problema grave, ya que casi todo lo hacen robots de
+        todos modos. Sin embargo, todavía hay varias industrias clave, como la ingeniería y la educación, que no se han
+        automatizado, y siguen en peligro ante este fenómeno cultural.
       </Typography>
     ),
   }),
   [LiteratureName.TheHiddenWorld]: new Literature({
-    title: "The Hidden World",
+    title: "El mundo oculto",
     filename: LiteratureName.TheHiddenWorld,
     factionRumors: [FactionName.Illuminati],
     text: (
       <Typography>
-        WAKE UP SHEEPLE
+        DESPIERTA, REBAÑO
         <br />
         <br />
-        THE GOVERNMENT DOES NOT EXIST. CORPORATIONS DO NOT RUN SOCIETY
+        EL GOBIERNO NO EXISTE. LAS CORPORACIONES NO DIRIGEN LA SOCIEDAD
         <br />
         <br />
-        THE {FactionName.Illuminati.toUpperCase()} ARE THE SECRET RULERS OF THE WORLD!
+        LOS {FactionName.Illuminati.toUpperCase()} SON LOS GOBERNANTES SECRETOS DEL MUNDO!
         <br />
         <br />
-        Yes, the {FactionName.Illuminati} of legends. The ancient secret society that controls the entire world from the
-        shadows with their invisible hand. With their personal wealth and skills they have penetrated every major
-        government, financial agency, and corporation in the last three hundred years.
+        Sí, los {FactionName.Illuminati} de las leyendas. La antigua sociedad secreta que controla el mundo entero desde
+        las sombras con su mano invisible. Con su riqueza personal y sus habilidades, se han infiltrado en todos los
+        gobiernos, agencias financieras y corporaciones importantes en los últimos trescientos años.
         <br />
         <br />
-        OPEN YOUR EYES
+        ABRE LOS OJOS
         <br />
         <br />
-        It was the {FactionName.Illuminati} that brought an end to democracy in the world. They are the driving force
-        behind everything that happens.
+        Fueron los {FactionName.Illuminati} quienes pusieron fin a la democracia en el mundo. Son la fuerza motriz detrás
+        de todo lo que ocurre.
         <br />
         <br />
-        THEY ARE ALL AROUND YOU
+        ESTÁN POR TODAS PARTES
         <br />
         <br />
-        After destabilizing the world's governments, they are now entering the final stage of their master plan. They
-        will secretly initiate global crises. Terrorism. Pandemics. World War. And out of the chaos that ensues they
-        will build their New World Order.
+        Tras desestabilizar los gobiernos del mundo, ahora entran en la fase final de su plan maestro. Provocarán en
+        secreto crisis globales. Terrorismo. Pandemias. Guerra Mundial. Y del caos que se desate construirán su Nuevo
+        Orden Mundial.
       </Typography>
     ),
   }),
   [LiteratureName.TheNewGod]: new Literature({
-    title: "The New God",
+    title: "El nuevo dios",
     filename: LiteratureName.TheNewGod,
     factionRumors: [FactionName.ChurchOfTheMachineGod],
     text: (
       <Typography>
-        Everyone has a moment in their life when they wonder about the bigger questions.
+        Todo el mundo tiene un momento en su vida en el que se pregunta por las grandes cuestiones.
         <br />
         <br />
-        What's the point of all this? What is my purpose?
+        ¿Cuál es el sentido de todo esto? ¿Cuál es mi propósito?
         <br />
         <br />
-        Some people dare to think even bigger.
+        Algunos se atreven a pensar todavía más a lo grande.
         <br />
         <br />
-        What will the fate of the human race be?
+        ¿Cuál será el destino de la raza humana?
         <br />
         <br />
-        We live in an era vastly different from that of 15 or even 20 years ago. We have gone beyond the limits of
-        humanity. We have stripped ourselves of the tyranny of flesh.
+        Vivimos en una era muy distinta de la de hace 15 o incluso 20 años. Hemos ido más allá de los límites de la
+        humanidad. Nos hemos despojado de la tiranía de la carne.
         <br />
         <br />
-        The Singularity is here. The merging of man and machine. This is where humanity evolves into something greater.
-        This is our future.
+        La Singularidad está aquí. La fusión del hombre y la máquina. Aquí es donde la humanidad evoluciona hacia algo
+        superior. Este es nuestro futuro.
         <br />
         <br />
-        Embrace it, and you will obey a new god. The God in the Machine.
+        Acéptalo y obedecerás a un nuevo dios. El Dios en la Máquina.
       </Typography>
     ),
   }),
   [LiteratureName.NewTriads]: new Literature({
-    title: "The New Triads",
+    title: "Las nuevas Tríadas",
     filename: LiteratureName.NewTriads,
     factionRumors: [FactionName.Tetrads],
     text: (
       <Typography>
-        The Triads were an ancient transnational crime syndicate based in China, Hong Kong, and other Asian territories.
-        They were often considered one of the first and biggest criminal secret societies. While most of the branches of
-        the Triads have been destroyed over the past few decades, the crime faction has spawned and inspired a number of
-        other Asian crime organizations over the past few years. The most notable of these is the {FactionName.Tetrads}.
+        Las Tríadas fueron un antiguo sindicato criminal transnacional con base en China, Hong Kong y otros territorios
+        asiáticos. A menudo se las considera una de las primeras y mayores sociedades secretas criminales. Aunque la
+        mayoría de las ramas de las Tríadas han sido destruidas en las últimas décadas, la facción criminal ha
+        engendrado e inspirado a varias otras organizaciones criminales asiáticas en los últimos años. La más destacada
+        es {FactionName.Tetrads}.
         <br />
         <br />
-        It is widely believed that the {FactionName.Tetrads} are a rogue group that splintered off from the Triads
-        sometime in the mid 21st century. The founders of the {FactionName.Tetrads}, all of whom were ex-Triad members,
-        believed that the Triads were losing their purpose and direction. The {FactionName.Tetrads} started off as a
-        small group that mainly engaged in fraud and extortion. They were largely unknown until just a few years ago
-        when they took over the illegal drug trade in all of the major Asian cities. They quickly became the most
-        powerful crime syndicate in the continent.
+        Se cree ampliamente que las {FactionName.Tetrads} son un grupo renegado que se escindió de las Tríadas en algún
+        momento de mediados del siglo XXI. Los fundadores de las {FactionName.Tetrads}, todos ellos exmiembros de las
+        Tríadas, creían que las Tríadas estaban perdiendo su propósito y su rumbo. Las {FactionName.Tetrads} empezaron
+        como un pequeño grupo dedicado sobre todo al fraude y la extorsión. Fueron en gran medida desconocidas hasta
+        hace apenas unos años, cuando se hicieron con el tráfico ilegal de drogas en todas las grandes ciudades
+        asiáticas. Rápidamente se convirtieron en el sindicato criminal más poderoso del continente.
         <br />
         <br />
-        Not much else is known about the {FactionName.Tetrads}, or about the efforts the Asian governments and
-        corporations are making to take down this large new crime organization. Many believe that the{" "}
-        {FactionName.Tetrads} have infiltrated the governments and powerful corporations in Asia, which has helped
-        facilitate their recent rapid rise.
+        No se sabe mucho más sobre las {FactionName.Tetrads}, ni sobre los esfuerzos que los gobiernos y las
+        corporaciones asiáticas están haciendo para desmantelar esta gran organización criminal. Muchos creen que las{" "}
+        {FactionName.Tetrads} se han infiltrado en los gobiernos y las corporaciones poderosas de Asia, lo que ha
+        facilitado su rápido ascenso reciente.
       </Typography>
     ),
   }),
   [LiteratureName.TheSecretWar]: new Literature({
-    title: "The Secret War",
+    title: "La guerra secreta",
     filename: LiteratureName.TheSecretWar,
     text: <Typography></Typography>,
   }),
   [LiteratureName.ABriefHistoryOfTranshumanism]: new Literature({
-    title: "A Brief History of Transhumanism",
+    title: "Breve historia del transhumanismo",
     filename: LiteratureName.ABriefHistoryOfTranshumanism,
     text: (
       <Typography>
-        Human augmentation has come a long way since the first prosthetics and implants. Now any and all parts of the
-        human body are able to be improved by technology: strength, speed, perception, intelligence. A large variety of
-        powerful augmentations have been developed, but for most they may as well not exist. How did things end up like
-        this?
+        La mejora humana ha recorrido un largo camino desde las primeras prótesis e implantes. Hoy cualquier parte del
+        cuerpo humano puede mejorarse con tecnología: fuerza, velocidad, percepción, inteligencia. Se han desarrollado
+        una gran variedad de aumentos poderosos, pero para la mayoría es como si no existieran. ¿Cómo se llegó a esto?
         <br />
         <br />
-        Part of the answer is, unfortunately, that the exact technology that has allowed us to come so far in human
-        augmentation is also responsible for its great expense and exclusivity.
+        Parte de la respuesta es, por desgracia, que la misma tecnología que nos ha permitido llegar tan lejos en la
+        mejora humana también es responsable de su enorme coste y su exclusividad.
         <br />
-        The early days of human augmentation were plagued with issues. Immunosuppressants were needed to keep people's
-        bodies from rejecting the foreign bodies being implanted, with the body constantly trying to "restore" itself to
-        its natural state. On top of that, with the messy nature of biology any replacement for a natural organ would
-        fall short of full functionality. The skeleton doesn't just provide structural support and anchors for muscles;
-        it also helps produce the blood in your body in the marrow. Even the fat in the body is a living organ that
-        produces hormones helping to regulate its activity.
-        <br />
-        <br />
-        Thus, the process was limited by the capacity of the human body to accept and deal with these changes. Biology
-        is redundant and flexible, so replacing a few bones won't impact the body's functioning too badly. But every
-        addition and change would add up, ultimately severely limiting the body's capacity for augmentation.
+        Los primeros tiempos de la mejora humana estuvieron plagados de problemas. Se necesitaban inmunosupresores para
+        evitar que el cuerpo rechazara los cuerpos extraños implantados, ya que el organismo intentaba constantemente
+        "restablecerse" a su estado natural. Además, dada la naturaleza desordenada de la biología, cualquier sustituto
+        de un órgano natural se quedaba corto en funcionalidad. El esqueleto no solo aporta soporte estructural y
+        anclajes para los músculos; también ayuda a producir la sangre del cuerpo en la médula. Incluso la grasa del
+        cuerpo es un órgano vivo que produce hormonas que ayudan a regular su actividad.
         <br />
         <br />
-        Ultimately it was {CompanyName.VitaLife} who found a way around this limitation, though only at great expense...
-        They discovered that by using a radical new form of gene therapy to reshape a person's body to not only
-        accommodate but integrate the augmentations into their body at a cellular level, they could completely eliminate
-        the side-effects of augmenting.
+        Por lo tanto, el proceso estaba limitado por la capacidad del cuerpo humano de aceptar y lidiar con esos
+        cambios. La biología es redundante y flexible, así que reemplazar unos pocos huesos no afectará demasiado al
+        funcionamiento del cuerpo. Pero cada añadido y cada cambio se iba acumulando, lo que en última instancia
+        limitaba gravemente la capacidad del cuerpo para la mejora.
         <br />
         <br />
-        The downside, of course, is the extreme expense and complexity of the process. Not only must each augment be
-        tailored for its intended recipient and a custom genetic therapy program developed, but to truly avoid any
-        side-effects this program must take into account the interactions between augmentations when multiple are
-        installed. The combinatoric explosion in complexity leads to exponentially increasing costs when more than one
-        augment is installed at the same time. Despite this most still prefer to install as many as possible at once,
-        because in addition the radical transformation their body undergoes leaves them relearning to use their body for
-        weeks or even months afterward.
+        Al final fue {CompanyName.VitaLife} quien encontró una forma de sortear esta limitación, aunque solo a un coste
+        enorme... Descubrieron que, usando una forma radicalmente nueva de terapia génica para remodelar el cuerpo de
+        una persona de modo que no solo acomodara los aumentos, sino que los integrara a nivel celular, podían eliminar
+        por completo los efectos secundarios de la mejora.
         <br />
         <br />
-        In the end humanity is left with the theoretical capacity to transform themselves to the limits of their
-        imagininations, but the practical reality that the expense of even basic augmentations is beyond 95% of the
-        population.
+        La desventaja, por supuesto, es el coste y la complejidad extremos del proceso. No solo hay que adaptar cada
+        aumento a su receptor previsto y desarrollar un programa de terapia génica personalizado, sino que, para evitar
+        de verdad cualquier efecto secundario, ese programa debe tener en cuenta las interacciones entre los aumentos
+        cuando se instalan varios. La explosión combinatoria de complejidad hace que los costes aumenten
+        exponencialmente cuando se instala más de un aumento a la vez. Aun así, la mayoría prefiere instalar tantos como
+        sea posible de una vez, porque además la transformación radical que sufre su cuerpo los deja reaprendiendo a usar
+        su cuerpo durante semanas o incluso meses después.
+        <br />
+        <br />
+        Al final, la humanidad se queda con la capacidad teórica de transformarse hasta los límites de su imaginación,
+        pero con la realidad práctica de que el coste incluso de los aumentos básicos está fuera del alcance del 95% de
+        la población.
       </Typography>
     ),
   }),
@@ -726,111 +736,113 @@ export const Literatures: Record<LiteratureName, Literature> = {
     filename: LiteratureName.DarknetHandbook,
     text: (
       <Typography>
-        There is a legend of a powerful augment, known as the <span style={{ color: "red" }}>"Red Pill"</span>, that can
-        only be found deep within the darknet. The mysterious faction {FactionName.Daedalus} has been searching for it
-        for years, hoping to monopolize it one day.
+        Existe la leyenda de un aumento poderoso, conocido como la <span style={{ color: "red" }}>"Red Pill"</span>, que
+        solo puede encontrarse en lo más profundo de la darknet. La misteriosa facción {FactionName.Daedalus} lleva años
+        buscándolo, con la esperanza de monopolizarlo algún día.
         <br />
         <br />
-        However, the legendary augment is hidden in the depths of a labyrinth. You will need to delve far into the dark
-        in order to find these mysterious servers, and defeat their protections to gain their secret augments.
+        Sin embargo, el legendario aumento está oculto en lo más profundo de un laberinto. Tendrás que adentrarte mucho
+        en la oscuridad para encontrar esos servidores misteriosos y superar sus protecciones para obtener sus aumentos
+        secretos.
         <br />
         <br />
-        The darknet itself is an extremely unstable network of servers. They will continually shift locations, restart,
-        or even go offline. Some parts of the net are islands that can only be reached by riding on a moving server. In
-        addition, these darknet servers cannot be accessed from a distance: you must build a script that can copy itself
-        - or bring code along from home - in order to progress into the deeper layers of the 'net.
+        La propia darknet es una red de servidores extremadamente inestable. Cambian de ubicación continuamente, se
+        reinician o incluso se desconectan. Algunas partes de la red son islas a las que solo se puede llegar viajando
+        sobre un servidor en movimiento. Además, no se puede acceder a estos servidores de la darknet desde la
+        distancia: debes crear un script que pueda copiarse a sí mismo (o llevar código desde home) para avanzar hacia
+        las capas más profundas de la red.
         <br />
         <br />
-        You now have permanent access to the Darknet Navigator, allowing exploration of the 'net manually via the UI.
-        But beware: the labyrinths further into the deep are said to only be accessible via script! Do you have the
-        charisma and the scripting skills needed to conquer the dark?
+        Ahora tienes acceso permanente al Navegador de la Darknet, que te permite explorar la red manualmente mediante la
+        interfaz. Pero cuidado: se dice que los laberintos más profundos solo son accesibles mediante scripts. ¿Tienes
+        el carisma y las habilidades de programación necesarios para conquistar la oscuridad?
         <br />
         <br />
-        For more details on the darknet and its API, see the Darknet page under Documentation {">"} Advanced.
+        Para más detalles sobre la darknet y su API, consulta la página Darknet en Documentación {">"} Avanzado.
       </Typography>
     ),
   }),
   [LiteratureName.CacheHint1]: new Literature({
-    title: "eGeoCacheing?",
+    title: "¿eGeoCacheo?",
     filename: LiteratureName.CacheHint1,
-    text: <Typography>I've heard there are valuable .cache files to find out in the dark net.</Typography>,
+    text: <Typography>He oído que hay valiosos archivos .cache que encontrar en la dark net.</Typography>,
   }),
   [LiteratureName.CacheHint2]: new Literature({
-    title: "Cache the Flag",
+    title: "Cachea la bandera",
     filename: LiteratureName.CacheHint2,
-    text: <Typography>I ran this .cache file I found and it had crazy stuff in it!</Typography>,
+    text: <Typography>¡Ejecuté este archivo .cache que encontré y tenía cosas de locos dentro!</Typography>,
   }),
   [LiteratureName.ServerOfflineHint]: new Literature({
-    title: "Server offline again",
+    title: "El servidor se desconectó otra vez",
     filename: LiteratureName.ServerOfflineHint,
     text: (
       <Typography>
-        My scripts went down again when their server went offline. I'll have to do something about that.
+        Mis scripts se detuvieron otra vez cuando su servidor se desconectó. Tendré que hacer algo al respecto.
       </Typography>
     ),
   }),
   [LiteratureName.DarkWebRebootHint]: new Literature({
-    title: "Darkweb server rebooted",
+    title: "El servidor de la dark web se reinició",
     filename: LiteratureName.DarkWebRebootHint,
-    text: <Typography>Darkweb servers are known to reboot sometimes, requiring scripts to be restarted.</Typography>,
+    text: <Typography>Se sabe que los servidores de la dark web a veces se reinician, lo que obliga a reiniciar los scripts.</Typography>,
   }),
   [LiteratureName.PasswordServerHint]: new Literature({
-    title: "Partial Password Jutsu",
+    title: "Jutsu de contraseña parcial",
     filename: LiteratureName.PasswordServerHint,
     text: (
       <Typography>
-        There is a type of server that will tell you if you get some parts of the password correct.
+        Hay un tipo de servidor que te dirá si aciertas algunas partes de la contraseña.
       </Typography>
     ),
   }),
   [LiteratureName.TimingServerHint]: new Literature({
-    title: "Timing Attack",
+    title: "Ataque de temporización",
     filename: LiteratureName.TimingServerHint,
     text: (
       <Typography>
-        I found a server that takes much longer to respond if you get some characters in the password correct.
+        Encontré un servidor que tarda mucho más en responder si aciertas algunos caracteres de la contraseña.
       </Typography>
     ),
   }),
   [LiteratureName.BinaryServerHint]: new Literature({
-    title: "Raw Data?",
+    title: "¿Datos en bruto?",
     filename: LiteratureName.BinaryServerHint,
-    text: <Typography>Some servers only respond with raw binary data. I wonder what each bit represents?</Typography>,
+    text: <Typography>Algunos servidores solo responden con datos binarios en bruto. Me pregunto qué representará cada bit.</Typography>,
   }),
   [LiteratureName.DogNameHint]: new Literature({
-    title: "Dog Name Ideas",
+    title: "Ideas para el nombre de un perro",
     filename: LiteratureName.DogNameHint,
-    text: <Typography>What should I name my dog? Maybe {dogNameDictionary.join(", ")}?</Typography>,
+    text: <Typography>¿Cómo debería llamar a mi perro? ¿Quizá {dogNameDictionary.join(", ")}?</Typography>,
   }),
   [LiteratureName.FactoryDefaultHint]: new Literature({
-    title: "Factory Default",
+    title: "Valores de fábrica",
     filename: LiteratureName.FactoryDefaultHint,
-    text: <Typography>The factory default is usually one of {defaultSettingsDictionary.join(", ")}.</Typography>,
+    text: <Typography>El valor predeterminado de fábrica suele ser uno de {defaultSettingsDictionary.join(", ")}.</Typography>,
   }),
   [LiteratureName.StasisLinkHint]: new Literature({
-    title: "Try the best new thing in web surfing: the Stasis Link!",
+    title: "¡Prueba lo último en navegación web: el Stasis Link!",
     filename: LiteratureName.StasisLinkHint,
     text: (
       <Typography>
-        Tired of the server you are on restarting or moving? You need to try our latest networking tool, the Stasis
-        Link! <br />
-        With the click of a `ns.dnet.setStasisLink()`, you, too, can sleep soundly knowing that that server is not gonna
-        go anywhere. <br />
+        ¿Cansado de que el servidor en el que estás se reinicie o se mueva? ¡Tienes que probar nuestra última herramienta
+        de red, el Stasis Link! <br />
+        Con solo un clic de `ns.dnet.setStasisLink()`, tú también podrás dormir tranquilo sabiendo que ese servidor no se
+        irá a ninguna parte. <br />
         <br />
-        Limited time only! While `ns.dnet.getStasisLinkLimit()` lasts!
+        ¡Por tiempo limitado! ¡Mientras dure `ns.dnet.getStasisLinkLimit()`!
       </Typography>
     ),
   }),
   [LiteratureName.LabHint]: new Literature({
-    title: "There's something out there",
+    title: "Hay algo ahí fuera",
     filename: LiteratureName.LabHint,
     text: (
       <Typography>
-        If you go deep enough into the dark net, they say there's a lost server out there with special files on it. I
-        wonder how you can get there? It may even be deeper than the airgaps around this IP block...
+        Si te adentras lo suficiente en la dark net, dicen que hay un servidor perdido por ahí con archivos especiales.
+        Me pregunto cómo se llegará hasta él. Puede que esté incluso más profundo que los airgaps de este bloque de IP...
         <br />
         <br />
-        If I ever find it, I'll set down a stasis link next to it and charge tickets for admission!
+        Si alguna vez lo encuentro, pondré un Stasis Link junto a él y cobraré entradas por visitarlo.
       </Typography>
     ),
   }),

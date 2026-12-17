@@ -54,13 +54,13 @@ Estado: en progreso. Marcar `[x]` al completar/validar cada archivo. Los archivo
 - [x] src/ui/WorkInProgressRoot.tsx
 
 ## UI / Componentes TSX pendientes
-- [ ] src/Achievements/AchievementCategory.tsx
-- [ ] src/Achievements/AchievementEntry.tsx
-- [ ] src/Achievements/AchievementIcon.tsx
-- [ ] src/Achievements/AchievementList.tsx
-- [ ] src/Achievements/AchievementsRoot.tsx
-- [ ] src/Arcade/ui/ArcadeRoot.tsx
-- [ ] src/Arcade/ui/BBCabinet.tsx
+- [x] src/Achievements/AchievementCategory.tsx
+- [x] src/Achievements/AchievementEntry.tsx
+- [x] src/Achievements/AchievementIcon.tsx
+- [x] src/Achievements/AchievementList.tsx
+- [x] src/Achievements/AchievementsRoot.tsx
+- [x] src/Arcade/ui/ArcadeRoot.tsx
+- [x] src/Arcade/ui/BBCabinet.tsx
 - [ ] src/Augmentation/ui/PlayerMultipliers.tsx
 - [ ] src/Augmentation/ui/PurchaseAugmentationModal.tsx
 - [ ] src/Augmentation/ui/PurchasedAugmentations.tsx
@@ -72,19 +72,19 @@ Estado: en progreso. Marcar `[x]` al completar/validar cada archivo. Los archivo
 - [ ] src/BitNode/ui/BitverseRoot.tsx
 - [ ] src/BitNode/ui/PortalModal.tsx
 - [ ] src/Bladeburner/data/Icons.tsx
-- [ ] src/Bladeburner/ui/ActionHeader.tsx
-- [ ] src/Bladeburner/ui/ActionLevel.tsx
-- [ ] src/Bladeburner/ui/AllPages.tsx
-- [ ] src/Bladeburner/ui/Autolevel.tsx
-- [ ] src/Bladeburner/ui/BlackOpElem.tsx
-- [ ] src/Bladeburner/ui/BlackOpPage.tsx
-- [ ] src/Bladeburner/ui/BladeburnerCinematic.tsx
-- [ ] src/Bladeburner/ui/BladeburnerRoot.tsx
-- [ ] src/Bladeburner/ui/Console.tsx
-- [ ] src/Bladeburner/ui/ContractElem.tsx
-- [ ] src/Bladeburner/ui/ContractPage.tsx
-- [ ] src/Bladeburner/ui/GeneralActionElem.tsx
-- [ ] src/Bladeburner/ui/GeneralActionPage.tsx
+- [x] src/Bladeburner/ui/ActionHeader.tsx
+- [x] src/Bladeburner/ui/ActionLevel.tsx
+- [x] src/Bladeburner/ui/AllPages.tsx
+- [x] src/Bladeburner/ui/Autolevel.tsx
+- [x] src/Bladeburner/ui/BlackOpElem.tsx
+- [x] src/Bladeburner/ui/BlackOpPage.tsx
+- [x] src/Bladeburner/ui/BladeburnerCinematic.tsx
+- [x] src/Bladeburner/ui/BladeburnerRoot.tsx
+- [x] src/Bladeburner/ui/Console.tsx
+- [x] src/Bladeburner/ui/ContractElem.tsx
+- [x] src/Bladeburner/ui/ContractPage.tsx
+- [x] src/Bladeburner/ui/GeneralActionElem.tsx
+- [x] src/Bladeburner/ui/GeneralActionPage.tsx
 - [ ] src/Bladeburner/ui/KillIcon.tsx
 - [ ] src/Bladeburner/ui/OperationElem.tsx
 - [ ] src/Bladeburner/ui/OperationPage.tsx
@@ -98,16 +98,16 @@ Estado: en progreso. Marcar `[x]` al completar/validar cada archivo. Los archivo
 - [ ] src/Bladeburner/ui/TeamSizeButton.tsx
 - [ ] src/Bladeburner/ui/TeamSizeModal.tsx
 - [ ] src/Bladeburner/ui/TravelModal.tsx
-- [ ] src/Casino/BetInput.tsx
-- [ ] src/Casino/Blackjack.tsx
-- [ ] src/Casino/CardDeck/ReactCard.tsx
-- [ ] src/Casino/CoinFlip.tsx
-- [ ] src/Casino/Roulette.tsx
-- [ ] src/Casino/SlotMachine.tsx
-- [ ] src/Company/ui/ApplyToJobButton.tsx
-- [ ] src/Company/ui/JobListings.tsx
-- [ ] src/Company/ui/JobSummary.tsx
-- [ ] src/Company/ui/QuitJobModal.tsx
+- [x] src/Casino/BetInput.tsx
+- [x] src/Casino/Blackjack.tsx
+- [x] src/Casino/CardDeck/ReactCard.tsx
+- [x] src/Casino/CoinFlip.tsx
+- [x] src/Casino/Roulette.tsx
+- [x] src/Casino/SlotMachine.tsx
+- [x] src/Company/ui/ApplyToJobButton.tsx
+- [x] src/Company/ui/JobListings.tsx
+- [x] src/Company/ui/JobSummary.tsx
+- [x] src/Company/ui/QuitJobModal.tsx
 - [ ] src/Corporation/ui/CityTabs.tsx
 - [ ] src/Corporation/ui/CorporationRoot.tsx
 - [ ] src/Corporation/ui/Division.tsx
@@ -149,25 +149,25 @@ Estado: en progreso. Marcar `[x]` al completar/validar cada archivo. Los archivo
 - [ ] src/Corporation/ui/modals/SmartSupplyModal.tsx
 - [ ] src/Corporation/ui/modals/ThrowPartyModal.tsx
 - [ ] src/Corporation/ui/modals/UpgradeOfficeSizeModal.tsx
-- [ ] src/CotMG/Helper.tsx
-- [ ] src/CotMG/ui/ActiveFragmentSummary.tsx
-- [ ] src/CotMG/ui/Cell.tsx
-- [ ] src/CotMG/ui/DummyGrid.tsx
-- [ ] src/CotMG/ui/FragmentInspector.tsx
-- [ ] src/CotMG/ui/FragmentPreview.tsx
-- [ ] src/CotMG/ui/FragmentSelector.tsx
-- [ ] src/CotMG/ui/Grid.tsx
-- [ ] src/CotMG/ui/MainBoard.tsx
-- [ ] src/CotMG/ui/StaneksGiftRoot.tsx
-- [ ] src/DarkNet/DWRoot.tsx
-- [ ] src/DarkNet/ui/LabyrinthSummary.tsx
-- [ ] src/DarkNet/ui/NetworkDisplayWrapper.tsx
-- [ ] src/DarkNet/ui/PasswordPrompt.tsx
-- [ ] src/DarkNet/ui/ServerDetailsModal.tsx
-- [ ] src/DarkNet/ui/ServerStatusBox.tsx
-- [ ] src/DarkNet/ui/ServerSummary.tsx
-- [ ] src/DarkNet/ui/uiUtilities.tsx
-- [ ] src/DarkWeb/DarkWeb.tsx
+- [x] src/CotMG/Helper.tsx
+- [x] src/CotMG/ui/ActiveFragmentSummary.tsx
+- [x] src/CotMG/ui/Cell.tsx
+- [x] src/CotMG/ui/DummyGrid.tsx
+- [x] src/CotMG/ui/FragmentInspector.tsx
+- [x] src/CotMG/ui/FragmentPreview.tsx
+- [x] src/CotMG/ui/FragmentSelector.tsx
+- [x] src/CotMG/ui/Grid.tsx
+- [x] src/CotMG/ui/MainBoard.tsx
+- [x] src/CotMG/ui/StaneksGiftRoot.tsx
+- [x] src/DarkNet/DWRoot.tsx
+- [x] src/DarkNet/ui/LabyrinthSummary.tsx
+- [x] src/DarkNet/ui/NetworkDisplayWrapper.tsx
+- [x] src/DarkNet/ui/PasswordPrompt.tsx
+- [x] src/DarkNet/ui/ServerDetailsModal.tsx
+- [x] src/DarkNet/ui/ServerStatusBox.tsx
+- [x] src/DarkNet/ui/ServerSummary.tsx
+- [x] src/DarkNet/ui/uiUtilities.tsx
+- [x] src/DarkWeb/DarkWeb.tsx
 - [ ] src/DevMenu/ui/AchievementsDev.tsx
 - [ ] src/DevMenu/ui/Adjuster.tsx
 - [ ] src/DevMenu/ui/AugmentationsDev.tsx
@@ -189,15 +189,15 @@ Estado: en progreso. Marcar `[x]` al completar/validar cada archivo. Los archivo
 - [ ] src/DevMenu/ui/StatsDev.tsx
 - [ ] src/DevMenu/ui/StockMarketDev.tsx
 - [ ] src/DevMenu/ui/TimeSkipDev.tsx
-- [ ] src/Diagnostic/FileDiagnosticModal.tsx
+- [x] src/Diagnostic/FileDiagnosticModal.tsx
 - [ ] src/Documentation/ui/DocumentationAutocomplete.tsx
 - [ ] src/Documentation/ui/DocumentationPopUp.tsx
 - [ ] src/Documentation/ui/DocumentationRoot.tsx
 - [ ] src/Documentation/ui/MathNotationOutput.tsx
-- [ ] src/ErrorHandling/ErrorModal.tsx
-- [ ] src/ErrorHandling/ErrorState.tsx
-- [ ] src/ErrorHandling/RecentErrorsPage.tsx
-- [ ] src/Exploits/Unclickable.tsx
+- [x] src/ErrorHandling/ErrorModal.tsx
+- [x] src/ErrorHandling/ErrorState.tsx
+- [x] src/ErrorHandling/RecentErrorsPage.tsx
+- [x] src/Exploits/Unclickable.tsx
 - [ ] src/Faction/FactionHelpers.tsx
 - [ ] src/Faction/FactionInfo.tsx
 - [ ] src/Faction/ui/AugmentationsPage.tsx
@@ -209,27 +209,27 @@ Estado: en progreso. Marcar `[x]` al completar/validar cada archivo. Los archivo
 - [ ] src/Faction/ui/Info.tsx
 - [ ] src/Faction/ui/Option.tsx
 - [ ] src/Faction/ui/ShareOption.tsx
-- [ ] src/GameOptions/ui/AutoexecInput.tsx
-- [ ] src/GameOptions/ui/CreditsModal.tsx
-- [ ] src/GameOptions/ui/GameOptionsPage.tsx
-- [ ] src/GameOptions/ui/GameOptionsRoot.tsx
-- [ ] src/GameOptions/ui/GameplayPage.tsx
-- [ ] src/GameOptions/ui/InterfacePage.tsx
-- [ ] src/GameOptions/ui/KeyBindingPage.tsx
-- [ ] src/GameOptions/ui/MiscPage.tsx
-- [ ] src/GameOptions/ui/NumericDisplayOptions.tsx
-- [ ] src/GameOptions/ui/OptionsSlider.tsx
-- [ ] src/GameOptions/ui/RemoteAPIPage.tsx
-- [ ] src/GameOptions/ui/RemoteFileApiConnectionStatus.tsx
-- [ ] src/GameOptions/ui/SystemPage.tsx
-- [ ] src/Gang/ui/AscensionModal.tsx
-- [ ] src/Gang/ui/BonusTime.tsx
-- [ ] src/Gang/ui/EquipmentsSubpage.tsx
-- [ ] src/Gang/ui/GangMemberCard.tsx
-- [ ] src/Gang/ui/GangMemberCardContent.tsx
-- [ ] src/Gang/ui/GangMemberList.tsx
-- [ ] src/Gang/ui/GangMemberStats.tsx
-- [ ] src/Gang/ui/GangRoot.tsx
+- [x] src/GameOptions/ui/AutoexecInput.tsx
+- [x] src/GameOptions/ui/CreditsModal.tsx
+- [x] src/GameOptions/ui/GameOptionsPage.tsx
+- [x] src/GameOptions/ui/GameOptionsRoot.tsx
+- [x] src/GameOptions/ui/GameplayPage.tsx
+- [x] src/GameOptions/ui/InterfacePage.tsx
+- [x] src/GameOptions/ui/KeyBindingPage.tsx
+- [x] src/GameOptions/ui/MiscPage.tsx
+- [x] src/GameOptions/ui/NumericDisplayOptions.tsx
+- [x] src/GameOptions/ui/OptionsSlider.tsx
+- [x] src/GameOptions/ui/RemoteAPIPage.tsx
+- [x] src/GameOptions/ui/RemoteFileApiConnectionStatus.tsx
+- [x] src/GameOptions/ui/SystemPage.tsx
+- [x] src/Gang/ui/AscensionModal.tsx
+- [x] src/Gang/ui/BonusTime.tsx
+- [x] src/Gang/ui/EquipmentsSubpage.tsx
+- [x] src/Gang/ui/GangMemberCard.tsx
+- [x] src/Gang/ui/GangMemberCardContent.tsx
+- [x] src/Gang/ui/GangMemberList.tsx
+- [x] src/Gang/ui/GangMemberStats.tsx
+- [x] src/Gang/ui/GangRoot.tsx
 - [ ] src/Gang/ui/GangStats.tsx
 - [ ] src/Gang/ui/ManagementSubpage.tsx
 - [ ] src/Gang/ui/RecruitButton.tsx
@@ -278,8 +278,8 @@ Estado: en progreso. Marcar `[x]` al completar/validar cada archivo. Los archivo
 - [ ] src/Locations/ui/JobRoot.tsx
 - [ ] src/Locations/ui/PurchaseServerModal.tsx
 - [ ] src/Locations/ui/SpecialLocation.tsx
-- [ ] src/Milestones/ui/MilestonesRoot.tsx
-- [ ] src/Netscript/NetscriptHelpers.tsx
+- [x] src/Milestones/ui/MilestonesRoot.tsx
+- [x] src/Netscript/NetscriptHelpers.tsx
 - [ ] src/PersonObjects/Grafting/ui/GraftingRoot.tsx
 - [ ] src/PersonObjects/Sleeve/SleeveCovenantPurchases.tsx
 - [ ] src/PersonObjects/Sleeve/ui/CovenantPurchasesRoot.tsx
@@ -292,16 +292,16 @@ Estado: en progreso. Marcar `[x]` al completar/validar cada archivo. Los archivo
 - [ ] src/PersonObjects/Sleeve/ui/StatsElement.tsx
 - [ ] src/PersonObjects/Sleeve/ui/TaskSelector.tsx
 - [ ] src/PersonObjects/Sleeve/ui/TravelModal.tsx
-- [ ] src/ScriptEditor/ui/Editor.tsx
-- [ ] src/ScriptEditor/ui/OptionsModal.tsx
-- [ ] src/ScriptEditor/ui/ScriptEditorContext.tsx
-- [ ] src/ScriptEditor/ui/ScriptEditorRoot.tsx
-- [ ] src/ScriptEditor/ui/StatusBar.tsx
-- [ ] src/ScriptEditor/ui/Tab.tsx
-- [ ] src/ScriptEditor/ui/Tabs.tsx
-- [ ] src/ScriptEditor/ui/ThemeEditorModal.tsx
-- [ ] src/ScriptEditor/ui/useVimEditor.tsx
-- [ ] src/SourceFile/SourceFiles.tsx
+- [x] src/ScriptEditor/ui/Editor.tsx
+- [x] src/ScriptEditor/ui/OptionsModal.tsx
+- [x] src/ScriptEditor/ui/ScriptEditorContext.tsx
+- [x] src/ScriptEditor/ui/ScriptEditorRoot.tsx
+- [x] src/ScriptEditor/ui/StatusBar.tsx
+- [x] src/ScriptEditor/ui/Tab.tsx
+- [x] src/ScriptEditor/ui/Tabs.tsx
+- [x] src/ScriptEditor/ui/ThemeEditorModal.tsx
+- [x] src/ScriptEditor/ui/useVimEditor.tsx
+- [x] src/SourceFile/SourceFiles.tsx
 - [ ] src/StockMarket/BuyingAndSelling.tsx
 - [ ] src/StockMarket/OrderProcessing.tsx
 - [ ] src/StockMarket/ui/InfoAndPurchases.tsx
@@ -315,12 +315,12 @@ Estado: en progreso. Marcar `[x]` al completar/validar cada archivo. Los archivo
 - [ ] src/StockMarket/ui/StockTickerTxButton.tsx
 - [ ] src/StockMarket/ui/StockTickers.tsx
 - [ ] src/StockMarket/ui/StockTickersConfig.tsx
-- [ ] src/Terminal/OutputTypes.tsx
-- [ ] src/Terminal/commands/common/deprecation.tsx
-- [ ] src/Terminal/commands/ls.tsx
-- [ ] src/Terminal/ui/TerminalActionTimer.tsx
-- [ ] src/Terminal/ui/TerminalInput.tsx
-- [ ] src/Terminal/ui/TerminalRoot.tsx
+- [x] src/Terminal/OutputTypes.tsx
+- [x] src/Terminal/commands/common/deprecation.tsx
+- [x] src/Terminal/commands/ls.tsx
+- [x] src/Terminal/ui/TerminalActionTimer.tsx
+- [x] src/Terminal/ui/TerminalInput.tsx
+- [x] src/Terminal/ui/TerminalRoot.tsx
 - [ ] src/Themes/ui/StyleEditorButton.tsx
 - [ ] src/Themes/ui/StyleEditorModal.tsx
 - [ ] src/Themes/ui/Theme.tsx
@@ -329,9 +329,9 @@ Estado: en progreso. Marcar `[x]` al completar/validar cada archivo. Los archivo
 - [ ] src/Themes/ui/ThemeEditorButton.tsx
 - [ ] src/Themes/ui/ThemeEditorModal.tsx
 - [ ] src/Themes/ui/ThemeEntry.tsx
-- [ ] src/Work/CompanyWork.tsx
-- [ ] src/Work/FactionWork.tsx
-- [ ] src/Work/GraftingWork.tsx
+- [x] src/Work/CompanyWork.tsx
+- [x] src/Work/FactionWork.tsx
+- [x] src/Work/GraftingWork.tsx
 - [ ] src/ui/ActiveScripts/RecentScriptAccordion.tsx
 - [ ] src/ui/ActiveScripts/RecentScriptsPage.tsx
 - [ ] src/ui/ActiveScripts/ServerAccordion.tsx
@@ -395,11 +395,11 @@ Estado: en progreso. Marcar `[x]` al completar/validar cada archivo. Los archivo
 - [ ] src/ui/React/Table.tsx
 - [ ] src/ui/React/TablePaginationActionsAll.tsx
 - [ ] src/ui/React/WorldMap.tsx
-- [ ] src/utils/V2Modal.tsx
-- [ ] src/utils/helpers/exceptionAlert.tsx
+- [x] src/utils/V2Modal.tsx
+- [x] src/utils/helpers/exceptionAlert.tsx
 
 ## Datos visibles para el jugador pendientes
-- [ ] src/Achievements/AchievementData.json
+- [x] src/Achievements/AchievementData.json
 - [ ] src/Augmentation/Augmentations.ts
 - [ ] src/Augmentation/CircadianModulator.ts
 - [ ] src/Bladeburner/data/BlackOperations.ts
@@ -429,14 +429,14 @@ Estado: en progreso. Marcar `[x]` al completar/validar cada archivo. Los archivo
 - [ ] src/CodingContract/contracts/TotalPrimesInRange.ts
 - [ ] src/CodingContract/contracts/TotalWaysToSum.ts
 - [ ] src/CodingContract/contracts/UniquePathsInAGrid.ts
-- [ ] src/Company/data/CompaniesMetadata.ts
-- [ ] src/Company/data/CompanyPositionsMetadata.ts
+- [x] src/Company/data/CompaniesMetadata.ts
+- [x] src/Company/data/CompanyPositionsMetadata.ts
 - [ ] src/Corporation/data/BaseResearchTree.ts
 - [ ] src/Corporation/data/CorporationUnlocks.ts
 - [ ] src/Corporation/data/CorporationUpgrades.ts
 - [ ] src/Corporation/data/IndustryData.ts
-- [ ] src/CotMG/data/Shapes.ts
-- [ ] src/DarkNet/models/dictionaryData.ts
+- [x] src/CotMG/data/Shapes.ts
+- [x] src/DarkNet/models/dictionaryData.ts
 - [ ] src/Gang/data/tasks.ts
 - [ ] src/Gang/data/upgrades.ts
 - [ ] src/Locations/data/LocationsMetadata.ts
@@ -459,8 +459,8 @@ Estado: en progreso. Marcar `[x]` al completar/validar cada archivo. Los archivo
 - [ ] src/Themes/data/zerenity/index.ts
 
 ## Lore pendiente
-- [ ] lore/bitnodes-general.txt
-- [ ] lore/enders.txt
+- [x] lore/bitnodes-general.txt
+- [x] lore/enders.txt
 
 ## Documentación del juego pendiente
 - [ ] src/Documentation/doc/en/advanced/bitnode_recommendation_comprehensive_guide.md

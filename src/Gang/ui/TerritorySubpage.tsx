@@ -20,18 +20,18 @@ export function TerritorySubpage(): React.ReactElement {
   return (
     <Container disableGutters maxWidth="md" sx={{ mx: 0 }}>
       <Typography>
-        This page shows how much territory your Gang controls. This statistic is listed as a percentage, which
-        represents how much of the total territory you control.
+        Esta página muestra cuánto territorio controla tu pandilla. Esta estadística se muestra como un porcentaje, que
+        representa cuánto controlas del territorio total.
       </Typography>
 
       <Button onClick={() => setInfoOpen(true)} sx={{ my: 1 }}>
         <Help sx={{ mr: 1 }} />
-        About Gang Territory
+        Acerca del territorio de la pandilla
       </Button>
 
       <Box component={Paper} sx={{ p: 1, mb: 1 }}>
         <Typography variant="h6" sx={{ display: "flex", alignItems: "center", flexWrap: "wrap" }}>
-          {gang.facName} (Your gang)
+          {gang.facName} (tu pandilla)
         </Typography>
 
         <FormControlLabel
@@ -62,14 +62,14 @@ export function TerritorySubpage(): React.ReactElement {
                  * weak and cannot win any other gangs.
                  */
                 if (event.target.checked && needToBeWarned) {
-                  let message = "Your gang is too weak.";
+                  let message = "Tu pandilla es demasiado débil.";
                   if (!canWinAtLeastOneGang) {
-                    message += " Its win chances against all other gangs are below 50%.";
+                    message += " Sus probabilidades de ganar contra todas las demás pandillas son inferiores al 50%.";
                   }
                   PromptEvent.emit({
                     txt:
                       message +
-                      "\nOn average, you will always lose territory when being engaged in clashes.\n\nDo you really want to engage in territory clashes?",
+                      "\nEn promedio, siempre perderás territorio al participar en enfrentamientos.\n\n¿De verdad quieres participar en enfrentamientos por territorio?",
                     resolve: (value: string | boolean) => {
                       if (value === true) {
                         gang.territoryWarfareEngaged = true;
@@ -86,12 +86,12 @@ export function TerritorySubpage(): React.ReactElement {
             <Tooltip
               title={
                 <Typography>
-                  Engaging in Territory Clashes sets your clash chance to 100%. Disengaging will cause your clash chance
-                  to gradually decrease until it reaches 0%.
+                  Participar en enfrentamientos por territorio establece tu probabilidad de enfrentamiento al 100%.
+                  Si dejas de participar, tu probabilidad de enfrentamiento disminuirá gradualmente hasta llegar al 0%.
                 </Typography>
               }
             >
-              <Typography>Engage in Territory Clashes</Typography>
+              <Typography>Participar en enfrentamientos por territorio</Typography>
             </Tooltip>
           }
         />
@@ -107,20 +107,20 @@ export function TerritorySubpage(): React.ReactElement {
             <Tooltip
               title={
                 <Typography>
-                  If this is enabled, you will receive a pop-up notifying you whenever one of your Gang Members dies in
-                  a territory clash.
+                  Si esto está activado, recibirás una ventana emergente que te notificará cada vez que uno de los
+                  miembros de tu pandilla muera en un enfrentamiento por territorio.
                 </Typography>
               }
             >
-              <Typography>Notify about Gang Member Deaths</Typography>
+              <Typography>Notificar muertes de miembros de la pandilla</Typography>
             </Tooltip>
           }
         />
 
         <Typography>
-          <b>Territory Clash Chance:</b> {formatPercent(gang.territoryClashChance, 3)} <br />
-          <b>Power:</b> {formatNumberNoSuffix(AllGangs[gang.facName].power, 3)} <br />
-          <b>Territory:</b> {formatTerritory(AllGangs[gang.facName].territory)}% <br />
+          <b>Probabilidad de enfrentamiento por territorio:</b> {formatPercent(gang.territoryClashChance, 3)} <br />
+          <b>Poder:</b> {formatNumberNoSuffix(AllGangs[gang.facName].power, 3)} <br />
+          <b>Territorio:</b> {formatTerritory(AllGangs[gang.facName].territory)}% <br />
         </Typography>
       </Box>
       <Box sx={{ display: "grid", gridTemplateColumns: "repeat(3, 1fr)" }}>
@@ -164,9 +164,9 @@ function OtherGangTerritory(props: ITerritoryProps): React.ReactElement {
         {props.name}
       </Typography>
       <Typography>
-        <b>Power:</b> {formatNumberNoSuffix(AllGangs[props.name].power, 3)} <br />
-        <b>Territory:</b> {formatTerritory(territory)}% <br />
-        <b>Clash Win Chance:</b> {formatPercent(getClashWinChance(gang.facName, props.name), 3)}
+        <b>Poder:</b> {formatNumberNoSuffix(AllGangs[props.name].power, 3)} <br />
+        <b>Territorio:</b> {formatTerritory(territory)}% <br />
+        <b>Probabilidad de ganar enfrentamiento:</b> {formatPercent(getClashWinChance(gang.facName, props.name), 3)}
       </Typography>
     </Box>
   );

@@ -13,12 +13,12 @@ export function ContractPage({ bladeburner }: ContractPageProps): React.ReactEle
   return (
     <>
       <Typography>
-        Complete contracts in order to increase your Bladeburner rank and earn money. Failing a contract will cause you
-        to lose HP, which can lead to hospitalization.
+        Completa contratos para aumentar tu rango de Bladeburner y ganar dinero. Si fallas un contrato perderás HP,
+        lo que puede llevarte a la hospitalización.
         <br />
         <br />
-        You can unlock higher-level contracts by successfully completing them. Higher-level contracts are more
-        difficult, but grant more rank, experience, and money.
+        Puedes desbloquear contratos de mayor nivel completándolos con éxito. Los contratos de mayor nivel son más
+        difíciles, pero otorgan más rango, experiencia y dinero.
       </Typography>
       {contracts.map((contract) => (
         <ContractElem key={contract.name} bladeburner={bladeburner} action={contract} />

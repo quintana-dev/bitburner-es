@@ -47,26 +47,27 @@ export const SystemPage = (): React.ReactElement => {
       {/* Wrap in a React fragment to prevent the sliders from breaking as list items */}
       <>
         <AutoexecInput
-          label="Autoexec Script + Args"
+          label="Script y argumentos de autoexec"
           tooltip={
             <>
-              Path to a script (with optional args) to run on game load. The script will be run on home, launched before
-              any saved running scripts. It will have the "temporary" setting, so if it stays running it won't be saved.
+              Ruta de un script (con argumentos opcionales) que se ejecutará al cargar el juego. El script se ejecutará
+              en home, antes que cualquier script guardado que esté en marcha. Tendrá el ajuste «temporal», así que si
+              sigue ejecutándose no se guardará.
             </>
           }
         />
         <br />
         <OptionsSlider
-          label="Recently killed scripts size"
+          label="Tamaño de scripts eliminados recientemente"
           initialValue={recentScriptsSize}
           callback={handleRecentScriptsSizeChange}
           step={25}
           min={0}
           max={500}
-          tooltip={<>The maximum number of recently killed scripts the game will keep.</>}
+          tooltip={<>El número máximo de scripts eliminados recientemente que conservará el juego.</>}
         />
         <OptionsSlider
-          label="Netscript log size"
+          label="Tamaño del registro de Netscript"
           initialValue={logSize}
           callback={handleLogSizeChange}
           step={20}
@@ -74,13 +75,13 @@ export const SystemPage = (): React.ReactElement => {
           max={500}
           tooltip={
             <>
-              The maximum number of lines a script's logs can hold. Setting this too high can cause the game to use a
-              lot of memory if you have many scripts running.
+              El número máximo de líneas que pueden contener los registros de un script. Si lo pones demasiado alto, el
+              juego puede usar mucha memoria si tienes muchos scripts en ejecución.
             </>
           }
         />
         <OptionsSlider
-          label="Netscript port size"
+          label="Tamaño del puerto de Netscript"
           initialValue={portSize}
           callback={handlePortSizeChange}
           step={1}
@@ -88,13 +89,13 @@ export const SystemPage = (): React.ReactElement => {
           max={100}
           tooltip={
             <>
-              The maximum number of entries that can be written to a port using Netscript's write() function. Setting
-              this too high can cause the game to use a lot of memory.
+              El número máximo de entradas que se pueden escribir en un puerto mediante la función write() de
+              Netscript. Si lo pones demasiado alto, el juego puede usar mucha memoria.
             </>
           }
         />
         <OptionsSlider
-          label="Terminal capacity"
+          label="Capacidad de la Terminal"
           initialValue={terminalSize}
           callback={handleTerminalSizeChange}
           step={50}
@@ -102,24 +103,24 @@ export const SystemPage = (): React.ReactElement => {
           max={500}
           tooltip={
             <>
-              The maximum number of entries that can be written to the terminal. Setting this too high can cause the
-              game to use a lot of memory.
+              El número máximo de entradas que se pueden escribir en la Terminal. Si lo pones demasiado alto, el juego
+              puede usar mucha memoria.
             </>
           }
           marks
         />
         <OptionsSlider
-          label="Autosave interval (s)"
+          label="Intervalo de guardado automático (s)"
           initialValue={autosaveInterval}
           callback={handleAutosaveIntervalChange}
           step={30}
           min={0}
           max={600}
-          tooltip={<>The time (in seconds) between each autosave. Set to 0 to disable autosave.</>}
+          tooltip={<>El tiempo (en segundos) entre cada guardado automático. Ponlo en 0 para desactivarlo.</>}
           marks
         />
         <OptionsSlider
-          label="Tail render interval (ms)"
+          label="Intervalo de renderizado de tail (ms)"
           initialValue={tailRenderInterval}
           callback={handleTailIntervalChange}
           step={100}
@@ -127,8 +128,8 @@ export const SystemPage = (): React.ReactElement => {
           max={5000}
           tooltip={
             <>
-              The minimum number of milliseconds between tail rerenders. Setting this too low can result in poor
-              performance if you have many tail windows open.
+              El número mínimo de milisegundos entre cada redibujado de tail. Si lo pones demasiado bajo, el rendimiento
+              puede empeorar si tienes muchas ventanas de tail abiertas.
             </>
           }
         />
@@ -137,30 +138,30 @@ export const SystemPage = (): React.ReactElement => {
       <OptionSwitch
         checked={Settings.SuppressSavedGameToast}
         onChange={(newValue) => (Settings.SuppressSavedGameToast = newValue)}
-        text="Suppress Auto-Save Game Toast"
-        tooltip={<>If this is set, there will be no "Game Saved!" toast appearing after an auto-save.</>}
+        text="Suprimir notificación de guardado automático"
+        tooltip={<>Si se activa, no aparecerá la notificación «¡Partida guardada!» tras un guardado automático.</>}
       />
       <OptionSwitch
         checked={Settings.SuppressAutosaveDisabledWarnings}
         onChange={(newValue) => (Settings.SuppressAutosaveDisabledWarnings = newValue)}
-        text="Suppress Auto-Save Disabled Warning"
-        tooltip={<>If this is set, there will be no warning triggered when auto-save is disabled (at 0).</>}
+        text="Suprimir aviso de guardado automático desactivado"
+        tooltip={<>Si se activa, no se mostrará ningún aviso cuando el guardado automático esté desactivado (en 0).</>}
       />
       <OptionSwitch
         checked={Settings.SaveGameOnFileSave}
         onChange={(newValue) => (Settings.SaveGameOnFileSave = newValue)}
-        text="Save game on file save"
-        tooltip={<>Save your game any time a file is saved in the script editor.</>}
+        text="Guardar partida al guardar un archivo"
+        tooltip={<>Guarda tu partida cada vez que se guarde un archivo en el Editor de Scripts.</>}
       />
       <OptionSwitch
         checked={Settings.ExcludeRunningScriptsFromSave}
         onChange={(newValue) => (Settings.ExcludeRunningScriptsFromSave = newValue)}
-        text="Exclude Running Scripts from Save"
+        text="Excluir scripts en ejecución de la partida guardada"
         tooltip={
           <>
-            If this is set, the save file will exclude all running scripts. This is only useful if your save is lagging
-            a lot. You'll have to restart your script every time you launch the game, possibly by using the "autoexec"
-            option.
+            Si se activa, el archivo de guardado excluirá todos los scripts en ejecución. Esto solo sirve si tu partida
+            va muy lenta por lag. Tendrás que reiniciar tus scripts cada vez que inicies el juego, quizá usando la
+            opción «autoexec».
           </>
         }
       />

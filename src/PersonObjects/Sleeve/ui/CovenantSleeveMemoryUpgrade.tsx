@@ -55,20 +55,20 @@ export function CovenantSleeveMemoryUpgrade(props: IProps): React.ReactElement {
   return (
     <Paper sx={{ my: 1, p: 1 }}>
       <Typography variant="h6" color="primary">
-        Upgrade Memory of Sleeve {props.index}
+        Mejorar la memoria de la manga {props.index}
       </Typography>
       <Typography>
-        Purchase a memory upgrade for your sleeve. Note that a sleeve's max memory is 100 (current:{" "}
+        Compra una mejora de memoria para tu manga. Ten en cuenta que la memoria máxima de una manga es 100 (actual:{" "}
         {formatSleeveMemory(props.sleeve.memory)})
       </Typography>
 
       <Box display="flex" flexDirection="row" alignItems="center">
-        <Typography>Amount of memory to purchase (must be an integer):&nbsp;</Typography>
+        <Typography>Cantidad de memoria a comprar (debe ser un número entero):&nbsp;</Typography>
         <TextField onChange={changePurchaseAmount} type={"number"} value={amt} />
       </Box>
       <br />
       <Button disabled={!canPurchaseMemoryUpgrade(props.sleeve, amt).success} onClick={purchaseMemory}>
-        Purchase {amt} memory&nbsp;-&nbsp;
+        Comprar {amt} de memoria&nbsp;-&nbsp;
         <Money money={props.sleeve.getMemoryUpgradeCost(amt)} forPurchase={true} />
       </Button>
     </Paper>

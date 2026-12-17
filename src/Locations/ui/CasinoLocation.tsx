@@ -25,15 +25,15 @@ export function CasinoLocation(): React.ReactElement {
     <>
       {game === GameType.None && (
         <Box sx={{ display: "grid", width: "fit-content" }}>
-          <Button onClick={() => updateGame(GameType.Coin)}>Play coin flip</Button>
-          <Button onClick={() => updateGame(GameType.Slots)}>Play slots</Button>
-          <Button onClick={() => updateGame(GameType.Roulette)}>Play roulette</Button>
-          <Button onClick={() => updateGame(GameType.Blackjack)}>Play blackjack ({DECK_COUNT} decks)</Button>
+          <Button onClick={() => updateGame(GameType.Coin)}>Jugar a cara o cruz</Button>
+          <Button onClick={() => updateGame(GameType.Slots)}>Jugar a las tragamonedas</Button>
+          <Button onClick={() => updateGame(GameType.Roulette)}>Jugar a la ruleta</Button>
+          <Button onClick={() => updateGame(GameType.Blackjack)}>Jugar al blackjack ({DECK_COUNT} barajas)</Button>
         </Box>
       )}
       {game !== GameType.None && (
         <>
-          <Button onClick={() => updateGame(GameType.None)}>Stop playing</Button>
+          <Button onClick={() => updateGame(GameType.None)}>Dejar de jugar</Button>
           {game === GameType.Coin && <CoinFlip />}
           {game === GameType.Slots && <SlotMachine />}
           {game === GameType.Roulette && <Roulette />}

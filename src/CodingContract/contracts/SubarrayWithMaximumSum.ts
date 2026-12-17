@@ -6,9 +6,9 @@ export const subarrayWithMaximumSum: Pick<CodingContractTypes, CodingContractNam
   [CodingContractName.SubarrayWithMaximumSum]: {
     desc: (n: number[]): string => {
       return [
-        "Given the following integer array, find the contiguous subarray",
-        "(containing at least one number) which has the largest sum and return that sum.",
-        "'Sum' refers to the sum of all the numbers in the subarray.\n",
+        "Dado el siguiente arreglo de enteros, encuentra el subarreglo contiguo",
+        "(que contenga al menos un número) que tenga la mayor suma y devuelve esa suma.",
+        "'Suma' se refiere a la suma de todos los números del subarreglo.\n",
         `${n.toString()}`,
       ].join(" ");
     },

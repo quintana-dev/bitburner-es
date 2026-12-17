@@ -37,9 +37,9 @@ export function GangRoot(): React.ReactElement {
           onChange={handleChange}
           sx={{ minWidth: "fit-content", maxWidth: "45%" }}
         >
-          <Tab label="Management" />
-          <Tab label="Equipment" />
-          <Tab label="Territory" />
+          <Tab label="Gestión" />
+          <Tab label="Equipo" />
+          <Tab label="Territorio" />
         </Tabs>
         <Button
           style={{ marginLeft: "20px" }}
@@ -47,7 +47,7 @@ export function GangRoot(): React.ReactElement {
             Router.toPage(Page.Faction, { faction: Factions[gang.facName] });
           }}
         >
-          Faction
+          Facción
         </Button>
       </div>
       {value === 0 && <ManagementSubpage />}

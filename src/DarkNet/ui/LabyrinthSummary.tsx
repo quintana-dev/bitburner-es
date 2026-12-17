@@ -25,7 +25,7 @@ export const LabyrinthSummary = ({ isAuthenticating }: LabyrinthSummaryProps): R
 
   const lab = getLabyrinthDetails();
   if (lab.cha > Player.skills.charisma) {
-    return <Typography color="error">You don't yet have the wits needed to attempt the labyrinth.</Typography>;
+    return <Typography color="error">Todavía no tienes la astucia necesaria para intentar el laberinto.</Typography>;
   }
 
   cleanUpLabyrinthLocations();
@@ -52,7 +52,7 @@ export const LabyrinthSummary = ({ isAuthenticating }: LabyrinthSummaryProps): R
       const connectedToLab = scriptServer.serversOnNetwork.includes(lab.name);
       scriptOptions.push(
         <MenuItem key={script.pid} value={Number(script.pid)} disabled={!connectedToLab}>
-          {`PID ${script.pid}: ${script.server} - ${!connectedToLab ? "(Not connected to lab)" : script.filename}`}
+          {`PID ${script.pid}: ${script.server} - ${!connectedToLab ? "(No conectado al laboratorio)" : script.filename}`}
         </MenuItem>,
       );
     }
@@ -60,7 +60,7 @@ export const LabyrinthSummary = ({ isAuthenticating }: LabyrinthSummaryProps): R
     if (lab.manual) {
       return [
         <MenuItem key={-1} value={-1}>
-          Manual UI
+          Interfaz manual
         </MenuItem>,
         ...scriptOptions,
       ];
@@ -71,7 +71,7 @@ export const LabyrinthSummary = ({ isAuthenticating }: LabyrinthSummaryProps): R
   const getMenu = () => {
     // With non-manual labyrinth, return immediately if there are no pids navigating the labyrinth.
     if (Object.keys(DarknetState.labLocations).length === 1 && !lab.manual) {
-      return <Typography>(No scripts found)</Typography>;
+      return <Typography>(No se encontraron scripts)</Typography>;
     }
     let perspective = currentPerspective;
     // This happens when a script navigating the labyrinth dies.
@@ -92,7 +92,7 @@ export const LabyrinthSummary = ({ isAuthenticating }: LabyrinthSummaryProps): R
     return (
       <Select
         value={perspective}
-        label="Perspective to view"
+        label="Perspectiva a visualizar"
         onChange={(val) => {
           setCurrentPerspective(Number(val.target.value));
         }}
@@ -108,7 +108,7 @@ export const LabyrinthSummary = ({ isAuthenticating }: LabyrinthSummaryProps): R
       .serverLogs.filter((log) => log.pid === currentPerspective)
       .slice(0, 2)
       .map(stringifyLog)
-      .join("\n") || "(no response yet)";
+      .join("\n") || "(aún no hay respuesta)";
 
   const stringifyLog = (log: LogEntry) => {
     if (typeof log.message === "string") return log.message;
@@ -119,10 +119,10 @@ export const LabyrinthSummary = ({ isAuthenticating }: LabyrinthSummaryProps): R
 
   const getManualFeedback = () => {
     if (isAuthenticating) {
-      return "Travelling...";
+      return "Viajando...";
     }
     if (currentPerspective !== -1) {
-      return `You are following the progress of pid ${currentPerspective} instead of the manual mode.`;
+      return `Estás siguiendo el progreso del pid ${currentPerspective} en lugar del modo manual.`;
     }
     const lastLog = getServerState(lab.name).serverLogs.find(
       (log) => log.pid === -1 && isPasswordResponse(log.message),
@@ -146,26 +146,26 @@ export const LabyrinthSummary = ({ isAuthenticating }: LabyrinthSummaryProps): R
         <div style={{ width: "50%" }}>
           {!lab.manual && currentPerspective === -1 ? (
             <Typography style={{ fontStyle: "italic", paddingRight: "10px" }}>
-              This lab cannot be completed manually. Select a script PID that is attempting the labyrinth from the
-              options below to view its progress.
+              Este laboratorio no se puede completar manualmente. Selecciona un PID de script que esté intentando el
+              laberinto en las opciones de abajo para ver su progreso.
             </Typography>
           ) : (
             <>
               <Typography>
-                Manual mode feedback: <br />
+                Comentarios del modo manual: <br />
                 {getManualFeedback()}
               </Typography>
-              <Typography>Current Surroundings:</Typography>
+              <Typography>Entorno actual:</Typography>
               <pre className={classes.maze}>{surroundings}</pre>
               <Typography>
-                Current Coordinates: {x},{y}
+                Coordenadas actuales: {x},{y}
               </Typography>
             </>
           )}
         </div>
         <div style={{ width: "50%" }}>
           <Typography variant="caption" color="secondary">
-            Logs scraped via <pre style={{ display: "inline" }}>heartbleed</pre>:
+            Registros extraídos mediante <pre style={{ display: "inline" }}>heartbleed</pre>:
           </Typography>
           <Card style={{ padding: "8px", minHeight: "270px", marginBottom: "8px" }}>
             <div style={{ color: "white" }}>
@@ -187,7 +187,7 @@ export const LabyrinthSummary = ({ isAuthenticating }: LabyrinthSummaryProps): R
       <br />
       <br />
       <div style={{ display: "inline-flex", alignItems: "left", gap: "8px" }}>
-        <Typography>Script/perspective to follow: </Typography>
+        <Typography>Script/perspectiva a seguir: </Typography>
         {getMenu()}
       </div>
     </>

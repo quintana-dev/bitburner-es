@@ -17,21 +17,24 @@ export const GoScoreExplanation = ({ open, onClose }: Props): React.ReactElement
       <>
         <div className={classes.scoreExplanationModal}>
           <Typography component="div">
-            <h2>IPvGO Scoring Explanation</h2>
-            IPvGO uses one of the oldest scoring systems in Go, "area scoring", rather than "territory scoring" later
-            popularized by Japan. All stones are alive unless captured, chains that could be dead are not automatically
-            captured after the game, and prisoners are not calculated. The displayed score is always the ending score if
-            both players pass. <br /> <br />
-            This scoring ruleset was chosen for its simplicity to teach and to calculate, rather than using territory
-            scoring shortcuts designed to make physical games quicker.
+            <h2>Explicación de la puntuación de IPvGO</h2>
+            IPvGO usa uno de los sistemas de puntuación más antiguos del Go, la "puntuación por área", en lugar de la
+            "puntuación por territorio" que Japón popularizó más tarde. Todas las piedras están vivas a menos que sean
+            capturadas, las cadenas que podrían estar muertas no se capturan automáticamente tras la partida y no se
+            calculan los prisioneros. La puntuación mostrada siempre es la puntuación final si ambos jugadores pasan.{" "}
             <br /> <br />
-            Territory scoring relies heavily on all players having a clear understanding of which chains on the board
-            will be "alive" or "dead" given future perfect play. It is much more complicated to implement, and requires
-            a much deeper knowledge of Go for new players, and for their IPvGO automation scripts.
+            Este conjunto de reglas de puntuación se eligió por su simplicidad para enseñar y calcular, en lugar de usar
+            los atajos de puntuación por territorio diseñados para acelerar las partidas físicas.
             <br /> <br />
-            In most cases the winner, and the difference in score between players, comes out to be the same in both
-            scoring systems, but in area scoring you "show your work" and prove that something is alive or dead, and
-            gives opportunities for the player to capitalize on the computer's mistakes (or vice versa).
+            La puntuación por territorio depende en gran medida de que todos los jugadores comprendan claramente qué
+            cadenas del tablero estarán "vivas" o "muertas" con un juego perfecto futuro. Es mucho más complicado de
+            implementar y requiere un conocimiento mucho más profundo de Go para los jugadores nuevos y para sus scripts
+            de automatización de IPvGO.
+            <br /> <br />
+            En la mayoría de los casos, el ganador y la diferencia de puntuación entre los jugadores son los mismos en
+            ambos sistemas de puntuación, pero en la puntuación por área "muestras tu trabajo" y demuestras que algo
+            está vivo o muerto, y ofrece oportunidades para que el jugador aproveche los errores de la computadora (o
+            viceversa).
           </Typography>
         </div>
       </>

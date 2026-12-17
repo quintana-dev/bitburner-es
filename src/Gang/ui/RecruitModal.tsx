@@ -45,19 +45,19 @@ export function RecruitModal(props: IRecruitPopupProps): React.ReactElement {
 
   return (
     <Modal open={props.open} onClose={props.onClose}>
-      <Typography>Enter a name for your new Gang Member:</Typography>
+      <Typography>Ingresa un nombre para tu nuevo miembro de la pandilla:</Typography>
       <br />
       <TextField
         autoFocus
         onKeyUp={onKeyUp}
         onChange={onChange}
         type="text"
-        placeholder="unique name"
+        placeholder="nombre único"
         spellCheck="false"
         InputProps={{
           endAdornment: (
             <Button disabled={disabled} onClick={recruit}>
-              Recruit
+              Reclutar
             </Button>
           ),
         }}

@@ -50,7 +50,7 @@ export function ErrorModal(): React.ReactElement {
     }
     const recentScript = recentScripts.find((script) => script.runningScript.pid === error.pid);
     if (!recentScript) {
-      SnackbarEvents.emit(`No recent script found with pid ${error.pid}`, ToastVariant.INFO, 2000);
+      SnackbarEvents.emit(`No se encontró ningún script reciente con pid ${error.pid}`, ToastVariant.INFO, 2000);
       return;
     }
     onClose();
@@ -67,7 +67,7 @@ export function ErrorModal(): React.ReactElement {
       {error && (
         <>
           <Typography component="div">
-            <h2>{error.errorType} ERROR</h2>
+            <h2>ERROR {error.errorType}</h2>
             {/* Add a zero-width space after each slash to allow clean wrapping. */}
             <p style={{ whiteSpace: "pre-wrap" }}>{error.message.replaceAll("/", "/\u200B")}</p>
             <p>
@@ -79,23 +79,23 @@ export function ErrorModal(): React.ReactElement {
               <OptionSwitch
                 checked={errorModalsAreSuppressed()}
                 onChange={(newValue) => toggleSuppressErrorModals(newValue)}
-                text="Suppress error modals (5 min)"
+                text="Suprimir diálogos de error (5 min)"
                 tooltip={
                   <>
-                    If this is set, no error modals will be shown for the next five minutes, and only log errors to the
-                    Recent Errors page.
+                    Si está activado, no se mostrarán diálogos de error durante los próximos cinco minutos, y solo se
+                    registrarán los errores en la página Errores Recientes.
                   </>
                 }
               />
             )}
           </Typography>
           <Box className={classes.inlineFlexBox}>
-            <Button onClick={() => onClose()}>Close</Button>
+            <Button onClick={() => onClose()}>Cerrar</Button>
             <div>
               <Button disabled={error.pid === undefined} onClick={viewLogs}>
-                View Script Logs
+                Ver registros del script
               </Button>
-              <Button onClick={goToErrorPage}>Errors Page</Button>
+              <Button onClick={goToErrorPage}>Página de errores</Button>
             </div>
           </Box>
         </>

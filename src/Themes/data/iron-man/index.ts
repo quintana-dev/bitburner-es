@@ -4,7 +4,7 @@ import img1 from "./screenshot.png";
 export const Theme: IPredefinedTheme = {
   name: "Iron Man",
   credit: "Matti#2942",
-  description: "Mark 42. Threw a little hot rod red in there.",
+  description: "Mark 42. Con un toque de rojo hot rod.",
   reference: "https://discord.com/channels/415207508303544321/921991895230611466/1069233364927787089",
   screenshot: img1,
   colors: {

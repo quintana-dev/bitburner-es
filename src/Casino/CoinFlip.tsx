@@ -38,18 +38,18 @@ export function CoinFlip(): React.ReactElement {
 
     setResult(
       <div>
-        <Typography component="span">Result:</Typography>
+        <Typography component="span">Resultado:</Typography>
         <Typography
           component="span"
           sx={{ lineHeight: "1em", whiteSpace: "pre" }}
           color={correct ? "primary" : "error"}
         >
-          {letter}
+          {letter === CoinFlipResult.Head ? "Cara" : "Cruz"}
         </Typography>
         ,
       </div>,
     );
-    setStatus(correct ? " win!" : "lose!");
+    setStatus(correct ? " ¡Ganaste!" : "¡Perdiste!");
     setPlayLock(true);
 
     setTimeout(() => setPlayLock(false), 250);
@@ -73,10 +73,10 @@ export function CoinFlip(): React.ReactElement {
         />
         <Box>
           <Button onClick={trusted(() => play(CoinFlipResult.Head))} disabled={playLock}>
-            Head!
+            ¡Cara!
           </Button>
           <Button onClick={trusted(() => play(CoinFlipResult.Tail))} disabled={playLock}>
-            Tail!
+            ¡Cruz!
           </Button>
         </Box>
       </Box>

@@ -30,15 +30,15 @@ export const GoScoreModal = ({
   const blackScore = finalScore[GoColor.black];
   const whiteScore = finalScore[GoColor.white];
 
-  const playerWinsText = opponent === GoOpponent.none ? "Black wins!" : "You win!";
-  const opponentWinsText = opponent === GoOpponent.none ? "White wins!" : `Winner: ${opponent}`;
+  const playerWinsText = opponent === GoOpponent.none ? "¡Ganan las negras!" : "¡Ganas!";
+  const opponentWinsText = opponent === GoOpponent.none ? "¡Ganan las blancas!" : `Ganador: ${opponent}`;
 
   return (
     <Modal open={open} onClose={onClose}>
       <>
         <div className={classes.scoreModal}>
           <Typography variant="h5" className={classes.centeredText}>
-            Game complete!
+            ¡Partida completada!
           </Typography>
           <GoScoreSummaryTable score={finalScore} opponent={opponent} />
           <br />
@@ -56,8 +56,8 @@ export const GoScoreModal = ({
             ""
           )}
           <Box className={classes.inlineFlexBox}>
-            <Button onClick={showScoreExplanation}>Score Explanation</Button>
-            <Button onClick={newSubnet}>New Subnet</Button>
+            <Button onClick={showScoreExplanation}>Explicación de la puntuación</Button>
+            <Button onClick={newSubnet}>Nueva subred</Button>
           </Box>
         </div>
       </>

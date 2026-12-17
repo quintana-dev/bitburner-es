@@ -9,16 +9,16 @@ export const arrayJumpingGame: Pick<
   [CodingContractName.ArrayJumpingGame]: {
     desc: (arr: number[]): string => {
       return [
-        "You are given the following array of integers:\n\n",
+        "Se te da el siguiente arreglo de enteros:\n\n",
         `${arr}\n\n`,
-        "Each element in the array represents your MAXIMUM jump length",
-        "at that position. This means that if you are at position i and your",
-        "maximum jump length is n, you can jump to any position from",
-        "i to i+n.",
-        "\n\nAssuming you are initially positioned",
-        "at the start of the array, determine whether you are",
-        "able to reach the last index.\n\n",
-        "Your answer should be submitted as 1 or 0, representing true and false respectively.",
+        "Cada elemento del arreglo representa tu longitud MÁXIMA de salto",
+        "en esa posición. Esto significa que si estás en la posición i y tu",
+        "longitud máxima de salto es n, puedes saltar a cualquier posición desde",
+        "i hasta i+n.",
+        "\n\nSuponiendo que inicialmente estás posicionado",
+        "al inicio del arreglo, determina si eres",
+        "capaz de llegar al último índice.\n\n",
+        "Tu respuesta debe enviarse como 1 o 0, representando verdadero y falso respectivamente.",
       ].join(" ");
     },
     difficulty: 2,
@@ -59,16 +59,16 @@ export const arrayJumpingGame: Pick<
   [CodingContractName.ArrayJumpingGameII]: {
     desc: (arr: number[]): string => {
       return [
-        "You are given the following array of integers:\n\n",
+        "Se te da el siguiente arreglo de enteros:\n\n",
         `${arr}\n\n`,
-        "Each element in the array represents your MAXIMUM jump length",
-        "at that position. This means that if you are at position i and your",
-        "maximum jump length is n, you can jump to any position from",
-        "i to i+n.",
-        "\n\nAssuming you are initially positioned",
-        "at the start of the array, determine the minimum number of",
-        "jumps to reach the last index.\n\n",
-        "If it's impossible to reach the last index, then the answer should be 0.",
+        "Cada elemento del arreglo representa tu longitud MÁXIMA de salto",
+        "en esa posición. Esto significa que si estás en la posición i y tu",
+        "longitud máxima de salto es n, puedes saltar a cualquier posición desde",
+        "i hasta i+n.",
+        "\n\nSuponiendo que inicialmente estás posicionado",
+        "al inicio del arreglo, determina el número mínimo de",
+        "saltos para llegar al último índice.\n\n",
+        "Si es imposible llegar al último índice, entonces la respuesta debe ser 0.",
       ].join(" ");
     },
     difficulty: 3,

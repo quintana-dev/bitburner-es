@@ -110,12 +110,12 @@ export function MainBoard(props: IProps): React.ReactElement {
       <Tooltip
         title={
           <Typography>
-            WARNING : This will remove all active fragment from the grid. <br />
-            All cumulated charges will be lost.
+            ADVERTENCIA: Esto eliminará todos los fragmentos activos de la cuadrícula. <br />
+            Se perderán todas las cargas acumuladas.
           </Typography>
         }
       >
-        <Button onClick={clear}>Clear grid</Button>
+        <Button onClick={clear}>Vaciar cuadrícula</Button>
       </Tooltip>
     </>
   );

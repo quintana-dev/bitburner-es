@@ -146,24 +146,24 @@ export function AugmentationsPage({ faction }: { faction: Faction }): React.Reac
   if (faction.name !== FactionName.ShadowsOfAnarchy) {
     multiplierDescription = (
       <Typography>
-        The price of every Augmentation increases for every queued Augmentation and it is reset when you install them.
+        El precio de cada Aumento aumenta por cada Aumento en cola y se restablece cuando los instalas.
       </Typography>
     );
     multiplierComponent = (
       <Typography>
-        <b>Price multiplier:</b> x {formatBigNumber(getGenericAugmentationPriceMultiplier())}
+        <b>Multiplicador de precio:</b> x {formatBigNumber(getGenericAugmentationPriceMultiplier())}
       </Typography>
     );
   } else {
     multiplierDescription = (
       <Typography>
-        This price multiplier increases for each {FactionName.ShadowsOfAnarchy} augmentation already purchased. The
-        multiplier is NOT reset when installing augmentations.
+        Este multiplicador de precio aumenta por cada aumento de {FactionName.ShadowsOfAnarchy} ya comprado. El
+        multiplicador NO se restablece al instalar aumentos.
       </Typography>
     );
     multiplierComponent = (
       <Typography>
-        <b>Price multiplier:</b> x{" "}
+        <b>Multiplicador de precio:</b> x{" "}
         {formatBigNumber(
           Math.pow(
             CONSTANTS.SoACostMult,
@@ -171,7 +171,7 @@ export function AugmentationsPage({ faction }: { faction: Faction }): React.Reac
           ),
         )}
         <br />
-        <b>Reputation multiplier:</b> x{" "}
+        <b>Multiplicador de reputación:</b> x{" "}
         {formatBigNumber(
           Math.pow(
             CONSTANTS.SoARepMult,
@@ -185,12 +185,12 @@ export function AugmentationsPage({ faction }: { faction: Faction }): React.Reac
   return (
     <>
       <Container disableGutters maxWidth="lg" sx={{ mx: 0 }}>
-        <Button onClick={() => Router.back()}>Back</Button>
-        <Typography variant="h4">Faction Augmentations - {faction.name}</Typography>
+        <Button onClick={() => Router.back()}>Volver</Button>
+        <Typography variant="h4">Aumentos de Facción - {faction.name}</Typography>
         <Paper sx={{ p: 1, mb: 1 }}>
           <Typography>
-            These are all of the Augmentations that are available to purchase from <b>{faction.name}</b>. Augmentations
-            are powerful upgrades that will enhance your abilities.
+            Estos son todos los Aumentos que están disponibles para comprar en <b>{faction.name}</b>. Los Aumentos
+            son potentes mejoras que potenciarán tus habilidades.
           </Typography>
           <br />
           {multiplierDescription}
@@ -209,22 +209,22 @@ export function AugmentationsPage({ faction }: { faction: Faction }): React.Reac
             </Box>
           </Box>
           <Box sx={{ display: "grid", gridTemplateColumns: "repeat(4, 1fr)" }}>
-            <Button onClick={() => switchSortOrder(PurchaseAugmentationsOrderSetting.Cost)}>Sort by Cost</Button>
+            <Button onClick={() => switchSortOrder(PurchaseAugmentationsOrderSetting.Cost)}>Ordenar por coste</Button>
             <Button onClick={() => switchSortOrder(PurchaseAugmentationsOrderSetting.Reputation)}>
-              Sort by Reputation
+              Ordenar por reputación
             </Button>
             <Button onClick={() => switchSortOrder(PurchaseAugmentationsOrderSetting.Default)}>
-              Sort by Default Order
+              Ordenar por orden predeterminado
             </Button>
             <Button onClick={() => switchSortOrder(PurchaseAugmentationsOrderSetting.Purchasable)}>
-              Sort by Purchasable
+              Ordenar por comprables
             </Button>
           </Box>
           <TextField
             value={filterText}
             onChange={handleFilterChange}
             autoFocus
-            placeholder="Filter augmentations"
+            placeholder="Filtrar aumentos"
             InputProps={{
               startAdornment: <SearchIcon />,
               spellCheck: false,

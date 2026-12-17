@@ -3,7 +3,7 @@ import img1 from "./screenshot.png";
 
 export const Theme: IPredefinedTheme = {
   name: "Default",
-  description: "Default game theme, most supported",
+  description: "Tema predeterminado del juego, el m?s compatible",
   credit: "hydroflame",
   screenshot: img1,
   colors: {
