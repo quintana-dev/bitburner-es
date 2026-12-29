@@ -155,10 +155,10 @@ export const SystemPage = (): React.ReactElement => {
         promptOptions={{
           // Only require confirmation if the player is disabling the reminder.
           shouldShowPrompt: (switchNewValue) => !switchNewValue,
-          text: "Are you sure you want to disable the reminder?",
+          text: "¿Estás seguro de que quieres desactivar el recordatorio?",
         }}
-        text="Enable save data backup reminder"
-        tooltip={<>If disabled, we will not remind you to back up your save data.</>}
+        text="Activar recordatorio de copia de seguridad"
+        tooltip={<>Si se desactiva, no te recordaremos hacer una copia de seguridad de tus datos guardados.</>}
       />
       <OptionSwitch
         checked={Settings.SaveGameOnFileSave}

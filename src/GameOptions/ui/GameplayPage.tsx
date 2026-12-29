@@ -71,12 +71,12 @@ export const GameplayPage = (): React.ReactElement => {
       <OptionSwitch
         checked={Settings.SuppressLoadPopups}
         onChange={(newValue) => (Settings.SuppressLoadPopups = newValue)}
-        text="Suppress pop-ups on game start"
+        text="Suprimir ventanas emergentes al iniciar el juego"
         tooltip={
           <>
-            If this is set, the offline progress summary will not be shown when the game loads, and work in progress
-            will continue unfocused instead of opening the work page. This also hides the dev branch info pop-up for
-            those using a beta build, as well as several pop-ups that only occur deep in endgame.
+            Si se activa, no se mostrará el resumen de progreso fuera de línea al cargar el juego, y el trabajo en curso
+            continuará en segundo plano en lugar de abrir la página de trabajo. Esto también oculta la ventana de
+            información de la rama de desarrollo y varias ventanas emergentes del final del juego.
           </>
         }
       />

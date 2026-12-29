@@ -43,13 +43,23 @@ interface ITabProps {
   tabName: OptionsTabName;
 }
 
+const tabLabelEs: Record<OptionsTabName, string> = {
+  System: "Sistema",
+  Gameplay: "Jugabilidad",
+  Interface: "Interfaz",
+  "Numeric Display": "Visualización Numérica",
+  Misc: "Varios",
+  "Remote API": "API Remota",
+  "Key Binding": "Atajos de Teclado",
+};
+
 const SideBarTab = (props: ITabProps): React.ReactElement => {
   return (
     <ListItemButton
       selected={props.sideBarProps.tab === props.tabName}
       onClick={() => props.sideBarProps.setTab(props.tabName)}
     >
-      <Typography>{props.tabName}</Typography>
+      <Typography>{tabLabelEs[props.tabName]}</Typography>
     </ListItemButton>
   );
 };
@@ -145,27 +155,27 @@ export const GameOptionsSidebar = (props: IProps): React.ReactElement => {
         }}
       >
         <Button onClick={() => props.save()} startIcon={<Save />} sx={{ gridArea: "save" }}>
-          Save Game
+          Guardar Partida
         </Button>
         <Box sx={{ gridArea: "delete", "& .MuiButton-root": { height: "100%", width: "100%" } }}>
           <DeleteGameButton />
         </Box>
-        <Tooltip title={<Typography>Export your game to a text file.</Typography>}>
+        <Tooltip title={<Typography>Exporta tu partida a un archivo de texto.</Typography>}>
           <Button onClick={() => props.export()} startIcon={<Download />} sx={{ gridArea: "export" }}>
-            Export Game
+            Exportar Partida
           </Button>
         </Tooltip>
         <Tooltip
           title={
             <Typography>
-              Import your game from a text file.
+              Importa tu partida desde un archivo de texto.
               <br />
-              This will <strong>overwrite</strong> your current game. Back it up first!
+              Esto <strong>sobrescribirá</strong> tu partida actual. ¡Haz una copia de seguridad primero!
             </Typography>
           }
         >
           <Button onClick={startImport} startIcon={<Upload />} sx={{ gridArea: "import" }}>
-            Import Game
+            Importar Partida
             <input
               ref={importInput}
               id="import-game-file-selector"
@@ -187,20 +197,20 @@ export const GameOptionsSidebar = (props: IProps): React.ReactElement => {
               console.error(error);
             });
           }}
-          additionalButton={<Button onClick={compareSaveGame}>Compare Save</Button>}
+          additionalButton={<Button onClick={compareSaveGame}>Comparar Guardado</Button>}
           confirmationText={
             <>
-              Importing a new game will <strong>completely wipe</strong> the current data!
+              ¡Importar una nueva partida <strong>borrará por completo</strong> los datos actuales!
               <br />
               <br />
-              Make sure to have a backup of your current save file before importing.
+              Asegúrate de tener una copia de seguridad de tu archivo de guardado actual antes de importar.
               <br />
-              The file you are attempting to import seems valid.
+              El archivo que intentas importar parece válido.
               {(importData?.playerData?.lastSave ?? 0) > 0 && (
                 <>
                   <br />
                   <br />
-                  The export date of the save file is{" "}
+                  La fecha de exportación del archivo de guardado es{" "}
                   <strong>{new Date(importData?.playerData?.lastSave ?? 0).toLocaleString()}</strong>
                 </>
               )}
@@ -208,7 +218,7 @@ export const GameOptionsSidebar = (props: IProps): React.ReactElement => {
                 <>
                   <br />
                   <br />
-                  Total play time of imported game:{" "}
+                  Tiempo total jugado de la partida importada:{" "}
                   {convertTimeMsToTimeElapsedString(importData?.playerData?.totalPlaytime ?? 0)}
                 </>
               )}
@@ -217,11 +227,11 @@ export const GameOptionsSidebar = (props: IProps): React.ReactElement => {
               <OptionSwitch
                 checked={syncSteamAchievements}
                 onChange={(newValue) => setSyncSteamAchievements(newValue)}
-                text="Sync Steam achievements"
+                text="Sincronizar logros de Steam"
                 tooltip={
                   <>
-                    This setting is only used in the Steam app. If this setting is enabled, the game will automatically
-                    sync your unlocked Steam achievements to Steam Cloud.
+                    Este ajuste solo se usa en la aplicación de Steam. Si está activado, el juego sincronizará
+                    automáticamente tus logros de Steam desbloqueados con Steam Cloud.
                   </>
                 }
               />
@@ -232,16 +242,15 @@ export const GameOptionsSidebar = (props: IProps): React.ReactElement => {
         <Tooltip
           title={
             <Typography>
-              Forcefully kill all active running scripts, in case there is a bug or some unexpected issue with the game.
-              After using this, save the game and then reload the page. This is different than normal kill in that
-              normal kill will tell the script to shut down while force kill just removes the references to it (and it
-              should crash on its own). This will not remove the files on your computer, just forcefully kill all
-              running instances of all scripts.
+              Fuerza la finalización de todos los scripts activos en ejecución, en caso de un error o problema
+              inesperado con el juego. Después de usar esto, guarda la partida y recarga la página. A diferencia de
+              detener un script normalmente (que le pide cerrarse), el cierre forzado solo elimina sus referencias (y
+              debería detenerse por sí solo). Esto no borrará los archivos de tu computadora.
             </Typography>
           }
         >
           <Button onClick={() => props.forceKill()} sx={{ gridArea: "kill" }}>
-            Force kill all active scripts
+            Forzar cierre de todos los scripts activos
           </Button>
         </Tooltip>
         <Box sx={{ gridArea: "reset", "& .MuiButton-root": { height: "100%", width: "100%" } }}>
@@ -250,18 +259,18 @@ export const GameOptionsSidebar = (props: IProps): React.ReactElement => {
         <Tooltip
           title={
             <Typography>
-              If your save file is extremely big you can use this button to view a map of all the files on every server.
-              Be careful: there might be spoilers.
+              Si tu archivo de guardado es demasiado grande, puedes usar este botón para ver un mapa de todos los
+              archivos en cada servidor. Cuidado: puede contener spoilers.
             </Typography>
           }
         >
           <Button onClick={() => setDiagnosticOpen(true)} sx={{ gridArea: "diagnose" }}>
-            Diagnose Files
+            Diagnosticar Archivos
           </Button>
         </Tooltip>
-        <Tooltip title="Head to the theme browser to see a collection of prebuilt themes.">
+        <Tooltip title="Ve al explorador de temas para ver una colección de temas prediseñados.">
           <Button startIcon={<Palette />} onClick={() => Router.toPage(Page.ThemeBrowser)} sx={{ gridArea: "browse" }}>
-            Theme Browser
+            Explorador de Temas
           </Button>
         </Tooltip>
         <Box sx={{ gridArea: "theme", "& .MuiButton-root": { height: "100%", width: "100%" } }}>
@@ -283,22 +292,22 @@ export const GameOptionsSidebar = (props: IProps): React.ReactElement => {
             my: 1,
           }}
         >
-          <Tooltip title={<Typography>Start a GitHub issue to help the devs find bugs!</Typography>}>
+          <Tooltip title={<Typography>Abre un issue en GitHub para ayudar a los desarrolladores a encontrar errores.</Typography>}>
             <Button
               startIcon={<BugReport />}
               href="https://github.com/bitburner-official/bitburner-src/issues/new"
               target="_blank"
               sx={{ gridArea: "bug" }}
             >
-              Report Bug
+              Reportar Error
             </Button>
           </Tooltip>
           <Button startIcon={<Fingerprint />} onClick={() => setCreditsOpen(true)} sx={{ gridArea: "credits" }}>
-            Credits
+            Créditos
           </Button>
           <CreditsModal open={creditsOpen} onClose={() => setCreditsOpen(false)} />
           <Button startIcon={<LibraryBooks />} onClick={() => setConfirmResetOpen(true)} sx={{ gridArea: "tut" }}>
-            Repeat Tutorial
+            Repetir Tutorial
           </Button>
           <Button startIcon={<Chat />} href={CONSTANTS.DiscordURL} target="_blank" sx={{ gridArea: "discord" }}>
             Discord
@@ -313,15 +322,15 @@ export const GameOptionsSidebar = (props: IProps): React.ReactElement => {
           </Button>
         </Box>
       </Box>
-      <Typography>Save ID: {Player.identifier}</Typography>
+      <Typography>ID de guardado: {Player.identifier}</Typography>
       <FileDiagnosticModal open={diagnosticOpen} onClose={() => setDiagnosticOpen(false)} />
 
       <ConfirmationModal
         open={confirmResetOpen}
         onClose={() => setConfirmResetOpen(false)}
         onConfirm={props.reactivateTutorial}
-        confirmationText={"Restart the tutorial? Running scripts will be killed."}
-        additionalButton={<Button onClick={() => setConfirmResetOpen(false)}>Cancel</Button>}
+        confirmationText={"¿Reiniciar el tutorial? Se detendrán los scripts en ejecución."}
+        additionalButton={<Button onClick={() => setConfirmResetOpen(false)}>Cancelar</Button>}
       />
     </Box>
   );

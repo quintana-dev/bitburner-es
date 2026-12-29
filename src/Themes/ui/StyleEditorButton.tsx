@@ -8,9 +8,9 @@ export function StyleEditorButton(): React.ReactElement {
   const [styleEditorOpen, setStyleEditorOpen] = useState(false);
   return (
     <>
-      <Tooltip title="The style editor allows you to modify certain CSS rules used by the game.">
+      <Tooltip title="El editor de estilos te permite modificar ciertas reglas CSS usadas por el juego.">
         <Button startIcon={<TextFormatIcon />} onClick={() => setStyleEditorOpen(true)}>
-          Style Editor
+          Editor de Estilos
         </Button>
       </Tooltip>
       <StyleEditorModal open={styleEditorOpen} onClose={() => setStyleEditorOpen(false)} />

@@ -73,7 +73,7 @@ export const RemoteAPIPage = (): React.ReactElement => {
     setRemoteFileApiReconnectionDelay(newValue);
     const reconnectionDelay = Number(newValue);
     if (!Number.isFinite(reconnectionDelay) || reconnectionDelay < 0) {
-      setReconnectionDelayError("Invalid reconnection delay");
+      setReconnectionDelayError("Retraso de reconexión inválido");
       return;
     }
     Settings.RemoteFileApiReconnectionDelay = reconnectionDelay;
@@ -89,22 +89,22 @@ export const RemoteAPIPage = (): React.ReactElement => {
   return (
     <GameOptionsPage title="Remote API">
       <Typography>
-        These settings control the Remote API for Bitburner. This is typically used to write scripts using an external
-        text editor and then upload files to the home server.
+        Estos ajustes controlan la API Remota de Bitburner. Normalmente se usa para escribir scripts con un editor de
+        texto externo y luego subir los archivos al servidor home.
       </Typography>
       <Typography>
-        <DocumentationLink page="programming/remote_api.md">Documentation</DocumentationLink>
+        <DocumentationLink page="programming/remote_api.md">Documentación</DocumentationLink>
       </Typography>
       <RemoteFileApiConnectionStatus showIcon={false} />
       <Tooltip
         title={
           <Typography>
-            This hostname is used to connect to a Remote API, please ensure that it matches with your Remote API
-            hostname.
+            Este nombre de host se usa para conectarse a una API Remota; asegúrate de que coincida con el de tu servidor
+            de API Remota.
             <br />
-            If you use IPv6, you need to wrap it in square brackets. For example: [::1]
+            Si usas IPv6, debes encerrarlo entre corchetes. Por ejemplo: [::1]
             <br />
-            Default: localhost.
+            Predeterminado: localhost.
           </Typography>
         }
       >
@@ -112,7 +112,7 @@ export const RemoteAPIPage = (): React.ReactElement => {
           <TextField
             error={!isValidHostname}
             InputProps={{
-              startAdornment: <Typography style={{ minWidth: "200px" }}>Hostname:&nbsp;</Typography>,
+              startAdornment: <Typography style={{ minWidth: "200px" }}>Host:&nbsp;</Typography>,
             }}
             value={remoteFileApiHostname}
             onChange={handleRemoteFileApiHostnameChange}
@@ -126,10 +126,10 @@ export const RemoteAPIPage = (): React.ReactElement => {
       <Tooltip
         title={
           <Typography>
-            This port number is used to connect to the Remote API. Please ensure that it matches with your Remote API
-            server port.
+            Este número de puerto se usa para conectarse a la API Remota. Asegúrate de que coincida con el puerto de tu
+            servidor de API Remota.
             <br />
-            The value must be in the range of [0, 65535]. Set it to 0 to disable the feature.
+            El valor debe estar en el rango [0, 65535]. Ponlo en 0 para desactivar la función.
           </Typography>
         }
       >
@@ -139,7 +139,7 @@ export const RemoteAPIPage = (): React.ReactElement => {
             InputProps={{
               startAdornment: (
                 <Typography color={isValidPort ? "success" : "error"} style={{ minWidth: "200px" }}>
-                  Port:&nbsp;
+                  Puerto:&nbsp;
                 </Typography>
               ),
             }}
@@ -155,12 +155,12 @@ export const RemoteAPIPage = (): React.ReactElement => {
       <Tooltip
         title={
           <Typography>
-            If a connection attempt fails or the current connection is closed unexpectedly, Bitburner will automatically
-            reconnect after this delay.
+            Si un intento de conexión falla o la conexión actual se cierra inesperadamente, Bitburner intentará
+            reconectarse automáticamente después de este tiempo.
             <br />
-            Note that Bitburner will NOT automatically reconnect if you intentionally disconnect.
+            Ten en cuenta que Bitburner NO se reconectará automáticamente si te desconectas manualmente.
             <br />
-            The value must be in seconds. Set it to 0 to disable the feature.
+            El valor debe estar en segundos. Ponlo en 0 para desactivar la función.
           </Typography>
         }
       >
@@ -170,7 +170,7 @@ export const RemoteAPIPage = (): React.ReactElement => {
             InputProps={{
               startAdornment: (
                 <Typography color={isValidReconnectionDelay ? "success" : "error"} style={{ minWidth: "200px" }}>
-                  Reconnection delay:&nbsp;
+                  Retraso de reconexión:&nbsp;
                 </Typography>
               ),
             }}
@@ -188,8 +188,8 @@ export const RemoteAPIPage = (): React.ReactElement => {
           Settings.UseWssForRemoteFileApi = newValue;
           RemoteFileApiConnectionSettingEvents.emit();
         }}
-        text="Use wss"
-        tooltip={<>Use wss instead of ws when connecting to RFA clients.</>}
+        text="Usar wss"
+        tooltip={<>Usa wss en lugar de ws al conectarse a clientes RFA.</>}
       />
       <Button
         disabled={!isRemoteFileApiConnectionLive() && !canCreateNewRemoteFileApiConnection()}
@@ -201,7 +201,7 @@ export const RemoteAPIPage = (): React.ReactElement => {
           }
         }}
       >
-        {!isRemoteFileApiConnectionLive() ? "Connect" : "Disconnect"}
+        {!isRemoteFileApiConnectionLive() ? "Conectar" : "Desconectar"}
       </Button>
     </GameOptionsPage>
   );
