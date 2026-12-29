@@ -1,58 +1,58 @@
-# Servers
+# Servidores
 
-In this game, a server refers to a computer that can be connected to, accessed, and manipulated through the [Terminal](terminal.md).
-All servers in the game are connected to each other to form a large, global network.
-To learn about how to navigate this network and connect to other servers, see the [terminal](terminal.md) page.
+En este juego, un servidor se refiere a una computadora a la que se puede conectar, acceder y manipular a través de la [Terminal](terminal.md).
+Todos los servidores del juego están conectados entre sí para formar una gran red global.
+Para aprender a navegar por esta red y conectarte a otros servidores, consulta la página de la [terminal](terminal.md).
 
-## Server Statistics
+## Estadísticas del servidor
 
-Each server has its own statistics, such as [RAM](ram.md), required hacking level, and number of ports required to successfully `NUKE` it.
+Cada servidor tiene sus propias estadísticas, como la [RAM](ram.md), el nivel de hackeo requerido y el número de puertos necesarios para usar `NUKE` con éxito.
 
-Perhaps the most important property of a server to make note of is its [RAM](ram.md), which refers to how much memory is available on that machine. [RAM](ram.md) is important because it is required to run [Scripts](scripts.md).
-More [RAM](ram.md) allows the user to run more powerful and complicated [scripts](scripts.md), as well as executing scripts with more threads.
+Quizás la propiedad más importante de un servidor a tener en cuenta es su [RAM](ram.md), que se refiere a cuánta memoria está disponible en esa máquina. La [RAM](ram.md) es importante porque se requiere para ejecutar [Scripts](scripts.md).
+Más [RAM](ram.md) permite al usuario ejecutar [scripts](scripts.md) más potentes y complejos, así como ejecutar scripts con más hilos.
 
-The `free`, `scan-analyze`, and `analyze` [Terminal](terminal.md) commands can be used to check how much [RAM](ram.md) a server has.
+Los comandos de [Terminal](terminal.md) `free`, `scan-analyze` y `analyze` se pueden usar para comprobar cuánta [RAM](ram.md) tiene un servidor.
 
-Some servers have some randomized statistics, such as [RAM](ram.md), max Money, or required hacking level.
-These statistics are randomly generated from a range of values.
+Algunos servidores tienen estadísticas aleatorizadas, como la [RAM](ram.md), el dinero máximo o el nivel de hackeo requerido.
+Estas estadísticas se generan aleatoriamente a partir de un rango de valores.
 
-## Identifying Servers
+## Identificar servidores
 
-A server is identified by its hostname.
-A hostname is a label assigned to a server.
-A hostname will usually give you a general idea of what the server is.
-For example, the company Nova Medical might have a server with the hostname `nova-med`.
+Un servidor se identifica por su nombre de host.
+Un nombre de host es una etiqueta asignada a un servidor.
+Un nombre de host normalmente te dará una idea general de qué es el servidor.
+Por ejemplo, la empresa Nova Medical podría tener un servidor con el nombre de host `nova-med`.
 
-Hostnames are unique.
-This means that if one server has the the hostname `some-server`, then no other server in the game can have that that hostname.
+Los nombres de host son únicos.
+Esto significa que si un servidor tiene el nombre de host `some-server`, ningún otro servidor del juego puede tener ese nombre de host.
 
-There are many `functions` and [terminal](terminal.md) commands in the game that will require you to target a specific server by hostname.
+Hay muchas `funciones` y comandos de [terminal](terminal.md) en el juego que requerirán que apuntes a un servidor específico por su nombre de host.
 
-## Cloud Servers
+## Servidores en la nube
 
-The player starts with a single server: their home computer.
-This server will have the hostname `home`.
-The player's home computer is special for a variety of reasons:
+El jugador comienza con un único servidor: su computadora local.
+Este servidor tendrá el nombre de host `home`.
+La computadora local del jugador es especial por varias razones:
 
-- The home computer's [RAM](ram.md) can be upgraded.
-  This can be done by visiting certain locations in the [World](world.md).
-- The home computer persists through [Augmentation](augmentations.md) installations.
-  This means that you will not lose any [RAM](ram.md) upgrades or [Scripts](scripts.md) on your home computer when you install [Augmentations](augmentations.md)
-  (you will, however, lose programs and messages on your home computer).
+- La [RAM](ram.md) de la computadora local se puede mejorar.
+  Esto se puede hacer visitando ciertas ubicaciones en el [Mundo](world.md).
+- La computadora local persiste a través de las instalaciones de [Aumentos](augmentations.md).
+  Esto significa que no perderás ninguna mejora de [RAM](ram.md) ni [Scripts](scripts.md) en tu computadora local cuando instales [Aumentos](augmentations.md)
+  (sin embargo, perderás programas y mensajes en tu computadora local).
 
-The player can also purchase access to additional cloud servers for their use. These are virtual machines hosted remotely that the player has access to.
-This can be done by visiting certain locations in the [World](world.md), or it can be done automatically through a script using the `purchaseServer` function in the [Cloud API](../../../../../markdown/bitburner.cloud.md).
-The advantage of cloud servers is that, in terms of [RAM](ram.md), they are cheaper than upgrading your home computer.
-The disadvantage is that access to your cloud servers is lost when you install [Augmentations](augmentations.md), and you will need to purchase access again.
+El jugador también puede comprar acceso a servidores en la nube adicionales para su uso. Se trata de máquinas virtuales alojadas de forma remota a las que el jugador tiene acceso.
+Esto se puede hacer visitando ciertas ubicaciones en el [Mundo](world.md), o se puede hacer automáticamente mediante un script usando la función `purchaseServer` en la [API de la nube](../../../../../markdown/bitburner.cloud.md).
+La ventaja de los servidores en la nube es que, en términos de [RAM](ram.md), son más baratos que mejorar tu computadora local.
+La desventaja es que se pierde el acceso a tus servidores en la nube cuando instalas [Aumentos](augmentations.md), y tendrás que comprar el acceso de nuevo.
 
-## Hackable Servers
+## Servidores hackeables
 
-Most servers that are not owned by the player can be [hacked](hacking.md) for money and exp.
+La mayoría de los servidores que no son propiedad del jugador se pueden [hackear](hacking.md) para obtener dinero y experiencia.
 
-Different servers have different levels of security, but also offer different rewards when being hacked.
+Diferentes servidores tienen diferentes niveles de seguridad, pero también ofrecen diferentes recompensas al ser hackeados.
 
-## Server Connections
+## Conexiones entre servidores
 
-The servers are in a randomly organized tree-structure.
-The distance from the home computer to each server is fixed, but the exact route to them is randomized when you install [augmentations](augmentations.md).
-In general, the further away from home computer a server is the higher its statistics are.
+Los servidores están organizados en una estructura de árbol aleatoria.
+La distancia desde la computadora local hasta cada servidor es fija, pero la ruta exacta hasta ellos se aleatoriza cuando instalas [aumentos](augmentations.md).
+En general, cuanto más lejos esté un servidor de la computadora local, más altas son sus estadísticas.

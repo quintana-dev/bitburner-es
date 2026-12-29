@@ -54,7 +54,7 @@ function Purchase4SMarketDataTixApiAccessButton(props: IProps): React.ReactEleme
   const cost = getStockMarket4STixApiCost();
   let tooltipTitle = "Te permite acceder a los Datos de Mercado 4S mediante Netscript";
   if (Player.bitNodeOptions.disable4SData) {
-    tooltipTitle = "Los Datos de Mercado 4S est?n desactivados en las opciones avanzadas de BitNode";
+    tooltipTitle = "Los Datos de Mercado 4S están desactivados en las opciones avanzadas de BitNode";
   } else if (!Player.hasTixApiAccess) {
     tooltipTitle = "Requiere acceso a la API TIX";
   } else if (!Player.canAfford(cost)) {
@@ -150,7 +150,7 @@ function PurchaseTixApiAccessButton(props: IProps): React.ReactElement {
     <>
       <Typography>
         TIX, abreviatura de Trade Information eXchange, es el protocolo de comunicaciones que usa la WSE. Adquirir acceso
-        a la API TIX te permite escribir c?digo para crear tus propias estrategias de negociaci?n algor?tmicas o automatizadas.
+        a la API TIX te permite escribir código para crear tus propias estrategias de negociación algorítmicas o automatizadas.
       </Typography>
       <Typography>Si quieres negociar mediante las API de NS, debes adquirir acceso a la API TIX.</Typography>
       <Tooltip title={<Typography>{tooltipTitle}</Typography>}>
@@ -191,9 +191,9 @@ function Purchase4SMarketDataButton(props: IProps): React.ReactElement {
     );
   }
   const cost = getStockMarket4SDataCost();
-  let tooltipTitle = "Te permite ver informaci?n adicional de precios y volatilidad sobre las acciones";
+  let tooltipTitle = "Te permite ver información adicional de precios y volatilidad sobre las acciones";
   if (Player.bitNodeOptions.disable4SData) {
-    tooltipTitle = "Los Datos de Mercado 4S est?n desactivados en las opciones avanzadas de BitNode";
+    tooltipTitle = "Los Datos de Mercado 4S están desactivados en las opciones avanzadas de BitNode";
   } else if (!Player.hasWseAccount) {
     tooltipTitle = "Requiere una cuenta WSE";
   } else if (!Player.canAfford(cost)) {
@@ -218,7 +218,7 @@ export function InfoAndPurchases(props: IProps): React.ReactElement {
   const [helpOpen, setHelpOpen] = useState(false);
   return (
     <>
-      <Typography variant="h4">?Bienvenido al World Stock Exchange (WSE)!</Typography>
+      <Typography variant="h4">¡Bienvenido al World Stock Exchange (WSE)!</Typography>
 
       <Typography variant="h5" color="primary">
         Cuenta WSE
@@ -234,8 +234,8 @@ export function InfoAndPurchases(props: IProps): React.ReactElement {
         {FactionName.FourSigma} (4S) Feed de Datos de Mercado
       </Typography>
       <Typography>
-        El Feed de Datos de Mercado (4S) de {FactionName.FourSigma} proporciona informaci?n sobre las acciones que ayudar? a tus
-        estrategias de negociaci?n.
+        El Feed de Datos de Mercado (4S) de {FactionName.FourSigma} proporciona información sobre las acciones que ayudará a tus
+        estrategias de negociación.
         <IconButton onClick={() => setHelpOpen(true)}>
           <HelpIcon />
         </IconButton>
@@ -244,33 +244,33 @@ export function InfoAndPurchases(props: IProps): React.ReactElement {
       <Purchase4SMarketDataButton {...props} />
 
       <Typography>
-        Comisiones: Cada transacci?n que realices tiene una comisi?n de{" "}
+        Comisiones: Cada transacción que realices tiene una comisión de{" "}
         <Money money={StockMarketConstants.StockMarketCommission} forPurchase={true} />.
       </Typography>
       <br />
       <Typography>
-        ADVERTENCIA: Cuando reinicies despu?s de instalar Aumentos, la Bolsa de Valores se reinicia. Conservar?s tu cuenta
+        ADVERTENCIA: Cuando reinicies después de instalar Aumentos, la Bolsa de Valores se reinicia. Conservarás tu cuenta
         WSE, el acceso a la API TIX y el acceso a los Datos de Mercado 4S. Sin embargo, todas tus posiciones en acciones se
-        pierden, as? que aseg?rate de vender tus acciones antes de instalar Aumentos.
+        pierden, así que asegúrate de vender tus acciones antes de instalar Aumentos.
       </Typography>
       <StaticModal open={helpOpen} onClose={() => setHelpOpen(false)}>
         <Typography>
-          El acceso al feed de Datos de Mercado 4S mostrar? dos piezas de informaci?n adicionales sobre cada acci?n: Pron?stico
+          El acceso al feed de Datos de Mercado 4S mostrará dos piezas de información adicionales sobre cada acción: Pronóstico
           de precio y Volatilidad
           <br />
           <br />
-          Price Forecast indicates the probability the stock has of increasing or decreasing. A '+' forecast means the
-          stock has a higher chance of increasing than decreasing, and a '-' means the opposite. The number of '+/-'
-          symbols is used to illustrate the magnitude of these probabilities. For example, '+++' means that the stock
-          has a significantly higher chance of increasing than decreasing, while '+' means that the stock only has a
-          slightly higher chance of increasing than decreasing.
+          El pronóstico de precio indica la probabilidad que tiene la acción de subir o bajar. Un pronóstico '+' significa
+          que la acción tiene más probabilidades de subir que de bajar, y un '-' significa lo contrario. La cantidad de
+          símbolos '+/-' se usa para ilustrar la magnitud de esas probabilidades. Por ejemplo, '+++' significa que la acción
+          tiene una probabilidad significativamente mayor de subir que de bajar, mientras que '+' significa que la acción
+          solo tiene una probabilidad ligeramente mayor de subir que de bajar.
           <br />
           <br />
-          La volatilidad representa el porcentaje m?ximo en que puede cambiar el precio de una acci?n cada tick (un tick ocurre
-          cada pocos segundos mientras el juego est? en ejecuci?n).
+          La volatilidad representa el porcentaje máximo en que puede cambiar el precio de una acción cada tick (un tick ocurre
+          cada pocos segundos mientras el juego est? en ejecución).
           <br />
-          <br />El pron?stico de precio de una acci?n puede cambiar con el tiempo. Esto tambi?n se ve afectado por la volatilidad. Cuanto
-          m?s vol?til sea una acci?n, m?s cambiar? su pron?stico de precio.
+          <br />El pronóstico de precio de una acción puede cambiar con el tiempo. Esto también se ve afectado por la volatilidad. Cuanto
+          más volátil sea una acción, más cambiará su pronóstico de precio.
         </Typography>
       </StaticModal>
     </>

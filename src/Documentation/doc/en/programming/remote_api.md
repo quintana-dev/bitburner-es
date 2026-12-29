@@ -1,43 +1,43 @@
-# Remote API
+# API remota
 
-Bitburner can connect to a WebSocket server, and then that server can read and write Bitburner data via some APIs. The most common usage of this feature is to synchronize files between Bitburner and an external system. With a Remote API tool, you can write your scripts in any text editor and synchronize your scripts with Bitburner.
+Bitburner puede conectarse a un servidor WebSocket y, a partir de ahí, ese servidor puede leer y escribir datos de Bitburner mediante algunas API. El uso más común de esta función es sincronizar archivos entre Bitburner y un sistema externo. Con una herramienta de API remota, puedes escribir tus scripts en cualquier editor de texto y sincronizarlos con Bitburner.
 
-You only need to do 2 things:
+Solo necesitas hacer 2 cosas:
 
-- Start the Remote API tool.
-- In Bitburner, Options -> Remote API. Set "hostname" and "port", then press "Connect".
+- Iniciar la herramienta de API remota.
+- En Bitburner, Opciones -> API remota. Establece "hostname" y "port" y luego pulsa "Connect".
 
-## Community tools
+## Herramientas de la comunidad
 
-All these tools support synchronizing scripts to Bitburner and transpiling TypeScript/JSX to JavaScript. Note that Bitburner has native support for TypeScript/JSX.
+Todas estas herramientas admiten la sincronización de scripts con Bitburner y la transpilación de TypeScript/JSX a JavaScript. Ten en cuenta que Bitburner tiene soporte nativo para TypeScript/JSX.
 
-Links:
+Enlaces:
 
-- [typescript-template](https://github.com/bitburner-official/typescript-template): A template for synchronizing Typescript/Javascript from your computer to the game.
-- [viteburner](https://github.com/Tanimodori/viteburner): Daemon tools of bitburner using vite for script transform, file syncing, RAM monitoring and more!
-- [bb-external-editor](https://github.com/shyguy1412/bb-external-editor): This tool uses esbuild to transpile and bundle your scripts. It supports JS, TS and React as well as importing from any browser-compatible npm library out of the box.
-- [BitburnerGoFilesync](https://github.com/CTNOriginals/BitburnerGoFilesync): A standalone binary cli tool that doesn't require any setup or third party libraries. It is designed to be very minimal and easy to use out of the box.
+- [typescript-template](https://github.com/bitburner-official/typescript-template): una plantilla para sincronizar TypeScript/JavaScript desde tu computadora al juego.
+- [viteburner](https://github.com/Tanimodori/viteburner): herramientas demonio de bitburner que usan vite para transformar scripts, sincronizar archivos, monitorizar la RAM y más.
+- [bb-external-editor](https://github.com/shyguy1412/bb-external-editor): esta herramienta usa esbuild para transpilar y empaquetar tus scripts. Admite JS, TS y React, así como importar desde cualquier biblioteca npm compatible con el navegador de forma inmediata.
+- [BitburnerGoFilesync](https://github.com/CTNOriginals/BitburnerGoFilesync): una herramienta CLI binaria independiente que no requiere configuración ni bibliotecas de terceros. Está diseñada para ser muy minimalista y fácil de usar de inmediato.
 
-`typescript-template` and `BitburnerGoFilesync` both have a small set of options and features, their simplicity is by design.  
-`viteburner` and `bb-external-editor` have more fancy features and may offer more control for specific use cases.
+Tanto `typescript-template` como `BitburnerGoFilesync` tienen un conjunto pequeño de opciones y funciones; su simplicidad es intencionada.  
+`viteburner` y `bb-external-editor` tienen funciones más sofisticadas y pueden ofrecer más control para casos de uso específicos.
 
-## Troubleshooting tips
+## Consejos para solucionar problemas
 
-- Try to update the tool and restart it. Check error messages printed in the terminal to see what went wrong.
-- When you turn off your machine or put it in sleep mode, the connection between Bitburner and the tool is closed. You have to connect again.
-- Some external programs or browser extensions may interfere with the connection. For example, some antivirus programs and ad-blocker extensions may block the WebSocket connection.
-- Some tools support a feature that is usually called "mirroring". You must read the instructions carefully before using it. This feature allows 2-way sync, but it may overwrite your scripts or other files _on your machine_ if you set it up wrong.
-- If you need further help, please ask us on the [external-editors](https://discord.com/channels/415207508303544321/923428435618058311) channel.
+- Intenta actualizar la herramienta y reiniciarla. Comprueba los mensajes de error impresos en la terminal para ver qué salió mal.
+- Cuando apagas la máquina o la pones en modo de suspensión, se cierra la conexión entre Bitburner y la herramienta. Tienes que conectarte de nuevo.
+- Algunos programas externos o extensiones del navegador pueden interferir con la conexión. Por ejemplo, algunos programas antivirus y extensiones bloqueadoras de anuncios pueden bloquear la conexión WebSocket.
+- Algunas herramientas admiten una función que normalmente se llama "mirroring". Debes leer las instrucciones con atención antes de usarla. Esta función permite la sincronización bidireccional, pero puede sobrescribir tus scripts u otros archivos _en tu máquina_ si la configuras mal.
+- Si necesitas más ayuda, pregúntanos en el canal [external-editors](https://discord.com/channels/415207508303544321/923428435618058311).
 
-## How it works
+## Cómo funciona
 
 ![remote-file-api-sequence-diagram.svg](../../../images/remote-file-api-sequence-diagram.svg)
 
-## API specification
+## Especificación de la API
 
-All APIs use an input/output format similar to the JSON RPC 2.0 protocol.
+Todas las API usan un formato de entrada/salida similar al protocolo JSON RPC 2.0.
 
-Input:
+Entrada:
 
         {
             "jsonrpc": "2.0",
@@ -46,7 +46,7 @@ Input:
             "params": any
         }
 
-Output:
+Salida:
 
         {
             "jsonrpc": "2.0",
@@ -57,9 +57,9 @@ Output:
 
 ### pushFile
 
-Create or update a file.
+Crea o actualiza un archivo.
 
-Input:
+Entrada:
 
         {
             "jsonrpc": "2.0",
@@ -72,7 +72,7 @@ Input:
             }
         }
 
-Output:
+Salida:
 
         {
             "jsonrpc": "2.0",
@@ -82,9 +82,9 @@ Output:
 
 ### getFile
 
-Read a file and its content.
+Lee un archivo y su contenido.
 
-Input:
+Entrada:
 
         {
             "jsonrpc": "2.0",
@@ -96,7 +96,7 @@ Input:
             }
         }
 
-Output:
+Salida:
 
         {
             "jsonrpc": "2.0",
@@ -106,9 +106,9 @@ Output:
 
 ### getFileMetadata
 
-Read metadata of a file.
+Lee los metadatos de un archivo.
 
-Input:
+Entrada:
 
         {
             "jsonrpc": "2.0",
@@ -120,7 +120,7 @@ Input:
             }
         }
 
-Output:
+Salida:
 
         {
             "jsonrpc": "2.0",
@@ -135,9 +135,9 @@ Output:
 
 ### deleteFile
 
-Delete a file.
+Elimina un archivo.
 
-Input:
+Entrada:
 
         {
             "jsonrpc": "2.0",
@@ -149,7 +149,7 @@ Input:
             }
         }
 
-Output:
+Salida:
 
         {
             "jsonrpc": "2.0",
@@ -159,9 +159,9 @@ Output:
 
 ### getFileNames
 
-List all file names on a server.
+Enumera todos los nombres de archivo de un servidor.
 
-Input:
+Entrada:
 
         {
             "jsonrpc": "2.0",
@@ -172,7 +172,7 @@ Input:
             }
         }
 
-Output:
+Salida:
 
         {
             "jsonrpc": "2.0",
@@ -182,9 +182,9 @@ Output:
 
 ### getAllFiles
 
-Get the content of all files on a server.
+Obtiene el contenido de todos los archivos de un servidor.
 
-Input:
+Entrada:
 
         {
             "jsonrpc": "2.0",
@@ -195,7 +195,7 @@ Input:
             }
         }
 
-Output:
+Salida:
 
         {
             "jsonrpc": "2.0",
@@ -208,9 +208,9 @@ Output:
 
 ### getAllFileMetadata
 
-Input:
+Entrada:
 
-Get the content of all files on a server.
+Obtiene el contenido de todos los archivos de un servidor.
 
         {
             "jsonrpc": "2.0",
@@ -221,7 +221,7 @@ Get the content of all files on a server.
             }
         }
 
-Output:
+Salida:
 
         {
             "jsonrpc": "2.0",
@@ -236,9 +236,9 @@ Output:
 
 ### calculateRam
 
-Calculate the in-game ram cost of a script.
+Calcula el coste de RAM en el juego de un script.
 
-Input:
+Entrada:
 
         {
             "jsonrpc": "2.0",
@@ -250,7 +250,7 @@ Input:
             }
         }
 
-Output:
+Salida:
 
         {
             "jsonrpc": "2.0",
@@ -260,9 +260,9 @@ Output:
 
 ### getDefinitionFile
 
-Get the definition file of NS APIs.
+Obtiene el archivo de definición de las API de NS.
 
-Input:
+Entrada:
 
         {
             "jsonrpc": "2.0",
@@ -270,7 +270,7 @@ Input:
             "method": "getDefinitionFile"
         }
 
-Output:
+Salida:
 
         {
             "jsonrpc": "2.0",
@@ -280,9 +280,9 @@ Output:
 
 ### getSaveFile
 
-Get save data.
+Obtiene los datos de la partida guardada.
 
-Input:
+Entrada:
 
         {
             "jsonrpc": "2.0",
@@ -290,7 +290,7 @@ Input:
             "method": "getSaveFile"
         }
 
-Output:
+Salida:
 
         {
             "jsonrpc": "2.0",
@@ -304,9 +304,9 @@ Output:
 
 ### getAllServers
 
-Get all servers.
+Obtiene todos los servidores.
 
-Input:
+Entrada:
 
         {
             "jsonrpc": "2.0",
@@ -314,7 +314,7 @@ Input:
             "method": "getAllServers"
         }
 
-Output:
+Salida:
 
         {
             "jsonrpc": "2.0",

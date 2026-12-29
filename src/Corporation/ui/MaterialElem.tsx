@@ -49,7 +49,7 @@ export function MaterialElem(props: IMaterialProps): React.ReactElement {
     division.newInd && mat.name in division.requiredMaterials && mat.buyAmount === 0 && mat.importAmount === 0;
 
   // Purchase material button
-  const purchaseButtonText = `Buy (${formatBigNumber(mat.buyAmount)})`;
+  const purchaseButtonText = `Comprar (${formatBigNumber(mat.buyAmount)})`;
 
   // Sell material button
   let sellButtonText: JSX.Element;
@@ -57,13 +57,13 @@ export function MaterialElem(props: IMaterialProps): React.ReactElement {
     if (typeof mat.desiredSellAmount === "string") {
       sellButtonText = (
         <>
-          Sell ({formatBigNumber(mat.actualSellAmount)}/{mat.desiredSellAmount})
+          Vender ({formatBigNumber(mat.actualSellAmount)}/{mat.desiredSellAmount})
         </>
       );
     } else {
       sellButtonText = (
         <>
-          Sell ({formatBigNumber(mat.actualSellAmount)}/{formatBigNumber(mat.desiredSellAmount)})
+          Vender ({formatBigNumber(mat.actualSellAmount)}/{formatBigNumber(mat.desiredSellAmount)})
         </>
       );
     }
@@ -71,28 +71,28 @@ export function MaterialElem(props: IMaterialProps): React.ReactElement {
       {sellButtonText} @ <Money money={mat.uiMarketPrice} />
     </>;
   } else {
-    sellButtonText = <>Sell (0.000/0.000)</>;
+    sellButtonText = <>Vender (0.000/0.000)</>;
   }
 
   // Limit Production button
-  let limitMaterialButtonText = "Limit Material Production";
+  let limitMaterialButtonText = "Limitar producción de material";
   if (mat.productionLimit !== null) {
     limitMaterialButtonText += " (" + formatCorpStat(mat.productionLimit) + ")";
   }
 
   // Material Gain details
   const gainBreakdown = [
-    ["Buy:", mat.buyAmount >= 1e33 ? mat.buyAmount.toExponential(3) : formatBigNumber(mat.buyAmount)],
-    ["Prod:", formatBigNumber(mat.productionAmount)],
-    ["Import:", formatBigNumber(mat.importAmount)],
-    ["Export:", formatBigNumber(-mat.exportedLastCycle || 0)],
-    ["Sell:", formatBigNumber(-mat.actualSellAmount || 0)],
+    ["Compra:", mat.buyAmount >= 1e33 ? mat.buyAmount.toExponential(3) : formatBigNumber(mat.buyAmount)],
+    ["Prod.:", formatBigNumber(mat.productionAmount)],
+    ["Importación:", formatBigNumber(mat.importAmount)],
+    ["Exportación:", formatBigNumber(-mat.exportedLastCycle || 0)],
+    ["Venta:", formatBigNumber(-mat.actualSellAmount || 0)],
   ];
   if (corp.unlocks.has(CorpUnlockName.MarketResearchDemand)) {
-    gainBreakdown.push(["Demand:", formatCorpStat(mat.demand)]);
+    gainBreakdown.push(["Demanda:", formatCorpStat(mat.demand)]);
   }
   if (corp.unlocks.has(CorpUnlockName.MarketDataCompetition)) {
-    gainBreakdown.push(["Competition:", formatCorpStat(mat.competition)]);
+    gainBreakdown.push(["Competencia:", formatCorpStat(mat.competition)]);
   }
 
   return (
@@ -108,24 +108,24 @@ export function MaterialElem(props: IMaterialProps): React.ReactElement {
           <Tooltip
             title={
               <Typography>
-                Market Price: The price you would pay if you were to buy this material on the market
+                Precio de mercado: el precio que pagarías si compraras este material en el mercado
               </Typography>
             }
           >
             <Typography>
-              MP: <Money money={mat.marketPrice} />
+              PM: <Money money={mat.marketPrice} />
             </Typography>
           </Tooltip>
           <Tooltip
-            title={<Typography>The quality of your material. Higher quality will lead to more sales</Typography>}
+            title={<Typography>La calidad de tu material. Una mayor calidad generará más ventas</Typography>}
           >
-            <Typography>Quality: {formatQuality(mat.quality)}</Typography>
+            <Typography>Calidad: {formatQuality(mat.quality)}</Typography>
           </Tooltip>
         </Box>
 
         <Box sx={{ "& button": { width: "100%" } }}>
           <Tooltip
-            title={tutorial ? <Typography>Purchase your required materials to get production started!</Typography> : ""}
+            title={tutorial ? <Typography>¡Compra tus materiales requeridos para iniciar la producción!</Typography> : ""}
           >
             <Button color={tutorial ? "error" : "primary"} onClick={() => setPurchaseMaterialOpen(true)}>
               {purchaseButtonText}
@@ -141,7 +141,7 @@ export function MaterialElem(props: IMaterialProps): React.ReactElement {
 
           {corp.unlocks.has(CorpUnlockName.Export) && (
             <>
-              <Button onClick={() => setExportOpen(true)}>Export</Button>
+              <Button onClick={() => setExportOpen(true)}>Exportar</Button>
 
               <ExportModal mat={mat} open={exportOpen} onClose={() => setExportOpen(false)} />
             </>

@@ -1,77 +1,77 @@
-# The Darkweb Network
+# La red Darkweb
 
-Easy wealth... secret augments... The siren call of the so-called "dark net" has echoed in rumors for years. Delving into the uncharted and secretive parts of the internet comes with the promise of freedom from oppressive authority and surveillance.
+Riqueza fácil... aumentos secretos... El canto de sirena de la llamada "dark net" ha resonado en rumores durante años. Adentrarse en las partes inexploradas y secretas de internet trae consigo la promesa de libertad frente a la autoridad opresiva y la vigilancia.
 
-Leaving the internet behind and turning to the dark web, however, comes with its risks... and potential rewards. A person with the right know-how (and enough charm to survive on their wits alone) can find their way into less-than-secure computers on that unregulated network. A person like you, perhaps.
+Sin embargo, dejar atrás internet y recurrir a la dark web conlleva sus riesgos... y recompensas potenciales. Una persona con los conocimientos adecuados (y suficiente encanto para sobrevivir solo con su ingenio) puede encontrar su camino hacia computadoras poco seguras en esa red no regulada. Una persona como tú, quizás.
 
-For the full NS docs for the api, you can go to the [API documentation page](../../../../../markdown/bitburner.darknet.md).
+Para ver la documentación completa de NS de la API, puedes ir a la [página de documentación de la API](../../../../../markdown/bitburner.darknet.md).
 
-### Network structure
+### Estructura de la red
 
-Unlike the traditional BitBurner network, the darknet is constantly changing. Servers may sometimes restart, change its connections to other servers, or even go offline indefinitely. The network is also not a simple tree: it contains loops of connections, backtracks, and disconnected islands of servers to explore.
+A diferencia de la red tradicional de BitBurner, la darknet cambia constantemente. Los servidores a veces pueden reiniciarse, cambiar sus conexiones con otros servidores o incluso desconectarse indefinidamente. La red tampoco es un árbol simple: contiene bucles de conexiones, retrocesos e islas desconectadas de servidores por explorar.
 
-Due to the instability of the darknet, long-distance communication is often difficult or impossible. Servers on the darknet are not freely accessible from anywhere. Generally, they can only be interacted with or modified if your script is running on a directly connected nearby server. This means you will need to find a way to make deployers or probes that can roam the network and duplicate themselves.
+Debido a la inestabilidad de la darknet, la comunicación a larga distancia suele ser difícil o imposible. Los servidores de la darknet no son accesibles libremente desde cualquier lugar. Por lo general, solo se puede interactuar con ellos o modificarlos si tu script se ejecuta en un servidor cercano conectado directamente. Esto significa que necesitarás encontrar una forma de crear desplegadores o sondas que puedan recorrer la red y duplicarse.
 
-In some cases, the only way to get to deeper parts of the net is to hitch a ride on a server when it moves to another location!
+En algunos casos, ¡la única forma de llegar a partes más profundas de la red es engancharse a un servidor cuando se mueve a otra ubicación!
 
-**In order to access the darknet, you will need to purchase `DarkscapeNavigator.exe`**. This can be done with the `buy` command in the terminal after purchasing a Tor router. There is also a location in Chongqing where you can purchase access, as well.
+**Para acceder a la darknet, necesitarás comprar `DarkscapeNavigator.exe`**. Esto se puede hacer con el comando `buy` en la terminal después de comprar un router Tor. También hay una ubicación en Chongqing donde puedes comprar el acceso.
 
-### TL;DR: Executive summary of the darknet API
+### TL;DR: Resumen ejecutivo de la API de darknet
 
-**There is an example starter script at the bottom of this document, to see some of these API methods in action.**
+**Al final de este documento hay un script de inicio de ejemplo para ver algunos de estos métodos de la API en acción.**
 
-- `dnet.getServerDetails(hostname)` tells you a server's password hint and format, and if the server is offline or connected to the current server.
-- `ns.dnet.probe()` lets you find darknet servers directly connected to your current server. Use this to find targets to crack and copy your script onto.
-- `await ns.dnet.authenticate(hostname, password)` lets you guess and check passwords for servers directly connected to your script's server. If you guess right, you get admin access and can use `exec` and `scp` to move scripts onto that server.
-- Some servers require interactive feedback to guess their password. Use `await ns.dnet.heartbleed(hostname)` to check that server's logs and get clues after you attempt a password.
-- `ns.dnet.connectToSession(hostName, password)` lets you use a password you already know to log in to a darknet server at a distance. This is required to scp files there.
-- Some servers will have part of their max ram blocked off. Use `ns.dnet.memoryReallocation()` to free it.
-- Some servers have valuable .cache files you can open with `ns.dnet.openCache(fileName)`
-- Darknet servers allow you to run `ns.dnet.phishingAttack()` to get money or .cache files based off of your charisma and crime success stat.
-- Using `ns.dnet.setStasisLink()` will stasis lock the current server. This prevents it from moving or going offline, and also allows getting a session on the server at a distance like backdooring does.
-- `ns.dnet.induceServerMigration()` can be used to target a connected server and, when used enough, will force it to move to a new location on the darknet.
-- `ns.dnet.promoteStock()` increases the volatility of the targeted stock via propaganda, which can increase the potential profits from trading it.
+- `dnet.getServerDetails(hostname)` te dice la pista y el formato de la contraseña de un servidor, y si el servidor está sin conexión o conectado al servidor actual.
+- `ns.dnet.probe()` te permite encontrar servidores de darknet conectados directamente a tu servidor actual. Úsalo para encontrar objetivos que crackear y copiar tu script en ellos.
+- `await ns.dnet.authenticate(hostname, password)` te permite probar contraseñas para servidores conectados directamente al servidor de tu script. Si aciertas, obtienes acceso de administrador y puedes usar `exec` y `scp` para mover scripts a ese servidor.
+- Algunos servidores requieren comentarios interactivos para adivinar su contraseña. Usa `await ns.dnet.heartbleed(hostname)` para revisar los registros de ese servidor y obtener pistas después de intentar una contraseña.
+- `ns.dnet.connectToSession(hostName, password)` te permite usar una contraseña que ya conoces para iniciar sesión en un servidor de darknet a distancia. Esto es necesario para hacer scp de archivos allí.
+- Algunos servidores tendrán parte de su RAM máxima bloqueada. Usa `ns.dnet.memoryReallocation()` para liberarla.
+- Algunos servidores tienen valiosos archivos .cache que puedes abrir con `ns.dnet.openCache(fileName)`.
+- Los servidores de darknet te permiten ejecutar `ns.dnet.phishingAttack()` para obtener dinero o archivos .cache según tu carisma y tu estadística de éxito en crímenes.
+- Usar `ns.dnet.setStasisLink()` bloqueará el servidor actual en estasis. Esto evita que se mueva o se desconecte, y también permite obtener una sesión en el servidor a distancia, como hace el backdoor.
+- `ns.dnet.induceServerMigration()` se puede usar para apuntar a un servidor conectado y, cuando se usa lo suficiente, lo obligará a moverse a una nueva ubicación en la darknet.
+- `ns.dnet.promoteStock()` aumenta la volatilidad de la acción objetivo mediante propaganda, lo que puede aumentar las ganancias potenciales de negociarla.
 
-### Glossary of Terms
+### Glosario de términos
 
-**Authenticated** - When a script calls dnet.authenticate with the correct password, two things happen. Firstly, you are given admin rights to the server (the same as nuking). Second, the script that called authenticate gets a session with the target server. A session on the target server is required for some dnet API methods.
+**Autenticado**: cuando un script llama a dnet.authenticate con la contraseña correcta, ocurren dos cosas. En primer lugar, se te dan derechos de administrador sobre el servidor (lo mismo que nukear). En segundo lugar, el script que llamó a authenticate obtiene una sesión con el servidor objetivo. Se requiere una sesión en el servidor objetivo para algunos métodos de la API de dnet.
 
-**Session** - A script needs a session on a darknet server in order to scp or exec targeting that server. A script gets a session after it calls `dnet.authenticate` with the correct password. Scripts can also get a session by calling `dnet.connectToSession` (a sync API with low RAM cost) after any script authenticates successfully on that server at least once. Note that sessions are per-pid (running instance of a script) - each script needs to individually get a session with a specific darknet server in order to exec or scp to that server.
+**Sesión**: un script necesita una sesión en un servidor de darknet para poder hacer scp o exec apuntando a ese servidor. Un script obtiene una sesión después de llamar a `dnet.authenticate` con la contraseña correcta. Los scripts también pueden obtener una sesión llamando a `dnet.connectToSession` (una API síncrona con bajo coste de RAM) después de que cualquier script se haya autenticado con éxito en ese servidor al menos una vez. Ten en cuenta que las sesiones son por pid (instancia en ejecución de un script): cada script necesita obtener individualmente una sesión con un servidor de darknet específico para poder hacer exec o scp a ese servidor.
 
-**Connected** - Each server on the network has specific other servers it is linked to. These are the links seen in the UI, the servers that appear when using "scan" in the terminal, or that can be seen by calling dnet.probe. This kind of direct connection is required for most dnet API methods. ns.exec requires either a direct connection, or a backdoor, or a stasis link (which also sets a backdoor) to target a darknet server.
+**Conectado**: cada servidor de la red tiene otros servidores específicos a los que está enlazado. Estos son los enlaces que se ven en la interfaz, los servidores que aparecen al usar "scan" en la terminal o los que se pueden ver llamando a dnet.probe. Este tipo de conexión directa es necesaria para la mayoría de los métodos de la API de dnet. ns.exec requiere una conexión directa, un backdoor o un enlace de estasis (que también instala un backdoor) para apuntar a un servidor de darknet.
 
-**Offline** - Sometimes darknet servers will go offline. Effectively, the server is deleted, and any running scripts that were on it are killed. Eventually, a server with the same name may come back online, but it will have a different password, and will be fully cleaned and cleared of scripts. Using an API call targeting an offline server will produce a default/failed response instead of the exception you typically get with non-existent servers. Take care with this, since the list of offline servers is cleared on prestige and game reload.
+**Sin conexión**: a veces los servidores de darknet se desconectan. En efecto, el servidor se elimina y todos los scripts en ejecución que estaban en él se detienen. Con el tiempo, un servidor con el mismo nombre puede volver a conectarse, pero tendrá una contraseña diferente y estará completamente limpio y sin scripts. Usar una llamada a la API que apunte a un servidor sin conexión producirá una respuesta predeterminada/fallida en lugar de la excepción que normalmente se obtiene con servidores inexistentes. Ten cuidado con esto, ya que la lista de servidores sin conexión se borra al prestigiar y al recargar el juego.
 
-### Darknet script design considerations
+### Consideraciones de diseño de scripts para darknet
 
-As you design your darknet scripts, here are some ideas to keep in mind as you decide on your approach.
+Mientras diseñas tus scripts de darknet, aquí tienes algunas ideas para tener en cuenta al decidir tu enfoque.
 
-#### The darknet is unstable, and scripts will sometimes be killed or servers will disappear.
+#### La darknet es inestable, y a veces los scripts se detienen o los servidores desaparecen.
 
-- How can passwords be preserved so that they are not lost if the script holding them is killed?
-- How can you watch for neighbor servers that have been restarted?
-- How can you recover if many or all of the running scripts are killed?
+- ¿Cómo se pueden conservar las contraseñas para que no se pierdan si el script que las contiene se detiene?
+- ¿Cómo puedes vigilar los servidores vecinos que se han reiniciado?
+- ¿Cómo puedes recuperarte si se detienen muchos o todos los scripts en ejecución?
 
-#### The darknet is a tangled web that you cannot easily remotely traverse.
+#### La darknet es una red enredada que no puedes recorrer fácilmente de forma remota.
 
-- How can you find a path to a server to connect there via terminal?
-- How do you update your scripts when a new version of them is made?
-- How do you get scripts into parts of the network that aren't connected to areas where you are?
+- ¿Cómo puedes encontrar una ruta a un servidor para conectarte allí mediante la terminal?
+- ¿Cómo actualizas tus scripts cuando se crea una nueva versión de ellos?
+- ¿Cómo llevas scripts a partes de la red que no están conectadas a las áreas donde estás?
 
-#### There is a lot of ram on the darknet, but it is harder to access than the standard network.
+#### Hay mucha RAM en la darknet, pero es más difícil de acceder que en la red estándar.
 
-- What is the best use of all that ram?
-- How do you coordinate scripts using that ram when the situation changes?
+- ¿Cuál es el mejor uso de toda esa RAM?
+- ¿Cómo coordinas los scripts que usan esa RAM cuando cambia la situación?
 
-#### The darknet is a treasure trove of data, if you know where to look.
+#### La darknet es un tesoro de datos, si sabes dónde mirar.
 
-- Some data files on darknet servers have authentication info.
-- Sometimes a server will authenticate to another server, and those credentials will be visible in the server logs or active packets.
-- There are lists of commonly re-used passwords that can be found on some data files.
+- Algunos archivos de datos en servidores de darknet tienen información de autenticación.
+- A veces un servidor se autentica en otro servidor, y esas credenciales serán visibles en los registros del servidor o en los paquetes activos.
+- Hay listas de contraseñas de uso común que se pueden encontrar en algunos archivos de datos.
 
-### Navigating the Dark Net with dnet.probe
+### Navegar por la Dark Net con dnet.probe
 
-Darknet servers, in an attempt to hide from official scrutiny, do not show up when using ns.scan. (This is where the "dark net" got its name!) To find them, you will first need to buy the tool `DarkscapeNavigator.exe` using the `buy` command in the terminal, with a TOR router. This gives access to the `ns.dnet` api. Then, you can use `ns.dnet.probe()` to see a list of darknet servers connected to the current server. Note that probe does not work at a distance: it cannot target distant servers like scan() can. To explore the dark, you will need to place your scripts in it, one server at a time.
+Los servidores de darknet, en un intento de ocultarse del escrutinio oficial, no aparecen al usar ns.scan. (¡De ahí le viene el nombre a la "dark net"!) Para encontrarlos, primero necesitarás comprar la herramienta `DarkscapeNavigator.exe` usando el comando `buy` en la terminal, con un router TOR. Esto da acceso a la API `ns.dnet`. Luego, puedes usar `ns.dnet.probe()` para ver una lista de servidores de darknet conectados al servidor actual. Ten en cuenta que probe no funciona a distancia: no puede apuntar a servidores distantes como sí puede hacer scan(). Para explorar la dark, necesitarás colocar tus scripts en ella, un servidor a la vez.
 
 ```js
 const nearbyDarknetServers = ns.dnet.probe();
@@ -80,15 +80,15 @@ for (const hostname of nearbyDarknetServers) {
 }
 ```
 
-### Gaining server access
+### Obtener acceso al servidor
 
-Darknet servers cannot simply be broken into with a few port openers you can buy off the shelf. Instead, you must find a way to crack the password of each one to run scripts on it and pass through it. Fortunately, each server's logs give some hints and feedback as you attempt to guess the password, and you will find that similar models of computer have similar vulnerabilities. If you aren't sure how to guess a server's auth codes, look around for notes on darknet servers you have already unlocked; they may have hints for how to solve some of the puzzles (and sometimes other helpful data files, too.)
+Los servidores de darknet no se pueden abrir simplemente con unos cuantos abrepuertos que puedas comprar en cualquier tienda. En su lugar, debes encontrar una forma de descifrar la contraseña de cada uno para ejecutar scripts en él y pasar a través de él. Afortunadamente, los registros de cada servidor dan algunas pistas y comentarios mientras intentas adivinar la contraseña, y descubrirás que modelos similares de computadora tienen vulnerabilidades similares. Si no estás seguro de cómo adivinar los códigos de autenticación de un servidor, busca notas en servidores de darknet que ya hayas desbloqueado; pueden tener pistas sobre cómo resolver algunos de los acertijos (y a veces otros archivos de datos útiles también.)
 
-### Cracking servers with dnet.authenticate and dnet.heartbleed
+### Crackear servidores con dnet.authenticate y dnet.heartbleed
 
-Darknet servers require a password to interact with. To get started, use `dnet.getServerDetails` to find out critical information about a server. It will give a hint to the password, and tell you if the server is still online.
+Los servidores de darknet requieren una contraseña para interactuar con ellos. Para empezar, usa `dnet.getServerDetails` para conocer información crítica de un servidor. Te dará una pista de la contraseña y te dirá si el servidor sigue en línea.
 
-You can use `await ns.dnet.authenticate` to check if a guessed password is correct. (Remember to await it, network requests take time!) The higher your charisma, the faster you can smooth-talk your way through these vulnerable servers' security. Using more threads also speeds up this process. It may be faster to divide up the work across multiple scripts, if you can coordinate them. (Note that **`dnet.authenticate` can only target nearby connected servers**. You can verify if a server is connected to the current one using `dnet.probe` or `dnet.getServerDetails`.)
+Puedes usar `await ns.dnet.authenticate` para comprobar si una contraseña adivinada es correcta. (¡Recuerda usar await! Las solicitudes de red llevan tiempo). Cuanto más alto sea tu carisma, más rápido podrás convencer con palabras a la seguridad de estos servidores vulnerables. Usar más hilos también acelera este proceso. Puede ser más rápido dividir el trabajo entre varios scripts, si puedes coordinarlos. (Ten en cuenta que **`dnet.authenticate` solo puede apuntar a servidores cercanos conectados**. Puedes verificar si un servidor está conectado al actual usando `dnet.probe` o `dnet.getServerDetails`.)
 
 ```js
 const details = ns.dnet.getServerDetails(hostname);
@@ -103,11 +103,11 @@ if (details.modelId === "ZeroLogon") {
 }
 ```
 
-When you are trying to find the password, you can extract the server's logs using the exploit `await ns.dnet.heartbleed`. This will extract the most recent logs from the target server, which in some cases lets you see extra hints or clues to why the last password attempt was not correct. In addition to your authentication attempts, the server's own traffic will register some logs as well. They're often useless, but sometimes have interesting hints or even other server's passwords! (these are the same logs you can see in the Darknet UI when you click on a server.)
+Cuando intentas encontrar la contraseña, puedes extraer los registros del servidor usando el exploit `await ns.dnet.heartbleed`. Esto extraerá los registros más recientes del servidor objetivo, lo que en algunos casos te permite ver pistas adicionales o señales de por qué el último intento de contraseña no fue correcto. Además de tus intentos de autenticación, el propio tráfico del servidor también registrará algunos registros. Suelen ser inútiles, pero a veces tienen pistas interesantes o incluso ¡las contraseñas de otros servidores! (estos son los mismos registros que puedes ver en la interfaz de Darknet cuando haces clic en un servidor.)
 
-Once you successfully run `dnet.authenticate` with the correct password, you gain admin rights to the server (similar to what NUKE.EXE does). It also gives your scripts a session with that server, so you can edit that server with `scp` and `exec`.
+Una vez que ejecutas con éxito `dnet.authenticate` con la contraseña correcta, obtienes derechos de administrador sobre el servidor (similar a lo que hace NUKE.EXE). También da a tus scripts una sesión con ese servidor, para que puedas editar ese servidor con `scp` y `exec`.
 
-Once you figure out the right password, you will want it later (so other scripts can connect, or in case the server restarts & you need to start your scripts again.) Make sure to save the password somewhere durable, so it isn't lost if your script gets stopped later on.
+Una vez que averigües la contraseña correcta, la querrás más adelante (para que otros scripts puedan conectarse, o en caso de que el servidor se reinicie y necesites iniciar tus scripts de nuevo). Asegúrate de guardar la contraseña en algún lugar duradero, para que no se pierda si tu script se detiene más adelante.
 
 ```js
 const result = await ns.dnet.authenticate(hostname, passwordToAttempt);
@@ -117,13 +117,13 @@ if (result.success === false) {
 }
 ```
 
-### Modifying servers with ns.exec and ns.scp
+### Modificar servidores con ns.exec y ns.scp
 
-Darknet servers are password-protected. This means that you will need to get a session in order to get admin rights, or to `scp` files onto them or `exec` scripts on them. Successfully finding a password with `dnet.authenticate` will automatically grant a session to the script that ran the command.
+Los servidores de darknet están protegidos por contraseña. Esto significa que necesitarás obtener una sesión para obtener derechos de administrador, o para hacer `scp` de archivos en ellos o `exec` de scripts en ellos. Encontrar con éxito una contraseña con `dnet.authenticate` concederá automáticamente una sesión al script que ejecutó el comando.
 
-Once you have authenticated, other scripts can then connect to that same server using `dnet.connectToSession` and the password for the server. This is synchronous and can be done at any distance, meaning you don't have to wait for an authenticate call.
+Una vez que te has autenticado, otros scripts pueden conectarse a ese mismo servidor usando `dnet.connectToSession` y la contraseña del servidor. Esto es síncrono y se puede hacer a cualquier distancia, lo que significa que no tienes que esperar a una llamada de authenticate.
 
-`scp` file transfers can be performed at any distance once you have established a session. However, `exec` also requires the script to either be run from a server adjacent to and connected to the target server, or a backdoor or stasis link on the target server. You can identify direct connections using `probe` or `getServerDetails`.
+Las transferencias de archivos `scp` se pueden realizar a cualquier distancia una vez que hayas establecido una sesión. Sin embargo, `exec` también requiere que el script se ejecute desde un servidor adyacente y conectado al servidor objetivo, o que haya un backdoor o un enlace de estasis en el servidor objetivo. Puedes identificar las conexiones directas usando `probe` o `getServerDetails`.
 
 ```js
 // the darknet server in "hostname" must be either backdoored, stasis linked, or directly connected to the server this script is running on
@@ -137,45 +137,45 @@ if (ns.dnet.getServerDetails(hostname).isConnectedToCurrentServer) {
 }
 ```
 
-### Looting servers with dnet.openCache and dnet.phishingAttack
+### Saquear servidores con dnet.openCache y dnet.phishingAttack
 
-Sometimes you will find valuable data in .cache files on servers you unlock. They can contain money or experience, programs, or even stock market access keys. They can be opened via `run` from the terminal, or `dnet.openCache` from a script on that server. You can use `ns.ls(ns.getHostname(), '.cache')` to identify if any .cache files exist on the current server.
+A veces encontrarás datos valiosos en archivos .cache en servidores que desbloqueas. Pueden contener dinero o experiencia, programas o incluso claves de acceso a la bolsa de valores. Se pueden abrir con `run` desde la terminal, o con `dnet.openCache` desde un script en ese servidor. Puedes usar `ns.ls(ns.getHostname(), '.cache')` para identificar si existe algún archivo .cache en el servidor actual.
 
-Once you have access to a darknet server, you can begin to use it for your own purposes. One option is to run `dnet.phishingAttack()` to raise your charisma levels and to try and con money out of the less tech-savvy middle managers out there. Occasionally you will even lift .cache data files from the attempt!
+Una vez que tienes acceso a un servidor de darknet, puedes empezar a usarlo para tus propios fines. Una opción es ejecutar `dnet.phishingAttack()` para aumentar tus niveles de carisma e intentar estafar dinero a los gerentes intermedios menos expertos en tecnología que haya por ahí. ¡De vez en cuando incluso conseguirás extraer archivos de datos .cache del intento!
 
-### Freeing up more ram with dnet.memoryReallocation
+### Liberar más RAM con dnet.memoryReallocation
 
-Darknet servers belong to somebody already, and they are often already doing stuff on them. When you first authenticate on some of these servers, a chunk of the ram will be "in use" by the owner's (clearly wasteful) purposes, and needs to be... liberated. You can fully free up that ram for yourself using repeated calls to `dnet.memoryReallocation`. You will usually find valuable .cache files left behind after all the ram is cleared.
+Los servidores de darknet pertenecen a alguien, y a menudo ya están haciendo cosas en ellos. Cuando te autenticas por primera vez en algunos de estos servidores, una parte de la RAM estará "en uso" para los fines (claramente derrochadores) del propietario, y necesita ser... liberada. Puedes liberar completamente esa RAM para ti usando llamadas repetidas a `dnet.memoryReallocation`. Normalmente encontrarás valiosos archivos .cache abandonados después de que se limpie toda la RAM.
 
-### Stabilizing a server with dnet.setStasisLink
+### Estabilizar un servidor con dnet.setStasisLink
 
-Servers on the darknet are notoriously unreliable. They may restart or go offline, killing all the running scripts on them. They also can move away from the area you are working on. To combat this problem, you have a limited number of "stasis links" available to you, which can be applied (or removed from) the current server using `dnet.setStasisLink`. Placing a stasis link on a server allows you to `dnet.connectToSession` and `exec`, and `connect` to it from the terminal, from any distance.
+Los servidores de la darknet son notoriamente poco fiables. Pueden reiniciarse o desconectarse, deteniendo todos los scripts en ejecución que contienen. También pueden alejarse del área en la que estás trabajando. Para combatir este problema, tienes un número limitado de "enlaces de estasis" disponibles, que se pueden aplicar (o quitar) al servidor actual usando `dnet.setStasisLink`. Colocar un enlace de estasis en un servidor te permite usar `dnet.connectToSession` y `exec`, y hacer `connect` a él desde la terminal, desde cualquier distancia.
 
-You can see the currently stasis-linked servers with `dnet.getStasisLinkedServers`, and see the current limit using `dnet.getStasisLinkLimit`.
+Puedes ver los servidores actualmente enlazados en estasis con `dnet.getStasisLinkedServers` y ver el límite actual usando `dnet.getStasisLinkLimit`.
 
-### Moving servers with dnet.induceServerMigration
+### Mover servidores con dnet.induceServerMigration
 
-Some parts of the darknet are disconnected from others, leaving "air gaps". These can only be crossed via riding a server as it moves. Waiting for a convenient movement may be inconsistent - but you can speed it along.
+Algunas partes de la darknet están desconectadas de otras, dejando "brechas de aire". Estas solo se pueden cruzar montándose en un servidor mientras se mueve. Esperar a un movimiento conveniente puede ser inconsistente, pero puedes acelerarlo.
 
-Repeatedly calling `dnet.induceServerMigration` builds up a charge on the target server, eventually forcing it to move. (It often will move deeper into the net, but the direction of the movement is not guaranteed.) `dnet.induceServerMigration` can only target servers directly connected to the script's current server, but the effect stacks if multiple servers all target the same one.
+Llamar repetidamente a `dnet.induceServerMigration` acumula carga en el servidor objetivo, eventualmente obligándolo a moverse. (A menudo se moverá más profundamente en la red, pero la dirección del movimiento no está garantizada.) `dnet.induceServerMigration` solo puede apuntar a servidores conectados directamente al servidor actual del script, pero el efecto se acumula si varios servidores apuntan todos al mismo.
 
-### Increasing stock volatility with dnet.promoteStock
+### Aumentar la volatilidad de las acciones con dnet.promoteStock
 
-A stock's volatility is what determines how much the price can increase or decrease on each stock market update. Repeatedly calling `dnet.promoteStock` allows you to target a stock and increase this volatility greatly. This does not change its forecast the way using the stock options in hack() or grow() does - the stock will still be on the same general rising or falling trajectory. However, careful use of `dnet.promoteStock` on key stocks you hold (or want to buy, or have options on) can increase your profits from the stock market.
+La volatilidad de una acción es lo que determina cuánto puede aumentar o disminuir el precio en cada actualización de la bolsa de valores. Llamar repetidamente a `dnet.promoteStock` te permite apuntar a una acción y aumentar enormemente esta volatilidad. Esto no cambia su pronóstico como lo hace usar las opciones de acciones en hack() o grow(): la acción seguirá en la misma trayectoria general alcista o bajista. Sin embargo, el uso cuidadoso de `dnet.promoteStock` en acciones clave que posees (o quieres comprar, o sobre las que tienes opciones) puede aumentar tus ganancias de la bolsa de valores.
 
-## Example Script
+## Script de ejemplo
 
-### **Warning: STOP HERE IF YOU WANT TO START YOUR CODE COMPLETELY FROM SCRATCH.**
+### **Advertencia: DETENTE AQUÍ SI QUIERES EMPEZAR TU CÓDIGO COMPLETAMENTE DESDE CERO.**
 
-(or don't stop here, it's up to you :)
+(o no te detengas aquí, depende de ti :)
 
-(this is to help you get started quickly - you can decide if you want to use it or not)
+(esto es para ayudarte a empezar rápidamente; puedes decidir si quieres usarlo o no)
 
-(by looking at this with your eyeballs, you consent to learning totally non-forbidden knowledge)
+(al mirar esto con tus propios ojos, consientes aprender conocimiento totalmente no prohibido)
 
-This is a simple self-replicating script that demonstrates how the darknet api can be used.
+Este es un script simple autorreplicante que demuestra cómo se puede usar la API de darknet.
 
-It needs a lot of improvements, and only works on one model type right now. See the `// TODO`s in the code for suggestions and ideas.
+Necesita muchas mejoras y actualmente solo funciona en un tipo de modelo. Consulta los `// TODO` en el código para ver sugerencias e ideas.
 
 ```js
 /** @param {NS} ns */

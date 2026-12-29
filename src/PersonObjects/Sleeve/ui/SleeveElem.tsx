@@ -16,32 +16,32 @@ import { getEnumHelper } from "../../../utils/EnumHelper";
 import { getRecordEntries } from "../../../Types/Record";
 
 const factionWorkTypeDescriptions = {
-  [FactionWorkType.field]: "Field Work",
-  [FactionWorkType.hacking]: "Hacking Contracts",
-  [FactionWorkType.security]: "Security Work",
+  [FactionWorkType.field]: "Trabajo de campo",
+  [FactionWorkType.hacking]: "Contratos de hackeo",
+  [FactionWorkType.security]: "Trabajo de seguridad",
 };
 
 const gymTypeDescriptions: Record<GymType, string> = {
-  [GymType.strength]: "Train Strength",
-  [GymType.defense]: "Train Defense",
-  [GymType.dexterity]: "Train Dexterity",
-  [GymType.agility]: "Train Agility",
+  [GymType.strength]: "Entrenar fuerza",
+  [GymType.defense]: "Entrenar defensa",
+  [GymType.dexterity]: "Entrenar destreza",
+  [GymType.agility]: "Entrenar agilidad",
 };
 
 function getWorkDescription(sleeve: Sleeve, progress: number): string {
   const work = sleeve.currentWork;
-  if (!work) return "This sleeve is currently idle.";
+  if (!work) return "Esta manga está inactiva por ahora.";
   switch (work.type) {
     case SleeveWorkType.COMPANY:
-      return `This sleeve is currently working your job at ${work.companyName}`;
+      return `Esta manga está trabajando actualmente en tu empleo en ${work.companyName}`;
     case SleeveWorkType.SUPPORT:
-      return "This sleeve is currently supporting you in your bladeburner activities.";
+      return "Esta manga te está apoyando actualmente en tus actividades de Bladeburner.";
     case SleeveWorkType.CLASS:
-      return `This sleeve is currently ${work.isGym() ? "working out" : "studying"} at ${work.location}`;
+      return `Esta manga está actualmente ${work.isGym() ? "entrenando" : "estudiando"} en ${work.location}`;
     case SleeveWorkType.RECOVERY:
-      return "This sleeve is currently set to focus on shock recovery. This causes the Sleeve's shock to decrease at a faster rate.";
+      return "Esta manga está configurada para centrarse en recuperarse del shock. Esto hace que el shock de la manga disminuya más rápido.";
     case SleeveWorkType.SYNCHRO:
-      return "This sleeve is currently set to synchronize with the original consciousness. This causes the Sleeve's synchronization to increase.";
+      return "Esta manga está configurada para sincronizarse con la conciencia original. Esto hace que la sincronización de la manga aumente.";
     case SleeveWorkType.BLADEBURNER: {
       const bladeburner = Player.bladeburner;
       let estimatedSuccessChance;
@@ -54,69 +54,69 @@ function getWorkDescription(sleeve: Sleeve, progress: number): string {
         }
       }
       return (
-        `This sleeve is currently attempting to perform ${work.actionId.name}.\n\n` +
-        (estimatedSuccessChance ? `Estimated success chance: ${estimatedSuccessChance}\n\n` : "") +
-        `Tasks Completed: ${formatInt(work.tasksCompleted)}\n \n` +
-        `Progress: ${formatPercent(progress)}`
+        `Esta manga está intentando realizar ${work.actionId.name}.\n\n` +
+        (estimatedSuccessChance ? `Probabilidad de éxito estimada: ${estimatedSuccessChance}\n\n` : "") +
+        `Tareas completadas: ${formatInt(work.tasksCompleted)}\n \n` +
+        `Progreso: ${formatPercent(progress)}`
       );
     }
     case SleeveWorkType.CRIME: {
       const crime = work.getCrime();
       return (
-        `This sleeve is currently attempting ${crime.workName} (Success Rate: ${formatPercent(
+        `Esta manga está intentando ${crime.workName} (probabilidad de éxito: ${formatPercent(
           crime.successRate(sleeve),
-        )}).\n\nTasks Completed: ${formatInt(work.tasksCompleted)} 
-		\n` + `Progress: ${formatPercent(progress)}`
+        )}).\n\nTareas completadas: ${formatInt(work.tasksCompleted)} 
+		\n` + `Progreso: ${formatPercent(progress)}`
       );
     }
     case SleeveWorkType.FACTION: {
-      return `This sleeve is currently doing ${factionWorkTypeDescriptions[work.factionWorkType]} for ${
+      return `Esta manga está realizando actualmente ${factionWorkTypeDescriptions[work.factionWorkType]} para ${
         work.factionName
       }.`;
     }
     case SleeveWorkType.INFILTRATE:
       return (
-        "This sleeve is currently attempting to infiltrate synthoid communities to generate additional contracts and operations.\nThis activity is less efficient the more sleeves are assigned to it.\n\n" +
-        `Progress: ${formatPercent(progress)}`
+        "Esta manga está intentando infiltrarse en comunidades de synthoids para generar contratos y operaciones adicionales.\nEsta actividad es menos eficiente cuantas más mangas se le asignen.\n\n" +
+        `Progreso: ${formatPercent(progress)}`
       );
   }
 }
 
 function calculateABC(work: SleeveWork | null): [string, string, string] {
   if (work === null) {
-    return ["Idle", "------", "------"];
+    return ["Inactiva", "------", "------"];
   }
   switch (work.type) {
     case SleeveWorkType.COMPANY:
-      return ["Work for Company", work.companyName, "------"];
+      return ["Trabajar para una empresa", work.companyName, "------"];
     case SleeveWorkType.FACTION: {
-      return ["Work for Faction", work.factionName, factionWorkTypeDescriptions[work.factionWorkType]];
+      return ["Trabajar para una facción", work.factionName, factionWorkTypeDescriptions[work.factionWorkType]];
     }
     case SleeveWorkType.BLADEBURNER:
       if (work.actionId.type === BladeburnerActionType.Contract) {
         return [
-          "Perform Bladeburner Actions",
+          "Realizar acciones de Bladeburner",
           SpecialBladeburnerActionTypeForSleeve.TakeOnContracts,
           work.actionId.name,
         ];
       }
-      return ["Perform Bladeburner Actions", work.actionId.name, "------"];
+      return ["Realizar acciones de Bladeburner", work.actionId.name, "------"];
     case SleeveWorkType.CLASS: {
       if (!work.isGym()) {
-        return ["Take University Course", work.classType, work.location];
+        return ["Tomar un curso universitario", work.classType, work.location];
       }
-      return ["Workout at Gym", gymTypeDescriptions[work.classType as GymType], work.location];
+      return ["Entrenar en el gimnasio", gymTypeDescriptions[work.classType as GymType], work.location];
     }
     case SleeveWorkType.CRIME:
-      return ["Commit Crime", getEnumHelper("CrimeType").getMember(work.crimeType, { alwaysMatch: true }), "------"];
+      return ["Cometer un crimen", getEnumHelper("CrimeType").getMember(work.crimeType, { alwaysMatch: true }), "------"];
     case SleeveWorkType.SUPPORT:
-      return ["Perform Bladeburner Actions", SpecialBladeburnerActionTypeForSleeve.SupportMainSleeve, "------"];
+      return ["Realizar acciones de Bladeburner", SpecialBladeburnerActionTypeForSleeve.SupportMainSleeve, "------"];
     case SleeveWorkType.INFILTRATE:
-      return ["Perform Bladeburner Actions", SpecialBladeburnerActionTypeForSleeve.InfiltrateSynthoids, "------"];
+      return ["Realizar acciones de Bladeburner", SpecialBladeburnerActionTypeForSleeve.InfiltrateSynthoids, "------"];
     case SleeveWorkType.RECOVERY:
-      return ["Shock Recovery", "------", "------"];
+      return ["Recuperación del shock", "------", "------"];
     case SleeveWorkType.SYNCHRO:
-      return ["Synchronize", "------", "------"];
+      return ["Sincronizar", "------", "------"];
   }
 }
 
@@ -145,17 +145,17 @@ export function SleeveElem(props: SleeveElemProps): React.ReactElement {
 
   function setTask(): void {
     switch (abc[0]) {
-      case "Idle":
+      case "Inactiva":
         props.sleeve.stopWork();
         break;
-      case "Work for Company":
+      case "Trabajar para una empresa":
         if (getEnumHelper("CompanyName").isMember(abc[1])) {
           props.sleeve.workForCompany(abc[1]);
         } else {
           console.error(`Invalid company name in setSleeveTask: ${abc[1]}`);
         }
         break;
-      case "Work for Faction":
+      case "Trabajar para una facción":
         if (getEnumHelper("FactionName").isMember(abc[1])) {
           for (const [factionWorkType, description] of getRecordEntries(factionWorkTypeDescriptions)) {
             if (description === abc[2]) {
@@ -167,17 +167,17 @@ export function SleeveElem(props: SleeveElemProps): React.ReactElement {
           console.error(`Invalid faction name in setSleeveTask: ${abc[1]}`);
         }
         break;
-      case "Commit Crime":
+      case "Cometer un crimen":
         if (getEnumHelper("CrimeType").isMember(abc[1])) {
           props.sleeve.commitCrime(abc[1]);
         }
         break;
-      case "Take University Course":
+      case "Tomar un curso universitario":
         if (getEnumHelper("UniversityClassType").isMember(abc[1])) {
           props.sleeve.takeUniversityCourse(abc[2], abc[1]);
         }
         break;
-      case "Workout at Gym":
+      case "Entrenar en el gimnasio":
         for (const [gymType, description] of getRecordEntries(gymTypeDescriptions)) {
           if (description === abc[1]) {
             props.sleeve.workoutAtGym(abc[2], gymType);
@@ -185,13 +185,13 @@ export function SleeveElem(props: SleeveElemProps): React.ReactElement {
           }
         }
         break;
-      case "Perform Bladeburner Actions":
+      case "Realizar acciones de Bladeburner":
         props.sleeve.bladeburner(abc[1], abc[2]);
         break;
-      case "Shock Recovery":
+      case "Recuperación del shock":
         props.sleeve.shockRecovery();
         break;
-      case "Synchronize":
+      case "Sincronizar":
         props.sleeve.synchronize();
         break;
       default:
@@ -219,15 +219,15 @@ export function SleeveElem(props: SleeveElemProps): React.ReactElement {
         <span>
           <StatsElement sleeve={props.sleeve} />
           <Box display="grid" sx={{ gridTemplateColumns: "1fr 1fr", width: "100%" }}>
-            <Button onClick={() => setStatsOpen(true)}>More Stats</Button>
-            <Tooltip title={Player.money < CONSTANTS.TravelCost ? <Typography>Insufficient funds</Typography> : ""}>
+            <Button onClick={() => setStatsOpen(true)}>Más estadísticas</Button>
+            <Tooltip title={Player.money < CONSTANTS.TravelCost ? <Typography>Fondos insuficientes</Typography> : ""}>
               <span>
                 <Button
                   onClick={() => setTravelOpen(true)}
                   disabled={Player.money < CONSTANTS.TravelCost}
                   sx={{ width: "100%", height: "100%" }}
                 >
-                  Travel
+                  Viajar
                 </Button>
               </span>
             </Tooltip>
@@ -242,7 +242,7 @@ export function SleeveElem(props: SleeveElemProps): React.ReactElement {
                   disabled={!checkingPreconditionsResult.success}
                   sx={{ width: "100%", height: "100%" }}
                 >
-                  Manage Augmentations
+                  Gestionar aumentos
                 </Button>
               </span>
             </Tooltip>
@@ -252,7 +252,7 @@ export function SleeveElem(props: SleeveElemProps): React.ReactElement {
           <EarningsElement sleeve={props.sleeve} />
           <TaskSelector sleeve={props.sleeve} abc={abc} setABC={setABC} />
           <Button onClick={setTask} sx={{ width: "100%" }}>
-            Set Task
+            Establecer tarea
           </Button>
           <Typography whiteSpace={"pre-wrap"}>{desc}</Typography>
           {percentBar}

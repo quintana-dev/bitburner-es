@@ -1,9 +1,9 @@
-# Hacknet nodes
+# Nodos de Hacknet
 
-This distributed network of computers allows you to gain passive income.
-By upgrading a node's level, RAM, and CPU cores you can increase the amount of money it earns.
-You can also purchase new nodes to expand your Hacknet - The cost for each node increases as your network grows.
+Esta red distribuida de computadoras te permite obtener ingresos pasivos.
+Al mejorar el nivel, la RAM y los núcleos de CPU de un nodo, puedes aumentar la cantidad de dinero que gana.
+También puedes comprar nuevos nodos para expandir tu Hacknet: el coste de cada nodo aumenta a medida que crece tu red.
 
-**Hacknet nodes won't make as much money as basic hacking scripts, and they are not enough to progress alone.**
+**Los nodos de Hacknet no ganarán tanto dinero como los scripts básicos de hackeo, y no son suficientes para progresar por sí solos.**
 
-Later in the game, there is a powerful change to the Hacknet system called [Hacknet Servers](../advanced/hacknetservers.md).
+Más adelante en el juego, existe un cambio poderoso en el sistema de Hacknet llamado [Servidores de Hacknet](../advanced/hacknetservers.md).

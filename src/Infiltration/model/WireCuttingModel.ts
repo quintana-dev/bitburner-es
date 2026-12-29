@@ -21,10 +21,10 @@ const difficultySettings = {
 const colors = ["red", "#FFC107", "blue", "white"] as const;
 
 const colorNames = {
-  red: "RED",
-  "#FFC107": "YELLOW",
-  blue: "BLUE",
-  white: "WHITE",
+  red: "ROJO",
+  "#FFC107": "AMARILLO",
+  blue: "AZUL",
+  white: "BLANCO",
 } as const;
 
 interface Wire {
@@ -41,7 +41,7 @@ function randomPositionQuestion(wires: Wire[]): Question {
   const index = Math.floor(Math.random() * wires.length);
   return {
     toString: (): string => {
-      return `Cut wire number ${index + 1}.`;
+      return `Corta el cable número ${index + 1}.`;
     },
     shouldCut: (_wire: Wire, i: number): boolean => {
       return index === i;
@@ -54,7 +54,7 @@ function randomColorQuestion(wires: Wire[]): Question {
   const cutColor = wires[index].colors[0];
   return {
     toString: (): string => {
-      return `Cut all wires colored ${colorNames[cutColor]}.`;
+      return `Corta todos los cables de color ${colorNames[cutColor]}.`;
     },
     shouldCut: (wire: Wire): boolean => {
       return wire.colors.includes(cutColor);

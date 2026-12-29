@@ -25,10 +25,10 @@ export function CancelProductModal(props: IProps): React.ReactElement {
   return (
     <Modal open={props.open} onClose={props.onClose}>
       <Typography>
-        Are you sure you want to do this? Canceling a product removes it completely and permanently. You will receive no
-        money back by doing so
+        ¿Estás seguro de que quieres hacer esto? Cancelar un producto lo elimina completa y permanentemente. No
+        recibirás nada de dinero por hacerlo
       </Typography>
-      <Button onClick={cancel}>Cancel</Button>
+      <Button onClick={cancel}>Cancelar</Button>
     </Modal>
   );
 }

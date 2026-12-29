@@ -57,16 +57,16 @@ export function SourceFilesElement(): React.ReactElement {
       level: Player.exploits.length,
       maxLevel: Object.keys(Exploit).length,
       activeLevel: Player.exploits.length,
-      name: "Source-File -1: Exploits in the BitNodes",
+      name: "Source-File -1: Exploits en los BitNodes",
       info: (
         <>
-          This Source-File can only be acquired with obscure knowledge of the game, Javascript, and the web ecosystem.
+          Este Source-File solo se puede adquirir con un conocimiento oscuro del juego, JavaScript y el ecosistema web.
           <br />
           <br />
-          It increases all of the player's multipliers by 0.1%
+          Aumenta todos los multiplicadores del jugador un 0.1%
           <br />
           <br />
-          You have found the following exploits:
+          Has encontrado los siguientes exploits:
           <ul>
             {Player.exploits.map((c) => (
               <li key={c}>
@@ -104,7 +104,7 @@ export function SourceFilesElement(): React.ReactElement {
   return (
     <Box sx={{ width: "100%", mt: 1 }}>
       <Paper sx={{ p: 1 }}>
-        <Typography variant="h5">Source Files</Typography>
+        <Typography variant="h5">Source-Files</Typography>
       </Paper>
       <Paper sx={{ display: "grid", gridTemplateColumns: "1fr 3fr" }}>
         <Box>
@@ -126,10 +126,10 @@ export function SourceFilesElement(): React.ReactElement {
                     secondary={
                       <>
                         <Typography>
-                          Level: {sourceFileData.level} / {sourceFileData.maxLevel}
+                          Nivel: {sourceFileData.level} / {sourceFileData.maxLevel}
                         </Typography>
                         {sourceFileData.activeLevel < sourceFileData.level && (
-                          <Typography>Active level: {sourceFileData.activeLevel}</Typography>
+                          <Typography>Nivel activo: {sourceFileData.activeLevel}</Typography>
                         )}
                       </>
                     }
@@ -145,11 +145,11 @@ export function SourceFilesElement(): React.ReactElement {
               {selectedSfData.name}
             </Typography>
             <Typography component="div" sx={{ maxHeight: 350, overflowY: "scroll" }}>
-              Level: {selectedSfData.level} / {selectedSfData.maxLevel}
+              Nivel: {selectedSfData.level} / {selectedSfData.maxLevel}
               <br />
               {selectedSfData.activeLevel < selectedSfData.level && (
                 <>
-                  Active level: {selectedSfData.activeLevel}
+                  Nivel activo: {selectedSfData.activeLevel}
                   <br />
                 </>
               )}

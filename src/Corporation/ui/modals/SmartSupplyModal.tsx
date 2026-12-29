@@ -53,11 +53,11 @@ function SSoption(props: ISSoptionProps): React.ReactElement {
       {<Typography>{props.warehouse.materials[props.matName].name}</Typography>}
       <FormControlLabel
         control={<Switch checked={value == "leftovers"} onChange={onLOChange} />}
-        label={<Typography>{"Use leftovers"}</Typography>}
+        label={<Typography>{"Usar sobrantes"}</Typography>}
       />
       <FormControlLabel
         control={<Switch checked={value == "imports"} onChange={onIChange} />}
-        label={<Typography>{"Use imported"}</Typography>}
+        label={<Typography>{"Usar importados"}</Typography>}
       />
       <br />
     </>
@@ -90,30 +90,29 @@ export function SmartSupplyModal(props: IProps): React.ReactElement {
   return (
     <Modal open={props.open} onClose={props.onClose}>
       <>
-        <Typography>Smart Supply purchases the exact amount of materials needed for maximal production.</Typography>
+        <Typography>El suministro inteligente compra la cantidad exacta de materiales necesaria para la producción máxima.</Typography>
         <br />
         <FormControlLabel
           control={<Switch checked={props.warehouse.smartSupplyEnabled} onChange={smartSupplyOnChange} />}
-          label={<Typography>Enable Smart Supply</Typography>}
+          label={<Typography>Activar suministro inteligente</Typography>}
         />
         <br />
         <Typography component="div">
-          Options:
+          Opciones:
           <ul>
             <li>
-              Use leftovers takes the amount of that material already in storage into account when purchasing new ones.
-              This also accounts for imports, since they are "leftovers" by the time purchasing happens.
+              Usar sobrantes toma en cuenta la cantidad de ese material que ya está en almacenamiento al comprar nuevos.
+              Esto también considera las importaciones, ya que son "sobrantes" cuando se realiza la compra.
               <br />
-              <i>This is usually the option you want.</i>
+              <i>Esta suele ser la opción que quieres.</i>
             </li>
             <li>
-              Use imported takes <b>only</b> the amount of that materials that were imported in the previous cycle into
-              account. This is useful when dealing with specialty situations, like importing materials that also boost
-              production.
+              Usar importados toma en cuenta <b>solo</b> la cantidad de ese material que se importó en el ciclo anterior.
+              Esto es útil en situaciones especiales, como importar materiales que también impulsan la producción.
             </li>
           </ul>
-          If neither is toggled on, Smart Supply will ignore any materials stored and attempts to buy as much as is
-          needed for production.
+          Si ninguna está activada, el suministro inteligente ignorará cualquier material almacenado e intentará comprar
+          todo lo necesario para la producción.
         </Typography>
         {mats}
       </>

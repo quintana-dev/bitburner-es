@@ -33,9 +33,9 @@ export function ThrowPartyModal(props: IProps): React.ReactElement {
 
   function throwParty(): void {
     if (cost === null || isNaN(cost) || cost < 0) {
-      dialogBoxCreate("Invalid value entered");
+      dialogBoxCreate("Valor introducido no válido");
     } else if (!canParty) {
-      dialogBoxCreate("You don't have enough company funds to throw a party!");
+      dialogBoxCreate("¡No tienes suficientes fondos de la empresa para organizar una fiesta!");
     } else {
       const mult = actions.throwParty(corp, props.office, cost);
       // Each 10% multiplier gives an extra flat +1 to morale to make recovering from low morale easier.
@@ -43,9 +43,9 @@ export function ThrowPartyModal(props: IProps): React.ReactElement {
 
       if (mult > 0) {
         dialogBoxCreate(
-          "You threw a party for the office! The morale of each employee increased by " +
+          "¡Organizaste una fiesta en la oficina! La moral de cada empleado aumentó en " +
             formatPercent(increase) +
-            " and was multiplied by " +
+            " y se multiplicó por " +
             formatMultiplier(mult),
         );
       }
@@ -56,10 +56,10 @@ export function ThrowPartyModal(props: IProps): React.ReactElement {
   }
 
   function EffectText(): React.ReactElement {
-    if (isNaN(cost) || cost < 0) return <Typography>Invalid value entered!</Typography>;
+    if (isNaN(cost) || cost < 0) return <Typography>¡Valor introducido no válido!</Typography>;
     return (
       <Typography>
-        Throwing this party will cost a total of <MoneyCost money={totalCost} corp={corp} />
+        Organizar esta fiesta costará un total de <MoneyCost money={totalCost} corp={corp} />
       </Typography>
     );
   }
@@ -70,12 +70,12 @@ export function ThrowPartyModal(props: IProps): React.ReactElement {
 
   return (
     <Modal open={props.open} onClose={props.onClose}>
-      <Typography>Enter the amount of money you would like to spend PER EMPLOYEE on this office party</Typography>
+      <Typography>Ingresa la cantidad de dinero que quieres gastar POR EMPLEADO en esta fiesta de oficina</Typography>
       <EffectText />
       <Box display="flex" alignItems="center">
         <TextField autoFocus={true} type="number" value={cost} onChange={changeCost} onKeyDown={onKeyDown} />
         <Button disabled={!canParty} onClick={throwParty}>
-          Throw Party
+          Organizar fiesta
         </Button>
       </Box>
     </Modal>

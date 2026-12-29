@@ -55,12 +55,12 @@ export function LoadingScreen(): React.ReactElement {
         <CircularProgress size={150} color="primary" />
       </Grid>
       <Grid item>
-        <Typography variant="h3">Loading Bitburner {version}</Typography>
+        <Typography variant="h3">Cargando Bitburner {version}</Typography>
       </Grid>
       {show && (
         <Grid item>
           <Typography>
-            If the game fails to load, consider <a href="?noScripts">killing all scripts</a>
+            Si el juego no carga, prueba a <a href="?noScripts">detener todos los scripts</a>
           </Typography>
         </Grid>
       )}

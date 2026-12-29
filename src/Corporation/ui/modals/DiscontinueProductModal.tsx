@@ -25,10 +25,10 @@ export function DiscontinueProductModal(props: IProps): React.ReactElement {
   return (
     <Modal open={props.open} onClose={props.onClose}>
       <Typography>
-        Are you sure you want to do this? Discontinuing a product removes it completely and permanently. You will no
-        longer produce this product and all of its existing stock will be removed and left unsold
+        ¿Estás seguro de que quieres hacer esto? Descontinuar un producto lo elimina completa y permanentemente. Ya no
+        producirás este producto y todo su inventario existente se eliminará y quedará sin vender
       </Typography>
-      <Button onClick={discontinue}>Discontinue</Button>
+      <Button onClick={discontinue}>Descontinuar</Button>
     </Modal>
   );
 }

@@ -56,8 +56,8 @@ export function RecentScriptAccordion(props: IProps): React.ReactElement {
         <ListItemText
           primary={
             <Typography>
-              └ {recentScript.runningScript.filename} (died{" "}
-              {convertTimeMsToTimeElapsedString(new Date().getTime() - recentScript.timeOfDeath.getTime())} ago)
+              └ {recentScript.runningScript.filename} (murió hace{" "}
+              {convertTimeMsToTimeElapsedString(new Date().getTime() - recentScript.timeOfDeath.getTime())})
             </Typography>
           }
         />
@@ -69,7 +69,7 @@ export function RecentScriptAccordion(props: IProps): React.ReactElement {
             <TableBody>
               <TableRow>
                 <TableCell className={classes.noborder}>
-                  <Typography>└ Threads:</Typography>
+                  <Typography>└ Hilos:</Typography>
                 </TableCell>
                 <TableCell className={classes.noborder}>
                   <Typography>{formatThreads(recentScript.runningScript.threads)}</Typography>
@@ -78,13 +78,13 @@ export function RecentScriptAccordion(props: IProps): React.ReactElement {
               <TableRow>
                 <TableCell className={classes.noborder} colSpan={2}>
                   <Typography sx={{ overflowWrap: "anywhere" }}>
-                    └ Args: {arrayToString(recentScript.runningScript.args)}
+                    └ Argumentos: {arrayToString(recentScript.runningScript.args)}
                   </Typography>
                 </TableCell>
               </TableRow>
               <TableRow>
                 <TableCell className={classes.noborder}>
-                  <Typography>└ Online Time:</Typography>
+                  <Typography>└ Tiempo en línea:</Typography>
                 </TableCell>
                 <TableCell className={classes.noborder}>
                   <Typography>
@@ -94,7 +94,7 @@ export function RecentScriptAccordion(props: IProps): React.ReactElement {
               </TableRow>
               <TableRow>
                 <TableCell className={classes.noborder}>
-                  <Typography>└ Offline Time:</Typography>
+                  <Typography>└ Tiempo fuera de línea:</Typography>
                 </TableCell>
                 <TableCell className={classes.noborder}>
                   <Typography>
@@ -104,7 +104,7 @@ export function RecentScriptAccordion(props: IProps): React.ReactElement {
               </TableRow>
               <TableRow>
                 <TableCell className={classes.noborder}>
-                  <Typography>└ Total online production:</Typography>
+                  <Typography>└ Producción total en línea:</Typography>
                 </TableCell>
                 <TableCell className={classes.noborder} align="left">
                   <Typography>
@@ -116,14 +116,14 @@ export function RecentScriptAccordion(props: IProps): React.ReactElement {
                 <TableCell className={classes.noborder} colSpan={1} />
                 <TableCell className={classes.noborder} align="left">
                   <Typography>
-                    &nbsp;{formatExp(recentScript.runningScript.onlineExpGained) + " hacking exp"}
+                    &nbsp;{formatExp(recentScript.runningScript.onlineExpGained) + " EXP de hackeo"}
                   </Typography>
                 </TableCell>
               </TableRow>
 
               <TableRow>
                 <TableCell className={classes.noborder}>
-                  <Typography>└ Online production rate:</Typography>
+                  <Typography>└ Tasa de producción en línea:</Typography>
                 </TableCell>
                 <TableCell className={classes.noborder} align="left">
                   <Typography>
@@ -134,13 +134,13 @@ export function RecentScriptAccordion(props: IProps): React.ReactElement {
               <TableRow>
                 <TableCell className={classes.noborder} colSpan={1} />
                 <TableCell className={classes.noborder} align="left">
-                  <Typography>&nbsp;{formatExp(onlineEps) + " hacking exp / sec"}</Typography>
+                  <Typography>&nbsp;{formatExp(onlineEps) + " EXP de hackeo / seg"}</Typography>
                 </TableCell>
               </TableRow>
 
               <TableRow>
                 <TableCell className={classes.noborder}>
-                  <Typography>└ Total offline production:</Typography>
+                  <Typography>└ Producción total fuera de línea:</Typography>
                 </TableCell>
                 <TableCell className={classes.noborder} align="left">
                   <Typography>
@@ -152,13 +152,13 @@ export function RecentScriptAccordion(props: IProps): React.ReactElement {
                 <TableCell className={classes.noborder} colSpan={1} />
                 <TableCell className={classes.noborder} align="left">
                   <Typography>
-                    &nbsp;{formatExp(recentScript.runningScript.offlineExpGained) + " hacking exp"}
+                    &nbsp;{formatExp(recentScript.runningScript.offlineExpGained) + " EXP de hackeo"}
                   </Typography>
                 </TableCell>
               </TableRow>
             </TableBody>
           </Table>
-          <Button onClick={logClickHandler}>LOG</Button>
+          <Button onClick={logClickHandler}>REGISTRO</Button>
         </Box>
       </Collapse>
     </>

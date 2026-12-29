@@ -30,14 +30,14 @@ interface IGangMemberTaskMetadata {
  */
 export const gangMemberTasksMetadata: IGangMemberTaskMetadata[] = [
   {
-    desc: "This gang member is currently idle",
+    desc: "Este miembro de la pandilla está inactivo por ahora",
     isCombat: true,
     isHacking: true,
     name: "Unassigned",
     params: { hackWeight: 100 }, // This is just to get by the weight check in the GangMemberTask constructor
   },
   {
-    desc: "Assign this gang member to create and distribute ransomware<br><br>Earns money - Slightly increases respect - Slightly increases wanted level",
+    desc: "Asigna a este miembro de la pandilla para crear y distribuir ransomware<br><br>Gana dinero - Aumenta ligeramente el respeto - Aumenta ligeramente el nivel de búsqueda",
     isCombat: false,
     isHacking: true,
     name: "Ransomware",
@@ -50,7 +50,7 @@ export const gangMemberTasksMetadata: IGangMemberTaskMetadata[] = [
     },
   },
   {
-    desc: "Assign this gang member to attempt phishing scams and attacks<br><br>Earns money - Slightly increases respect - Slightly increases wanted level",
+    desc: "Asigna a este miembro de la pandilla para intentar estafas y ataques de phishing<br><br>Gana dinero - Aumenta ligeramente el respeto - Aumenta ligeramente el nivel de búsqueda",
     isCombat: false,
     isHacking: true,
     name: "Phishing",
@@ -64,7 +64,7 @@ export const gangMemberTasksMetadata: IGangMemberTaskMetadata[] = [
     },
   },
   {
-    desc: "Assign this gang member to attempt identity theft<br><br>Earns money - Increases respect - Increases wanted level",
+    desc: "Asigna a este miembro de la pandilla para cometer robo de identidad<br><br>Gana dinero - Aumenta el respeto - Aumenta el nivel de búsqueda",
     isCombat: false,
     isHacking: true,
     name: "Identity Theft",
@@ -78,7 +78,7 @@ export const gangMemberTasksMetadata: IGangMemberTaskMetadata[] = [
     },
   },
   {
-    desc: "Assign this gang member to carry out DDoS attacks<br><br>Increases respect - Increases wanted level",
+    desc: "Asigna a este miembro de la pandilla para llevar a cabo ataques DDoS<br><br>Aumenta el respeto - Aumenta el nivel de búsqueda",
     isCombat: false,
     isHacking: true,
     name: "DDoS Attacks",
@@ -90,7 +90,7 @@ export const gangMemberTasksMetadata: IGangMemberTaskMetadata[] = [
     },
   },
   {
-    desc: "Assign this gang member to create and distribute malicious viruses<br><br>Increases respect - Increases wanted level",
+    desc: "Asigna a este miembro de la pandilla para crear y distribuir virus maliciosos<br><br>Aumenta el respeto - Aumenta el nivel de búsqueda",
     isCombat: false,
     isHacking: true,
     name: "Plant Virus",
@@ -102,7 +102,7 @@ export const gangMemberTasksMetadata: IGangMemberTaskMetadata[] = [
     },
   },
   {
-    desc: "Assign this gang member to commit financial fraud and digital counterfeiting<br><br>Earns money - Slightly increases respect - Slightly increases wanted level",
+    desc: "Asigna a este miembro de la pandilla para cometer fraude financiero y falsificación digital<br><br>Gana dinero - Aumenta ligeramente el respeto - Aumenta ligeramente el nivel de búsqueda",
     isCombat: false,
     isHacking: true,
     name: "Fraud & Counterfeiting",
@@ -116,7 +116,7 @@ export const gangMemberTasksMetadata: IGangMemberTaskMetadata[] = [
     },
   },
   {
-    desc: "Assign this gang member to launder money<br><br>Earns money - Increases respect - Increases wanted level",
+    desc: "Asigna a este miembro de la pandilla para blanquear dinero<br><br>Gana dinero - Aumenta el respeto - Aumenta el nivel de búsqueda",
     isCombat: false,
     isHacking: true,
     name: "Money Laundering",
@@ -130,7 +130,7 @@ export const gangMemberTasksMetadata: IGangMemberTaskMetadata[] = [
     },
   },
   {
-    desc: "Assign this gang member to commit acts of cyberterrorism<br><br>Greatly increases respect - Greatly increases wanted level",
+    desc: "Asigna a este miembro de la pandilla para cometer actos de ciberterrorismo<br><br>Aumenta enormemente el respeto - Aumenta enormemente el nivel de búsqueda",
     isCombat: false,
     isHacking: true,
     name: "Cyberterrorism",
@@ -143,7 +143,7 @@ export const gangMemberTasksMetadata: IGangMemberTaskMetadata[] = [
     },
   },
   {
-    desc: "Assign this gang member to be an ethical hacker for corporations<br><br>Earns money - Lowers wanted level",
+    desc: "Asigna a este miembro de la pandilla para ser un hacker ético para corporaciones<br><br>Gana dinero - Reduce el nivel de búsqueda",
     isCombat: false,
     isHacking: true,
     name: "Ethical Hacking",
@@ -156,7 +156,7 @@ export const gangMemberTasksMetadata: IGangMemberTaskMetadata[] = [
     },
   },
   {
-    desc: "Assign this gang member to mug random people on the streets<br><br>Earns money - Slightly increases respect - Very slightly increases wanted level",
+    desc: "Asigna a este miembro de la pandilla para atracar a personas al azar en las calles<br><br>Gana dinero - Aumenta ligeramente el respeto - Aumenta muy ligeramente el nivel de búsqueda",
     isCombat: true,
     isHacking: false,
     name: "Mug People",
@@ -173,7 +173,7 @@ export const gangMemberTasksMetadata: IGangMemberTaskMetadata[] = [
     },
   },
   {
-    desc: "Assign this gang member to sell drugs<br><br>Earns money - Slightly increases respect - Slightly increases wanted level - Scales slightly with territory",
+    desc: "Asigna a este miembro de la pandilla para vender drogas<br><br>Gana dinero - Aumenta ligeramente el respeto - Aumenta ligeramente el nivel de búsqueda - Escala ligeramente con el territorio",
     isCombat: true,
     isHacking: false,
     name: "Deal Drugs",
@@ -193,7 +193,7 @@ export const gangMemberTasksMetadata: IGangMemberTaskMetadata[] = [
     },
   },
   {
-    desc: "Assign this gang member to extort civilians in your territory<br><br>Earns money - Slightly increases respect - Increases wanted - Scales heavily with territory",
+    desc: "Asigna a este miembro de la pandilla para extorsionar a civiles en tu territorio<br><br>Gana dinero - Aumenta ligeramente el respeto - Aumenta el nivel de búsqueda - Escala fuertemente con el territorio",
     isCombat: true,
     isHacking: false,
     name: "Strongarm Civilians",
@@ -216,7 +216,7 @@ export const gangMemberTasksMetadata: IGangMemberTaskMetadata[] = [
     },
   },
   {
-    desc: "Assign this gang member to run cons<br><br>Earns money - Increases respect - Increases wanted level",
+    desc: "Asigna a este miembro de la pandilla para ejecutar estafas<br><br>Gana dinero - Aumenta el respeto - Aumenta el nivel de búsqueda",
     isCombat: true,
     isHacking: false,
     name: "Run a Con",
@@ -233,7 +233,7 @@ export const gangMemberTasksMetadata: IGangMemberTaskMetadata[] = [
     },
   },
   {
-    desc: "Assign this gang member to commit armed robbery on stores, banks and armored cars<br><br>Earns money - Increases respect - Increases wanted level",
+    desc: "Asigna a este miembro de la pandilla para cometer robos a mano armada en tiendas, bancos y camiones blindados<br><br>Gana dinero - Aumenta el respeto - Aumenta el nivel de búsqueda",
     isCombat: true,
     isHacking: false,
     name: "Armed Robbery",
@@ -251,7 +251,7 @@ export const gangMemberTasksMetadata: IGangMemberTaskMetadata[] = [
     },
   },
   {
-    desc: "Assign this gang member to traffick illegal arms<br><br>Earns money - Increases respect - Increases wanted level - Scales heavily with territory",
+    desc: "Asigna a este miembro de la pandilla para traficar armas ilegales<br><br>Gana dinero - Aumenta el respeto - Aumenta el nivel de búsqueda - Escala fuertemente con el territorio",
     isCombat: true,
     isHacking: false,
     name: "Traffick Illegal Arms",
@@ -273,7 +273,7 @@ export const gangMemberTasksMetadata: IGangMemberTaskMetadata[] = [
     },
   },
   {
-    desc: "Assign this gang member to threaten and blackmail high-profile targets<br><br>Earns money - Slightly increases respect - Slightly increases wanted level",
+    desc: "Asigna a este miembro de la pandilla para amenazar y chantajear a objetivos de alto perfil<br><br>Gana dinero - Aumenta ligeramente el respeto - Aumenta ligeramente el nivel de búsqueda",
     isCombat: true,
     isHacking: false,
     name: "Threaten & Blackmail",
@@ -289,7 +289,7 @@ export const gangMemberTasksMetadata: IGangMemberTaskMetadata[] = [
     },
   },
   {
-    desc: "Assign this gang member to engage in human trafficking operations<br><br>Earns money - Increases respect - Increases wanted level - Scales heavily with territory",
+    desc: "Asigna a este miembro de la pandilla para participar en operaciones de trata de personas<br><br>Gana dinero - Aumenta el respeto - Aumenta el nivel de búsqueda - Escala fuertemente con el territorio",
     isCombat: true,
     isHacking: false,
     name: "Human Trafficking",
@@ -311,7 +311,7 @@ export const gangMemberTasksMetadata: IGangMemberTaskMetadata[] = [
     },
   },
   {
-    desc: "Assign this gang member to commit acts of terrorism<br><br>Greatly increases respect - Greatly increases wanted level - Scales heavily with territory",
+    desc: "Asigna a este miembro de la pandilla para cometer actos de terrorismo<br><br>Aumenta enormemente el respeto - Aumenta enormemente el nivel de búsqueda - Escala fuertemente con el territorio",
     isCombat: true,
     isHacking: false,
     name: "Terrorism",
@@ -332,7 +332,7 @@ export const gangMemberTasksMetadata: IGangMemberTaskMetadata[] = [
     },
   },
   {
-    desc: "Assign this gang member to be a vigilante and protect the city from criminals<br><br>Decreases wanted level",
+    desc: "Asigna a este miembro de la pandilla para ser un justiciero y proteger la ciudad de los criminales<br><br>Reduce el nivel de búsqueda",
     isCombat: true,
     isHacking: true,
     name: "Vigilante Justice",
@@ -352,7 +352,7 @@ export const gangMemberTasksMetadata: IGangMemberTaskMetadata[] = [
     },
   },
   {
-    desc: "Assign this gang member to increase their combat stats (str, def, dex, agi)",
+    desc: "Asigna a este miembro de la pandilla para aumentar sus estadísticas de combate (fuerza, defensa, destreza, agilidad)",
     isCombat: true,
     isHacking: true,
     name: "Train Combat",
@@ -365,21 +365,21 @@ export const gangMemberTasksMetadata: IGangMemberTaskMetadata[] = [
     },
   },
   {
-    desc: "Assign this gang member to train their hacking skills",
+    desc: "Asigna a este miembro de la pandilla para entrenar sus habilidades de hackeo",
     isCombat: true,
     isHacking: true,
     name: "Train Hacking",
     params: { hackWeight: 100, difficulty: 45 },
   },
   {
-    desc: "Assign this gang member to train their charisma",
+    desc: "Asigna a este miembro de la pandilla para entrenar su carisma",
     isCombat: true,
     isHacking: true,
     name: "Train Charisma",
     params: { chaWeight: 100, difficulty: 8 },
   },
   {
-    desc: "Members assigned to this task increase your gang's power. They will also fight for territory if 'Territory Clashes' are enabled.<br /><br />Gang members performing this task can be killed during clashes.",
+    desc: "Los miembros asignados a esta tarea aumentan el poder de tu pandilla. También lucharán por territorio si los 'Enfrentamientos territoriales' están activados.<br /><br />Los miembros que realicen esta tarea pueden morir durante los enfrentamientos.",
     isCombat: true,
     isHacking: true,
     name: "Territory Warfare",

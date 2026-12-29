@@ -29,7 +29,7 @@ function DisplayModeButton(props: IProps): React.ReactElement {
     tooltip = "Muestra todas las acciones de la WSE";
   } else {
     txt = "Cambiar a modo 'Cartera'";
-    tooltip = "Muestra solo las acciones de las que tienes participaciones u ?rdenes";
+    tooltip = "Muestra solo las acciones de las que tienes participaciones u órdenes";
   }
 
   return (
@@ -47,7 +47,7 @@ export function StockTickersConfig(props: IProps): React.ReactElement {
       <TextField
         sx={{ width: "100%" }}
         onChange={props.changeWatchlistFilter}
-        placeholder="Filtrar acciones por s?mbolo (lista separada por comas)"
+        placeholder="Filtrar acciones por símbolo (lista separada por comas)"
         type="text"
       />
     </>

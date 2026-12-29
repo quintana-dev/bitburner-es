@@ -34,12 +34,12 @@ function LongPosition(props: IProps): React.ReactElement {
         <Tooltip
           title={
             <Typography>
-              Las acciones en posici?n larga aumentar?n de valor si el precio de la acci?n correspondiente sube
+              Las acciones en posición larga aumentarán de valor si el precio de la acción correspondiente sube
             </Typography>
           }
         >
           <Typography variant="h5" color="primary">
-            Posici?n larga:
+            Posición larga:
           </Typography>
         </Tooltip>
       </Box>
@@ -72,12 +72,12 @@ function ShortPosition(props: IProps): React.ReactElement {
           <Tooltip
             title={
               <Typography>
-                Las acciones en posici?n corta aumentar?n de valor si el precio de la acci?n correspondiente baja
+                Las acciones en posición corta aumentarán de valor si el precio de la acción correspondiente baja
               </Typography>
             }
           >
             <Typography variant="h5" color="primary">
-              Posici?n corta:
+              Posición corta:
             </Typography>
           </Tooltip>
         </Box>
@@ -101,7 +101,7 @@ export function StockTickerPositionText(props: IProps): React.ReactElement {
 
   return (
     <>
-      <Typography>Acciones m?ximas: {formatShares(stock.maxShares)}</Typography>
+      <Typography>Acciones máximas: {formatShares(stock.maxShares)}</Typography>
       <Typography>
         Precio Ask: <Money money={stock.getAskPrice()} />
       </Typography>

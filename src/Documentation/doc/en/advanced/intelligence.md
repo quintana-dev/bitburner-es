@@ -1,17 +1,17 @@
-# Intelligence
+# Inteligencia
 
-Intelligence is a stat that is unlocked by having [Source-File 5](sourcefiles.md) (i.e. Destroying [BitNode-5](bitnodes.md)).
+La Inteligencia es una estadística que se desbloquea al tener el [Source-File 5](sourcefiles.md) (es decir, destruir el [BitNode-5](bitnodes.md)).
 
-Intelligence is unique because it is permanent and persistent.
-It never gets reset back to 1.
-However, gaining Intelligence experience is extremely slow.
-It is a stat that gradually builds up as you continue to play the game.
+La Inteligencia es única porque es permanente y persistente.
+Nunca se reinicia a 1.
+Sin embargo, ganar experiencia de Inteligencia es extremadamente lento.
+Es una estadística que se acumula gradualmente mientras continúas jugando.
 
-Intelligence will boost your production for many actions in the game, including:
+La Inteligencia potenciará tu producción en muchas acciones del juego, incluidas:
 
-- [Hacking](../basic/hacking.md)
-- [Infiltration](../basic/infiltration.md)
-- [Crime](../basic/crimes.md) success rate
-- [Bladeburner](bladeburners.md) actions
-- [Reputation](../basic/reputation.md) gain for [Companies](../basic/companies.md) & [Factions](../basic/factions.md)
-- [Augmentation](../basic/augmentations.md) [Grafting](grafting.md) speed
+- [Hackeo](../basic/hacking.md)
+- [Infiltración](../basic/infiltration.md)
+- La tasa de éxito de [Crimen](../basic/crimes.md)
+- Acciones de [Bladeburner](bladeburners.md)
+- Ganancia de [Reputación](../basic/reputation.md) para [Empresas](../basic/companies.md) y [Facciones](../basic/factions.md)
+- Velocidad de [Injerto](grafting.md) de [Aumentos](../basic/augmentations.md)

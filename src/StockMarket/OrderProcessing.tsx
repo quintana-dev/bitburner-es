@@ -165,7 +165,7 @@ function executeOrder(order: Order, refs: IProcessOrderRefs): void {
         if (!Settings.SuppressTIXPopup) {
           dialogBoxCreate(
             <>
-              {orderTypeLabel(order.type)} para {stock.symbol} @ <Money money={order.price} /> ({pos}) se complet? (
+              {orderTypeLabel(order.type)} para {stock.symbol} @ <Money money={order.price} /> ({pos}) se completó (
               {formatShares(Math.round(order.shares))} acciones)
             </>,
           );
@@ -179,8 +179,8 @@ function executeOrder(order: Order, refs: IProcessOrderRefs): void {
   } else if (isBuy) {
     dialogBoxCreate(
       <>
-        No se pudo ejecutar {orderTypeLabel(order.type)} para {stock.symbol} @ <Money money={order.price} /> ({pos}). Lo m?s probable
-        es que no tengas suficiente dinero o que la orden supere el n?mero m?ximo de acciones de {stock.symbol}
+        No se pudo ejecutar {orderTypeLabel(order.type)} para {stock.symbol} @ <Money money={order.price} /> ({pos}). Lo más probable
+        es que no tengas suficiente dinero o que la orden supere el número máximo de acciones de {stock.symbol}
       </>,
     );
   }

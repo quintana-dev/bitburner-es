@@ -24,16 +24,16 @@ export function ReputationInfo({
       title={
         <>
           <Typography>
-            You will have <Favor favor={addRepToFavor(favor, playerReputation)} /> faction favor after installing an
-            Augmentation.
+            Tendrás <Favor favor={addRepToFavor(favor, playerReputation)} /> de favor de facción después de instalar un
+            Aumento.
           </Typography>
-          <Typography style={{ fontSize: "2rem" }}>r = Total faction reputation</Typography>
+          <Typography style={{ fontSize: "2rem" }}>r = Reputación total de la facción</Typography>
           <MathNotationOutput notation={MathNotation.RepToFavor} />
         </>
       }
     >
       <Typography component="div" sx={{ display: "flex", alignItems: "center", whiteSpace: "pre-wrap" }}>
-        <Typography sx={{ fontWeight: `${boldLabel ? "bold" : "normal"}` }}>Reputation: </Typography>
+        <Typography sx={{ fontWeight: `${boldLabel ? "bold" : "normal"}` }}>Reputación: </Typography>
         <Reputation reputation={playerReputation} />
         <InfoIcon sx={{ fontSize: "1.1em", marginLeft: "10px" }} />
       </Typography>

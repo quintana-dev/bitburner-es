@@ -111,11 +111,11 @@ function AutoManagement(props: OfficeProps): React.ReactElement {
   const materialBreakdown = (
     <StatsTable
       rows={[
-        ["Employee Production:", formatBigNumber(division.getOfficeProductivity(props.office, { forProduct: false }))],
-        ["Boosting Materials:", formatCorpMultiplier(division.productionMult)],
-        ["Research:", formatCorpMultiplier(division.getProductionMultiplier())],
+        ["Producción de empleados:", formatBigNumber(division.getOfficeProductivity(props.office, { forProduct: false }))],
+        ["Materiales de impulso:", formatCorpMultiplier(division.productionMult)],
+        ["Investigación:", formatCorpMultiplier(division.getProductionMultiplier())],
         [`${CorpUpgradeName.SmartFactories}:`, formatCorpMultiplier(corp.getProductionMultiplier())],
-        [<b key={1}>Total Material Production:</b>, <b key={2}>{formatCorpStat(totalMaterialProduction)}</b>],
+        [<b key={1}>Producción total de materiales:</b>, <b key={2}>{formatCorpStat(totalMaterialProduction)}</b>],
       ]}
     />
   );
@@ -129,12 +129,12 @@ function AutoManagement(props: OfficeProps): React.ReactElement {
   const productBreakdown = (
     <StatsTable
       rows={[
-        ["Employee Production:", formatBigNumber(division.getOfficeProductivity(props.office, { forProduct: true }))],
-        ["Boosting Materials:", formatCorpMultiplier(division.productionMult)],
-        ["Research:", formatCorpMultiplier(division.getProductionMultiplier())],
+        ["Producción de empleados:", formatBigNumber(division.getOfficeProductivity(props.office, { forProduct: true }))],
+        ["Materiales de impulso:", formatCorpMultiplier(division.productionMult)],
+        ["Investigación:", formatCorpMultiplier(division.getProductionMultiplier())],
         [`${CorpProductResearchName.Fulcrum}:`, formatCorpMultiplier(division.getProductProductionMultiplier())],
         [`${CorpUpgradeName.SmartFactories}:`, formatCorpMultiplier(corp.getProductionMultiplier())],
-        [<b key={1}>Total Product Production:</b>, <b key={2}>{formatCorpStat(totalProductProduction)}</b>],
+        [<b key={1}>Producción total de productos:</b>, <b key={2}>{formatCorpStat(totalProductProduction)}</b>],
       ]}
     />
   );
@@ -148,11 +148,11 @@ function AutoManagement(props: OfficeProps): React.ReactElement {
   const salesBreakdown = (
     <StatsTable
       rows={[
-        ["Business Employees:", formatCorpMultiplier(businessFactor)],
-        ["Advertising:", formatCorpMultiplier(adsTotal)],
-        researchMult !== 1 ? ["Research:", formatCorpMultiplier(researchMult)] : [],
+        ["Empleados de negocios:", formatCorpMultiplier(businessFactor)],
+        ["Publicidad:", formatCorpMultiplier(adsTotal)],
+        researchMult !== 1 ? ["Investigación:", formatCorpMultiplier(researchMult)] : [],
         [`${CorpUpgradeName.ABCSalesBots}:`, formatCorpMultiplier(upgradeMult)],
-        [<b key={1}>Total Sales Multiplier:</b>, <b key={2}>{formatCorpMultiplier(totalSaleMultiplier)}</b>],
+        [<b key={1}>Multiplicador total de ventas:</b>, <b key={2}>{formatCorpMultiplier(totalSaleMultiplier)}</b>],
       ]}
     />
   );
@@ -162,7 +162,7 @@ function AutoManagement(props: OfficeProps): React.ReactElement {
       <TableBody>
         <TableRow>
           <TableCell>
-            <Typography>Unassigned Employees:</Typography>
+            <Typography>Empleados sin asignar:</Typography>
           </TableCell>
           <TableCell>
             <EmployeeCount num={currUna} next={nextUna} />
@@ -170,7 +170,7 @@ function AutoManagement(props: OfficeProps): React.ReactElement {
         </TableRow>
         <TableRow>
           <TableCell>
-            <Typography>Avg Employee Morale:</Typography>
+            <Typography>Moral promedio de empleados:</Typography>
           </TableCell>
           <TableCell align="right">
             <Typography>{formatCorpStat(props.office.avgMorale)}</Typography>
@@ -178,7 +178,7 @@ function AutoManagement(props: OfficeProps): React.ReactElement {
         </TableRow>
         <TableRow>
           <TableCell>
-            <Typography>Avg Employee Energy:</Typography>
+            <Typography>Energía promedio de empleados:</Typography>
           </TableCell>
           <TableCell align="right">
             <Typography>{formatCorpStat(props.office.avgEnergy)}</Typography>
@@ -186,7 +186,7 @@ function AutoManagement(props: OfficeProps): React.ReactElement {
         </TableRow>
         <TableRow>
           <TableCell>
-            <Typography>Avg Employee Experience:</Typography>
+            <Typography>Experiencia promedio de empleados:</Typography>
           </TableCell>
           <TableCell align="right">
             <Typography>{formatCorpStat(props.office.totalExperience / props.office.numEmployees || 0)}</Typography>
@@ -194,7 +194,7 @@ function AutoManagement(props: OfficeProps): React.ReactElement {
         </TableRow>
         <TableRow>
           <TableCell>
-            <Typography>Total Employee Salary:</Typography>
+            <Typography>Salario total de empleados:</Typography>
           </TableCell>
           <TableCell>
             <Typography align="right">
@@ -207,15 +207,15 @@ function AutoManagement(props: OfficeProps): React.ReactElement {
             <Tooltip
               title={
                 <Typography component="div">
-                  The amount of material this office can produce.
+                  La cantidad de material que esta oficina puede producir.
                   <br />
-                  This value is based off the productivity of your
+                  Este valor se basa en la productividad de tus empleados de
                   <br />
-                  Operations, Engineering, and Management employees.
+                  Operaciones, Ingeniería y Gestión.
                 </Typography>
               }
             >
-              <Typography>Material Production:</Typography>
+              <Typography>Producción de materiales:</Typography>
             </Tooltip>
           </TableCell>
           <TableCell>
@@ -230,15 +230,15 @@ function AutoManagement(props: OfficeProps): React.ReactElement {
               <Tooltip
                 title={
                   <Typography component="div">
-                    The amount of any given Product this office can produce.
+                    La cantidad de un producto determinado que esta oficina puede producir.
                     <br />
-                    This value is based off the productivity of your
+                    Este valor se basa en la productividad de tus empleados de
                     <br />
-                    Operations, Engineering, and Management employees.
+                    Operaciones, Ingeniería y Gestión.
                   </Typography>
                 }
               >
-                <Typography>Product Production:</Typography>
+                <Typography>Producción de productos:</Typography>
               </Tooltip>
             </TableCell>
             <TableCell>
@@ -253,15 +253,15 @@ function AutoManagement(props: OfficeProps): React.ReactElement {
             <Tooltip
               title={
                 <Typography>
-                  This office's sales effectivity for all materials and products.
+                  La eficacia de ventas de esta oficina para todos los materiales y productos.
                   <br />
-                  It is based on your Business employees and your advertising.
+                  Se basa en tus empleados de negocios y en tu publicidad.
                   <br />
-                  This will be further modified by demand and competition for each item.
+                  Esto se modificará aún más según la demanda y la competencia de cada artículo.
                 </Typography>
               }
             >
-              <Typography>Sales Multiplier:</Typography>
+              <Typography>Multiplicador de ventas:</Typography>
             </Tooltip>
           </TableCell>
           <TableCell align="right">
@@ -274,7 +274,7 @@ function AutoManagement(props: OfficeProps): React.ReactElement {
           rerender={props.rerender}
           office={props.office}
           job={CorpEmployeeJob.Operations}
-          desc={<>Manages supply chain operations. Improves the amount of Materials and Products you produce.</>}
+          desc={<>Gestiona las operaciones de la cadena de suministro. Mejora la cantidad de materiales y productos que produces.</>}
         />
 
         <AutoAssignJob
@@ -283,8 +283,8 @@ function AutoManagement(props: OfficeProps): React.ReactElement {
           job={CorpEmployeeJob.Engineer}
           desc={
             <>
-              Develops and maintains products and production systems. Increases the quality of everything you produce.
-              Also increases the amount you produce (not as much as Operations, however).
+              Desarrolla y mantiene productos y sistemas de producción. Aumenta la calidad de todo lo que produces.
+              También aumenta la cantidad que produces (aunque no tanto como Operaciones).
             </>
           }
         />
@@ -293,7 +293,7 @@ function AutoManagement(props: OfficeProps): React.ReactElement {
           rerender={props.rerender}
           office={props.office}
           job={CorpEmployeeJob.Business}
-          desc={<>Handles sales and finances. Improves the amount of Materials and Products you can sell.</>}
+          desc={<>Se encarga de las ventas y las finanzas. Mejora la cantidad de materiales y productos que puedes vender.</>}
         />
 
         <AutoAssignJob
@@ -302,8 +302,8 @@ function AutoManagement(props: OfficeProps): React.ReactElement {
           job={CorpEmployeeJob.Management}
           desc={
             <>
-              Leads and oversees employees and office operations. Improves the effectiveness of Engineer and Operations
-              employees.
+              Lidera y supervisa a los empleados y las operaciones de la oficina. Mejora la eficacia de los empleados
+              de Ingeniería y Operaciones.
             </>
           }
         />
@@ -314,8 +314,8 @@ function AutoManagement(props: OfficeProps): React.ReactElement {
           job={CorpEmployeeJob.RandD}
           desc={
             <>
-              Research new innovative ways to improve the company. Generates Scientific Research. Also increases the
-              quality of everything you produce (not as much as Engineer, however).
+              Investiga nuevas formas innovadoras de mejorar la empresa. Genera investigación científica. También aumenta
+              la calidad de todo lo que produces (aunque no tanto como Ingeniería).
             </>
           }
         />
@@ -326,13 +326,13 @@ function AutoManagement(props: OfficeProps): React.ReactElement {
           job={CorpEmployeeJob.Intern}
           desc={
             <>
-              Set employee to intern, which will increase some of their stats. Employees in intern do not affect any
-              company operations, but gain increased exp and improve morale and energy.
+              Asigna al empleado como pasante, lo que aumentará algunas de sus estadísticas. Los empleados en prácticas
+              no afectan a ninguna operación de la empresa, pero ganan más experiencia y mejoran su moral y energía.
               <br />
               <br />
-              Using interns is useful for maintaining morale and energy without scripting and expensive research, but
-              writing a script to buy tea and throw parties is easy. You should do that and stop wasting your employees
-              on this job.
+              Usar pasantes es útil para mantener la moral y la energía sin programar scripts ni investigación costosa,
+              pero escribir un script para comprar té y organizar fiestas es fácil. Deberías hacer eso y dejar de
+              desperdiciar a tus empleados en este puesto.
             </>
           }
         />
@@ -353,33 +353,33 @@ export function DivisionOffice(props: OfficeProps): React.ReactElement {
     props.rerender();
   }
 
-  const hireEmployeeDisabledText = props.office.atCapacity() ? "Insufficient office space" : "";
+  const hireEmployeeDisabledText = props.office.atCapacity() ? "Espacio de oficina insuficiente" : "";
   const teaDisabledText =
     corp.funds < props.office.getTeaCost()
-      ? "Insufficient corporation funds"
+      ? "Fondos insuficientes de la corporación"
       : props.office.teaPending
-      ? "Tea is already pending for this cycle"
+      ? "El té ya está pendiente para este ciclo"
       : "";
   const partyPending = props.office.partyMult > 1;
   const partyDisabledText =
-    corp.funds < 0 ? "Insufficient corporation funds" : partyPending ? "A party is already pending for this cycle" : "";
+    corp.funds < 0 ? "Fondos insuficientes de la corporación" : partyPending ? "Ya hay una fiesta pendiente para este ciclo" : "";
 
   return (
     <Paper>
-      <Typography>Office Space</Typography>
+      <Typography>Espacio de oficina</Typography>
       <Typography>
-        Size: {props.office.numEmployees} / {props.office.size} employees
+        Tamaño: {props.office.numEmployees} / {props.office.size} empleados
       </Typography>
       <Box sx={{ display: "grid", gridTemplateColumns: "1fr", width: "fit-content" }}>
         <Box sx={{ gridTemplateColumns: "repeat(3, 1fr)" }}>
           <ButtonWithTooltip disabledTooltip={hireEmployeeDisabledText} onClick={autohireEmployeeButtonOnClick}>
-            Hire Employee
+            Contratar empleado
           </ButtonWithTooltip>
           <ButtonWithTooltip
-            normalTooltip={"Upgrade the office's size so that it can hold more employees!"}
+            normalTooltip={"¡Mejora el tamaño de la oficina para que pueda albergar más empleados!"}
             onClick={() => setUpgradeOfficeSizeOpen(true)}
           >
-            Upgrade size
+            Mejorar tamaño
           </ButtonWithTooltip>
           <UpgradeOfficeSizeModal
             rerender={props.rerender}
@@ -390,15 +390,15 @@ export function DivisionOffice(props: OfficeProps): React.ReactElement {
 
           {!division.hasResearch("AutoBrew") && (
             <ButtonWithTooltip
-              normalTooltip={"Provide your employees with tea to increase their energy"}
+              normalTooltip={"Ofrece té a tus empleados para aumentar su energía"}
               disabledTooltip={teaDisabledText}
               onClick={() => buyTea(corp, props.office)}
             >
               {props.office.teaPending ? (
-                "Buying Tea"
+                "Comprando té"
               ) : (
                 <>
-                  Buy Tea - <MoneyCost money={props.office.getTeaCost()} corp={corp} />
+                  Comprar té - <MoneyCost money={props.office.getTeaCost()} corp={corp} />
                 </>
               )}
             </ButtonWithTooltip>
@@ -407,11 +407,11 @@ export function DivisionOffice(props: OfficeProps): React.ReactElement {
           {!division.hasResearch("AutoPartyManager") && (
             <>
               <ButtonWithTooltip
-                normalTooltip={"Throw an office party to increase your employees' morale"}
+                normalTooltip={"Organiza una fiesta de oficina para aumentar la moral de tus empleados"}
                 disabledTooltip={partyDisabledText}
                 onClick={() => setThrowPartyOpen(true)}
               >
-                {props.office.partyMult > 1 ? "Throwing Party..." : "Throw Party"}
+                {props.office.partyMult > 1 ? "Organizando fiesta..." : "Organizar fiesta"}
               </ButtonWithTooltip>
               <ThrowPartyModal
                 rerender={props.rerender}

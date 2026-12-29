@@ -28,7 +28,7 @@ export function CreateCorporationModal(props: IProps): React.ReactElement {
     return <></>;
   }
 
-  const disabledTextForNoName = name === "" ? "Enter a name for the corporation" : "";
+  const disabledTextForNoName = name === "" ? "Ingresa un nombre para la corporación" : "";
 
   function onChange(event: React.ChangeEvent<HTMLInputElement>): void {
     setName(event.target.value);
@@ -53,37 +53,37 @@ export function CreateCorporationModal(props: IProps): React.ReactElement {
       <Typography>
         {!props.restart ? (
           <>
-            Would you like to start a corporation? This will require <Money money={cost} forPurchase={true} /> for
-            registration and initial funding.{" "}
+            ¿Quieres iniciar una corporación? Esto requerirá <Money money={cost} forPurchase={true} /> para el
+            registro y el financiamiento inicial.{" "}
             {Player.bitNodeN === 3 && (
               <>
-                This <Money money={cost} /> can either be self-funded, or you can obtain the seed money from the
-                government in exchange for {formatShares(500e6)} shares (a <b>33.3%</b> stake in the company).
+                Este <Money money={cost} /> puede autofinanciarse, o puedes obtener el capital semilla del gobierno a
+                cambio de {formatShares(500e6)} acciones (una participación del <b>33.3%</b> en la empresa).
               </>
             )}
           </>
         ) : (
           <>
-            Would you like to sell your position as CEO and start a new corporation? Everything from your current
-            corporation will be gone and you start fresh.
+            ¿Quieres vender tu puesto como CEO y empezar una nueva corporación? Todo de tu corporación actual
+            desaparecerá y empezarás de cero.
           </>
         )}
         <br />
         <br />
-        If you would like to start {props.restart ? "a new" : ""} one, please enter a name for your corporation below:
+        Si quieres iniciar {props.restart ? "una nueva" : "una"}, ingresa un nombre para tu corporación a continuación:
       </Typography>
       <br />
-      <TextField autoFocus={true} placeholder="Corporation Name" onChange={onChange} value={name} />
+      <TextField autoFocus={true} placeholder="Nombre de la corporación" onChange={onChange} value={name} />
       {Player.bitNodeN === 3 && (
         <ButtonWithTooltip onClick={() => createCorporationWithUI(name, false)} disabledTooltip={disabledTextForNoName}>
-          Use seed money
+          Usar capital semilla
         </ButtonWithTooltip>
       )}
       <ButtonWithTooltip
         onClick={() => createCorporationWithUI(name, true)}
-        disabledTooltip={disabledTextForNoName || (canSelfFund ? "" : "Insufficient player funds")}
+        disabledTooltip={disabledTextForNoName || (canSelfFund ? "" : "Fondos insuficientes del jugador")}
       >
-        Self-Fund (<Money money={cost} forPurchase={true} />)
+        Autofinanciar (<Money money={cost} forPurchase={true} />)
       </ButtonWithTooltip>
     </Modal>
   );

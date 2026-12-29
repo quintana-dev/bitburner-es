@@ -26,12 +26,12 @@ export function FindInvestorsModal(props: IProps): React.ReactElement {
       acceptInvestmentOffer(corp);
       dialogBoxCreate(
         <>
-          <Typography>You accepted the investment offer.</Typography>
+          <Typography>Aceptaste la oferta de inversión.</Typography>
           <Typography>
-            <b>{corp.name}</b> received <Money money={funds} />.
+            <b>{corp.name}</b> recibió <Money money={funds} />.
           </Typography>
           <Typography>
-            Your remaining equity is <b>{formatPercent(corp.numShares / corp.totalShares, 1)}</b>.
+            Tu participación restante es <b>{formatPercent(corp.numShares / corp.totalShares, 1)}</b>.
           </Typography>
         </>,
       );
@@ -45,22 +45,22 @@ export function FindInvestorsModal(props: IProps): React.ReactElement {
   return (
     <Modal open={props.open} onClose={props.onClose}>
       <Typography>
-        An investment firm has offered to buy {formatShares(shares)} shares of stock (a{" "}
-        <b>{formatPercent(shares / corp.totalShares, 1)}</b> stake in the company).
+        Una empresa de inversión ha ofrecido comprar {formatShares(shares)} acciones (una participación del{" "}
+        <b>{formatPercent(shares / corp.totalShares, 1)}</b> en la empresa).
         <br />
         <br />
-        <b>{corp.name}</b> will receive <Money money={funds} />.
+        <b>{corp.name}</b> recibirá <Money money={funds} />.
         <br />
-        Your equity will fall to <b>{formatPercent((corp.numShares - shares) / corp.totalShares, 1)}</b>.
-        <br />
-        <br />
-        <b>Hint</b>: Investment firms will offer more money if your Corporation is turning a profit.
+        Tu participación caerá a <b>{formatPercent((corp.numShares - shares) / corp.totalShares, 1)}</b>.
         <br />
         <br />
-        Do you accept this offer?
+        <b>Consejo</b>: Las empresas de inversión ofrecerán más dinero si tu corporación está obteniendo ganancias.
+        <br />
+        <br />
+        ¿Aceptas esta oferta?
       </Typography>
       <br />
-      <Button onClick={findInvestors}>Accept</Button> <Button onClick={props.onClose}>Ignore</Button>
+      <Button onClick={findInvestors}>Aceptar</Button> <Button onClick={props.onClose}>Ignorar</Button>
     </Modal>
   );
 }

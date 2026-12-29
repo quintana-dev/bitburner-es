@@ -1,14 +1,14 @@
-# Reputation
+# Reputación
 
-In order to acquire [Augmentations](augmentations.md) from [Factions](factions.md), you need to earn their trust.
+Para adquirir [Aumentos](augmentations.md) de las [Facciones](factions.md), necesitas ganarte su confianza.
 
-This can be done in a variety of ways, but the most common is offering your services to a [Faction](factions.md).
-Another option is to give them intel from [Infiltrations](infiltration.md).
+Esto se puede hacer de varias maneras, pero la más común es ofrecer tus servicios a una [Facción](factions.md).
+Otra opción es darles información de tus [Infiltraciones](infiltration.md).
 
-When installing [Augmentations](augmentations.md), all your reputation gets converted to favor.
-Favor increases the rate at which reputation is gained with that faction.
+Al instalar [Aumentos](augmentations.md), toda tu reputación se convierte en favor.
+El favor aumenta la velocidad a la que se gana reputación con esa facción.
 
-With enough favor, donations are unlocked.
-Donations allow you to spend money to acquire reputation directly.
-Without working for the faction.
-This feature is particularly useful when a very large amount of reputation is needed for an augmentation.
+Con suficiente favor, se desbloquean las donaciones.
+Las donaciones te permiten gastar dinero para adquirir reputación directamente,
+sin trabajar para la facción.
+Esta función es especialmente útil cuando se necesita una cantidad muy grande de reputación para un aumento.

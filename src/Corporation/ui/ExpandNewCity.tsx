@@ -20,7 +20,7 @@ export function ExpandNewCity(props: IProps): React.ReactElement {
   const possibleCities = Object.values(CityName).filter((cityName) => !(cityName in division.offices));
   const [city, setCity] = useState(possibleCities[0]);
 
-  const disabledText = corp.funds < corpConstants.officeInitialCost ? "Insufficient corporation funds" : "";
+  const disabledText = corp.funds < corpConstants.officeInitialCost ? "Fondos insuficientes de la corporación" : "";
 
   function onCityChange(event: SelectChangeEvent): void {
     setCity(event.target.value as CityName);
@@ -34,14 +34,14 @@ export function ExpandNewCity(props: IProps): React.ReactElement {
       return;
     }
 
-    dialogBoxCreate(`Opened a new office in ${city}!`);
+    dialogBoxCreate(`¡Abriste una nueva oficina en ${city}!`);
 
     props.cityStateSetter(city);
   }
   return (
     <>
       <Typography>
-        Would you like to expand into a new city by opening an office? This would cost{" "}
+        ¿Te gustaría expandirte a una nueva ciudad abriendo una oficina? Esto costaría{" "}
         <MoneyCost money={corpConstants.officeInitialCost} corp={corp} />
       </Typography>
       <Select value={city} onChange={onCityChange}>
@@ -52,7 +52,7 @@ export function ExpandNewCity(props: IProps): React.ReactElement {
         ))}
       </Select>
       <ButtonWithTooltip onClick={expand} disabledTooltip={disabledText}>
-        Confirm
+        Confirmar
       </ButtonWithTooltip>
     </>
   );

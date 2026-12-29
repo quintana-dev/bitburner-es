@@ -34,10 +34,10 @@ export function SellSharesModal(props: IProps): React.ReactElement {
       dialogBoxCreate(
         <>
           <Typography>
-            You sold {formatShares(shares)} shares for <Money money={profit} />.
+            Vendiste {formatShares(shares)} acciones por <Money money={profit} />.
           </Typography>
           <Typography>
-            <b>{corp.name}</b>'s stock price fell to <Money money={sharePrice} /> per share.
+            El precio de las acciones de <b>{corp.name}</b> cayó a <Money money={sharePrice} /> por acción.
           </Typography>
         </>,
       );
@@ -56,29 +56,29 @@ export function SellSharesModal(props: IProps): React.ReactElement {
   return (
     <Modal open={props.open} onClose={props.onClose}>
       <Typography component="div">
-        Enter the number of shares you would like to sell.
+        Ingresa la cantidad de acciones que quieres vender.
         <ul>
-          <li>Selling shares will cause stock price to fall due to market forces.</li>
-          <li>The money from selling your shares will go directly to you (NOT your Corporation).</li>
+          <li>Vender acciones hará que el precio de las acciones caiga debido a las fuerzas del mercado.</li>
+          <li>El dinero de la venta de tus acciones irá directamente a ti (NO a tu corporación).</li>
           <li>
-            You will not be able to sell shares again for{" "}
+            No podrás volver a vender acciones durante{" "}
             <b>{corp.convertCooldownToString(corpConstants.sellSharesCooldown)}</b>.
           </li>
         </ul>
-        You currently have {formatShares(corp.numShares)} shares of <b>{corp.name}</b> stock, valued at{" "}
-        <Money money={corp.sharePrice} /> per share.
+        Actualmente tienes {formatShares(corp.numShares)} acciones de <b>{corp.name}</b>, valoradas en{" "}
+        <Money money={corp.sharePrice} /> por acción.
       </Typography>
       <br />
       <NumberInput
         defaultValue={shares || ""}
         variant="standard"
         autoFocus
-        placeholder="Shares to sell"
+        placeholder="Acciones a vender"
         onChange={setShares}
         onKeyDown={onKeyDown}
       />
       <ButtonWithTooltip disabledTooltip={disabledText} onClick={sell}>
-        Sell shares
+        Vender acciones
       </ButtonWithTooltip>
       <br />
       <Typography sx={{ minHeight: "3em" }}>
@@ -86,9 +86,9 @@ export function SellSharesModal(props: IProps): React.ReactElement {
           disabledText
         ) : (
           <>
-            You will receive <Money money={profit} />.
+            Recibirás <Money money={profit} />.
             <br />
-            <b>{corp.name}</b>'s stock price will settle at <Money money={sharePrice} /> per share.
+            El precio de las acciones de <b>{corp.name}</b> se establecerá en <Money money={sharePrice} /> por acción.
           </>
         )}
       </Typography>

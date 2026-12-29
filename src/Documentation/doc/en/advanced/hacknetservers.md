@@ -1,17 +1,17 @@
-# Hacknet Servers
+# Servidores de Hacknet
 
-This is a very powerful upgrade to [Hacknet Nodes](../basic/hacknet_nodes.md). It is unlocked in BitNode 9.
+Esta es una mejora muy poderosa para los [Nodos de Hacknet](../basic/hacknet_nodes.md). Se desbloquea en el BitNode 9.
 
-Instead of producing money, Hacknet servers produce `hash`. This currency can be exchanged for a variety of upgrades that boost most other mechanics of the game.
+En lugar de producir dinero, los servidores de Hacknet producen `hash`. Esta moneda se puede intercambiar por una variedad de mejoras que potencian la mayoría de las otras mecánicas del juego.
 
-We can run scripts on them, but it reduces the amount of `hash` produced.
+Podemos ejecutar scripts en ellos, pero reduce la cantidad de `hash` producido.
 
-There are 5 multipliers that affect them:
+Hay 5 multiplicadores que los afectan:
 
-- `hacknet_node_money` affects the hash production rate.
-- `hacknet_node_purchase_cost` affects the cost of purchasing a server.
-- `hacknet_node_ram_cost` affects the cost of upgrading RAM.
-- `hacknet_node_core_cost` affects the cost of upgrading core.
-- `hacknet_node_level_cost` affects the cost of upgrading level.
+- `hacknet_node_money` afecta a la tasa de producción de hash.
+- `hacknet_node_purchase_cost` afecta al coste de compra de un servidor.
+- `hacknet_node_ram_cost` afecta al coste de mejorar la RAM.
+- `hacknet_node_core_cost` afecta al coste de mejorar el núcleo.
+- `hacknet_node_level_cost` afecta al coste de mejorar el nivel.
 
-There is no multiplier that affects the cost of upgrading cache.
+No hay ningún multiplicador que afecte al coste de mejorar la caché.

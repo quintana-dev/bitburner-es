@@ -22,13 +22,13 @@ interface IProps {
 
 function productPlaceholder(type: string): string {
   if (type === IndustryType.Restaurant) {
-    return "Restaurant Name";
+    return "Nombre del restaurante";
   } else if (type === IndustryType.Healthcare) {
-    return "Hospital Name";
+    return "Nombre del hospital";
   } else if (type === IndustryType.RealEstate) {
-    return "Property Name";
+    return "Nombre de la propiedad";
   }
-  return "Product Name";
+  return "Nombre del producto";
 }
 
 // Create a popup that lets the player create a product for their current industry
@@ -72,13 +72,13 @@ export function MakeProductModal(props: IProps): React.ReactElement {
         {data.product.desc}
         <br />
         <br />
-        To begin developing a product, first choose the city in which it will be designed. The stats of your employees
-        in the selected city affect the properties of the finished product, such as its quality, performance, and
-        durability.
+        Para comenzar a desarrollar un producto, primero elige la ciudad en la que se diseñará. Las estadísticas de tus
+        empleados en la ciudad seleccionada afectan a las propiedades del producto terminado, como su calidad,
+        rendimiento y durabilidad.
         <br />
         <br />
-        You can also choose to invest money in the design and marketing of the product. Investing money in its design
-        will result in a superior product. Investing money in marketing the product will help the product's sales.
+        También puedes optar por invertir dinero en el diseño y el marketing del producto. Invertir dinero en su diseño
+        dará como resultado un producto superior. Invertir dinero en el marketing del producto ayudará a sus ventas.
       </Typography>
       <Select style={{ margin: "5px" }} onChange={onCityChange} defaultValue={city}>
         {availableCities.map((cityName: string) => (
@@ -89,9 +89,9 @@ export function MakeProductModal(props: IProps): React.ReactElement {
       </Select>
       <TextField onChange={onProductNameChange} placeholder={productPlaceholder(division.industry)} />
       <br />
-      <NumberInput onChange={setDesign} autoFocus={true} placeholder={"Design investment"} />
-      <NumberInput onChange={setMarketing} onKeyDown={onKeyDown} placeholder={"Marketing investment"} />
-      <Button onClick={makeProduct}>Develop Product</Button>
+      <NumberInput onChange={setDesign} autoFocus={true} placeholder={"Inversión en diseño"} />
+      <NumberInput onChange={setMarketing} onKeyDown={onKeyDown} placeholder={"Inversión en marketing"} />
+      <Button onClick={makeProduct}>Desarrollar producto</Button>
     </Modal>
   );
 }

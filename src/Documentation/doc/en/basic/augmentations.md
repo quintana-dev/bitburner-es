@@ -1,63 +1,63 @@
-# Augmentations
+# Aumentos
 
-Advances in science and medicine have led to powerful new technologies that allow people to augment themselves beyond normal human capabilities.
-There are many different types of Augmentations, ranging from cybernetic to genetic to biological.
-Acquiring these Augmentations enhances the user's physical and mental faculties.
+Los avances en ciencia y medicina han dado lugar a nuevas tecnologías poderosas que permiten a las personas aumentarse más allá de las capacidades humanas normales.
+Existen muchos tipos diferentes de Aumentos, desde cibernéticos hasta genéticos y biológicos.
+Adquirir estos Aumentos mejora las facultades físicas y mentales del usuario.
 
-Augmentations provide persistent upgrades in the form of multipliers.
-These multipliers apply to a wide variety of things such as stats, experience gain, and [hacking](hacking.md), just to name a few.
-The effects of Augmentations stack multiplicatively.
-Your multipliers can be viewed in the `Character` pages.
+Los Aumentos proporcionan mejoras persistentes en forma de multiplicadores.
+Estos multiplicadores se aplican a una amplia variedad de cosas, como estadísticas, ganancia de experiencia y [hackeo](hacking.md), por nombrar solo algunas.
+Los efectos de los Aumentos se acumulan de forma multiplicativa.
+Puedes ver tus multiplicadores en las páginas de `Character`.
 
-## How to acquire Augmentations
+## Cómo adquirir Aumentos
 
-Because of how powerful Augmentations are, the technology behind them is kept private and secret by the corporations and organizations that create them.
-Therefore, the only way for the player to obtain Augmentations is through [Factions](factions.md).
-After joining a [Faction](factions.md) and earning enough [Reputation](reputation.md) in it, you will be able to purchase its Augmentations.
-Different [Factions](factions.md) offer different Augmentations.
-Augmentations must be purchased in order to be installed, and they are fairly expensive.
-They also require [Reputation](reputation.md) with a [Faction](factions.md) before they will let you purchase their Augmentations.
+Debido al poder de los Aumentos, las corporaciones y organizaciones que los crean mantienen privada y en secreto la tecnología que hay detrás de ellos.
+Por lo tanto, la única forma de que el jugador obtenga Aumentos es a través de las [Facciones](factions.md).
+Después de unirte a una [Facción](factions.md) y ganar suficiente [Reputación](reputation.md) en ella, podrás comprar sus Aumentos.
+Diferentes [Facciones](factions.md) ofrecen diferentes Aumentos.
+Los Aumentos deben comprarse para poder instalarse, y son bastante caros.
+También requieren [Reputación](reputation.md) con una [Facción](factions.md) antes de que te permitan comprar sus Aumentos.
 
-## Installing Augmentations
+## Instalar Aumentos
 
-You will not gain the benefits of your purchased Augmentations until you install them.
-You can choose to install Augmentations through the `Augmentations` menu tab, found under `Character`.
+No obtendrás los beneficios de tus Aumentos comprados hasta que los instales.
+Puedes optar por instalar Aumentos a través de la pestaña de menú `Augmentations`, que se encuentra en `Character`.
 
-Unfortunately, installing Augmentations has side effects.
-You will lose most of the progress you've made, including your skills, stats, and money.
-You will have to start over, but you will have all of the Augmentations you have installed to help you progress.
-This is the game's "soft reset" or "prestige" mechanic.
+Desafortunadamente, instalar Aumentos tiene efectos secundarios.
+Perderás la mayor parte del progreso que hayas hecho, incluidas tus habilidades, estadísticas y dinero.
+Tendrás que empezar de nuevo, pero conservarás todos los Aumentos que hayas instalado para ayudarte a progresar.
+Esta es la mecánica de "reinicio suave" o "prestigio" del juego.
 
-To summarize, here is a list of everything you will **LOSE** when you install an Augmentation:
+En resumen, aquí tienes una lista de todo lo que **PERDERÁS** al instalar un Aumento:
 
-- Stats/Skills
-- Money
-- [Scripts](scripts.md) on all [servers](servers.md) EXCEPT your home computer
-- Cloud [servers](servers.md)
-- [Hacknet Nodes](hacknet_nodes.md)
-- [Company](companies.md) / [Faction](factions.md) [Reputation](reputation.md), but you gain [Favor](reputation.md).
-- Jobs and [Faction](factions.md) memberships
-- Programs
-- [Stocks](stockmarket.md)
-- TOR router
+- Estadísticas/Habilidades
+- Dinero
+- [Scripts](scripts.md) en todos los [servidores](servers.md) EXCEPTO tu computadora local
+- [Servidores](servers.md) en la nube
+- [Nodos de Hacknet](hacknet_nodes.md)
+- [Reputación](reputation.md) de [Empresa](companies.md) / [Facción](factions.md), pero ganas [Favor](reputation.md).
+- Empleos y membresías de [Facción](factions.md)
+- Programas
+- [Acciones](stockmarket.md)
+- Router TOR
 
-Here is everything you will **KEEP** when you install an Augmentation:
+Aquí tienes todo lo que **CONSERVARÁS** al instalar un Aumento:
 
-- Every Augmentation you have previously installed
-- [Scripts](scripts.md) on your home computer
-- [RAM](ram.md) / Core Upgrades on your home computer
-- [World Stock Exchange account](stockmarket.md) and [TIX API](../../../../../markdown/bitburner.stock.md) Access
+- Todos los Aumentos que hayas instalado anteriormente
+- [Scripts](scripts.md) en tu computadora local
+- Mejoras de [RAM](ram.md) / Núcleos en tu computadora local
+- [Cuenta de la Bolsa de Valores Mundial](stockmarket.md) y acceso a la [API de TIX](../../../../../markdown/bitburner.stock.md)
 
-## Purchasing Multiple Augmentations
+## Comprar varios Aumentos
 
-You do not have to install an Augmentation right after you purchase it.
-You can purchase as many Augmentations as you'd like before you choose to install them.
-When you install your purchased Augmentations they will **ALL** get installed at once.
+No tienes que instalar un Aumento justo después de comprarlo.
+Puedes comprar tantos Aumentos como quieras antes de decidir instalarlos.
+Cuando instales tus Aumentos comprados, se instalarán **TODOS** a la vez.
 
-There are a few drawbacks to this, however.
-First, obviously, you won't gain the benefits of your purchased Augmentations until after you install them.
-Second, purchasing multiple Augmentations before installing them will cause the Augmentations to get progressively more expensive.
-When you purchase an Augmentation, the price of purchasing another Augmentation doubles.
-This multiplier stacks for each Augmentation you purchase.
-Once you install your purchased Augmentations, their costs are reset back to the original prices.
-You can only purchase each augmentation once, with the exception of `NeuroFlux Governor`, which can be purchased infinitely at increasing cost.
+Sin embargo, esto tiene algunos inconvenientes.
+En primer lugar, obviamente, no obtendrás los beneficios de tus Aumentos comprados hasta después de instalarlos.
+En segundo lugar, comprar varios Aumentos antes de instalarlos hará que los Aumentos sean progresivamente más caros.
+Cuando compras un Aumento, el precio de comprar otro se duplica.
+Este multiplicador se acumula por cada Aumento que compres.
+Una vez que instales tus Aumentos comprados, sus costes se restablecen a los precios originales.
+Solo puedes comprar cada aumento una vez, con la excepción de `NeuroFlux Governor`, que se puede comprar infinitamente a un coste creciente.

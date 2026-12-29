@@ -22,7 +22,7 @@ import { getRecordKeys } from "../../../Types/Record";
 
 const universitySelectorOptions = Object.values(UniversityClassType);
 
-const gymSelectorOptions: string[] = ["Train Strength", "Train Defense", "Train Dexterity", "Train Agility"];
+const gymSelectorOptions: string[] = ["Entrenar fuerza", "Entrenar defensa", "Entrenar destreza", "Entrenar agilidad"];
 
 const bladeburnerSelectorOptions: string[] = [
   BladeburnerGeneralActionName.Training,
@@ -115,26 +115,26 @@ function possibleContracts(sleeve: Sleeve): BladeburnerContractName[] | ["------
 
 const tasks: {
   [key: string]: undefined | ((sleeve: Sleeve) => ITaskDetails);
-  ["Idle"]: (sleeve: Sleeve) => ITaskDetails;
-  ["Work for Company"]: (sleeve: Sleeve) => ITaskDetails;
-  ["Work for Faction"]: (sleeve: Sleeve) => ITaskDetails;
-  ["Commit Crime"]: (sleeve: Sleeve) => ITaskDetails;
-  ["Take University Course"]: (sleeve: Sleeve) => ITaskDetails;
-  ["Workout at Gym"]: (sleeve: Sleeve) => ITaskDetails;
-  ["Perform Bladeburner Actions"]: (sleeve: Sleeve) => ITaskDetails;
-  ["Shock Recovery"]: (sleeve: Sleeve) => ITaskDetails;
-  ["Synchronize"]: (sleeve: Sleeve) => ITaskDetails;
+  ["Inactiva"]: (sleeve: Sleeve) => ITaskDetails;
+  ["Trabajar para una empresa"]: (sleeve: Sleeve) => ITaskDetails;
+  ["Trabajar para una facción"]: (sleeve: Sleeve) => ITaskDetails;
+  ["Cometer un crimen"]: (sleeve: Sleeve) => ITaskDetails;
+  ["Tomar un curso universitario"]: (sleeve: Sleeve) => ITaskDetails;
+  ["Entrenar en el gimnasio"]: (sleeve: Sleeve) => ITaskDetails;
+  ["Realizar acciones de Bladeburner"]: (sleeve: Sleeve) => ITaskDetails;
+  ["Recuperación del shock"]: (sleeve: Sleeve) => ITaskDetails;
+  ["Sincronizar"]: (sleeve: Sleeve) => ITaskDetails;
 } = {
-  Idle: (): ITaskDetails => {
+  "Inactiva": (): ITaskDetails => {
     return { first: ["------"], second: () => ["------"] };
   },
-  "Work for Company": (sleeve: Sleeve): ITaskDetails => {
+  "Trabajar para una empresa": (sleeve: Sleeve): ITaskDetails => {
     let jobs = possibleJobs(sleeve);
 
     if (jobs.length === 0) jobs = ["------"];
     return { first: jobs, second: () => ["------"] };
   },
-  "Work for Faction": (sleeve: Sleeve): ITaskDetails => {
+  "Trabajar para una facción": (sleeve: Sleeve): ITaskDetails => {
     let factions = possibleFactions(sleeve);
     if (factions.length === 0) factions = ["------"];
 
@@ -146,22 +146,22 @@ const tasks: {
         const facInfo = faction.getInfo();
         const options: string[] = [];
         if (facInfo.offerHackingWork) {
-          options.push("Hacking Contracts");
+          options.push("Contratos de hackeo");
         }
         if (facInfo.offerFieldWork) {
-          options.push("Field Work");
+          options.push("Trabajo de campo");
         }
         if (facInfo.offerSecurityWork) {
-          options.push("Security Work");
+          options.push("Trabajo de seguridad");
         }
         return options;
       },
     };
   },
-  "Commit Crime": (): ITaskDetails => {
+  "Cometer un crimen": (): ITaskDetails => {
     return { first: Object.keys(Crimes), second: () => ["------"] };
   },
-  "Take University Course": (sleeve: Sleeve): ITaskDetails => {
+  "Tomar un curso universitario": (sleeve: Sleeve): ITaskDetails => {
     let universities: string[] = [];
     switch (sleeve.city) {
       case CityName.Aevum:
@@ -174,13 +174,13 @@ const tasks: {
         universities = [LocationName.VolhavenZBInstituteOfTechnology];
         break;
       default:
-        universities = ["No university available in city!"];
+        universities = ["¡No hay universidad disponible en la ciudad!"];
         break;
     }
 
     return { first: universitySelectorOptions, second: () => universities };
   },
-  "Workout at Gym": (sleeve: Sleeve): ITaskDetails => {
+  "Entrenar en el gimnasio": (sleeve: Sleeve): ITaskDetails => {
     let gyms: string[] = [];
     switch (sleeve.city) {
       case CityName.Aevum:
@@ -193,13 +193,13 @@ const tasks: {
         gyms = [LocationName.VolhavenMilleniumFitnessGym];
         break;
       default:
-        gyms = ["No gym available in city!"];
+        gyms = ["¡No hay gimnasio disponible en la ciudad!"];
         break;
     }
 
     return { first: gymSelectorOptions, second: () => gyms };
   },
-  "Perform Bladeburner Actions": (sleeve: Sleeve): ITaskDetails => {
+  "Realizar acciones de Bladeburner": (sleeve: Sleeve): ITaskDetails => {
     return {
       first: bladeburnerSelectorOptions,
       second: (s1: string) => {
@@ -211,25 +211,25 @@ const tasks: {
       },
     };
   },
-  "Shock Recovery": (): ITaskDetails => {
+  "Recuperación del shock": (): ITaskDetails => {
     return { first: ["------"], second: () => ["------"] };
   },
-  Synchronize: (): ITaskDetails => {
+  "Sincronizar": (): ITaskDetails => {
     return { first: ["------"], second: () => ["------"] };
   },
 };
 
 const canDo = {
-  Idle: () => true,
-  "Work for Company": (sleeve: Sleeve) => possibleJobs(sleeve).length > 0,
-  "Work for Faction": (sleeve: Sleeve) => possibleFactions(sleeve).length > 0,
-  "Commit Crime": () => true,
-  "Take University Course": (sleeve: Sleeve) =>
+  "Inactiva": () => true,
+  "Trabajar para una empresa": (sleeve: Sleeve) => possibleJobs(sleeve).length > 0,
+  "Trabajar para una facción": (sleeve: Sleeve) => possibleFactions(sleeve).length > 0,
+  "Cometer un crimen": () => true,
+  "Tomar un curso universitario": (sleeve: Sleeve) =>
     [CityName.Aevum, CityName.Sector12, CityName.Volhaven].includes(sleeve.city),
-  "Workout at Gym": (sleeve: Sleeve) => [CityName.Aevum, CityName.Sector12, CityName.Volhaven].includes(sleeve.city),
-  "Perform Bladeburner Actions": () => !!Player.bladeburner,
-  "Shock Recovery": (sleeve: Sleeve) => sleeve.shock > 0,
-  Synchronize: (sleeve: Sleeve) => sleeve.sync < 100,
+  "Entrenar en el gimnasio": (sleeve: Sleeve) => [CityName.Aevum, CityName.Sector12, CityName.Volhaven].includes(sleeve.city),
+  "Realizar acciones de Bladeburner": () => !!Player.bladeburner,
+  "Recuperación del shock": (sleeve: Sleeve) => sleeve.shock > 0,
+  "Sincronizar": (sleeve: Sleeve) => sleeve.sync < 100,
 } as const;
 
 export function TaskSelector(props: IProps): React.ReactElement {

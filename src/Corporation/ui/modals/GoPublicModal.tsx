@@ -28,9 +28,9 @@ export function GoPublicModal(props: IProps): React.ReactElement {
 
   const disabledText =
     shares >= corp.numShares
-      ? "Cannot issue this many shares"
+      ? "No puedes emitir tantas acciones"
       : shares !== 0 && !isPositiveInteger(shares)
-      ? "Must issue an non-negative integer number of shares"
+      ? "Debes emitir una cantidad entera no negativa de acciones"
       : "";
 
   function goPublic(): void {
@@ -39,7 +39,7 @@ export function GoPublicModal(props: IProps): React.ReactElement {
       actions.goPublic(corp, shares);
       dialogBoxCreate(
         <Typography>
-          <b>{corp.name}</b> went public and earned <Money money={shares * initialSharePrice} /> in its IPO.
+          <b>{corp.name}</b> salió a bolsa y ganó <Money money={shares * initialSharePrice} /> en su OPV (IPO).
         </Typography>,
       );
       props.onClose();
@@ -57,12 +57,12 @@ export function GoPublicModal(props: IProps): React.ReactElement {
   return (
     <Modal open={props.open} onClose={props.onClose}>
       <Typography component="div">
-        Enter the number of shares you would like to issue for your IPO.
+        Ingresa la cantidad de acciones que quieres emitir para tu OPV (IPO).
         <ul>
-          <li>These shares will be publicly sold and you will no longer own them.</li>
-          <li>The IPO money will be deposited directly into your Corporation's funds.</li>
+          <li>Estas acciones se venderán públicamente y ya no serán tuyas.</li>
+          <li>El dinero de la OPV se depositará directamente en los fondos de tu corporación.</li>
         </ul>
-        You can issue some, but not all, of your {formatShares(corp.numShares)} shares.
+        Puedes emitir algunas, pero no todas, de tus {formatShares(corp.numShares)} acciones.
       </Typography>
       <br />
       <Box display="flex" alignItems="center">
@@ -70,11 +70,11 @@ export function GoPublicModal(props: IProps): React.ReactElement {
           defaultValue={shares || ""}
           onChange={setShares}
           autoFocus
-          placeholder="Shares to issue"
+          placeholder="Acciones a emitir"
           onKeyDown={onKeyDown}
         />
         <ButtonWithTooltip disabledTooltip={disabledText} onClick={goPublic}>
-          Go Public
+          Salir a bolsa
         </ButtonWithTooltip>
       </Box>
       <br />
@@ -83,9 +83,9 @@ export function GoPublicModal(props: IProps): React.ReactElement {
           disabledText
         ) : (
           <>
-            Go public at <Money money={initialSharePrice} /> per share?
+            ¿Salir a bolsa a <Money money={initialSharePrice} /> por acción?
             <br />
-            <b>{corp.name}</b> will receive <Money money={initialSharePrice * (shares || 0)} />.
+            <b>{corp.name}</b> recibirá <Money money={initialSharePrice * (shares || 0)} />.
           </>
         )}
       </Typography>

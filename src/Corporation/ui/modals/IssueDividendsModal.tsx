@@ -51,21 +51,23 @@ export function IssueDividendsModal(props: IProps): React.ReactElement {
   return (
     <Modal open={props.open} onClose={props.onClose}>
       <Typography>
-        Dividends are a distribution of a portion of the corporation's profits to the shareholders. This includes
-        yourself, as well.
+        Los dividendos son la distribución de una parte de las ganancias de la corporación entre los accionistas. Esto
+        te incluye a ti también.
         <br />
         <br />
-        Note that issuing dividends will negatively affect <b>{corp.name}</b>'s stock price.
+        Ten en cuenta que emitir dividendos afectará negativamente al precio de las acciones de <b>{corp.name}</b>.
         <br />
         <br />
-        In order to issue dividends, simply allocate some percentage of your Corporation's profits to dividends. This
-        percentage must be an integer between 0 and 100. (A percentage of 0 means no dividends will be issued.)
+        Para emitir dividendos, simplemente asigna un porcentaje de las ganancias de tu corporación a dividendos. Este
+        porcentaje debe ser un número entero entre 0 y 100. (Un porcentaje de 0 significa que no se emitirán
+        dividendos.)
         <br />
         <br />
-        <b>Example:</b> Assume your corporation makes <MoneyRate money={100e6} /> in profit and you allocate 40% of that
-        towards dividends. That means your corporation will gain <MoneyRate money={60e6} /> in funds and the remaining{" "}
-        <MoneyRate money={40e6} /> will be paid as dividends. Since your corporation starts with 1 billion shares, every
-        shareholder will be paid <Money money={0.04} /> per share per second before tribute.
+        <b>Ejemplo:</b> Supón que tu corporación gana <MoneyRate money={100e6} /> en ganancias y asignas el 40% de eso
+        a dividendos. Eso significa que tu corporación ganará <MoneyRate money={60e6} /> en fondos y los{" "}
+        <MoneyRate money={40e6} /> restantes se pagarán como dividendos. Como tu corporación comienza con 1 mil
+        millones de acciones, a cada accionista se le pagarán <Money money={0.04} /> por acción por segundo antes de los
+        tributos.
       </Typography>
       <br />
       <TextField
@@ -73,11 +75,11 @@ export function IssueDividendsModal(props: IProps): React.ReactElement {
         value={percent}
         onChange={onChange}
         onKeyDown={onKeyDown}
-        placeholder="Dividend %"
+        placeholder="% de dividendos"
         type="number"
       />
       <Button disabled={!canIssue} sx={{ mx: 1 }} onClick={issueDividends}>
-        Allocate Dividend Percentage
+        Asignar porcentaje de dividendos
       </Button>
     </Modal>
   );

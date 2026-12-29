@@ -1,85 +1,85 @@
-# Sleeves
+# Mangas
 
-When VitaLife unveiled their Persona Core technology that allowed people to digitize and transfer their consciousness into other vessels, human bodies became nothing more than 'sleeves' for the human consciousness.
-This technology thus became known as "Sleeve technology".
+Cuando VitaLife presentó su tecnología Persona Core que permitía a las personas digitalizar y transferir su conciencia a otros recipientes, los cuerpos humanos se convirtieron en nada más que "mangas" para la conciencia humana.
+Esta tecnología pasó a conocerse como "tecnología de Mangas".
 
-Sleeve technology unlocks two different gameplay features:
+La tecnología de Mangas desbloquea dos características de juego diferentes:
 
-- Duplicate Sleeves
-- [Grafting](grafting.md)
+- Mangas Duplicadas
+- [Injerto](grafting.md)
 
-Sleeve technology is unlocked in [BitNode-10](bitnodes.md).
+La tecnología de Mangas se desbloquea en el [BitNode-10](bitnodes.md).
 
-## Duplicate Sleeves
+## Mangas Duplicadas
 
-Duplicate Sleeves are MK-V Synthoids (synthetic androids) into which your consciousness has been copied.
-In other words, these Synthoids contain a perfect duplicate of your mind.
+Las Mangas Duplicadas son Synthoids MK-V (androides sintéticos) en los que se ha copiado tu conciencia.
+En otras palabras, estos Synthoids contienen un duplicado perfecto de tu mente.
 
-Duplicate Sleeves are essentially clones which you can use to perform work-type actions, such as working for a [Company](../basic/companies.md) / [Faction](../basic/factions.md) or committing a [Crime](../basic/crimes.md).
-When sleeves perform these tasks, they will earn money, experience, and [Reputation](../basic/reputation.md).
+Las Mangas Duplicadas son esencialmente clones que puedes usar para realizar acciones de tipo trabajo, como trabajar para una [Empresa](../basic/companies.md) / [Facción](../basic/factions.md) o cometer un [Crimen](../basic/crimes.md).
+Cuando las mangas realizan estas tareas, ganarán dinero, experiencia y [Reputación](../basic/reputation.md).
 
-Sleeves are their own individuals, which means they each have their own experience and stats.
+Las mangas son individuos propios, lo que significa que cada una tiene su propia experiencia y estadísticas.
 
-When a sleeve earns experience, it earns experience for itself, the player's original consciousness, as well as all of the player's other sleeves.
+Cuando una manga gana experiencia, la gana para sí misma, para la conciencia original del jugador y para todas las demás mangas del jugador.
 
-Duplicate Sleeves are **not** reset when installing [Augmentations](../basic/augmentations.md), but they are reset when switching [BitNodes](bitnodes.md).
+Las Mangas Duplicadas **no** se reinician al instalar [Aumentos](../basic/augmentations.md), pero sí se reinician al cambiar de [BitNodes](bitnodes.md).
 
-## Obtaining Duplicate Sleeves
+## Obtener Mangas Duplicadas
 
-There are two methods of obtaining Duplicate Sleeves:
+Hay dos métodos para obtener Mangas Duplicadas:
 
-- Destroy [BitNode-10](bitnodes.md).
-  Each completion gives you one additional Duplicate Sleeve.
-- Purchase Duplicate Sleeves from The Covenant.
-  This is only available in [BitNode-10](bitnodes.md).
-  Sleeves purchased this way are **permanent** (they persist through [BitNodes](bitnodes.md)).
-  You can purchase up to 5 Duplicate Sleeves from The Covenant.
+- Destruye el [BitNode-10](bitnodes.md).
+  Cada finalización te da una Manga Duplicada adicional.
+- Compra Mangas Duplicadas a The Covenant.
+  Esto solo está disponible en el [BitNode-10](bitnodes.md).
+  Las mangas compradas de esta manera son **permanentes** (persisten a través de los [BitNodes](bitnodes.md)).
+  Puedes comprar hasta 5 Mangas Duplicadas a The Covenant.
 
-## Synchronization
+## Sincronización
 
-Synchronization is a measure of how aligned your consciousness is with that of your Duplicate Sleeves.
-It is a numerical value between `1` and `100`, and it affects how much experience is earned when the sleeve is performing a task.
+La Sincronización es una medida de cómo está alineada tu conciencia con la de tus Mangas Duplicadas.
+Es un valor numérico entre `1` y `100`, y afecta a cuánta experiencia se gana cuando la manga realiza una tarea.
 
-Synchronization can be increased by assigning sleeves to the `Synchronize` task.
+La Sincronización se puede aumentar asignando mangas a la tarea `Synchronize`.
 
-## Sleeve Shock
+## Shock de la manga
 
-Sleeve shock is a measure of how much trauma the sleeve has due to being placed in a new body.
-It is a numerical value between `0` and `100`, where `100` indicates full shock and `0` indicates no shock.
-Shock affects the amount of experience earned by the sleeve.
+El shock de la manga es una medida de cuánto trauma tiene la manga debido a haber sido colocada en un cuerpo nuevo.
+Es un valor numérico entre `0` y `100`, donde `100` indica shock completo y `0` indica ningún shock.
+El shock afecta a la cantidad de experiencia ganada por la manga.
 
-Sleeve shock slowly decreases over time.
-You can further increase the rate at which it decreases by assigning sleeves to the `Shock Recovery` task.
+El shock de la manga disminuye lentamente con el tiempo.
+Puedes aumentar aún más la velocidad a la que disminuye asignando mangas a la tarea `Shock Recovery`.
 
-Let `X` be the sleeve's recovery ratio (calculated as `(100 - shock) / 100`), and `Y` be the sleeve's synchronization ratio (calculated as `synchronize / 100`).
-When performing a task would give you `A` experience normally, the sleeve gains `A * X` experience instead.
+Sea `X` la proporción de recuperación de la manga (calculada como `(100 - shock) / 100`) y `Y` la proporción de sincronización de la manga (calculada como `synchronize / 100`).
+Cuando realizar una tarea te daría `A` de experiencia normalmente, la manga gana `A * X` de experiencia en su lugar.
 
-The player’s original host consciousness earns a fraction of the experience the sleeve gained, namely `A * X * Y`.
+La conciencia anfitriona original del jugador gana una fracción de la experiencia que ganó la manga, concretamente `A * X * Y`.
 
-Other sleeves also earn the experience. However, their own shock affects this gain.
-Let `Z` be the receiving sleeve's recovery ratio. It earns `A * X * Y * Z` experience.
+Las otras mangas también ganan la experiencia. Sin embargo, su propio shock afecta a esta ganancia.
+Sea `Z` la proporción de recuperación de la manga receptora. Gana `A * X * Y * Z` de experiencia.
 
-## Augmentations
+## Aumentos
 
-You can purchase [Augmentations](../basic/augmentations.md) for your Duplicate Sleeves.
-In order to do this, the sleeve's shock must be at `0`.
-Any [Augmentation](../basic/augmentations.md) that is currently available to you through a faction is also available for your Duplicate Sleeves.
-There are a few [Augmentations](../basic/augmentations.md), such as NeuroFlux Governor and [Bladeburner](bladeburners.md)-specific ones, that cannot be purchased for a Duplicate Sleeve.
+Puedes comprar [Aumentos](../basic/augmentations.md) para tus Mangas Duplicadas.
+Para hacerlo, el shock de la manga debe estar en `0`.
+Cualquier [Aumento](../basic/augmentations.md) que esté disponible actualmente para ti a través de una facción también está disponible para tus Mangas Duplicadas.
+Hay algunos [Aumentos](../basic/augmentations.md), como NeuroFlux Governor y los específicos de [Bladeburner](bladeburners.md), que no se pueden comprar para una Manga Duplicada.
 
-When you purchase an [Augmentation](../basic/augmentations.md) for a Duplicate Sleeve, it is instantly installed.
-When this happens, the sleeve's stats are instantly reset back to 0, similar to when you normally install [Augmentations](../basic/augmentations.md).
+Cuando compras un [Aumento](../basic/augmentations.md) para una Manga Duplicada, se instala al instante.
+Cuando esto ocurre, las estadísticas de la manga se reinician al instante a 0, de forma similar a cuando instalas [Aumentos](../basic/augmentations.md) normalmente.
 
-The cost of purchasing an [Augmentation](../basic/augmentations.md) for a Duplicate Sleeve is **not** affected by how many [Augmentations](../basic/augmentations.md) you have purchased for yourself, and vice versa.
+El coste de comprar un [Aumento](../basic/augmentations.md) para una Manga Duplicada **no** se ve afectado por cuántos [Aumentos](../basic/augmentations.md) hayas comprado para ti mismo, y viceversa.
 
-## Memory
+## Memoria
 
-Sleeve memory dictates what a sleeve's synchronization will be when it is reset by switching [BitNodes](bitnodes.md).
-For example, if a sleeve has a memory of `10`, then when you switch [BitNodes](bitnodes.md) its synchronization will initially be set to `10`, rather than 1.
+La memoria de la manga determina cuál será la sincronización de una manga cuando se reinicie al cambiar de [BitNodes](bitnodes.md).
+Por ejemplo, si una manga tiene una memoria de `10`, entonces cuando cambies de [BitNodes](bitnodes.md) su sincronización se establecerá inicialmente en `10`, en lugar de 1.
 
-Memory can only be increased by purchasing upgrades from The Covenant.
-Just like the ability to purchase additional sleeves, this is only available in [BitNode-10](bitnodes.md).
+La memoria solo se puede aumentar comprando mejoras a The Covenant.
+Al igual que la capacidad de comprar mangas adicionales, esto solo está disponible en el [BitNode-10](bitnodes.md).
 
-Memory is a persistent stat, meaning it never gets reset back to `1`.
-The maximum possible value for a sleeve's memory is `100`.
+La memoria es una estadística persistente, lo que significa que nunca se reinicia a `1`.
+El valor máximo posible para la memoria de una manga es `100`.
 
-Buying memory has no instant affect on synchronization - memory affects only the starting synchronization upon entering a [BitNode](bitnodes.md).
+Comprar memoria no tiene ningún efecto instantáneo sobre la sincronización: la memoria solo afecta a la sincronización inicial al entrar en un [BitNode](bitnodes.md).

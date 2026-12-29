@@ -732,7 +732,7 @@ export const Literatures: Record<LiteratureName, Literature> = {
     ),
   }),
   [LiteratureName.DarknetHandbook]: new Literature({
-    title: LiteratureName.DarknetHandbook,
+    title: "Manual de la Darknet",
     filename: LiteratureName.DarknetHandbook,
     text: (
       <Typography>

@@ -1,73 +1,73 @@
-# List of Factions and their Requirements
+# Lista de facciones y sus requisitos
 
-### Early Game Factions
+### Facciones de inicio
 
-| Faction Name       | Requirements                                                                                                            |
-| ------------------ | ----------------------------------------------------------------------------------------------------------------------- |
-| CyberSec           | \* Install a backdoor on the `CSEC` server                                                                              |
-| Tian Di Hui        | \* \$1m<br />\* Hacking Level 50<br />\* Be in Chongqing, New Tokyo, or Ishima                                          |
-| Netburners         | \* Hacking Level 80<br />\* Total Hacknet Levels of 100<br />\* Total Hacknet RAM of 8<br />\* Total Hacknet Cores of 4 |
-| Shadows of Anarchy | \* Successfully infiltrate a company                                                                                    |
+| Nombre de la facción | Requisitos                                                                                                                 |
+| -------------------- | -------------------------------------------------------------------------------------------------------------------------- |
+| CyberSec             | \* Instala un backdoor en el servidor `CSEC`                                                                              |
+| Tian Di Hui          | \* \$1m<br />\* Nivel de hackeo 50<br />\* Estar en Chongqing, New Tokyo o Ishima                                        |
+| Netburners           | \* Nivel de hackeo 80<br />\* Niveles totales de Hacknet de 100<br />\* RAM total de Hacknet de 8<br />\* Núcleos totales de Hacknet de 4 |
+| Shadows of Anarchy   | \* Infiltrar con éxito una empresa                                                                                        |
 
-### City Factions
+### Facciones de ciudad
 
-| Faction Name | Requirements                     | Cannot join if you are working for:                                           |
-| ------------ | -------------------------------- | ----------------------------------------------------------------------------- |
-| Sector-12    | \* Be in Sector-12<br />\* \$15m | \* Chongqing<br />\* New Tokyo<br />\* Ishima<br />\* Volhaven                |
-| Chongqing    | \* Be in Chongqing<br />\* \$20m | \* Sector-12<br />\* Aevum<br />\* Volhaven                                   |
-| New Tokyo    | \* Be in New Tokyo<br />\* \$20m | \* Sector-12<br />\* Aevum<br />\* Volhaven                                   |
-| Ishima       | \* Be in Ishima<br />\* \$30m    | \* Sector-12<br />\* Aevum<br />\* Volhaven                                   |
-| Aevum        | \* Be in Aevum<br />\* \$40m     | \* Chongqing<br />\* New Tokyo<br />\* Ishima<br />\* Volhaven                |
-| Volhaven     | \* Be in Volhaven<br />\* \$50m  | \* Sector-12<br />\* Aevum<br />\* Chongqing<br />\* New Tokyo<br />\* Ishima |
+| Nombre de la facción | Requisitos                        | No puedes unirte si trabajas para:                                            |
+| -------------------- | --------------------------------- | ----------------------------------------------------------------------------- |
+| Sector-12            | \* Estar en Sector-12<br />\* \$15m | \* Chongqing<br />\* New Tokyo<br />\* Ishima<br />\* Volhaven                |
+| Chongqing            | \* Estar en Chongqing<br />\* \$20m | \* Sector-12<br />\* Aevum<br />\* Volhaven                                   |
+| New Tokyo            | \* Estar en New Tokyo<br />\* \$20m | \* Sector-12<br />\* Aevum<br />\* Volhaven                                   |
+| Ishima               | \* Estar en Ishima<br />\* \$30m    | \* Sector-12<br />\* Aevum<br />\* Volhaven                                   |
+| Aevum                | \* Estar en Aevum<br />\* \$40m     | \* Chongqing<br />\* New Tokyo<br />\* Ishima<br />\* Volhaven                |
+| Volhaven             | \* Estar en Volhaven<br />\* \$50m  | \* Sector-12<br />\* Aevum<br />\* Chongqing<br />\* New Tokyo<br />\* Ishima |
 
-### Hacking Groups
+### Grupos de hackers
 
-| Faction Name   | Requirements                                                            |
-| -------------- | ----------------------------------------------------------------------- |
-| CyberSec       | \* Install a backdoor on the `CSEC` server (Hacking Level 51+)          |
-| NiteSec        | \* Install a backdoor on the `avmnite-02h` server (Hacking Level 202+)  |
-| The Black Hand | \* Install a backdoor on the `I.I.I.I` server (Hacking Level 340+)      |
-| BitRunners     | \* Install a backdoor on the `run4theh111z` server (Hacking Level 505+) |
+| Nombre de la facción | Requisitos                                                                 |
+| -------------------- | -------------------------------------------------------------------------- |
+| CyberSec             | \* Instala un backdoor en el servidor `CSEC` (Nivel de hackeo 51+)          |
+| NiteSec              | \* Instala un backdoor en el servidor `avmnite-02h` (Nivel de hackeo 202+)  |
+| The Black Hand       | \* Instala un backdoor en el servidor `I.I.I.I` (Nivel de hackeo 340+)      |
+| BitRunners           | \* Instala un backdoor en el servidor `run4theh111z` (Nivel de hackeo 505+) |
 
-### Megacorporations
+### Megacorporaciones
 
-If you install a backdoor on a company's server, the required reputation of that company faction is reduced by 25%.
+Si instalas un backdoor en el servidor de una empresa, la reputación requerida de la facción de esa empresa se reduce en un 25%.
 
-| Faction Name                | Requirements                                                                                          |
-| --------------------------- | ----------------------------------------------------------------------------------------------------- |
-| ECorp                       | \* Have 400k reputation with the Corporation                                                          |
-| MegaCorp                    | \* Have 400k reputation with the Corporation                                                          |
-| KuaiGong International      | \* Have 400k reputation with the Corporation                                                          |
-| Four Sigma                  | \* Have 400k reputation with the Corporation                                                          |
-| NWO                         | \* Have 400k reputation with the Corporation                                                          |
-| Blade Industries            | \* Have 400k reputation with the Corporation                                                          |
-| OmniTek Incorporated        | \* Have 400k reputation with the Corporation                                                          |
-| Bachman & Associates        | \* Have 400k reputation with the Corporation                                                          |
-| Clarke Incorporated         | \* Have 400k reputation with the Corporation                                                          |
-| Fulcrum Secret Technologies | \* Have 400k reputation with the Corporation<br />\* Install a backdoor on the `fulcrumassets` server |
+| Nombre de la facción       | Requisitos                                                                                              |
+| -------------------------- | ------------------------------------------------------------------------------------------------------- |
+| ECorp                      | \* Tener 400k de reputación con la Corporación                                                         |
+| MegaCorp                   | \* Tener 400k de reputación con la Corporación                                                         |
+| KuaiGong International     | \* Tener 400k de reputación con la Corporación                                                         |
+| Four Sigma                 | \* Tener 400k de reputación con la Corporación                                                         |
+| NWO                        | \* Tener 400k de reputación con la Corporación                                                         |
+| Blade Industries           | \* Tener 400k de reputación con la Corporación                                                         |
+| OmniTek Incorporated       | \* Tener 400k de reputación con la Corporación                                                         |
+| Bachman & Associates       | \* Tener 400k de reputación con la Corporación                                                         |
+| Clarke Incorporated        | \* Tener 400k de reputación con la Corporación                                                         |
+| Fulcrum Secret Technologies| \* Tener 400k de reputación con la Corporación<br />\* Instala un backdoor en el servidor `fulcrumassets` |
 
-### Criminal Organizations
+### Organizaciones criminales
 
-| Faction Name          | Requirements                                                                                                           | Cannot join if you are working for: |
-| --------------------- | ---------------------------------------------------------------------------------------------------------------------- | ----------------------------------- |
-| Slum Snakes           | \* All Combat Stats of 30<br />\* \$1m<br />\* -9 Karma                                                                |                                     |
-| Tetrads               | \* Be in Chongqing, New Tokyo, or Ishima<br />\* All Combat Stats of 75<br />\* -18 Karma                              |                                     |
-| Silhouette            | \* CTO, CFO, or CEO of a company<br />\* \$15m<br />\* -22 Karma                                                       |                                     |
-| Speakers for the Dead | \* Hacking Level 100<br />\* All Combat Stats of 300<br />\* 30 People Killed<br />\* -45 Karma                        | \* CIA<br />\* NSA                  |
-| The Dark Army         | \* Hacking Level 300<br />\* All Combat Stats of 300<br />\* Be in Chongqing<br />\* 5 People Killed<br />\* -45 Karma | \* CIA<br />\* NSA                  |
-| The Syndicate         | \* Hacking Level 200<br />\* All Combat Stats of 200<br />\* Be in Aevum or Sector-12<br />\* \$10m<br />\* -90 Karma  | \* CIA<br />\* NSA                  |
+| Nombre de la facción  | Requisitos                                                                                                                  | No puedes unirte si trabajas para: |
+| --------------------- | --------------------------------------------------------------------------------------------------------------------------- | ---------------------------------- |
+| Slum Snakes           | \* Todas las estadísticas de combate en 30<br />\* \$1m<br />\* -9 de karma                                                               |                                     |
+| Tetrads               | \* Estar en Chongqing, New Tokyo o Ishima<br />\* Todas las estadísticas de combate en 75<br />\* -18 de karma               |                                     |
+| Silhouette            | \* CTO, CFO o CEO de una empresa<br />\* \$15m<br />\* -22 de karma                                                          |                                     |
+| Speakers for the Dead | \* Nivel de hackeo 100<br />\* Todas las estadísticas de combate en 300<br />\* 30 personas asesinadas<br />\* -45 de karma  | \* CIA<br />\* NSA                  |
+| The Dark Army         | \* Nivel de hackeo 300<br />\* Todas las estadísticas de combate en 300<br />\* Estar en Chongqing<br />\* 5 personas asesinadas<br />\* -45 de karma | \* CIA<br />\* NSA                  |
+| The Syndicate         | \* Nivel de hackeo 200<br />\* Todas las estadísticas de combate en 200<br />\* Estar en Aevum o Sector-12<br />\* \$10m<br />\* -90 de karma | \* CIA<br />\* NSA                  |
 
-### Lategame Factions
+### Facciones de final del juego
 
-| Faction Name | Requirements                                                                                      |
-| ------------ | ------------------------------------------------------------------------------------------------- |
-| The Covenant | \* 20 Augmentations<br />\* \$75b<br />\* Hacking Level of 850<br />\* All Combat Stats of 850    |
-| Illuminati   | \* 30 Augmentations<br />\* \$150b<br />\* Hacking Level of 1500<br />\* All Combat Stats of 1200 |
-| Daedalus     | \* 30 Augmentations<br />\* \$100b<br />\* Hacking Level of 2500 OR All Combat Stats of 1500      |
+| Nombre de la facción | Requisitos                                                                                          |
+| -------------------- | --------------------------------------------------------------------------------------------------- |
+| The Covenant         | \* 20 Aumentos<br />\* \$75b<br />\* Nivel de hackeo de 850<br />\* Todas las estadísticas de combate en 850    |
+| Illuminati           | \* 30 Aumentos<br />\* \$150b<br />\* Nivel de hackeo de 1500<br />\* Todas las estadísticas de combate en 1200 |
+| Daedalus             | \* 30 Aumentos<br />\* \$100b<br />\* Nivel de hackeo de 2500 O todas las estadísticas de combate en 1500       |
 
-### Endgame Factions
+### Facciones de endgame
 
-| Faction Name              | Requirements                                                                                                   |
-| ------------------------- | -------------------------------------------------------------------------------------------------------------- |
-| Bladeburners              | \* Be in BitNode 6 or 7 or have Source-File 6 or 7<br />\* Join Bladeburner Division<br />\* Have 25 Rank      |
-| Church of the Machine God | \* Be in BitNode 13 or have Source-File 13<br />\* Have not installed any augmentations in the current BitNode |
+| Nombre de la facción       | Requisitos                                                                                                                     |
+| -------------------------- | ------------------------------------------------------------------------------------------------------------------------------ |
+| Bladeburners               | \* Estar en el BitNode 6 o 7 o tener el Source-File 6 o 7<br />\* Unirse a la División Bladeburner<br />\* Tener 25 de rango |
+| Church of the Machine God  | \* Estar en el BitNode 13 o tener el Source-File 13<br />\* No haber instalado ningún aumento en el BitNode actual            |

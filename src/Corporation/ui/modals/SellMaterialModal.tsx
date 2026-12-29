@@ -47,38 +47,38 @@ export function SellMaterialModal(props: IProps): React.ReactElement {
   return (
     <Modal open={props.open} onClose={props.onClose}>
       <Typography>
-        Enter the maximum amount of {props.mat.name} you would like to sell per second, as well as the price at which
-        you would like to sell.
+        Ingresa la cantidad máxima de {props.mat.name} que quieres vender por segundo, así como el precio al que
+        quieres venderlo.
         <br />
         <br />
-        If the sell amount is set to 0, then the material will not be sold. If the sell price is set to 0, then the
-        material will be discarded.
+        Si la cantidad a vender se establece en 0, el material no se venderá. Si el precio de venta se establece en 0,
+        el material se descartará.
         <br />
         <br />
-        Setting the sell amount to 'MAX' will result in you always selling the maximum possible amount of the material.
+        Establecer la cantidad a vender en 'MAX' hará que siempre vendas la máxima cantidad posible del material.
         <br />
         <br />
-        When setting the sell amount, you can use the 'PROD' variable to designate a dynamically changing amount that
-        depends on your production. For example, if you set the sell amount to 'PROD-5' then you will always sell 5 less
-        of the material than you produce.
+        Al establecer la cantidad a vender, puedes usar la variable 'PROD' para designar una cantidad dinámica que
+        depende de tu producción. Por ejemplo, si estableces la cantidad a vender en 'PROD-5', siempre venderás 5
+        unidades menos del material de las que produces.
         <br />
         <br />
-        When setting the sell price, you can use the 'MP' variable to designate a dynamically changing price that
-        depends on the market price. For example, if you set the sell price to 'MP+10' then it will always be sold at{" "}
-        {formatMoney(10)} above the market price.
+        Al establecer el precio de venta, puedes usar la variable 'MP' para designar un precio dinámico que depende del
+        precio de mercado. Por ejemplo, si estableces el precio de venta en 'MP+10', siempre se venderá a{" "}
+        {formatMoney(10)} por encima del precio de mercado.
       </Typography>
       <br />
       <TextField
         value={amt}
         autoFocus={true}
         type="text"
-        placeholder="Sell amount"
+        placeholder="Cantidad a vender"
         onChange={onAmtChange}
         onKeyDown={onKeyDown}
       />
-      <TextField value={price} type="text" placeholder="Sell price" onChange={onPriceChange} onKeyDown={onKeyDown} />
+      <TextField value={price} type="text" placeholder="Precio de venta" onChange={onPriceChange} onKeyDown={onKeyDown} />
       <Button onClick={sellMaterial} style={{ marginLeft: ".5rem", marginRight: ".5rem" }}>
-        Confirm
+        Confirmar
       </Button>
       {props.div.hasResearch("Market-TA.I") && (
         <FormControlLabel
@@ -90,9 +90,9 @@ export function SellMaterialModal(props: IProps): React.ReactElement {
             <Tooltip
               title={
                 <Typography>
-                  If this is enabled, then this Material will automatically be sold at market price + markup.
+                  Si está activado, este material se venderá automáticamente al precio de mercado + margen.
                   <br />
-                  This overrides player set pricing and gets overriden by an active TA2.
+                  Esto anula el precio fijado por el jugador y es anulado por un TA2 activo.
                 </Typography>
               }
             >
@@ -110,10 +110,10 @@ export function SellMaterialModal(props: IProps): React.ReactElement {
             <Tooltip
               title={
                 <Typography>
-                  If this is enabled, then this Material will automatically be sold at the optimal price such that the
-                  amount sold matches the amount specified.
+                  Si está activado, este material se venderá automáticamente al precio óptimo para que la cantidad
+                  vendida coincida con la cantidad especificada.
                   <br />
-                  This overrides player set pricing and TA1.
+                  Esto anula el precio fijado por el jugador y TA1.
                 </Typography>
               }
             >

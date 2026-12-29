@@ -1,12 +1,12 @@
 # Stanek
 
-Allison is a bit crazy.
-But her special [Augmentation](../basic/augmentations.md) is very useful despite its ~~bugs~~ features.
-The Gift consists of a grid of squares in which Tetris-like pieces called fragments can be placed.
-Each fragment boost a different player multiplier.
-However, the fragments are not very powerful by themselves.
+Allison está un poco loca.
+Pero su [Aumento](../basic/augmentations.md) especial es muy útil a pesar de sus ~~errores~~ características.
+El Regalo consiste en una cuadrícula de casillas en la que se pueden colocar piezas tipo Tetris llamadas fragmentos.
+Cada fragmento potencia un multiplicador del jugador diferente.
+Sin embargo, los fragmentos no son muy poderosos por sí solos.
 
-To increase the power of a fragment, the `ns.stanek.charge()` function needs to be called.
-More threads means more power.
+Para aumentar el poder de un fragmento, se debe llamar a la función `ns.stanek.charge()`.
+Más hilos significan más poder.
 
-There are also special fragments called booster fragments which increase the power of the fragment it touches.
+También hay fragmentos especiales llamados fragmentos potenciadores que aumentan el poder del fragmento que tocan.

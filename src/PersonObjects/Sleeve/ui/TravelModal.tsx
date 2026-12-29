@@ -19,7 +19,7 @@ interface TravelModalProps {
 export function TravelModal(props: TravelModalProps): React.ReactElement {
   function travel(city: CityName): void {
     if (!props.sleeve.travel(city)) {
-      dialogBoxCreate("You cannot afford to have this sleeve travel to another city");
+      dialogBoxCreate("No tienes dinero suficiente para que esta manga viaje a otra ciudad");
       return;
     }
     props.rerender();
@@ -30,9 +30,10 @@ export function TravelModal(props: TravelModalProps): React.ReactElement {
     <Modal open={props.open} onClose={props.onClose}>
       <>
         <Typography>
-          Have this sleeve travel to a different city. This affects the gyms and universities at which this sleeve can
-          study. Traveling to a different city costs <Money money={CONSTANTS.TravelCost} forPurchase={true} />. It will
-          also set your current sleeve task to idle.
+          Haz que esta manga viaje a una ciudad diferente. Esto afecta a los gimnasios y universidades en los que esta
+          manga puede estudiar. Viajar a otra ciudad cuesta{" "}
+          <Money money={CONSTANTS.TravelCost} forPurchase={true} />. También establecerá la tarea actual de tu manga
+          como inactiva.
         </Typography>
         {Settings.DisableASCIIArt ? (
           Object.values(CityName).map((city) => (

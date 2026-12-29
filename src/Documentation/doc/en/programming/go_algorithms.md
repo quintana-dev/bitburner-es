@@ -1,34 +1,34 @@
-## Automating IPvGO
+## Automatizar IPvGO
 
-IPvGO is a strategic territory control minigame accessible from DefComm in New Tokyo, or the CIA in Sector-12. Form networks of routers on a grid to control open space and gain stat multipliers and favor, but make sure the opposing faction does not surround and destroy your network!
+IPvGO es un minijuego estratégico de control de territorio accesible desde DefComm en New Tokyo o la CIA en Sector-12. Forma redes de routers en una cuadrícula para controlar el espacio abierto y ganar multiplicadores de estadísticas y favor, pero ¡asegúrate de que la facción contraria no rodee y destruya tu red!
 
-For basic instructions, go to DefComm or CIA to access the current subnet, and look through the "How to Play" section. This document is specifically focused on building scripts to automate subnet takeover, which will be more applicable you have played a few subnets.
+Para las instrucciones básicas, ve a DefComm o a la CIA para acceder a la subred actual y revisa la sección "How to Play". Este documento se centra específicamente en crear scripts para automatizar la conquista de subredes, lo cual te resultará más aplicable después de haber jugado en algunas subredes.
 
-For a full list of all IPvGO methods and their descriptions and documentation, you can use the game's [IPvGO API documentation page](../../../../../markdown/bitburner.go.md).
-
-&nbsp;
-
-#### Overview
-
-The rules of Go, at their heart, are very simple. Because of this, they can be used to make a very simple script to automatically collect node power from IPvGO subnets.
-
-This script can be iteratively improved upon, gradually giving it more tools and types of move to look for, and becoming more consistent at staking out territory on the current subnet.
-
-This document starts out with a lot of detail and example code to get you started, but will transition to more high-level algorithm design and pseudocode as it progresses. If you get stuck implementing some of these ideas, feel free to discuss in the [official Discord server](https://discord.gg/TFc3hKD)
+Para ver la lista completa de todos los métodos de IPvGO, sus descripciones y documentación, puedes usar la [página de documentación de la API de IPvGO](../../../../../markdown/bitburner.go.md) del juego.
 
 &nbsp;
 
-### Script outline: Starting with the basics
+#### Descripción general
+
+Las reglas del Go, en esencia, son muy simples. Por eso se pueden usar para crear un script muy sencillo que recolecte automáticamente el poder de nodo de las subredes de IPvGO.
+
+Este script se puede mejorar de forma iterativa, dándole gradualmente más herramientas y tipos de jugada que buscar, y volviéndose más consistente a la hora de reclamar territorio en la subred actual.
+
+Este documento comienza con bastante detalle y código de ejemplo para que empieces, pero irá pasando a un diseño de algoritmo de más alto nivel y a pseudocódigo a medida que avance. Si te atascas al implementar alguna de estas ideas, no dudes en comentarlo en el [servidor oficial de Discord](https://discord.gg/TFc3hKD).
 
 &nbsp;
 
-#### Testing Validity
+### Esquema del script: Empezar con lo básico
 
-The `ns.go` API provides a number of useful tools to understand the current subnet state.
+&nbsp;
 
-`ns.go.analysis.getValidMoves()` returns a 2D array of true/false, indicating if you can place a router on the current square.
+#### Comprobar la validez
 
-You can test if a given move `x,y` is valid with a test like this:
+La API `ns.go` proporciona una serie de herramientas útiles para entender el estado actual de la subred.
+
+`ns.go.analysis.getValidMoves()` devuelve un array 2D de true/false, que indica si puedes colocar un router en la casilla actual.
+
+Puedes comprobar si una jugada `x,y` dada es válida con una prueba como esta:
 
 ```js
 const validMoves = ns.go.analysis.getValidMoves();
@@ -40,15 +40,15 @@ if (validMoves[x][y] === true) {
 
 &nbsp;
 
-#### Choosing a random move
+#### Elegir una jugada aleatoria
 
-The simplest move type, and the fallback if no other move can be found, is to pick a random valid move.
+El tipo de jugada más simple, y la opción por defecto si no se encuentra ninguna otra, es elegir una jugada válida aleatoria.
 
-The `validMoves` grid can be retrieved using `getValidMoves()` as mentioned above. `board` comes from `ns.go.getBoardState()`, more on that later.
+La cuadrícula `validMoves` se puede obtener usando `getValidMoves()` como se mencionó antes. `board` proviene de `ns.go.getBoardState()`, hablaremos de eso más adelante.
 
-It would be a problem to fill in every single node on the board, however. If networks ever lose contact with any empty nodes, they will be destroyed! So, leave some "airspace" by excluding certain moves from the random ones we select.
+Sin embargo, sería un problema llenar cada uno de los nodos del tablero. Si las redes pierden contacto con algún nodo vacío, ¡serán destruidas! Así que deja algo de "espacio aéreo" excluyendo ciertas jugadas de las aleatorias que seleccionamos.
 
-One way to do this is to exclude nodes with both even X coordinate and even y coordinate:
+Una forma de hacerlo es excluir los nodos que tengan tanto la coordenada X par como la coordenada y par:
 
 ```js
 /**
@@ -79,19 +79,19 @@ const getRandomMove = (board, validMoves) => {
 };
 ```
 
-This idea can also be improved to focus on a specific area or corner first, rather than spread across the whole board right away.
+Esta idea también se puede mejorar para centrarse primero en un área o esquina específica, en lugar de repartirse por todo el tablero de inmediato.
 
 &nbsp;
 
-#### Playing moves
+#### Jugar jugadas
 
-Now that a simple move type is available, it can be used to play on the current subnet!
+Ahora que hay disponible un tipo de jugada simple, ¡se puede usar para jugar en la subred actual!
 
-`await ns.go.makeMove(x, y)` can be used to play a chosen move `x,y`. Note that it returns a `Promise`, meaning it needs to be used with `await`.
+`await ns.go.makeMove(x, y)` se puede usar para jugar una jugada elegida `x,y`. Ten en cuenta que devuelve una `Promise`, lo que significa que debe usarse con `await`.
 
-`await ns.go.passTurn()` can be used if no moves are found. This will end the game if the AI also passes (or just passed previously).
+`await ns.go.passTurn()` se puede usar si no se encuentra ninguna jugada. Esto terminará la partida si la IA también pasa (o acaba de pasar).
 
-Both `makeMove()` and `passTurn()`, when awaited, return an object that tells you what the AI's response is, and if the game is over.
+Tanto `makeMove()` como `passTurn()`, al usar await, devuelven un objeto que te indica cuál es la respuesta de la IA y si la partida ha terminado.
 
 ```js
 {
@@ -104,7 +104,7 @@ Both `makeMove()` and `passTurn()`, when awaited, return an object that tells yo
 
 &nbsp;
 
-When used together with the `getRandomMove()` implemented above, the framework of the script is ready. An example `main()` that implements this is below. Search for a new subnet using the UI, then launch the script you have been working on, and watch it play!
+Cuando se usa junto con `getRandomMove()` implementado arriba, el marco del script está listo. A continuación hay un ejemplo de `main()` que implementa esto. Busca una nueva subred usando la interfaz, luego lanza el script en el que has estado trabajando y ¡míralo jugar!
 
 ```js
 /** @param {NS} ns */
@@ -145,13 +145,13 @@ export async function main(ns) {
 
 &nbsp;
 
-### Adding network expansion moves
+### Añadir jugadas de expansión de red
 
-Just playing random moves is not very effective, though. The next step is to use the board state to try and take over territory.
+Jugar solo jugadas aleatorias no es muy efectivo. El siguiente paso es usar el estado del tablero para intentar conquistar territorio.
 
-`ns.go.getBoardState()` returns a simple grid representing what the current board looks like. The player's routers are marked with `X`, and the opponents with `O`.
+`ns.go.getBoardState()` devuelve una cuadrícula simple que representa cómo se ve el tablero actual. Los routers del jugador se marcan con `X` y los del oponente con `O`.
 
-Example 5x5 board state, with a number of networks for each player:
+Ejemplo de estado de tablero de 5x5, con varias redes para cada jugador:
 
 ```angularjs
 [  "XX.O.",
@@ -161,13 +161,13 @@ Example 5x5 board state, with a number of networks for each player:
    ".XOO.", ]
 ```
 
-The board state can be used to look at all the nodes touching a given point, by looking at an adjacent pair of coordinates.
+El estado del tablero se puede usar para examinar todos los nodos que tocan un punto dado, mirando un par de coordenadas adyacente.
 
-For example, the point to the 'north' of the current point `x, y` can be retrieved with `board[x + 1]?.[y]`. If it is a friendly router it will have value `"X"`. (It will be undefined if `x,y` is on the north edge of the subnet)
+Por ejemplo, el punto al 'norte' del punto actual `x, y` se puede obtener con `board[x + 1]?.[y]`. Si es un router aliado, tendrá el valor `"X"`. (Será undefined si `x,y` está en el borde norte de la subred)
 
-That info can be used to make decisions about where to place routers.
+Esa información se puede usar para tomar decisiones sobre dónde colocar routers.
 
-In order to expand the area that is controlled by the player's networks, connecting to friendly routers (when possible) is a strong move. This can be done with a very similar implementation to `getRandomMove()`, with the additional check of looking for a neighboring friendly router. For each point on the board:
+Para expandir el área controlada por las redes del jugador, conectarse a routers aliados (cuando sea posible) es una jugada fuerte. Esto se puede hacer con una implementación muy similar a `getRandomMove()`, con la comprobación adicional de buscar un router aliado vecino. Para cada punto del tablero:
 
 ```text
 Detect expansion moves:
@@ -179,33 +179,33 @@ Detect expansion moves:
       Then, the move will expand an existing network
 ```
 
-When possible, an expansion move like this should be used over a random move. When neither can be found, pass turn.
+Cuando sea posible, se debe usar una jugada de expansión como esta antes que una jugada aleatoria. Cuando no se pueda encontrar ninguna de las dos, pasa el turno.
 
-This idea can be improved: reserved spaces can be skipped if the nodes are in different networks. Se `ns.go.analysis.getChains()`
+Esta idea se puede mejorar: se pueden omitir los espacios reservados si los nodos están en redes distintas. Consulta `ns.go.analysis.getChains()`
 
-After implementing this, the script will consistently get points on the subnet against most opponents (at least on the larger boards), and will sometimes even get lucky and win against the easiest factions.
-
-&nbsp;
-
-#### Next Steps
-
-There is a lot we can still do to improve the script. For one, it currently only plays one game, and must be restarted each time! Also, it does not re-set the subnet upon game completion yet.
-
-In addition, the script only knows about a few types of moves, and does not yet know how to capture or defend networks.
+Después de implementar esto, el script obtendrá consistentemente puntos en la subred contra la mayoría de los oponentes (al menos en los tableros más grandes), y a veces incluso tendrá suerte y ganará contra las facciones más fáciles.
 
 &nbsp;
 
-#### Killing duplicate scripts
+#### Próximos pasos
 
-Because there is only one subnet active at any time, you do not want multiple copies of your scripts running and competing with each other. It may be helpful to kill any other scripts with the same name as your IPvGO script on startup. This can be done using `ns.getRunningScript()` to get the script details and `ns.kill()` to remove old copies of the script.
+Todavía hay mucho que podemos hacer para mejorar el script. Por un lado, actualmente solo juega una partida y ¡debe reiniciarse cada vez! Además, aún no restablece la subred al completar la partida.
+
+Además, el script solo conoce unos pocos tipos de jugadas y aún no sabe cómo capturar o defender redes.
 
 &nbsp;
 
-### Move option: Capturing the opponent's networks
+#### Eliminar scripts duplicados
 
-If the opposing faction's network is down to its last open port, placing a router in that empty node will capture and destroy that entire network.
+Como solo hay una subred activa a la vez, no quieres tener varias copias de tus scripts ejecutándose y compitiendo entre sí. Puede ser útil eliminar cualquier otro script con el mismo nombre que tu script de IPvGO al iniciarse. Esto se puede hacer usando `ns.getRunningScript()` para obtener los detalles del script y `ns.kill()` para eliminar copias antiguas del script.
 
-To find out what networks are in danger of capture, `ns.go.analysis.getLiberties()` shows how many empty nodes / open ports each network has. As with `getBoardState()` and `getValidMoves()` , the number of liberties (open ports) for a given point's network can be retrieved via its coordinates `[x][y]` on the grid returned by `getLiberties()`
+&nbsp;
+
+### Opción de jugada: Capturar las redes del oponente
+
+Si la red de la facción contraria está reducida a su último puerto abierto, colocar un router en ese nodo vacío capturará y destruirá toda la red.
+
+Para averiguar qué redes corren peligro de ser capturadas, `ns.go.analysis.getLiberties()` muestra cuántos nodos vacíos / puertos abiertos tiene cada red. Al igual que con `getBoardState()` y `getValidMoves()`, el número de libertades (puertos abiertos) de la red de un punto dado se puede obtener mediante sus coordenadas `[x][y]` en la cuadrícula devuelta por `getLiberties()`
 
 ```text
 Detect moves to capture the opponent's routers:
@@ -219,9 +219,9 @@ Detect moves to capture the opponent's routers:
 
 &nbsp;
 
-### Move option: Defending your networks from capture
+### Opción de jugada: Defender tus redes de la captura
 
-`getLiberties()` can also be used to detect your own networks that are in danger of being captured, and look for moves to try and save it.
+`getLiberties()` también se puede usar para detectar tus propias redes que corren peligro de ser capturadas y buscar jugadas para intentar salvarla.
 
 ```text
 Detect moves to defend a threatened network:
@@ -244,79 +244,79 @@ Detect moves to defend a threatened network:
 
 &nbsp;
 
-### Move option: Smothering the opponent's networks
+### Opción de jugada: Asfixiar las redes del oponente
 
-In some cases, an opponent's network cannot YET be captured, but by placing routers all around it, the network can be captured on a future move. (Or at least you force the opponent to spend moves defending their network.)
+En algunos casos, la red de un oponente no se puede capturar TODAVÍA, pero colocando routers a su alrededor, la red se puede capturar en una jugada futura. (O al menos fuerzas al oponente a gastar jugadas defendiendo su red.)
 
-There are many ways to approach this, but the simplest is to look for any opposing network with the fewest liberties remaining (ideally 2), and find a safe point to place a router that touches it.
+Hay muchas formas de enfocar esto, pero la más simple es buscar cualquier red contraria con las menores libertades restantes (idealmente 2) y encontrar un punto seguro para colocar un router que la toque.
 
-To make sure the move will not immediately get re-captured, make sure the point you play on has two adjacent empty nodes, or is touching a friendly network with three+ liberties. (This is the same as the check in the move to defend a friendly chain.)
-
-&nbsp;
-
-### Move option: Expanding your networks' connections to empty nodes
-
-The more empty nodes a network touches, the stronger it is, and the more territory it influences. Thus, placing routers that touch a friendly network and also to as many open nodes as possible is often a strong move.
-
-This is similar to the logic for defending your networks from immediate capture. Look for a friendly network with the fewest open ports, and find an empty node adjacent to it that touches multiple other empty nodes.
+Para asegurarte de que la jugada no sea recapturada de inmediato, comprueba que el punto donde juegas tenga dos nodos vacíos adyacentes o que toque una red aliada con tres o más libertades. (Esto es lo mismo que la comprobación de la jugada para defender una cadena aliada.)
 
 &nbsp;
 
-### Move option: Encircling space to control empty nodes
+### Opción de jugada: Expandir las conexiones de tus redes a nodos vacíos
 
-A key part of the strategy of Go is fully encircling groups of empty nodes. The examples at the start of this doc simply leave out specific nodes and hope they stay empty, but this can be done in much better ways.
+Cuantos más nodos vacíos toca una red, más fuerte es y más territorio influye. Por tanto, colocar routers que toquen una red aliada y también el mayor número posible de nodos abiertos suele ser una jugada fuerte.
 
-As a simple approach, look for possible moves that are:
-
-- adjacent to two separate empty nodes (open areas it will divide up)
-- adjacent a friendly piece and the edge of a board (or a second friendly piece from a different chain than the first)
-
-This will find moves which are connecting your chains together, or connecting to the edge of the board, and dividing up empty space in the process. This allows you to control space, making it harder to capture your chains in the process.
+Esto es similar a la lógica para defender tus redes de una captura inmediata. Busca una red aliada con los menores puertos abiertos y encuentra un nodo vacío adyacente a ella que toque varios otros nodos vacíos.
 
 &nbsp;
 
-### Choosing a good move option
+### Opción de jugada: Rodear espacio para controlar nodos vacíos
 
-Having multiple plausible moves to select from is helpful, but choosing the right option is important to making a strong Go script. In some cases, if a move type is available, it is almost always worth playing (such as defending your network from immediate capture, or capturing a vulnerable enemy network)
+Una parte clave de la estrategia del Go es rodear completamente grupos de nodos vacíos. Los ejemplos al principio de este documento simplemente omiten ciertos nodos y esperan que sigan vacíos, pero esto se puede hacer de formas mucho mejores.
 
-Each of the IPvGO factions has a few moves they will almost always choose (The Black hand will always capture if possible, for example). Coming up with a simple prioritized list is a good start to compete with these scripts. Experiment to see what works best!
+Como enfoque simple, busca jugadas posibles que sean:
 
-This idea can be improved, however, by including information such as the size of the network that is being threatened or that is vulnerable to capture. It is probably worth giving up one router in exchange for capturing a large enemy network, for example. Adding two new open ports to a large network is helpful, but limiting an opponent's network to one open port might be better.
+- adyacentes a dos nodos vacíos separados (áreas abiertas que dividirá)
+- adyacentes a una pieza aliada y al borde del tablero (o a una segunda pieza aliada de una cadena distinta a la primera)
 
-&nbsp;
-
-### Other types of move options
-
-**Preparing to invade the opponent**
-
-Empty areas that are completely surrounded and controlled by a single player can be seen via `ns.go.analysis.getControlledEmptyNodes()`. However, just because the area is currently controlled by the opponent does not mean it cannot be attacked! Start by surrounding an opponent's network from the outside, then it can be captured by attacking the space it surrounds and controls. (Note that this only works on networks that have a single interior empty space: if they have multiple inner empty points, the suicide rule prevents you from filling any of them)
-
-**Wrapping empty space**
-
-The starting script uses some very simple logic to leave open empty nodes inside its networks (simply excluding points with `x % 2 === 0 && y % 2 === 0`). However, it is very strong to look for ways to actively surround empty space.
-
-Look for moves that connect a network to the edge of a board that touch an empty node, or look for moves that connect two networks and touch an empty node. Or, look for a move that touches a friendly network and splits apart a chain of empty nodes.
-
-**Jumps and Knights' moves**
-
-The factions currently only look at moves directly connected to friendly or enemy networks in most cases. however, especially on the larger board, playing a router a few spaces away from an existing line/network allows the player to influence more territory, compared to slower moves that connect one adjacent node at a time. Consider skipping a node or two, or playing diagonally, or combining them to make L shaped jumps (like a knight's move in chess)
-
-**Pattern Matching**
-
-There are a lot of strong shapes in Go, that are worth attempting to re-create. The factions look for ways to slip diagonally between the players' networks and cut them apart. They also look for ways to wrap around isolated opposing routers. Consider making a small library of strong shapes, then looking to match them on the board (or their rotations or mirrors). The exact shapes will require some research into Go, but there is a lot of good documentation online about this idea.
-
-**Creating "Eyes"**
-
-If a single network fully encloses two different disconnected empty nodes, it can never be taken. (If it only had one inner airspace, the opponent could eventually surround and then fill it to capture the network. If there is two, however, the suicide rule prevents them from filling either inner empty space.) Detecting moves that make figure-8 type shapes, or split an encircled empty node chain into two smaller ones, are very strong.
-
-In addition, if the opponent has only a single such move, playing there first to block it is often extremely disruptive, and can even lead to their network being captured.
+Esto encontrará jugadas que conectan tus cadenas entre sí, o que conectan con el borde del tablero, y que dividen el espacio vacío en el proceso. Esto te permite controlar espacio, lo que hace más difícil capturar tus cadenas.
 
 &nbsp;
 
-A deeper dive into this idea will involve making your own code to identify chains of pieces (and continuous empty nodes).
+### Elegir una buena opción de jugada
 
-- Find all moves that divide up empty space and connect two chains or a chain and the edge as in the 'encircling empty space' idea above
-- Apply the move on a sample board in memory, one at a time
-- Identify all chains and continuous groups of empty nodes in the resulting board, and which color pieces surround the new empty node groups
-- Prioritize the move that makes the most empty node groups fully surrounded by your player color.
-- Alternatively, count how many empty node groups each friendly chain is touching, and prioritize moves that create a second of these "eyes" for friendly chains
+Tener varias jugadas plausibles entre las que elegir es útil, pero elegir la opción correcta es importante para hacer un script de Go fuerte. En algunos casos, si hay disponible un tipo de jugada, casi siempre merece la pena jugarla (como defender tu red de una captura inmediata o capturar una red enemiga vulnerable).
+
+Cada una de las facciones de IPvGO tiene algunas jugadas que casi siempre elegirá (The Black Hand siempre capturará si puede, por ejemplo). Crear una lista simple priorizada es un buen comienzo para competir con estos scripts. ¡Experimenta para ver qué funciona mejor!
+
+Sin embargo, esta idea se puede mejorar incluyendo información como el tamaño de la red que está amenazada o que es vulnerable a ser capturada. Probablemente merezca la pena sacrificar un router a cambio de capturar una gran red enemiga, por ejemplo. Añadir dos nuevos puertos abiertos a una red grande es útil, pero limitar la red de un oponente a un puerto abierto podría ser mejor.
+
+&nbsp;
+
+### Otros tipos de opciones de jugada
+
+**Prepararse para invadir al oponente**
+
+Las áreas vacías completamente rodeadas y controladas por un solo jugador se pueden ver mediante `ns.go.analysis.getControlledEmptyNodes()`. Sin embargo, el hecho de que el área esté actualmente controlada por el oponente no significa que no se pueda atacar. Empieza rodeando la red de un oponente desde fuera; luego se puede capturar atacando el espacio que rodea y controla. (Ten en cuenta que esto solo funciona en redes que tienen un único espacio interior vacío: si tienen varios puntos interiores vacíos, la regla del suicidio te impide llenar cualquiera de ellos)
+
+**Envolver espacio vacío**
+
+El script inicial usa una lógica muy simple para dejar nodos vacíos abiertos dentro de sus redes (simplemente excluyendo los puntos con `x % 2 === 0 && y % 2 === 0`). Sin embargo, es muy fuerte buscar formas de rodear activamente el espacio vacío.
+
+Busca jugadas que conecten una red con el borde del tablero y toquen un nodo vacío, o busca jugadas que conecten dos redes y toquen un nodo vacío. O busca una jugada que toque una red aliada y separe una cadena de nodos vacíos.
+
+**Saltos y movimientos de caballo**
+
+Las facciones actualmente solo miran, en la mayoría de los casos, jugadas directamente conectadas a redes aliadas o enemigas. Sin embargo, especialmente en el tablero más grande, jugar un router a unas casillas de distancia de una línea/red existente permite al jugador influir en más territorio, en comparación con jugadas más lentas que conectan un nodo adyacente a la vez. Considera saltarte un nodo o dos, o jugar en diagonal, o combinarlos para hacer saltos en forma de L (como el movimiento de un caballo en ajedrez).
+
+**Coincidencia de patrones**
+
+Hay muchas formas fuertes en Go que vale la pena intentar recrear. Las facciones buscan formas de colarse en diagonal entre las redes de los jugadores y separarlas. También buscan formas de envolver routers contrarios aislados. Considera hacer una pequeña biblioteca de formas fuertes y luego buscar coincidencias en el tablero (o sus rotaciones o reflejos). Las formas exactas requerirán algo de investigación sobre Go, pero hay mucha buena documentación en línea sobre esta idea.
+
+**Crear "ojos"**
+
+Si una sola red encierra por completo dos nodos vacíos distintos y desconectados entre sí, nunca se puede tomar. (Si solo tuviera un espacio interior, el oponente podría eventualmente rodearlo y luego llenarlo para capturar la red. Sin embargo, si hay dos, la regla del suicidio le impide llenar cualquiera de los dos espacios interiores vacíos). Detectar jugadas que formen figuras en forma de 8, o que dividan una cadena de nodos vacíos rodeada en dos más pequeñas, es muy fuerte.
+
+Además, si el oponente solo tiene una jugada de ese tipo, jugar allí primero para bloquearla suele ser extremadamente disruptivo y puede incluso llevar a que capturen su red.
+
+&nbsp;
+
+Una inmersión más profunda en esta idea implicará crear tu propio código para identificar cadenas de piezas (y nodos vacíos continuos).
+
+- Encuentra todas las jugadas que dividan el espacio vacío y conecten dos cadenas o una cadena y el borde, como en la idea de 'rodear espacio vacío' anterior
+- Aplica la jugada en un tablero de muestra en memoria, una a la vez
+- Identifica todas las cadenas y grupos continuos de nodos vacíos en el tablero resultante, y qué color de piezas rodea los nuevos grupos de nodos vacíos
+- Prioriza la jugada que deje más grupos de nodos vacíos completamente rodeados por tu color de jugador.
+- Como alternativa, cuenta cuántos grupos de nodos vacíos toca cada cadena aliada y prioriza las jugadas que creen un segundo de estos "ojos" para las cadenas aliadas

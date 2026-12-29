@@ -1,41 +1,41 @@
-# Hacking algorithms
+# Algoritmos de hackeo
 
-The [Beginner's Guide](../help/getting_started.md) introduces how the [hack, grow and weaken](../basic/hacking.md) functions can be used together.
-Following it also helps you create the `early-hack-template.js`, which is one of the algorithms described in this section. There are many ways to improve this script. This guide will go over each of them and advise on how they can be implemented.
+La [Guía para principiantes](../help/getting_started.md) presenta cómo se pueden usar juntas las funciones [hack, grow y weaken](../basic/hacking.md).
+Seguirla también te ayuda a crear `early-hack-template.js`, que es uno de los algoritmos descritos en esta sección. Hay muchas formas de mejorar este script. Esta guía repasará cada una de ellas y te aconsejará sobre cómo implementarlas.
 
-### Common Fundamentals
+### Fundamentos comunes
 
-Some issues must be resolved before attempting any algorithms.
+Algunos problemas deben resolverse antes de intentar cualquier algoritmo.
 
-- Copying scripts to different servers and running them there.
-  - You can use the `scan` function recursively to build a list of servers. Using the `scp` and `exec` functions allows you to run your scripts remotely. The [Beginner's Guide](../help/getting_started.md) has an example script without using `scan`.
-- Finding and applying a scoring method to potential targets to find the best one.
-  - The general approach is to compare the maximum money that could be stored on the server against the minimum security of the server. This ratio is an approximate money per time score for that server.
-    Scoring can also incorporate other factors, such as the number of threads or amount of RAM required to take that money, or how close the server is to maximum money and minimum security.
-  - It is often time effective to target a server with a hacking level requirement of less than half of your current hacking level.
+- Copiar scripts a diferentes servidores y ejecutarlos allí.
+  - Puedes usar la función `scan` de forma recursiva para construir una lista de servidores. Usar las funciones `scp` y `exec` te permite ejecutar tus scripts de forma remota. La [Guía para principiantes](../help/getting_started.md) tiene un script de ejemplo sin usar `scan`.
+- Encontrar y aplicar un método de puntuación a posibles objetivos para encontrar el mejor.
+  - El enfoque general es comparar el dinero máximo que podría almacenarse en el servidor con la seguridad mínima del servidor. Esta proporción es una puntuación aproximada de dinero por tiempo para ese servidor.
+    La puntuación también puede incorporar otros factores, como el número de hilos o la cantidad de RAM necesaria para obtener ese dinero, o lo cerca que está el servidor del dinero máximo y la seguridad mínima.
+  - A menudo es eficaz en el tiempo apuntar a un servidor con un requisito de nivel de hackeo inferior a la mitad de tu nivel de hackeo actual.
 
-## Early hacking template (EHT)
+## Plantilla de hackeo temprana (EHT)
 
-**Difficulty**: Easy
+**Dificultad**: Fácil
 
-Pros:
+Ventajas:
 
-- Easy to implement
-- Does not require other scripts to work
-- Works at any stage of the game
+- Fácil de implementar
+- No requiere otros scripts para funcionar
+- Funciona en cualquier etapa del juego
 
-Cons:
+Desventajas:
 
-- Limits income generation
-- Extremely [RAM](../basic/ram.md) inefficient
-- Utilizes script online time poorly
-- Risk of over-hacking
-- Slow to start producing money
+- Limita la generación de ingresos
+- Extremadamente ineficiente en [RAM](../basic/ram.md)
+- Aprovecha mal el tiempo en línea del script
+- Riesgo de sobrehackeo
+- Tarda en empezar a producir dinero
 
-This is the self-contained algorithm implemented in `early-hack-template.js`. Each script is tasked with choosing which function to execute based on the status of the target server.
-Because of this, they guarantee a consistent, but relatively small flow of money.
+Este es el algoritmo autocontenido implementado en `early-hack-template.js`. A cada script se le asigna la tarea de elegir qué función ejecutar según el estado del servidor objetivo.
+Por ello, garantizan un flujo de dinero constante pero relativamente pequeño.
 
-The general logic goes like this:
+La lógica general es así:
 
     loop forever {
         if security is not minimum {
@@ -47,108 +47,108 @@ The general logic goes like this:
         }
     }
 
-This algorithm is perfectly capable of paving the way through the early stages of the game, but it has a few significant issues.
+Este algoritmo es perfectamente capaz de abrirse camino en las primeras etapas del juego, pero tiene algunos problemas importantes.
 
-For ease of visualisation, this is a simplified representation of the hacking sequence:
+Para facilitar la visualización, esta es una representación simplificada de la secuencia de hackeo:
 
     |Hack=||=Weaken=============||=Grow===========||=Weaken=============|
 
-- It tends to make all your scripts on every server do the same thing (e.g. If the target is 0.01 security above the minimum, all scripts will decide to weaken, when only a handful of threads should be devoted to the task). This wastes time that could be spent on the next function and delays when the script starts to bring in money.
-- At higher thread counts, these scripts have the potential to hack the server to \$0, or maximum security, requiring a long setup time while the scripts return the server to the best stats.
-- Requires function calls such as `getServerSecurityLevel` and `getServerMoneyAvailable`, as well as calling all three hacking functions, increasing the script RAM cost which is multiplied by the number of allocated threads.
+- Tiende a hacer que todos tus scripts en cada servidor hagan lo mismo (por ejemplo, si el objetivo tiene 0.01 de seguridad por encima del mínimo, todos los scripts decidirán weaken, cuando solo deberían dedicarse unos pocos hilos a la tarea). Esto desperdicia tiempo que podría dedicarse a la siguiente función y retrasa el momento en que el script empieza a generar dinero.
+- Con recuentos de hilos más altos, estos scripts tienen el potencial de hackear el servidor hasta \$0 o hasta la seguridad máxima, lo que requiere un largo tiempo de preparación mientras los scripts devuelven el servidor a sus mejores estadísticas.
+- Requiere llamadas a funciones como `getServerSecurityLevel` y `getServerMoneyAvailable`, además de llamar a las tres funciones de hackeo, lo que aumenta el coste de RAM del script, que se multiplica por el número de hilos asignados.
 
-## Controller
+## Controlador
 
-To resolve EHT's issues, we can manage the hack, grow and weaken functions from a centralized controller script.
+Para resolver los problemas de EHT, podemos gestionar las funciones hack, grow y weaken desde un script controlador centralizado.
 
-- Analysis functions such as `getServerSecurityLevel` and `getServerMoneyAvailable` can be kept on the central controller, making the "worker" scripts much lighter in RAM cost.
+- Las funciones de análisis como `getServerSecurityLevel` y `getServerMoneyAvailable` pueden mantenerse en el controlador central, lo que hace que los scripts "trabajadores" sean mucho más ligeros en coste de RAM.
 
-  - The worker scripts can be as simple as
+  - Los scripts trabajadores pueden ser tan simples como
 
         await ns.hack(target) // or grow, or weaken
 
-- The central controller can monitor the state of the target server and calculate exactly how many weaken, grow or hack threads are needed at any time to maximise RAM effectiveness and reduce the risk of over hacking.
+- El controlador central puede monitorear el estado del servidor objetivo y calcular exactamente cuántos hilos de weaken, grow o hack se necesitan en cada momento para maximizar la efectividad de la RAM y reducir el riesgo de sobrehackeo.
 
-Additionally, this controller script doesn't have to wait for each hack, grow or weaken to finish before launching the next one. Each function can be executed independently of each other and the controller.
+Además, este script controlador no tiene que esperar a que termine cada hack, grow o weaken antes de lanzar el siguiente. Cada función se puede ejecutar independientemente de las demás y del controlador.
 
-**The following must be considered:**
+**Debes tener en cuenta lo siguiente:**
 
-- The effects of hack and grow depend on the server security level, a higher security level results in a reduced effect.
-  You generally want these effects to occur when the security level is minimized.
-- Hack and grow are both more effective if the server has more money. You don't want to reduce the server too far from its maximum money value.
-  This is because hack takes a fraction of the current money on the server, and grow increases the current amount of money by a fixed multiple.
-- The time taken to execute hack, grow, or weaken is determined when the function is called and is based on the security level of the target server and your hacking level.
-  You generally want these effects to start when the security level is minimized.
-- The effects of hack, grow, and weaken, are determined when the time is completed, rather than at the beginning.
-  Hack should finish when security is minimum and money is maximum.
-  Grow should finish when security is minimum, shortly after a hack occurred.
-  Weaken should occur when security is not at a minimum due to a hack or grow increasing it.
+- Los efectos de hack y grow dependen del nivel de seguridad del servidor; un nivel de seguridad más alto da como resultado un efecto reducido.
+  Normalmente quieres que estos efectos ocurran cuando el nivel de seguridad está minimizado.
+- Hack y grow son más efectivos si el servidor tiene más dinero. No quieres reducir demasiado el dinero del servidor respecto a su valor máximo.
+  Esto se debe a que hack toma una fracción del dinero actual del servidor y grow aumenta la cantidad actual de dinero por un múltiplo fijo.
+- El tiempo que se tarda en ejecutar hack, grow o weaken se determina cuando se llama a la función y se basa en el nivel de seguridad del servidor objetivo y en tu nivel de hackeo.
+  Normalmente quieres que estos efectos comiencen cuando el nivel de seguridad está minimizado.
+- Los efectos de hack, grow y weaken se determinan cuando se completa el tiempo, no al principio.
+  Hack debería terminar cuando la seguridad esté al mínimo y el dinero al máximo.
+  Grow debería terminar cuando la seguridad esté al mínimo, poco después de que haya ocurrido un hack.
+  Weaken debería ocurrir cuando la seguridad no esté al mínimo debido a que un hack o grow la hayan aumentado.
 
-## Batcher
+## Batcher (loteador)
 
-### Concept
+### Concepto
 
-Before hacking, you need to grow and weaken the server (this "preparation" process is usually abbreviated as "prep"). After hacking, you need to "prep" that server again. This "prep" step takes a long time.
+Antes de hackear, necesitas aumentar el dinero y reducir la seguridad del servidor (este proceso de "preparación" se abrevia habitualmente como "prep"). Después de hackear, necesitas volver a preparar ese servidor. Este paso de "prep" lleva mucho tiempo.
 
-The idea of "batching" is that, instead of waiting for a long time to prep the server again and again after hacking, you make the server go back to the prepped state instantly or within a few milliseconds by carefully timing actions (i.e., hacking/growing/weakening). A group of hacking/growing/weakening is called a "batch".
+La idea del "batching" es que, en lugar de esperar mucho tiempo para preparar el servidor una y otra vez después de hackear, haces que el servidor vuelva al estado preparado al instante o en unos pocos milisegundos sincronizando cuidadosamente las acciones (es decir, hackear/aumentar/reducir). Un grupo de acciones de hackear/aumentar/reducir se denomina "lote".
 
-A single batch often consists of four actions:
+Un solo lote suele constar de cuatro acciones:
 
-1.  A hack script removes a predefined, precalculated amount of money from the target server.
-2.  A weaken script counters the security increase of the hack script.
-3.  A grow script counters the money decrease caused by the hack script.
-4.  A weaken script counters the security increase caused by the grow script.
+1.  Un script de hack extrae una cantidad de dinero predefinida y precalculada del servidor objetivo.
+2.  Un script de weaken contrarresta el aumento de seguridad del script de hack.
+3.  Un script de grow contrarresta la disminución de dinero causada por el script de hack.
+4.  Un script de weaken contrarresta el aumento de seguridad causado por el script de grow.
 
                        |Hack=|
          |=Weaken=============|
               |=Grow===========|
            |=Weaken=============|
 
-This is HWGW (Hack-Weaken-Grow-Weaken) batch, which is simple to implement and does not need formulas APIs. There are other batch types that may be better in some cases (e.g., HGW batch), but they usually need formulas APIs.
+Este es el lote HWGW (Hack-Weaken-Grow-Weaken), que es simple de implementar y no necesita las API de fórmulas. Hay otros tipos de lotes que pueden ser mejores en algunos casos (por ejemplo, el lote HGW), pero normalmente necesitan las API de fórmulas.
 
-It is also important that these 4 scripts finish in the order specified above, and all their effects be precalculated to optimize the ratios between them.
-This means we must implement a delay into the scripts.
+También es importante que estos 4 scripts terminen en el orden especificado anteriormente, y que todos sus efectos estén precalculados para optimizar las proporciones entre ellos.
+Esto significa que debemos implementar un retraso en los scripts.
 
-In older versions of the game, this required using `sleep` or `asleep` functions, which have a RAM cost of zero.
-However, due to JavaScript limitations, the delay duration is not millisecond-precise and can cause the functions to finish out of order.
-Instead, the hack, grow and weaken functions have a special [option](../../../../../markdown/bitburner.basichgwoptions.md) called `additionalMsec` that allows more precise delays.
+En versiones anteriores del juego, esto requería usar las funciones `sleep` o `asleep`, que tienen un coste de RAM de cero.
+Sin embargo, debido a las limitaciones de JavaScript, la duración del retraso no es precisa al milisegundo y puede hacer que las funciones terminen desordenadas.
+En su lugar, las funciones hack, grow y weaken tienen una [opción](../../../../../markdown/bitburner.basichgwoptions.md) especial llamada `additionalMsec` que permite retrasos más precisos.
 
-As well as the run time for each function, we also need information on the impact of a hack, grow or weaken thread on the target's security and/or money to optimise the thread ratios between the functions.
-This information can come from `formulas.exe` and use of the `getPlayer` and `getServer` functions, but cheaper functions such as `hackAnalyze`, `hackAnalyzeSecurity`, `getHackTime`, `growthAnalyze` and `growthAnalyzeSecurity` can still be used.
+Además del tiempo de ejecución de cada función, también necesitamos información sobre el impacto de un hilo de hack, grow o weaken en la seguridad y/o el dinero del objetivo para optimizar las proporciones de hilos entre las funciones.
+Esta información puede provenir de `formulas.exe` y del uso de las funciones `getPlayer` y `getServer`, pero aún se pueden usar funciones más baratas como `hackAnalyze`, `hackAnalyzeSecurity`, `getHackTime`, `growthAnalyze` y `growthAnalyzeSecurity`.
 
-Don't forget to explore the [NS API](github.com/bitburner-official/bitburner-src/blob/stable/markdown/bitburner.ns.md) for other functions that might be useful in these calculations!
+¡No olvides explorar la [API de NS](github.com/bitburner-official/bitburner-src/blob/stable/markdown/bitburner.ns.md) para otras funciones que puedan ser útiles en estos cálculos!
 
 ### Proto-batcher
 
-There are many ways to launch batches. The simplest way is to launch them sequentially like this:
+Hay muchas formas de lanzar lotes. La más simple es lanzarlos secuencialmente así:
 
     |=Batch=||=Batch=||=Batch=||=Batch=||=Batch=||=Batch=|
 
-This is called "proto-batcher", in which the next batch is only launched when the previous batch completes. The next sections will show you other types of batching.
+Esto se llama "proto-batcher", en el que el siguiente lote solo se lanza cuando se completa el anterior. Las siguientes secciones te mostrarán otros tipos de batching.
 
 ### Shotgun Batcher
 
-**Difficulty**: Medium
+**Dificultad**: Media
 
-Pros:
+Ventajas:
 
-- Easy to implement with a working controller script
-- Much better income than EHT
+- Fácil de implementar con un script controlador que funcione
+- Mucho mejor ingreso que EHT
 
-Cons:
+Desventajas:
 
-- Requires a dedicated controller script
-- Can be real-life hardware heavy
+- Requiere un script controlador dedicado
+- Puede consumir muchos recursos del hardware real
 
-A shotgun batcher uses a controller script to launch as many batches in parallel as possible.
-Each function has a delay to make them all the same run time, meaning if they are launched in the correct order they will finish in the correct order. Each batch looks like this:
+Un shotgun batcher usa un script controlador para lanzar tantos lotes en paralelo como sea posible.
+Cada función tiene un retraso para que todas tengan el mismo tiempo de ejecución, lo que significa que si se lanzan en el orden correcto, terminarán en el orden correcto. Cada lote se ve así:
 
     |=Hack+additionalMsec=|
     |=Weaken==============|
     |=Grow+additionalMsec=|
     |=Weaken==============|
 
-Very little - potentially 0 - time is needed between batches if they are launched correctly. In other words, instead of launching batches sequentially (like the proto-batcher), a shotgun batcher uses the available RAM in parallel to hit the target multiple times almost instantly - hence the name.
+Se necesita muy poco tiempo, potencialmente 0, entre lotes si se lanzan correctamente. En otras palabras, en lugar de lanzar lotes secuencialmente (como el proto-batcher), un shotgun batcher usa la RAM disponible en paralelo para golpear el objetivo varias veces casi al instante; de ahí el nombre.
 
     |=Batch=|
     |=Batch=|
@@ -157,22 +157,22 @@ Very little - potentially 0 - time is needed between batches if they are launche
     |=Batch=|
     |=Batch=|
 
-Launching potentially thousands of batches at the same time is intensive on real-life hardware. It's recommended to limit the number of parallel batches to around 100 000 to reduce the risk of the game soft-crashing. (Also called a "black screen" because of how it appears when this happens.)
+Lanzar potencialmente miles de lotes al mismo tiempo consume muchos recursos del hardware real. Se recomienda limitar el número de lotes paralelos a alrededor de 100 000 para reducir el riesgo de que el juego se bloquee. (También llamado "pantalla negra" por cómo se ve cuando ocurre.)
 
 ### Just-In-Time ("JIT") Batcher
 
-**Difficulty**: Hard
+**Dificultad**: Difícil
 
-Pros:
+Ventajas:
 
-- Maximises RAM efficiency
-- Maximises income, especially in low RAM
+- Maximiza la eficiencia de la RAM
+- Maximiza los ingresos, especialmente con poca RAM
 
-Cons:
+Desventajas:
 
-- Much more complex to implement
+- Mucho más complejo de implementar
 
-Shotgun batchers are not very RAM efficient because the scripts take up RAM during their delay timer. For example, if a hack function is 4 times faster than a weaken, the same RAM could be used to run the hack function for four different batches. This is shown visually below:
+Los shotgun batchers no son muy eficientes en RAM porque los scripts ocupan RAM durante su temporizador de retraso. Por ejemplo, si una función hack es 4 veces más rápida que un weaken, la misma RAM podría usarse para ejecutar la función hack de cuatro lotes diferentes. Esto se muestra visualmente a continuación:
 
                        |Hack=||Hack=||Hack=||Hack=|
          |=Weaken=============| |=Weaken=============|
@@ -186,7 +186,7 @@ Shotgun batchers are not very RAM efficient because the scripts take up RAM duri
                          |=Weaken=============|
                               |=Weaken=============|
 
-Or:
+O:
 
                   |Hack=|
     |=Weaken=============|
@@ -201,11 +201,11 @@ Or:
                  |=Grow===========|
               |=Weaken=============|
 
-\*For illustrative purposes only.
+\*Solo con fines ilustrativos.
 
-By weaving batches between each other, JIT batchers maximise the effectiveness of the RAM at the cost of very precise timing constraints.
-Good communication between worker scripts and the controller is necessary to schedule the next batch at the right time.
-The controller must have an effective method to predict which scripts need to be launched.
+Entrelazando lotes entre sí, los JIT batchers maximizan la efectividad de la RAM a costa de restricciones de sincronización muy precisas.
+Se necesita una buena comunicación entre los scripts trabajadores y el controlador para programar el siguiente lote en el momento adecuado.
+El controlador debe tener un método eficaz para predecir qué scripts hay que lanzar.
 
-When creating a JIT batcher, it's important to leave a space between each batch step to allow for any calculations or launching of future batches - typically between 5-50ms.
-At this precision of timing, it becomes important to consider how much the situation has changed between launching the script and the hack, grow or weaken function starting to run. The "worker" scripts may need to adaptively change their delay value to compensate for other factors and complete on time.
+Al crear un JIT batcher, es importante dejar un espacio entre cada paso del lote para permitir cálculos o el lanzamiento de lotes futuros, normalmente entre 5 y 50ms.
+Con esta precisión de sincronización, resulta importante considerar cuánto ha cambiado la situación entre el lanzamiento del script y el inicio de la ejecución de la función hack, grow o weaken. Los scripts "trabajadores" pueden necesitar cambiar adaptativamente su valor de retraso para compensar otros factores y completarse a tiempo.

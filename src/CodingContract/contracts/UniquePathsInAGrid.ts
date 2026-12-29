@@ -11,14 +11,14 @@ export const uniquePathsInAGrid: Pick<
       const numRows = data[0];
       const numColumns = data[1];
       return [
-        "You are in a grid with",
-        `${numRows} rows and ${numColumns} columns, and you are`,
-        "positioned in the top-left corner of that grid. You are trying to",
-        "reach the bottom-right corner of the grid, but you can only",
-        "move down or right on each step. Determine how many",
-        "unique paths there are from start to finish.\n\n",
-        "NOTE: The data returned for this contract is an array",
-        "with the number of rows and columns:\n\n",
+        "Estás en una cuadrícula con",
+        `${numRows} filas y ${numColumns} columnas, y estás`,
+        "posicionado en la esquina superior izquierda de esa cuadrícula. Estás tratando de",
+        "llegar a la esquina inferior derecha de la cuadrícula, pero solo puedes",
+        "moverte hacia abajo o hacia la derecha en cada paso. Determina cuántos",
+        "caminos únicos hay desde el inicio hasta el final.\n\n",
+        "NOTA: Los datos devueltos para este contrato son un arreglo",
+        "con el número de filas y columnas:\n\n",
         `[${numRows}, ${numColumns}]`,
       ].join(" ");
     },
@@ -59,14 +59,14 @@ export const uniquePathsInAGrid: Pick<
         gridString += `${line.toString()},\n`;
       }
       return [
-        "You are located in the top-left corner of the following grid:\n\n",
+        "Te encuentras en la esquina superior izquierda de la siguiente cuadrícula:\n\n",
         `${gridString}\n`,
-        "You are trying to reach the bottom-right corner of the grid, but you can only",
-        "move down or right on each step. Furthermore, there are obstacles on the grid",
-        "that you cannot move onto. These obstacles are denoted by '1', while empty",
-        "spaces are denoted by 0.\n\n",
-        "Determine how many unique paths there are from start to finish.\n\n",
-        "NOTE: The data returned for this contract is an 2D array of numbers representing the grid.",
+        "Estás tratando de llegar a la esquina inferior derecha de la cuadrícula, pero solo puedes",
+        "moverte hacia abajo o hacia la derecha en cada paso. Además, hay obstáculos en la cuadrícula",
+        "por los que no puedes pasar. Estos obstáculos se representan con '1', mientras que los espacios",
+        "vacíos se representan con 0.\n\n",
+        "Determina cuántos caminos únicos hay desde el inicio hasta el final.\n\n",
+        "NOTA: Los datos devueltos para este contrato son un arreglo 2D de números que representa la cuadrícula.",
       ].join(" ");
     },
     difficulty: 5,

@@ -1,14 +1,14 @@
-# Companies
+# Empresas
 
-When exploring the [World](world.md), you can visit various companies.
-At these companies, you can apply for jobs.
+Al explorar el [Mundo](world.md), puedes visitar varias empresas.
+En estas empresas, puedes solicitar empleos.
 
-Working a job lets you earn money, experience, and [Reputation](reputation.md) with that company.
+Trabajar en un empleo te permite ganar dinero, experiencia y [Reputación](reputation.md) con esa empresa.
 
-While working for a company, you can click `Do something else simultaneously` to be able to do things while you continue to work in the background.
-There is a 20% penalty to the related gains.
-Clicking the `Focus` button under the overview will return you to the current work.
+Mientras trabajas para una empresa, puedes hacer clic en `Do something else simultaneously` para poder hacer otras cosas mientras sigues trabajando en segundo plano.
+Hay una penalización del 20% en las ganancias relacionadas.
+Al hacer clic en el botón `Focus` en el resumen, volverás al trabajo actual.
 
-If you've been hired to do a job you can click that `Apply for X Job` button again to get a promotion if you meet the requirements.
-You can see the requirements by hovering your cursor over the button.
-Higher positions give increased rewards.
+Si te han contratado para un empleo, puedes hacer clic en el botón `Apply for X Job` de nuevo para obtener un ascenso si cumples los requisitos.
+Puedes ver los requisitos pasando el cursor por encima del botón.
+Los puestos más altos dan mayores recompensas.

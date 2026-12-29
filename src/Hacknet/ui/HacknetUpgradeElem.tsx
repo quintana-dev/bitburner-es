@@ -54,7 +54,7 @@ export function HacknetUpgradeElem(props: IProps): React.ReactElement {
       props.upg.name === HashUpgradeEnum.CompanyFavor ? selectedCompany : selectedServer,
     );
     if (!result.success) {
-      dialogBoxCreate(`Failed to purchase upgrade. Reason: ${result.message} `);
+      dialogBoxCreate(`No se pudo comprar la mejora. Motivo: ${result.message} `);
     }
     props.rerender();
   }
@@ -73,13 +73,13 @@ export function HacknetUpgradeElem(props: IProps): React.ReactElement {
     <Paper sx={{ p: 1 }}>
       <CopyableText value={upg.name} />
       <Typography>
-        Cost: <Hashes hashes={cost} />, Bought: {level} times
+        Coste: <Hashes hashes={cost} />, comprado: {level} veces
       </Typography>
 
       <Typography>{upg.desc}</Typography>
       {!upg.hasTargetServer && !upg.hasTargetCompany && (
         <Button onClick={purchase} disabled={!canPurchase}>
-          Buy
+          Comprar
         </Button>
       )}
       {upg.hasTargetServer && (

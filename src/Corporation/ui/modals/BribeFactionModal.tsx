@@ -40,13 +40,13 @@ export function BribeFactionModal(props: IProps): React.ReactElement {
   function getRepText(money: number): string {
     if (money === 0) return "";
     if (isNaN(money) || money < 0) {
-      return "Invalid value.";
+      return "Valor no válido.";
     } else if (corp.funds < money) {
-      return "Your corporation does not have enough funds.";
+      return "Tu corporación no tiene fondos suficientes.";
     } else {
-      return `You will gain ${formatReputation(
+      return `Ganarás ${formatReputation(
         money / bribeAmountPerReputation,
-      )} reputation with ${selectedFaction} with this bribe.`;
+      )} de reputación con ${selectedFaction} con este soborno.`;
     }
   }
 
@@ -58,7 +58,7 @@ export function BribeFactionModal(props: IProps): React.ReactElement {
     const result = actions.bribe(corp, money, faction.name);
     if (result.success) {
       dialogBoxCreate(
-        `You gained ${formatReputation(result.reputationGain)} reputation with ${faction.name} by bribing them.`,
+        `Ganaste ${formatReputation(result.reputationGain)} de reputación con ${faction.name} al sobornarlos.`,
       );
     }
     props.onClose();
@@ -67,10 +67,10 @@ export function BribeFactionModal(props: IProps): React.ReactElement {
   return (
     <Modal open={props.open} onClose={props.onClose}>
       <Typography>
-        You can use corporation funds to bribe faction leaders in exchange for faction reputation.
+        Puedes usar los fondos de la corporación para sobornar a líderes de facciones a cambio de reputación de facción.
       </Typography>
       <Box display="flex" alignItems="center">
-        <Typography style={{ whiteSpace: "pre" }}>Faction: </Typography>
+        <Typography style={{ whiteSpace: "pre" }}>Facción: </Typography>
         <Select value={selectedFaction} onChange={changeFaction}>
           {factions.map((name) => {
             if (!Factions[name].getInfo().offersWork()) {
@@ -89,11 +89,11 @@ export function BribeFactionModal(props: IProps): React.ReactElement {
       </Typography>
       <NumberInput
         onChange={setMoney}
-        placeholder="Corporation funds"
+        placeholder="Fondos de la corporación"
         defaultValue={!disabled ? money.toExponential() : ""}
       />
       <Button disabled={disabled} sx={{ mx: 1 }} onClick={() => bribe(money ? money : 0)}>
-        Bribe
+        Sobornar
       </Button>
     </Modal>
   );

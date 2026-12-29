@@ -11,7 +11,7 @@ export type AutoExpandContextValueType = {
 export const AutoExpandContext = createContext<AutoExpandContextValueType>({
   data: {},
   set: () => {
-    throw new Error("Unimplemented function");
+    throw new Error("Función no implementada");
   },
 });
 
@@ -28,7 +28,7 @@ export function getAutoExpandData(): AutoExpandDataType {
     assertObject(storedAutoExpandData);
     for (const [key, value] of Object.entries(storedAutoExpandData)) {
       if (typeof key !== "string" || typeof value !== "boolean") {
-        throw new Error(`Invalid autoExpandData. Stored data string: ${storedDataString}`);
+        throw new Error(`Datos autoExpandData no válidos. Cadena de datos almacenada: ${storedDataString}`);
       }
     }
   } catch (error) {

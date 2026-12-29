@@ -1,8 +1,8 @@
 # Source-Files
 
-Source-Files are a type of persistent upgrade that is more powerful than [Augmentations](../basic/augmentations.md).
-Source-Files are received by destroying a [Bitnode](bitnodes.md).
-There are many different [BitNodes](bitnodes.md) in the game and each [BitNode](bitnodes.md) will grant a different Source-File when it is destroyed.
+Los Source-Files son un tipo de mejora persistente más poderosa que los [Aumentos](../basic/augmentations.md).
+Los Source-Files se reciben al destruir un [Bitnode](bitnodes.md).
+Hay muchos [BitNodes](bitnodes.md) diferentes en el juego y cada [BitNode](bitnodes.md) otorgará un Source-File diferente cuando se destruya.
 
-A Source-File can be upgraded by destroying its corresponding [BitNode](bitnodes.md) a second or third time (playing through that [BitNode](bitnodes.md) again).
-It can be upgraded to a maximum of level 3, with the exception of Source-File 12, which has no hard limit.
+Un Source-File se puede mejorar destruyendo su [BitNode](bitnodes.md) correspondiente una segunda o tercera vez (jugar de nuevo ese [BitNode](bitnodes.md)).
+Se puede mejorar hasta un máximo de nivel 3, con la excepción del Source-File 12, que no tiene límite estricto.

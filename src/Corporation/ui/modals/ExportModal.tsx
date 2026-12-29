@@ -86,26 +86,26 @@ export function ExportModal(props: ExportModalProps): React.ReactElement {
   return (
     <Modal open={props.open} onClose={props.onClose}>
       <Typography>
-        Select the industry and city to export this material to, as well as how much of this material to export per
-        second.
+        Selecciona la industria y la ciudad a las que exportar este material, así como cuánto de este material exportar
+        por segundo.
         <br />
         <br />
-        You can use 'MAX', 'EINV', 'IINV', 'EPROD' or 'IPROD' in the amount for:
+        Puedes usar 'MAX', 'EINV', 'IINV', 'EPROD' o 'IPROD' en la cantidad para:
         <br />
-        - 'MAX' to export maximum amount possible.
+        - 'MAX' para exportar la máxima cantidad posible.
         <br />
-        - 'EINV' export city's inventory of the material.
+        - 'EINV' inventario del material de la ciudad exportadora.
         <br />
-        - 'IINV' import city's inventory of the material.
+        - 'IINV' inventario del material de la ciudad importadora.
         <br />
-        - 'EPROD' export city's per second production of the material
+        - 'EPROD' producción por segundo del material de la ciudad exportadora
         <br />
-        - 'IPROD' import city's per second production of the material
+        - 'IPROD' producción por segundo del material de la ciudad importadora
         <br />
-        Note: Consumption is negative production.
+        Nota: El consumo es producción negativa.
         <br />
         <br />
-        For example: setting the amount "(EINV-20)/10" would try to export all except 20 of the material.
+        Por ejemplo: establecer la cantidad en "(EINV-20)/10" intentaría exportar todo el material excepto 20.
       </Typography>
       <Select onChange={onTargetDivisionChange} value={targetDivision?.name ?? ""}>
         {possibleDivisions.map((division) => (
@@ -121,28 +121,28 @@ export function ExportModal(props: ExportModalProps): React.ReactElement {
           </MenuItem>
         ))}
       </Select>
-      <TextField placeholder="Export amount / s" onChange={onAmtChange} value={exportAmount} />
+      <TextField placeholder="Cantidad a exportar / s" onChange={onAmtChange} value={exportAmount} />
       <ButtonWithTooltip
-        disabledTooltip={!targetDivision ? "No target division selected" : !targetCity ? "No target city selected" : ""}
+        disabledTooltip={!targetDivision ? "No se seleccionó una división de destino" : !targetCity ? "No se seleccionó una ciudad de destino" : ""}
         onClick={exportMaterial}
       >
-        Export
+        Exportar
       </ButtonWithTooltip>
       <Typography>
-        Below is a list of all current exports of this material from this warehouse. Clicking on one of the exports
-        below will REMOVE that export.
+        A continuación hay una lista de todas las exportaciones actuales de este material desde este almacén. Hacer
+        clic en una de las exportaciones de abajo ELIMINARÁ esa exportación.
       </Typography>
       {props.mat.exports.map((exp: Export, index: number) => (
         <Box display="flex" alignItems="center" key={index}>
           <Button sx={{ mx: 2 }} onClick={() => removeExport(exp)}>
-            delete
+            eliminar
           </Button>
           <Typography>
-            Industry: {exp.division}
+            Industria: {exp.division}
             <br />
-            City: {exp.city}
+            Ciudad: {exp.city}
             <br />
-            Amount/s: {exp.amount}
+            Cantidad/s: {exp.amount}
           </Typography>
         </Box>
       ))}

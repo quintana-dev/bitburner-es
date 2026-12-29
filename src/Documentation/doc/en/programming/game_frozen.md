@@ -1,13 +1,13 @@
-# Game Frozen or Stuck?
+# ¿Juego congelado o bloqueado?
 
-## Infinite Loop in Scripts
+## Bucle infinito en los scripts
 
-If your game is frozen or stuck in any way, then the most likely culprit is an infinitely running loop in your script.
-To get past the freezing, run the game with `?noScripts` in the URL:
+Si tu juego está congelado o bloqueado de alguna manera, lo más probable es que la causa sea un bucle infinito en tu script.
+Para salir del bloqueo, ejecuta el juego con `?noScripts` en la URL:
 
-[Link to no freeze](https://bitburner-official.github.io?noScripts)
+[Enlace sin bloqueo](https://bitburner-official.github.io?noScripts)
 
-Then, to fix your script, make sure you have a `sleep()` or any other timed function like `hack()` or `grow()` in any infinite loops:
+Luego, para corregir tu script, asegúrate de tener un `sleep()` o cualquier otra función temporizada como `hack()` o `grow()` en cualquier bucle infinito:
 
     while(true) {
         // This is an infinite loop that does something
@@ -15,7 +15,7 @@ Then, to fix your script, make sure you have a `sleep()` or any other timed func
         await ns.sleep(1000); // Add a 1s sleep to prevent freezing
     }
 
-Also make sure that each while loop gets to the `await`ed function or `break`, for example the next snippet has a `sleep()` function, but it nor any possible conditional breaks are never reached and therefore will crash the game:
+También asegúrate de que cada bucle while llegue a la función `await` o a `break`; por ejemplo, el siguiente fragmento tiene una función `sleep()`, pero ni ella ni ninguna posible ruptura condicional se alcanzan nunca y, por tanto, bloquearán el juego:
 
     while(true) {
         let currentMoney = ns.getServerMoneyAvailable("n00dles");
@@ -28,10 +28,10 @@ Also make sure that each while loop gets to the `await`ed function or `break`, f
         }
     }
 
-If `n00dles` current money is, for example, 75% of the maximum money, the script will reach neither `grow()` nor `break` and the game will crash.
-Adding a sleep like in the first example, or changing the code so that the `awaited` function or `break` is always reached, would prevent the crash.
+Si el dinero actual de `n00dles` es, por ejemplo, el 75% del dinero máximo, el script no alcanzará ni `grow()` ni `break` y el juego se bloqueará.
+Añadir un sleep como en el primer ejemplo, o cambiar el código para que siempre se alcance la función con `await` o el `break`, evitaría el bloqueo.
 
-Common infinite loop when translating the server purchasing script in starting guide to scripts is to have a while loop, where the condition's change is conditional:
+Un bucle infinito común al traducir el script de compra de servidores de la guía de inicio a scripts es tener un bucle while en el que el cambio de la condición es condicional:
 
     const ram = 8;
     let i = ns.cloud.getServerNames().length;
@@ -45,17 +45,17 @@ Common infinite loop when translating the server purchasing script in starting g
         }
     }
 
-If the player does not currently have enough money to purchase a server, the `if`'s condition will be false and `++i` will not be reached.
-Since the script doesn't have `sleep()` and value `i` will not change without the `if` being true, this will crash the game.
-Adding a `sleep()` that is always reached would prevent the crash.
+Si el jugador no tiene suficiente dinero en ese momento para comprar un servidor, la condición del `if` será falsa y no se alcanzará `++i`.
+Como el script no tiene `sleep()` y el valor `i` no cambiará sin que el `if` sea verdadero, esto bloqueará el juego.
+Añadir un `sleep()` que siempre se alcance evitaría el bloqueo.
 
-## Black screen
+## Pantalla negra
 
-If the game window becomes a black screen without the game itself crashing, this is caused by the game running too many concurrent scripts (the game runs on a browser and each tab can only use so much ram until it crashes).
-Depending on which scripts are running and your hardware, this number can vary between 50000 to 100000 instances (in version 2.0.2. In prior versions this number was about 1/5th of that).
-To prevent this from happening make sure to multithread the scripts as much as possible.
+Si la ventana del juego se vuelve negra sin que el juego en sí se bloquee, esto se debe a que el juego está ejecutando demasiados scripts concurrentes (el juego se ejecuta en un navegador y cada pestaña solo puede usar cierta cantidad de RAM antes de bloquearse).
+Dependiendo de qué scripts se estén ejecutando y de tu hardware, este número puede variar entre 50000 y 100000 instancias (en la versión 2.0.2. En versiones anteriores este número era aproximadamente 1/5 de eso).
+Para evitar que esto ocurra, asegúrate de usar múltiples hilos en los scripts tanto como sea posible.
 
-## Bug
+## Error
 
-Otherwise, the game is probably frozen/stuck due to a bug.
-To report a bug, follow the guidelines [here](../../../../../CONTRIBUTING.md#reporting-bugs).
+De lo contrario, probablemente el juego esté congelado/bloqueado debido a un error.
+Para informar de un error, sigue las pautas [aquí](../../../../../CONTRIBUTING.md#reporting-bugs).

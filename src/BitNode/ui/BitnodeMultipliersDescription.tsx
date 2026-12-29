@@ -37,7 +37,7 @@ export function BitNodeMultiplierDescription({ n, level, hideMultsIfCannotAccess
   return (
     <Box component={Paper} sx={{ mt: 1, p: 1 }}>
       <ListItemButton disableGutters onClick={() => setOpen((old) => !old)} sx={{ padding: "4px 8px" }}>
-        <ListItemText primary={<Typography variant="h6">Bitnode Multipliers</Typography>} />
+        <ListItemText primary={<Typography variant="h6">Multiplicadores de BitNode</Typography>} />
         {open ? <ExpandLess color="primary" /> : <ExpandMore color="primary" />}
       </ListItemButton>
       <Collapse in={open}>
@@ -143,14 +143,14 @@ interface IEndGameMultsProps extends IMultsProps {
 
 function GeneralMults({ mults }: IMultsProps): React.ReactElement {
   const rows: IBNMultRows = {
-    WorldDaemonDifficulty: { name: `${SpecialServers.WorldDaemon} Difficulty` },
+    WorldDaemonDifficulty: { name: `Dificultad de ${SpecialServers.WorldDaemon}` },
     DaedalusAugsRequirement: {
-      name: "Daedalus Augs Requirement",
+      name: "Requisito de aumentos de Daedalus",
       content: String(mults.DaedalusAugsRequirement),
     },
-    HacknetNodeMoney: { name: "Hacknet Production" },
-    CodingContractMoney: { name: "Coding Contract Reward" },
-    ClassGymExpGain: { name: "Class/Gym Exp" },
+    HacknetNodeMoney: { name: "Producción de Hacknet" },
+    CodingContractMoney: { name: "Recompensa de contratos de programación" },
+    ClassGymExpGain: { name: "Experiencia de clases/gimnasio" },
   };
 
   return <BNMultTable sectionName="General" rowData={rows} mults={mults} />;
@@ -158,79 +158,79 @@ function GeneralMults({ mults }: IMultsProps): React.ReactElement {
 
 function AugmentationMults({ mults }: IMultsProps): React.ReactElement {
   const rows: IBNMultRows = {
-    AugmentationMoneyCost: { name: "Money Cost" },
+    AugmentationMoneyCost: { name: "Coste en dinero" },
     AugmentationRepCost: {
-      name: "Reputation Cost",
+      name: "Coste en reputación",
       color: Settings.theme.rep,
     },
   };
 
-  return <BNMultTable sectionName="Augmentations" rowData={rows} mults={mults} />;
+  return <BNMultTable sectionName="Aumentos" rowData={rows} mults={mults} />;
 }
 
 function CompanyMults({ mults }: IMultsProps): React.ReactElement {
   const rows: IBNMultRows = {
     CompanyWorkMoney: {
-      name: "Work Money",
+      name: "Dinero por trabajo",
       color: Settings.theme.money,
     },
     CompanyWorkRepGain: {
-      name: "Work Reputation",
+      name: "Reputación por trabajo",
       color: Settings.theme.rep,
     },
-    CompanyWorkExpGain: { name: "Work Exp" },
+    CompanyWorkExpGain: { name: "Experiencia por trabajo" },
   };
 
-  return <BNMultTable sectionName="Company" rowData={rows} mults={mults} />;
+  return <BNMultTable sectionName="Empresa" rowData={rows} mults={mults} />;
 }
 
 function StockMults({ mults }: IMultsProps): React.ReactElement {
   const rows: IBNMultRows = {
-    FourSigmaMarketDataCost: { name: "Market Data Cost" },
-    FourSigmaMarketDataApiCost: { name: "Market Data API Cost" },
+    FourSigmaMarketDataCost: { name: "Coste de datos de mercado" },
+    FourSigmaMarketDataApiCost: { name: "Coste de la API de datos de mercado" },
   };
 
-  return <BNMultTable sectionName="Stock Market" rowData={rows} mults={mults} />;
+  return <BNMultTable sectionName="Mercado de valores" rowData={rows} mults={mults} />;
 }
 
 function FactionMults({ mults }: IMultsProps): React.ReactElement {
   const rows: IBNMultRows = {
-    FavorToDonateToFaction: { name: "Favor to Donate" },
+    FavorToDonateToFaction: { name: "Favor al donar" },
     FactionWorkRepGain: {
-      name: "Work Reputation",
+      name: "Reputación por trabajo",
       color: Settings.theme.rep,
     },
-    FactionWorkExpGain: { name: "Work Exp" },
+    FactionWorkExpGain: { name: "Experiencia por trabajo" },
     FactionPassiveRepGain: {
-      name: "Passive Rep",
+      name: "Reputación pasiva",
       color: Settings.theme.rep,
     },
   };
 
-  return <BNMultTable sectionName="Faction" rowData={rows} mults={mults} />;
+  return <BNMultTable sectionName="Facción" rowData={rows} mults={mults} />;
 }
 
 function CrimeMults({ mults }: IMultsProps): React.ReactElement {
   const rows: IBNMultRows = {
     CrimeExpGain: {
-      name: "Crime Exp",
+      name: "Experiencia por crimen",
     },
     CrimeMoney: {
-      name: "Crime Money",
+      name: "Dinero por crimen",
       color: Settings.theme.money,
     },
     CrimeSuccessRate: {
-      name: "Crime Success Rate",
+      name: "Probabilidad de éxito en crímenes",
     },
   };
 
-  return <BNMultTable sectionName="Crime" rowData={rows} mults={mults} />;
+  return <BNMultTable sectionName="Crimen" rowData={rows} mults={mults} />;
 }
 
 function DarknetMults({ mults }: IMultsProps): React.ReactElement {
   const rows: IBNMultRows = {
     DarknetMoneyMultiplier: {
-      name: "Darknet Money",
+      name: "Dinero de la Darknet",
       color: Settings.theme.money,
     },
   };
@@ -241,100 +241,100 @@ function DarknetMults({ mults }: IMultsProps): React.ReactElement {
 function SkillMults({ mults }: IMultsProps): React.ReactElement {
   const rows: IBNMultRows = {
     HackingLevelMultiplier: {
-      name: "Hacking Level",
+      name: "Nivel de hackeo",
       color: Settings.theme.hack,
     },
     StrengthLevelMultiplier: {
-      name: "Strength Level",
+      name: "Nivel de fuerza",
       color: Settings.theme.combat,
     },
     DefenseLevelMultiplier: {
-      name: "Defense Level",
+      name: "Nivel de defensa",
       color: Settings.theme.combat,
     },
     DexterityLevelMultiplier: {
-      name: "Dexterity Level",
+      name: "Nivel de destreza",
       color: Settings.theme.combat,
     },
     AgilityLevelMultiplier: {
-      name: "Agility Level",
+      name: "Nivel de agilidad",
       color: Settings.theme.combat,
     },
     CharismaLevelMultiplier: {
-      name: "Charisma Level",
+      name: "Nivel de carisma",
       color: Settings.theme.cha,
     },
   };
 
-  return <BNMultTable sectionName="Skills" rowData={rows} mults={mults} />;
+  return <BNMultTable sectionName="Habilidades" rowData={rows} mults={mults} />;
 }
 
 function HackingMults({ mults }: IMultsProps): React.ReactElement {
   const rows: IBNMultRows = {
     HackExpGain: {
-      name: "Hacking Exp",
+      name: "Experiencia de hackeo",
       color: Settings.theme.hack,
     },
     HackingSpeedMultiplier: {
-      name: "Hacking Speed",
+      name: "Velocidad de hackeo",
       color: Settings.theme.hack,
     },
-    ServerGrowthRate: { name: "Server Growth Rate" },
-    ServerMaxMoney: { name: "Server Max Money", color: Settings.theme.money },
-    ServerStartingMoney: { name: "Server Starting Money", color: Settings.theme.money },
-    ServerStartingSecurity: { name: "Server Starting Security" },
-    ServerWeakenRate: { name: "Server Weaken Rate" },
+    ServerGrowthRate: { name: "Tasa de crecimiento de servidores" },
+    ServerMaxMoney: { name: "Dinero máximo de servidores", color: Settings.theme.money },
+    ServerStartingMoney: { name: "Dinero inicial de servidores", color: Settings.theme.money },
+    ServerStartingSecurity: { name: "Seguridad inicial de servidores" },
+    ServerWeakenRate: { name: "Tasa de debilitamiento de servidores" },
     ManualHackMoney: {
-      name: "Money Gained From Manual Hack",
+      name: "Dinero obtenido por hackeo manual",
       color: Settings.theme.money,
-      tooltipText: `Influences how much money the player actually gains when they hack a server via the terminal. This is different from "Stolen Money From Hack". When the player hacks a server via the terminal, the amount of money in that server is reduced, but they do not gain that same amount.`,
+      tooltipText: `Influye en cuánto dinero gana realmente el jugador cuando hackea un servidor desde la terminal. Es distinto de "Dinero robado al hackear". Cuando el jugador hackea un servidor desde la terminal, la cantidad de dinero de ese servidor se reduce, pero no gana esa misma cantidad.`,
     },
     ScriptHackMoney: {
-      name: "Stolen Money From Hack",
+      name: "Dinero robado al hackear",
       color: Settings.theme.money,
-      tooltipText: "Influences how much money is stolen from a server when the player performs a hack against it.",
+      tooltipText: "Influye en cuánto dinero se roba de un servidor cuando el jugador realiza un hackeo contra él.",
     },
     ScriptHackMoneyGain: {
-      name: "Money Gained From Script Hack",
+      name: "Dinero obtenido por hackeo con script",
       color: Settings.theme.money,
-      tooltipText: `Influences how much money the player actually gains when a script hacks a server. This is different from "Stolen Money From Hack". When a script hacks a server, the amount of money in that server is reduced, but the player does not gain that same amount.`,
+      tooltipText: `Influye en cuánto dinero gana realmente el jugador cuando un script hackea un servidor. Es distinto de "Dinero robado al hackear". Cuando un script hackea un servidor, la cantidad de dinero de ese servidor se reduce, pero el jugador no gana esa misma cantidad.`,
     },
   };
 
-  return <BNMultTable sectionName="Hacking" rowData={rows} mults={mults} />;
+  return <BNMultTable sectionName="Hackeo" rowData={rows} mults={mults} />;
 }
 
 function CloudServersMults({ mults }: IMultsProps): React.ReactElement {
   const rows: IBNMultRows = {
     CloudServerCost: {
-      name: "Base Cost",
+      name: "Coste base",
       content: mults.CloudServerCost.toFixed(3),
     },
     CloudServerSoftcap: {
-      name: "Softcap Cost",
+      name: "Coste del límite",
       content: mults.CloudServerSoftcap.toFixed(3),
     },
-    CloudServerLimit: { name: "Server Limit" },
-    CloudServerMaxRam: { name: "Max RAM" },
-    HomeComputerRamCost: { name: "Home RAM Cost" },
+    CloudServerLimit: { name: "Límite de servidores" },
+    CloudServerMaxRam: { name: "RAM máxima" },
+    HomeComputerRamCost: { name: "Coste de RAM local" },
   };
 
-  return <BNMultTable sectionName="Cloud Servers" rowData={rows} mults={mults} />;
+  return <BNMultTable sectionName="Servidores en la nube" rowData={rows} mults={mults} />;
 }
 
 function InfiltrationMults({ mults }: IMultsProps): React.ReactElement {
   const rows: IBNMultRows = {
     InfiltrationMoney: {
-      name: "Infiltration Money",
+      name: "Dinero por infiltración",
       color: Settings.theme.money,
     },
     InfiltrationRep: {
-      name: "Infiltration Reputation",
+      name: "Reputación por infiltración",
       color: Settings.theme.rep,
     },
   };
 
-  return <BNMultTable sectionName="Infiltration" rowData={rows} mults={mults} />;
+  return <BNMultTable sectionName="Infiltración" rowData={rows} mults={mults} />;
 }
 
 function BladeburnerMults({ mults, hideMultsIfCannotAccessFeature }: IEndGameMultsProps): React.ReactElement {
@@ -344,15 +344,15 @@ function BladeburnerMults({ mults, hideMultsIfCannotAccessFeature }: IEndGameMul
 
   if (mults.BladeburnerRank === 0) {
     const rows: IBNMultRows = {
-      BladeburnerRank: { name: "Disabled", content: "" },
+      BladeburnerRank: { name: "Desactivado", content: "" },
     };
 
     return <BNMultTable sectionName="Bladeburner" rowData={rows} mults={mults} />;
   }
 
   const rows: IBNMultRows = {
-    BladeburnerRank: { name: "Rank Gain" },
-    BladeburnerSkillCost: { name: "Skill Cost" },
+    BladeburnerRank: { name: "Ganancia de rango" },
+    BladeburnerSkillCost: { name: "Coste de habilidades" },
   };
 
   return <BNMultTable sectionName="Bladeburner" rowData={rows} mults={mults} />;
@@ -365,14 +365,14 @@ function StanekMults({ mults, hideMultsIfCannotAccessFeature }: IEndGameMultsPro
 
   const extraSize = mults.StaneksGiftExtraSize.toFixed(5);
   const rows: IBNMultRows = {
-    StaneksGiftPowerMultiplier: { name: "Gift Power" },
+    StaneksGiftPowerMultiplier: { name: "Poder del Regalo" },
     StaneksGiftExtraSize: {
-      name: "Base Size Modifier",
+      name: "Modificador de tamaño base",
       content: `${mults.StaneksGiftExtraSize > defaultMultipliers.StaneksGiftExtraSize ? `+${extraSize}` : extraSize}`,
     },
   };
 
-  return <BNMultTable sectionName="Stanek's Gift" rowData={rows} mults={mults} />;
+  return <BNMultTable sectionName="Regalo de Stanek" rowData={rows} mults={mults} />;
 }
 
 function GangMults({ mults, hideMultsIfCannotAccessFeature }: IEndGameMultsProps): React.ReactElement {
@@ -382,13 +382,13 @@ function GangMults({ mults, hideMultsIfCannotAccessFeature }: IEndGameMultsProps
 
   const rows: IBNMultRows = {
     GangSoftcap: {
-      name: "Gang Softcap",
+      name: "Límite de la pandilla",
       content: mults.GangSoftcap.toFixed(3),
     },
-    GangUniqueAugs: { name: "Unique Augmentations" },
+    GangUniqueAugs: { name: "Aumentos únicos" },
   };
 
-  return <BNMultTable sectionName="Gang" rowData={rows} mults={mults} />;
+  return <BNMultTable sectionName="Pandilla" rowData={rows} mults={mults} />;
 }
 
 function CorporationMults({ mults, hideMultsIfCannotAccessFeature }: IEndGameMultsProps): React.ReactElement {
@@ -399,30 +399,30 @@ function CorporationMults({ mults, hideMultsIfCannotAccessFeature }: IEndGameMul
   if (mults.CorporationSoftcap < 0.15) {
     const rows: IBNMultRows = {
       CorporationSoftcap: {
-        name: "Disabled",
+        name: "Desactivado",
         content: "",
       },
     };
 
-    return <BNMultTable sectionName="Corporation" rowData={rows} mults={mults} />;
+    return <BNMultTable sectionName="Corporación" rowData={rows} mults={mults} />;
   }
 
   const rows: IBNMultRows = {
     CorporationSoftcap: {
-      name: "Corporation Softcap",
+      name: "Límite de la corporación",
       content: mults.CorporationSoftcap.toFixed(3),
     },
-    CorporationValuation: { name: "Valuation" },
-    CorporationDivisions: { name: "Division limit" },
+    CorporationValuation: { name: "Valoración" },
+    CorporationDivisions: { name: "Límite de divisiones" },
   };
 
-  return <BNMultTable sectionName="Corporation" rowData={rows} mults={mults} />;
+  return <BNMultTable sectionName="Corporación" rowData={rows} mults={mults} />;
 }
 
 function GoMults({ mults }: IMultsProps): React.ReactElement {
   const rows: IBNMultRows = {
-    GoPower: { name: "IPvGO Node Power bonus" },
+    GoPower: { name: "Bonificación de Poder de Nodos IPvGO" },
   };
 
-  return <BNMultTable sectionName="IPvGO Subnet Takeover" rowData={rows} mults={mults} />;
+  return <BNMultTable sectionName="Toma de subredes IPvGO" rowData={rows} mults={mults} />;
 }

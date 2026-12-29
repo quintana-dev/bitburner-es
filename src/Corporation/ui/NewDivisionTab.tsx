@@ -30,9 +30,9 @@ export function NewDivisionTab(props: IProps): React.ReactElement {
 
   const disabledText =
     corp.divisions.size >= corp.maxDivisions
-      ? "Corporation already has the maximum number of divisions"
+      ? "La corporación ya tiene el número máximo de divisiones"
       : corp.funds < data.startingCost
-      ? "Insufficient corporation funds"
+      ? "Fondos insuficientes de la corporación"
       : "";
 
   function newDivision(): void {
@@ -64,9 +64,9 @@ export function NewDivisionTab(props: IProps): React.ReactElement {
   return (
     <>
       <Typography>
-        {corp.name} has {corp.divisions.size} of {corp.maxDivisions} divisions.
+        {corp.name} tiene {corp.divisions.size} de {corp.maxDivisions} divisiones.
       </Typography>
-      <Typography>Create a new division to expand into a new industry:</Typography>
+      <Typography>Crea una nueva división para expandirte a una nueva industria:</Typography>
       <Select value={industry} onChange={onIndustryChange}>
         {allIndustries.map((industry) => (
           <MenuItem key={industry} value={industry}>
@@ -78,12 +78,12 @@ export function NewDivisionTab(props: IProps): React.ReactElement {
       <br />
       <br />
 
-      <Typography>Division name:</Typography>
+      <Typography>Nombre de la división:</Typography>
 
       <Box display="flex" alignItems="center">
         <TextField autoFocus={true} value={name} onChange={onNameChange} onKeyDown={onKeyDown} type="text"></TextField>{" "}
         <ButtonWithTooltip disabledTooltip={disabledText} onClick={newDivision}>
-          Expand
+          Expandir
         </ButtonWithTooltip>
       </Box>
     </>

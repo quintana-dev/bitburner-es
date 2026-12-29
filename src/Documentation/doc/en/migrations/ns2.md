@@ -1,24 +1,24 @@
-# "Netscript 2" Migration Guide
+# Guía de migración de "Netscript 2"
 
-In previous versions, the game supported two script formats:
+En versiones anteriores, el juego admitía dos formatos de script:
 
-- `.script` (also sometimes called "Netscript 1" or "NS1") files are ran through an interpreter that is based on a version of Javascript from 2009 (ES5).
+- Los archivos `.script` (también llamados a veces "Netscript 1" o "NS1") se ejecutan mediante un intérprete basado en una versión de JavaScript de 2009 (ES5).
 
-- `.js` (also sometimes called "Netscript 2" or "NS2") files are native javascript that is ran directly by the web browser. Modern features of javascript that are supported by your web browser are supported in `.js` files, because they are run as native js.
+- Los archivos `.js` (también llamados a veces "Netscript 2" o "NS2") son JavaScript nativo que el navegador web ejecuta directamente. Las características modernas de JavaScript que admite tu navegador son compatibles con los archivos `.js`, porque se ejecutan como JavaScript nativo.
 
-Support for running `.script` files was removed in version 3.0.
+El soporte para ejecutar archivos `.script` se eliminó en la versión 3.0.
 
-## Why do I have to change anything?
+## ¿Por qué tengo que cambiar algo?
 
-Since all ES5 code is still valid Javascript, you may be wondering why the old code doesn't just work when renamed to `.js`. In this section, some key differences are explained.
+Como todo el código ES5 sigue siendo JavaScript válido, puede que te preguntes por qué el código antiguo no funciona simplemente al renombrarlo a `.js`. En esta sección se explican algunas diferencias clave.
 
-- **API access method**: In `.script` files, the game API is available at top-level scope within the file, as if they were at global scope. In `.js` files, the game API is passed as an argument into a script's `main` function, and is not available at top-level scope.
-- **Execution differences**: Running a `.script` file begins code execution at the top of the file. Running a `.js` file launches the `main` function (passing the game API in as the first argument, typically named `ns`).
-- **Timing differences**: In `.script` files, code execution contains automatic delays between every statement. In `.js` files, the code is being run natively so there are no builtin delays, so any needed delays must be added manually.
+- **Método de acceso a la API**: en los archivos `.script`, la API del juego está disponible en el ámbito de nivel superior del archivo, como si estuviera en el ámbito global. En los archivos `.js`, la API del juego se pasa como argumento a la función `main` del script y no está disponible en el ámbito de nivel superior.
+- **Diferencias de ejecución**: ejecutar un archivo `.script` comienza la ejecución del código en la parte superior del archivo. Ejecutar un archivo `.js` lanza la función `main` (pasando la API del juego como primer argumento, normalmente llamado `ns`).
+- **Diferencias de tiempos**: en los archivos `.script`, la ejecución del código contiene retrasos automáticos entre cada declaración. En los archivos `.js`, el código se ejecuta de forma nativa, por lo que no hay retrasos integrados; cualquier retraso necesario debe añadirse manualmente.
 
-## Basic steps for script migration
+## Pasos básicos para migrar un script
 
-1. Wrap the entire script inside of an exported main function, like so:
+1. Envuelve todo el script dentro de una función main exportada, así:
 
 ```js
 /** @param {NS} ns */
@@ -27,12 +27,12 @@ export async function main(ns) {
 }
 ```
 
-2. Add `ns.` as a prefix to all game functions or objects (such as `ns.hack()` or `ns.args`).
-3. If a function returns a `Promise`, you need to put the `await` keyword before it (With the JSDoc comment you can hover over the function to see the return type). Note that only functions declared as `async` are allowed to `await` anything, and typically you should also await the calls to your own `async` functions.
-4. Because there are no forced delays, an infinite loop will cause the game to hang if a delay is not manually added. Such loops should `await` a function (usually `ns.sleep()`) at least once to avoid this.
-5. The `var` keyword is rarely used in modern js for declaring variables. `let` or `const` (if the variable is never reassigned) keywords are preferred. This change is not required.
+2. Añade `ns.` como prefijo a todas las funciones u objetos del juego (como `ns.hack()` o `ns.args`).
+3. Si una función devuelve una `Promise`, necesitas poner la palabra clave `await` antes de ella (con el comentario JSDoc puedes pasar el cursor sobre la función para ver el tipo de retorno). Ten en cuenta que solo las funciones declaradas como `async` pueden usar `await`, y normalmente también deberías usar await en las llamadas a tus propias funciones `async`.
+4. Como no hay retrasos forzados, un bucle infinito hará que el juego se bloquee si no se añade un retraso manualmente. Dichos bucles deberían usar `await` en una función (normalmente `ns.sleep()`) al menos una vez para evitarlo.
+5. La palabra clave `var` rara vez se usa en JavaScript moderno para declarar variables. Se prefieren las palabras clave `let` o `const` (si la variable nunca se reasigna). Este cambio no es obligatorio.
 
-## Example migration
+## Ejemplo de migración
 
 Original (`early-hacking-template.script`):
 
@@ -52,7 +52,7 @@ while (true) {
 }
 ```
 
-Migrated (`early-hacking-template.js`):
+Migrado (`early-hacking-template.js`):
 
 ```js
 /** @param {NS} ns */
@@ -73,6 +73,6 @@ export async function main(ns) {
 }
 ```
 
-## Additional problems or edge cases
+## Problemas adicionales o casos límite
 
-To get additional help with the migration, please join the [official Discord server](https://discord.gg/TFc3hKD).
+Para obtener ayuda adicional con la migración, únete al [servidor oficial de Discord](https://discord.gg/TFc3hKD).

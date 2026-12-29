@@ -106,13 +106,13 @@ export function RecoveryRoot({ softReset, crashReport, resetError }: IProps): Re
   if (sourceError instanceof UnsupportedSaveData) {
     instructions = (
       <Typography variant="h4" color={Settings.theme.warning}>
-        Please update your browser.
+        Actualiza tu navegador, por favor.
       </Typography>
     );
   } else if (sourceError instanceof InvalidSaveData) {
     instructions = (
       <Typography variant="h4" color={Settings.theme.warning}>
-        Your save data is invalid. Please import a valid backup save file.
+        Tus datos de guardado no son válidos. Importa un archivo de partida de respaldo válido.
       </Typography>
     );
   } else if (
@@ -123,36 +123,37 @@ export function RecoveryRoot({ softReset, crashReport, resetError }: IProps): Re
       <Typography variant="h5" color={Settings.theme.warning}>
         {loadedSaveObjectMiniDump.VersionSave !== undefined && (
           <>
-            Your save data is from a newer version (Version number: {loadedSaveObjectMiniDump.VersionSave}). The current
-            version number is {CONSTANTS.VersionNumber}.
+            Tus datos de guardado son de una versión más nueva (Número de versión:{" "}
+            {loadedSaveObjectMiniDump.VersionSave}). El número de versión actual es {CONSTANTS.VersionNumber}.
             <br />
           </>
         )}
-        Please check if you are using the correct build. This may happen when you load the save data of the dev build
-        (Steam Beta or https://bitburner-official.github.io/bitburner-src) on the stable build.
+        Verifica que estés usando la compilación correcta. Esto puede ocurrir cuando cargas los datos de guardado de la
+        compilación de desarrollo (Steam Beta o https://bitburner-official.github.io/bitburner-src) en la compilación
+        estable.
       </Typography>
     );
   } else {
     instructions = (
       <Box>
-        <Typography>It is recommended to alert a developer.</Typography>
+        <Typography>Se recomienda avisar a un desarrollador.</Typography>
         <Typography>
           <Link href={crashReport?.issueUrl ?? newIssueUrl} target="_blank">
-            File an issue on github
+            Reportar un problema en GitHub
           </Link>
         </Typography>
         <Typography>
           <Link href="https://discord.gg/TFc3hKD" target="_blank">
-            Post in the #bug-report channel on Discord.
+            Publica en el canal #bug-report de Discord.
           </Link>
         </Typography>
         <Typography>
           <Link href="https://www.reddit.com/r/Bitburner/" target="_blank">
-            Make a reddit post
+            Haz una publicación en Reddit
           </Link>
         </Typography>
         <Typography variant="h4" color={Settings.theme.warning}>
-          Please include your save file and the crash report.
+          Incluye tu archivo de partida y el informe de errores.
         </Typography>
       </Box>
     );
@@ -167,10 +168,10 @@ export function RecoveryRoot({ softReset, crashReport, resetError }: IProps): Re
 
   return (
     <Box sx={{ padding: "8px 16px", minHeight: "100vh", boxSizing: "border-box" }}>
-      <Typography variant="h3">RECOVERY MODE ACTIVATED</Typography>
+      <Typography variant="h3">MODO DE RECUPERACIÓN ACTIVADO</Typography>
       <Typography>
-        There was an error with your save file and the game went into recovery mode. In this mode, saving is disabled
-        and the game will automatically export your save file to prevent corruption.
+        Ocurrió un error con tu archivo de guardado y el juego entró en modo de recuperación. En este modo, guardar está
+        deshabilitado y el juego exportará automáticamente tu archivo de guardado para evitar que se corrompa.
       </Typography>
       <br />
       {sourceError && (
@@ -183,24 +184,25 @@ export function RecoveryRoot({ softReset, crashReport, resetError }: IProps): Re
       )}
       {instructions}
       <div>
-        <Button onClick={exportSaveFile}>Export save file</Button>
+        <Button onClick={exportSaveFile}>Exportar archivo de guardado</Button>
         {crashReport && (
           <Button onClick={() => exportCrashReport(crashReport.body)} style={{ marginLeft: "20px" }}>
-            Export crash report
+            Exportar informe de errores
           </Button>
         )}
       </div>
       <br />
       {canDisableRecoveryMode && (
         <Typography>
-          You can disable the recovery mode, but the game may not work correctly, and your save data may be corrupted.
+          Puedes desactivar el modo de recuperación, pero es posible que el juego no funcione correctamente y que tus
+          datos de guardado se corrompan.
         </Typography>
       )}
       <ButtonGroup sx={{ my: 2 }}>
         {canDisableRecoveryMode && (
-          <Tooltip title="Disable the recovery mode and attempt to head back to the terminal page. This may or may not work. Ensure you saved the recovery file.">
+          <Tooltip title="Desactiva el modo de recuperación e intenta volver a la página de Terminal. Puede funcionar o no. Asegúrate de haber guardado el archivo de recuperación.">
             <Button onClick={recover} startIcon={<DirectionsRunIcon />}>
-              Disable Recovery Mode
+              Desactivar modo de recuperación
             </Button>
           </Tooltip>
         )}
@@ -213,7 +215,7 @@ export function RecoveryRoot({ softReset, crashReport, resetError }: IProps): Re
           {crashReport.metadata.error.stack && (
             <Paper>
               <TextField
-                label="Stack Trace"
+                label="Traza de la pila"
                 value={crashReport.metadata.error.stack}
                 variant="outlined"
                 multiline
@@ -223,13 +225,14 @@ export function RecoveryRoot({ softReset, crashReport, resetError }: IProps): Re
             </Paper>
           )}
           <Typography variant="h4" color={Settings.theme.warning}>
-            Do NOT take a screenshot of this screen. You must post the bug report text below.
+            NO tomes una captura de pantalla de esta pantalla. Debes publicar el texto del informe de errores que
+            aparece abajo.
           </Typography>
           <Paper sx={{ px: 2, pt: 1, pb: 2, mt: 2 }}>
             <Typography variant="h5">{crashReport.title}</Typography>
             <Box sx={{ my: 2 }}>
               <TextField
-                label={<Typography sx={{ fontSize: "20px" }}>Bug Report Text</Typography>}
+                label={<Typography sx={{ fontSize: "20px" }}>Texto del informe de errores</Typography>}
                 value={crashReport.body}
                 variant="outlined"
                 color="secondary"
@@ -243,7 +246,7 @@ export function RecoveryRoot({ softReset, crashReport, resetError }: IProps): Re
                 }}
               />
             </Box>
-            <Tooltip title="Submitting an issue to GitHub really helps us improve the game!">
+            <Tooltip title="¡Enviar un informe de problema a GitHub nos ayuda mucho a mejorar el juego!">
               <Button
                 component={Link}
                 startIcon={<GitHubIcon />}
@@ -252,7 +255,7 @@ export function RecoveryRoot({ softReset, crashReport, resetError }: IProps): Re
                 href={crashReport.issueUrl ?? newIssueUrl}
                 target={"_blank"}
               >
-                Submit Issue to GitHub
+                Enviar problema a GitHub
               </Button>
             </Tooltip>
           </Paper>

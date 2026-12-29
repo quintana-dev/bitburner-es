@@ -53,43 +53,43 @@ export function SellProductModal(props: IProps): React.ReactElement {
   return (
     <Modal open={props.open} onClose={props.onClose}>
       <Typography>
-        Enter the maximum amount of {props.product.name} you would like to sell per second, as well as the price at
-        which you would like to sell.
+        Ingresa la cantidad máxima de {props.product.name} que quieres vender por segundo, así como el precio al que
+        quieres venderlo.
         <br />
         <br />
-        If the sell amount is set to 0, then the product will not be sold. If the sell price is set to 0, then the
-        product will be discarded.
+        Si la cantidad a vender se establece en 0, el producto no se venderá. Si el precio de venta se establece en 0,
+        el producto se descartará.
         <br />
         <br />
-        Setting the sell amount to 'MAX' will result in you always selling the maximum possible amount of the product.
+        Establecer la cantidad a vender en 'MAX' hará que siempre vendas la máxima cantidad posible del producto.
         <br />
         <br />
-        When setting the sell amount, you can use the 'PROD' variable to designate a dynamically changing amount that
-        depends on your production. For example, if you set the sell amount to 'PROD-1' then you will always sell 1 less
-        of the product than you produce.
+        Al establecer la cantidad a vender, puedes usar la variable 'PROD' para designar una cantidad dinámica que
+        depende de tu producción. Por ejemplo, si estableces la cantidad a vender en 'PROD-1', siempre venderás 1
+        unidad menos del producto de la que produces.
         <br />
         <br />
-        When setting the sell price, you can use the 'MP' variable to set a dynamically changing price that depends on
-        the product's estimated market price. For example, if you set it to 'MP*5' then it will always be sold at five
-        times the estimated market price.
+        Al establecer el precio de venta, puedes usar la variable 'MP' para fijar un precio dinámico que depende del
+        precio de mercado estimado del producto. Por ejemplo, si lo estableces en 'MP*5', siempre se venderá a cinco
+        veces el precio de mercado estimado.
       </Typography>
       <br />
       <TextField
         value={amt}
         autoFocus={true}
         type="text"
-        placeholder="Sell amount"
+        placeholder="Cantidad a vender"
         onChange={onAmtChange}
         onKeyDown={onKeyDown}
       />
-      <TextField value={price} type="text" placeholder="Sell price" onChange={onPriceChange} onKeyDown={onKeyDown} />
+      <TextField value={price} type="text" placeholder="Precio de venta" onChange={onPriceChange} onKeyDown={onKeyDown} />
       <Button onClick={sellProduct} style={{ marginLeft: ".5rem", marginRight: ".5rem" }}>
-        Confirm
+        Confirmar
       </Button>
       <FormControlLabel
         style={{ marginRight: ".5rem" }}
         control={<Switch checked={checked} onChange={onCheckedChange} />}
-        label={<Typography>Set for all cities</Typography>}
+        label={<Typography>Establecer para todas las ciudades</Typography>}
       />
       {props.div.hasResearch("Market-TA.I") && (
         <FormControlLabel
@@ -104,9 +104,9 @@ export function SellProductModal(props: IProps): React.ReactElement {
             <Tooltip
               title={
                 <Typography>
-                  If this is enabled, then this Material will automatically be sold at market price + markup.
+                  Si está activado, este material se venderá automáticamente al precio de mercado + margen.
                   <br />
-                  This overrides player set pricing and gets overriden by an active TA2.
+                  Esto anula el precio fijado por el jugador y es anulado por un TA2 activo.
                 </Typography>
               }
             >
@@ -127,10 +127,10 @@ export function SellProductModal(props: IProps): React.ReactElement {
             <Tooltip
               title={
                 <Typography>
-                  If this is enabled, then this Material will automatically be sold at the optimal price such that the
-                  amount sold matches the amount specified.
+                  Si está activado, este material se venderá automáticamente al precio óptimo para que la cantidad
+                  vendida coincida con la cantidad especificada.
                   <br />
-                  This overrides player set pricing and TA1.
+                  Esto anula el precio fijado por el jugador y TA1.
                 </Typography>
               }
             >

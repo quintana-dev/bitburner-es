@@ -43,7 +43,7 @@ import { handleGetSaveDataInfoError } from "../../utils/ErrorHandler";
 import { OptionSwitch } from "./OptionSwitch";
 
 const ComparisonIcon = ({ isBetter }: { isBetter: boolean }): JSX.Element => {
-  const title = isBetter ? "Imported value is larger!" : "Imported value is smaller!";
+  const title = isBetter ? "¡El valor importado es mayor!" : "¡El valor importado es menor!";
   const icon = isBetter ? <ThumbUpAlt color="success" /> : <ThumbDownAlt color="error" />;
 
   return <Tooltip title={title}>{icon}</Tooltip>;
@@ -98,6 +98,14 @@ const useStyles = makeStyles()((theme: Theme) => ({
 
 // TODO: move to game constants and/or extract as an enum
 const playerSkills: (keyof Skills)[] = ["hacking", "strength", "defense", "dexterity", "agility", "charisma"];
+const skillDisplayNames: Partial<Record<keyof Skills, string>> = {
+  hacking: "Hackeo",
+  strength: "Fuerza",
+  defense: "Defensa",
+  dexterity: "Destreza",
+  agility: "Agilidad",
+  charisma: "Carisma",
+};
 
 let initialAutosave = 0;
 
@@ -167,44 +175,44 @@ export const ImportSaveComparison = (props: { saveData: SaveData; automatic: boo
   return (
     <Box className={classes.root}>
       <Typography variant="h4" sx={{ mb: 2 }}>
-        Import Save Comparison
+        Comparación de partida importada
       </Typography>
       {props.automatic && (
         <Typography sx={{ mb: 2 }}>
-          We've found a <b>NEWER save</b> that you may want to use instead.
+          Encontramos una partida <b>MÁS NUEVA</b> que quizás quieras usar en su lugar.
         </Typography>
       )}
       <Typography variant="body1" sx={{ mb: 2 }}>
-        Your current game's data is on the left and the data that will be imported is on the right.
+        Los datos de tu partida actual están a la izquierda y los datos que se importarán están a la derecha.
         <br />
-        Please double check everything is fine before proceeding!
+        ¡Verifica que todo esté correcto antes de continuar!
       </Typography>
       <TableContainer color="secondary" component={Paper}>
         <Table>
           <TableHead>
             <TableRow>
               <TableCell></TableCell>
-              <TableCell>Current Game</TableCell>
-              <TableCell>Being Imported</TableCell>
+              <TableCell>Partida actual</TableCell>
+              <TableCell>A importar</TableCell>
               <TableCell></TableCell>
             </TableRow>
           </TableHead>
 
           <TableBody>
             <TableRow>
-              <TableCell>Game Identifier</TableCell>
-              <TableCell>{currentData.playerData?.identifier ?? "n/a"}</TableCell>
-              <TableCell>{importData.playerData?.identifier ?? "n/a"}</TableCell>
+              <TableCell>Identificador de partida</TableCell>
+              <TableCell>{currentData.playerData?.identifier ?? "N/D"}</TableCell>
+              <TableCell>{importData.playerData?.identifier ?? "N/D"}</TableCell>
               <TableCell>
                 {importData.playerData?.identifier !== currentData.playerData?.identifier && (
-                  <Tooltip title="These are two different games!">
+                  <Tooltip title="¡Son dos partidas diferentes!">
                     <WarningIcon color="warning" />
                   </Tooltip>
                 )}
               </TableCell>
             </TableRow>
             <TableRow>
-              <TableCell>Playtime</TableCell>
+              <TableCell>Tiempo de juego</TableCell>
               <TableCell>{convertTimeMsToTimeElapsedString(currentData.playerData?.totalPlaytime ?? 0)}</TableCell>
               <TableCell>{convertTimeMsToTimeElapsedString(importData.playerData?.totalPlaytime ?? 0)}</TableCell>
               <TableCell>
@@ -219,16 +227,16 @@ export const ImportSaveComparison = (props: { saveData: SaveData; automatic: boo
             </TableRow>
 
             <TableRow>
-              <TableCell>Saved On</TableCell>
+              <TableCell>Guardada el</TableCell>
               <TableCell>
                 {(currentData.playerData?.lastSave ?? 0) > 0
                   ? new Date(currentData.playerData?.lastSave ?? 0).toLocaleString()
-                  : "n/a"}
+                  : "N/D"}
               </TableCell>
               <TableCell>
                 {(importData.playerData?.lastSave ?? 0) > 0
                   ? new Date(importData.playerData?.lastSave ?? 0).toLocaleString()
-                  : "n/a"}
+                  : "N/D"}
               </TableCell>
               <TableCell>
                 {importData.playerData?.lastSave !== currentData.playerData?.lastSave && (
@@ -240,7 +248,7 @@ export const ImportSaveComparison = (props: { saveData: SaveData; automatic: boo
             </TableRow>
 
             <TableRow>
-              <TableCell>Money</TableCell>
+              <TableCell>Dinero</TableCell>
               <TableCell>{formatMoney(currentData.playerData?.money ?? 0)}</TableCell>
               <TableCell>{formatMoney(importData.playerData?.money ?? 0)}</TableCell>
               <TableCell>
@@ -254,10 +262,10 @@ export const ImportSaveComparison = (props: { saveData: SaveData; automatic: boo
 
             <TableRow>
               <TableCell colSpan={4}>
-                <IconButton aria-label="expand row" size="small" onClick={toggleSkillsExpand}>
+                <IconButton aria-label="expandir fila" size="small" onClick={toggleSkillsExpand}>
                   {isSkillsExpanded ? <KeyboardArrowUpIcon /> : <KeyboardArrowDownIcon />}
                 </IconButton>
-                Skills
+                Habilidades
               </TableCell>
             </TableRow>
             <TableRow>
@@ -271,7 +279,7 @@ export const ImportSaveComparison = (props: { saveData: SaveData; automatic: boo
                         const importSkill = importData.playerData?.skills[skill] ?? 0;
                         return (
                           <TableRow key={skill}>
-                            <TableCell className={classes.skillTitle}>{skill}</TableCell>
+                            <TableCell className={classes.skillTitle}>{skillDisplayNames[skill] ?? skill}</TableCell>
                             <TableCell>{formatNumberNoSuffix(currentSkill, 0)}</TableCell>
                             <TableCell>{formatNumberNoSuffix(importSkill, 0)}</TableCell>
                             <TableCell>
@@ -292,10 +300,10 @@ export const ImportSaveComparison = (props: { saveData: SaveData; automatic: boo
 
             <TableRow>
               <TableCell colSpan={4}>
-                <IconButton aria-label="expand row" size="small" onClick={toggleOthersExpand}>
+                <IconButton aria-label="expandir fila" size="small" onClick={toggleOthersExpand}>
                   {isOthersExpanded ? <KeyboardArrowUpIcon /> : <KeyboardArrowDownIcon />}
                 </IconButton>
-                Others
+                Otros
               </TableCell>
             </TableRow>
             <TableRow>
@@ -304,7 +312,7 @@ export const ImportSaveComparison = (props: { saveData: SaveData; automatic: boo
                   <Table>
                     <TableBody>
                       <TableRow>
-                        <TableCell>Augmentations</TableCell>
+                        <TableCell>Aumentos</TableCell>
                         <TableCell>{currentData.playerData?.augmentations}</TableCell>
                         <TableCell>{importData.playerData?.augmentations}</TableCell>
                         <TableCell>
@@ -320,7 +328,7 @@ export const ImportSaveComparison = (props: { saveData: SaveData; automatic: boo
                       </TableRow>
 
                       <TableRow>
-                        <TableCell>Factions</TableCell>
+                        <TableCell>Facciones</TableCell>
                         <TableCell>{currentData.playerData?.factions}</TableCell>
                         <TableCell>{importData.playerData?.factions}</TableCell>
                         <TableCell>
@@ -334,7 +342,7 @@ export const ImportSaveComparison = (props: { saveData: SaveData; automatic: boo
                         </TableCell>
                       </TableRow>
                       <TableRow>
-                        <TableCell>Achievements</TableCell>
+                        <TableCell>Logros</TableCell>
                         <TableCell>{currentData.playerData?.achievements}</TableCell>
                         <TableCell>{importData.playerData?.achievements}</TableCell>
                         <TableCell>
@@ -349,8 +357,8 @@ export const ImportSaveComparison = (props: { saveData: SaveData; automatic: boo
                       </TableRow>
 
                       <TableRow>
-                        <Tooltip title="The total SF levels owned, except for SF-1 Exploit levels.">
-                          <TableCell>Source File Levels</TableCell>
+                        <Tooltip title="El total de niveles de Source-File que posees, excepto los niveles de Exploit de SF-1.">
+                          <TableCell>Niveles de Source-File</TableCell>
                         </Tooltip>
                         <TableCell>{currentData.playerData?.sourceFiles}</TableCell>
                         <TableCell>{importData.playerData?.sourceFiles}</TableCell>
@@ -366,7 +374,7 @@ export const ImportSaveComparison = (props: { saveData: SaveData; automatic: boo
                       </TableRow>
 
                       <TableRow>
-                        <Tooltip title="Number of exploits owned.">
+                        <Tooltip title="Cantidad de exploits que posees.">
                           <TableCell>Exploits</TableCell>
                         </Tooltip>
                         <TableCell>{currentData.playerData?.exploits}</TableCell>
@@ -383,7 +391,7 @@ export const ImportSaveComparison = (props: { saveData: SaveData; automatic: boo
                       </TableRow>
 
                       <TableRow>
-                        <Tooltip title="The player's current BitNode.">
+                        <Tooltip title="El BitNode actual del jugador.">
                           <TableCell>BitNode</TableCell>
                         </Tooltip>
                         <TableCell>
@@ -407,25 +415,25 @@ export const ImportSaveComparison = (props: { saveData: SaveData; automatic: boo
       <OptionSwitch
         checked={syncSteamAchievements}
         onChange={(newValue) => setSyncSteamAchievements(newValue)}
-        text="Sync Steam achievements"
+        text="Sincronizar logros de Steam"
         tooltip={
           <>
-            This setting is only used in the Steam app. If this setting is enabled, the game will automatically sync
-            your unlocked Steam achievements to Steam Cloud.
+            Este ajuste solo se usa en la aplicación de Steam. Si está activado, el juego sincronizará automáticamente
+            tus logros de Steam desbloqueados con Steam Cloud.
           </>
         }
       />
 
       <Box sx={{ display: "flex", justifyContent: "flex-end" }}>
         <ButtonGroup>
-          <Tooltip title="Continue with current save">
+          <Tooltip title="Continuar con la partida actual">
             <Button onClick={handleGoBack} sx={{ my: 2 }} startIcon={<ArrowBackIcon />} color="secondary">
-              Take me back!
+              ¡Llévame de vuelta!
             </Button>
           </Tooltip>
-          <Tooltip title="Import newer save and reload">
+          <Tooltip title="Importar la partida más nueva y recargar">
             <Button onClick={openImportModal} sx={{ my: 2 }} startIcon={<DirectionsRunIcon />} color="warning">
-              Proceed with import
+              Continuar con la importación
             </Button>
           </Tooltip>
         </ButtonGroup>
@@ -439,11 +447,12 @@ export const ImportSaveComparison = (props: { saveData: SaveData; automatic: boo
           }}
           confirmationText={
             <>
-              Importing new save game data will <strong>completely wipe</strong> the current game data!
+              Importar los datos de la nueva partida <strong>borrará por completo</strong> los datos actuales del
+              juego.
               <br />
             </>
           }
-          additionalButton={<Button onClick={closeImportModal}>Cancel</Button>}
+          additionalButton={<Button onClick={closeImportModal}>Cancelar</Button>}
         />
       </Box>
     </Box>

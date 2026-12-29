@@ -115,29 +115,29 @@ function SourceFileOverrides({
     }
   }, [sourceFileOverrides, firstSourceFile]);
 
-  const basicNote = `Changing the active level of a SF is temporary; you still permanently own that SF level. For example, if
-  you enter BN 1.3 while having SF 1.2 but with the active level set to 0, you will not get the bonuses from SF
-  1.1 or SF 1.2, but you will still earn SF 1.3 when destroying the BN.`;
+  const basicNote = `Cambiar el nivel activo de un SF es temporal; sigues poseyendo ese nivel de SF de forma permanente. Por ejemplo, si
+  entras en el BN 1.3 teniendo el SF 1.2 pero con el nivel activo en 0, no recibirás las bonificaciones del SF
+  1.1 ni del SF 1.2, pero aun así ganarás el SF 1.3 al destruir el BN.`;
   const note = currentSourceFiles.has(10) ? (
     <>
-      <Typography>Note:</Typography>
+      <Typography>Nota:</Typography>
       <ul style={{ marginTop: 0 }}>
         <li>{basicNote}</li>
         <li>
-          Changing the active level of SF 10 does not affect your current sleeves or the maximum number of sleeves.
+          Cambiar el nivel activo del SF 10 no afecta a tus mangas actuales ni al número máximo de mangas.
         </li>
       </ul>
     </>
   ) : (
     <>
-      <Typography>Note: {basicNote}</Typography>
+      <Typography>Nota: {basicNote}</Typography>
       <br />
     </>
   );
 
   return (
     <>
-      <Typography>Override active level of Source-File:</Typography>
+      <Typography>Sobrescribir el nivel activo del Source-File:</Typography>
       <br />
       <Typography component="div">{note}</Typography>
       <div>
@@ -173,17 +173,17 @@ function SourceFileOverrides({
           }}
           sx={{ marginLeft: "1rem" }}
         >
-          Add
+          Añadir
         </Button>
         <ButtonWithTooltip
-          normalTooltip="Remove all overridden SF"
-          disabledTooltip={sourceFileOverrides.size === 0 ? "No overridden SF" : ""}
+          normalTooltip="Quitar todos los SF sobrescritos"
+          disabledTooltip={sourceFileOverrides.size === 0 ? "No hay SF sobrescritos" : ""}
           onClick={() => {
             callbacks.setSfOverrides(new JSONMap());
           }}
           buttonProps={{ sx: { marginLeft: "1rem" } }}
         >
-          Remove all
+          Quitar todos
         </ButtonWithTooltip>
       </div>
       <br />
@@ -193,8 +193,8 @@ function SourceFileOverrides({
             <tbody>
               <tr>
                 <td>
-                  <Tooltip title="Set active level for all chosen SF">
-                    <Typography minWidth="7rem">Set all SF</Typography>
+                  <Tooltip title="Establecer el nivel activo para todos los SF elegidos">
+                    <Typography minWidth="7rem">Establecer todos los SF</Typography>
                   </Tooltip>
                 </td>
                 <td>
@@ -264,7 +264,7 @@ function IntelligenceOverride({
         <>
           <Typography component="div" display="flex" gap="1rem">
             <Typography display="flex" alignItems="center">
-              Override Intelligence:
+              Sobrescribir Inteligencia:
             </Typography>
             <TextField
               sx={{ maxWidth: "4rem" }}
@@ -289,35 +289,35 @@ function IntelligenceOverride({
       tooltip={
         <>
           <Typography component="div">
-            Your intelligence and your Sleeves' intelligence will be temporarily set to this value if it is lower than
-            their current values. For example:
+            Tu inteligencia y la de tus Mangas se establecerán temporalmente en este valor si es inferior a sus
+            valores actuales. Por ejemplo:
             <ul>
               <li>
-                If your intelligence is 1000 and you set this value to 500, your intelligence will be temporarily set to
-                500.
+                Si tu inteligencia es 1000 y estableces este valor en 500, tu inteligencia se establecerá
+                temporalmente en 500.
               </li>
               <li>
-                If a Sleeve's intelligence is 200 and you set this value to 500, that Sleeve's intelligence is still
-                200.
+                Si la inteligencia de una Manga es 200 y estableces este valor en 500, la inteligencia de esa Manga
+                seguirá siendo 200.
               </li>
             </ul>
           </Typography>
           <Typography>
-            Note that you still gain intelligence experience as normal.
+            Ten en cuenta que sigues ganando experiencia de inteligencia con normalidad.
             <br />
-            For example, suppose you have 1e6 intelligence exp (intelligence skill = 242) and set the intelligence
-            override to 100. At the start of the BitNode, your intelligence skill will be set to 100 (equivalent to
-            ~11255.318 intelligence exp).
+            Por ejemplo, supongamos que tienes 1e6 de experiencia de inteligencia (habilidad de inteligencia = 242) y
+            estableces la sobrescritura de inteligencia en 100. Al empezar el BitNode, tu habilidad de inteligencia se
+            establecerá en 100 (equivalente a ~11255.318 de experiencia de inteligencia).
             <br />
-            If you gain 500e3 intelligence exp during the BitNode, your intelligence skill will increase to 220 (total
-            intelligence exp = 11255 + 500e3 = 511255). After performing bitflume, the exp gained during the BitNode is
-            added to your original exp. Your intelligence skill will then become 255 (total intelligence exp = 1e6 +
-            500e3 = 1.5e6).
+            Si ganas 500e3 de experiencia de inteligencia durante el BitNode, tu habilidad de inteligencia subirá a 220
+            (experiencia de inteligencia total = 11255 + 500e3 = 511255). Después de usar bitflume, la experiencia
+            ganada durante el BitNode se suma a tu experiencia original. Tu habilidad de inteligencia pasará entonces a
+            255 (experiencia de inteligencia total = 1e6 + 500e3 = 1.5e6).
           </Typography>
           <br />
           <Typography>
-            The overridden intelligence will be shown in the character overview. You can hover your mouse over it to see
-            the original value.
+            La inteligencia sobrescrita se mostrará en el resumen del personaje. Puedes pasar el ratón por encima para
+            ver el valor original.
           </Typography>
         </>
       }
@@ -358,14 +358,14 @@ export function BitNodeAdvancedOptions({
   return (
     <Box component={Paper} sx={{ mt: 1, p: 1 }}>
       <ListItemButton disableGutters onClick={() => setOpen((old) => !old)} sx={{ padding: "4px 8px" }}>
-        <ListItemText primary={<Typography variant="h6">Advanced options</Typography>} />
+        <ListItemText primary={<Typography variant="h6">Opciones avanzadas</Typography>} />
         {open ? <ExpandLess color="primary" /> : <ExpandMore color="primary" />}
       </ListItemButton>
       <Collapse in={open}>
         <Box sx={{ padding: "0 1rem" }}>
           <Typography>
-            These options enable unique gameplay that is intended for experienced players. If you are a new player, you
-            can safely ignore these options and come back to try them later.
+            Estas opciones habilitan una forma de juego única pensada para jugadores experimentados. Si eres un jugador
+            nuevo, puedes ignorar estas opciones sin problema y volver más tarde para probarlas.
           </Typography>
           <br />
           <OptionSwitch
@@ -373,8 +373,8 @@ export function BitNodeAdvancedOptions({
             onChange={(value) => {
               callbacks.setBooleanOption("restrictHomePCUpgrade", value);
             }}
-            text="Restrict max RAM and core of Home PC"
-            tooltip="The home computer's maximum RAM and number of cores are lower than normal. Max RAM: 128GB. Max core: 1."
+            text="Restringir la RAM y los núcleos máximos del PC local"
+            tooltip="La RAM máxima y el número de núcleos de la computadora local son inferiores a lo normal. RAM máxima: 128 GB. Núcleos máximos: 1."
           />
           <OptionSwitch
             disabled={getSfLevel(2) === 0 && targetBitNode !== 2}
@@ -382,8 +382,8 @@ export function BitNodeAdvancedOptions({
             onChange={(value) => {
               callbacks.setBooleanOption("disableGang", value);
             }}
-            text="Disable Gang"
-            tooltip="Disable Gang, regardless of BitNode and SF level"
+            text="Desactivar pandillas"
+            tooltip="Desactiva las pandillas, independientemente del BitNode y del nivel de SF"
           />
           <OptionSwitch
             disabled={getSfLevel(3) === 0 && targetBitNode !== 3}
@@ -391,8 +391,8 @@ export function BitNodeAdvancedOptions({
             onChange={(value) => {
               callbacks.setBooleanOption("disableCorporation", value);
             }}
-            text="Disable Corporation"
-            tooltip="Disable Corporation, regardless of BitNode and SF level"
+            text="Desactivar corporación"
+            tooltip="Desactiva la corporación, independientemente del BitNode y del nivel de SF"
           />
           <OptionSwitch
             disabled={getSfLevel(6) === 0 && getSfLevel(7) === 0 && targetBitNode !== 6 && targetBitNode !== 7}
@@ -400,16 +400,16 @@ export function BitNodeAdvancedOptions({
             onChange={(value) => {
               callbacks.setBooleanOption("disableBladeburner", value);
             }}
-            text="Disable Bladeburner"
-            tooltip="Disable Bladeburner, regardless of BitNode and SF level"
+            text="Desactivar Bladeburner"
+            tooltip="Desactiva Bladeburner, independientemente del BitNode y del nivel de SF"
           />
           <OptionSwitch
             checked={bitNodeBooleanOptions.disable4SData}
             onChange={(value) => {
               callbacks.setBooleanOption("disable4SData", value);
             }}
-            text="Disable 4S Market Data"
-            tooltip="Disable 4S Market Data, regardless of BitNode and SF level"
+            text="Desactivar datos de mercado 4S"
+            tooltip="Desactiva los datos de mercado 4S, independientemente del BitNode y del nivel de SF"
           />
           <OptionSwitch
             disabled={getSfLevel(9) === 0 && targetBitNode !== 9}
@@ -417,8 +417,8 @@ export function BitNodeAdvancedOptions({
             onChange={(value) => {
               callbacks.setBooleanOption("disableHacknetServer", value);
             }}
-            text="Disable Hacknet Server"
-            tooltip="Disable Hacknet Server, regardless of BitNode and SF level. Hacknet Node is re-enabled in place of Hacknet Server."
+            text="Desactivar servidor de Hacknet"
+            tooltip="Desactiva el servidor de Hacknet, independientemente del BitNode y del nivel de SF. Se vuelve a habilitar el nodo de Hacknet en lugar del servidor de Hacknet."
           />
           <OptionSwitch
             disabled={getSfLevel(10) === 0 && targetBitNode !== 10}
@@ -426,8 +426,8 @@ export function BitNodeAdvancedOptions({
             onChange={(value) => {
               callbacks.setBooleanOption("disableSleeveExpAndAugmentation", value);
             }}
-            text="Disable Sleeves' experience and augmentation"
-            tooltip="Sleeves cannot gain experience or install augmentations"
+            text="Desactivar experiencia y aumentos de las Mangas"
+            tooltip="Las Mangas no pueden ganar experiencia ni instalar aumentos"
           />
           <IntelligenceOverride
             intelligenceOverride={intelligenceOverride}

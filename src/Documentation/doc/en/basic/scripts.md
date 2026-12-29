@@ -1,162 +1,162 @@
-# Before you start
+# Antes de empezar
 
-It is highly recommended that you have a basic familiarity with programming concepts like [`for`/`while` loops](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/for), [conditionals like `if`/`else`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/if...else), [`functions`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Functions),[`arrays`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/filter) and [`variables`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/const) before starting to write scripts - but you can start with basic skills and learn with practice.
+Se recomienda encarecidamente que tengas cierta familiaridad básica con conceptos de programación como [bucles `for`/`while`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/for), [condicionales como `if`/`else`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/if...else), [`funciones`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Functions), [arrays](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/filter) y [`variables`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/const) antes de empezar a escribir scripts, aunque puedes comenzar con habilidades básicas y aprender con la práctica.
 
-If you'd like to first learn a bit about programming, see [this page](../programming/learn.md).
+Si primero quieres aprender un poco sobre programación, consulta [esta página](../programming/learn.md).
 
 # Scripts
 
-Scripts you write in Bitburner are real, working JavaScript and can be used to automate basic hacking logic, and almost any mechanic in the game.
+Los scripts que escribes en Bitburner son JavaScript real y funcional, y se pueden usar para automatizar la lógica básica de hackeo y casi cualquier mecánica del juego.
 
-Running any script requires in-game [RAM](ram.md), with a minimum cost of 1.6 GB per script.
-More complex scripts and API functions generally require more [RAM](ram.md), which you will gain in many ways.
-Scripts can be run on any [server](servers.md) you have root access to, but not all servers you find will have useable RAM.
+Ejecutar cualquier script requiere [RAM](ram.md) en el juego, con un coste mínimo de 1.6 GB por script.
+Los scripts más complejos y las funciones de la API generalmente requieren más [RAM](ram.md), que obtendrás de muchas maneras.
+Los scripts se pueden ejecutar en cualquier [servidor](servers.md) al que tengas acceso root, pero no todos los servidores que encuentres tendrán RAM utilizable.
 
-## How Scripts work offline
+## Cómo funcionan los scripts sin conexión
 
-Being actual JavaScript, Bitburner also contains some quirks and limitations.
-For this reason, it is not possible for Bitburner scripts to run the same way at all times.
-However, you will continue to earn money and exp when Bitburner is not running, though at a slower rate.
-See [How Scripts Work Offline](../programming/offlineandbonustime.md) for more details.
+Al ser JavaScript real, Bitburner también contiene algunas peculiaridades y limitaciones.
+Por esta razón, no es posible que los scripts de Bitburner se ejecuten de la misma manera en todo momento.
+Sin embargo, seguirás ganando dinero y experiencia cuando Bitburner no esté en ejecución, aunque a un ritmo más lento.
+Consulta [Cómo funcionan los scripts sin conexión](../programming/offlineandbonustime.md) para más detalles.
 
-## Identifying a Script
+## Identificar un script
 
-Many commands and functions target other scripts running on the same or a different server.
-Therefore, there must be a way to specify which script you want to affect.
+Muchos comandos y funciones se dirigen a otros scripts que se ejecutan en el mismo servidor o en uno diferente.
+Por lo tanto, debe haber una forma de especificar qué script quieres afectar.
 
-One way to identify a script is by its unique PID (Process IDentifier).
-A PID number is returned from `ns.run()`, `ns.exec()`, etc; and is also shown in the output of `ns.ps()`.
+Una forma de identificar un script es mediante su PID único (Identificador de Proceso).
+Un número de PID se devuelve desde `ns.run()`, `ns.exec()`, etc., y también se muestra en la salida de `ns.ps()`.
 
-A second way to identify scripts is by filename, hostname **and** arguments.
-However, you will probably run multiple copies of a script with the same arguments, so this method is not necessarily **unique** to a script.
-In case of multiple matches, most functions will return an arbitrary one (typically the oldest).
+Una segunda forma de identificar scripts es por nombre de archivo, nombre de host **y** argumentos.
+Sin embargo, probablemente ejecutarás varias copias de un script con los mismos argumentos, así que este método no es necesariamente **único** para un script.
+En caso de múltiples coincidencias, la mayoría de las funciones devolverán una arbitraria (normalmente la más antigua).
 
-If searching by filename, arguments must be an **exact** match - both the order and [type](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/typeof) of the arguments you supply matter.
+Si buscas por nombre de archivo, los argumentos deben coincidir **exactamente**; tanto el orden como el [tipo](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/typeof) de los argumentos que proporciones importan.
 
-## Referencing Other Scripts
+## Hacer referencia a otros scripts
 
-In order to reference a file, `functions` require the **full** absolute file path.
-For example
+Para hacer referencia a un archivo, las `funciones` requieren la ruta de archivo absoluta **completa**.
+Por ejemplo:
 
     ns.run("/scripts/hacking/helpers.myHelperScripts.js");
     ns.rm("/logs/myHackingLogs.txt");
     ns.rm("thisIsAFileInTheRootDirectory.txt");
 
-A full file path **must** begin with a forward slash (/) if that file is not in the root directory.
-For details on references in terminal commands, see [Terminal](terminal.md).
+Una ruta de archivo completa **debe** comenzar con una barra inclinada (/) si ese archivo no está en el directorio raíz.
+Para obtener detalles sobre las referencias en los comandos de terminal, consulta [Terminal](terminal.md).
 
-## Script Arguments
+## Argumentos de scripts
 
-When running a script, you can use [flags](../../../../../markdown/bitburner.ns.flags.md) and [arguments](../../../../../markdown/bitburner.ns.args.md), which the script's logic can access and act on, allowing flexibility in your script designs. For example allowing you to get different results or attack different targets without re-writing your code:
+Al ejecutar un script, puedes usar [flags](../../../../../markdown/bitburner.ns.flags.md) y [argumentos](../../../../../markdown/bitburner.ns.args.md), a los que la lógica del script puede acceder y sobre los que puede actuar, lo que brinda flexibilidad en el diseño de tus scripts. Por ejemplo, te permite obtener resultados diferentes o atacar objetivos distintos sin reescribir tu código:
 
     $ run hack.js "harakiri-sushi"
     $ run hack.js "silver-helix"
 
-## Multithreading scripts
+## Scripts con múltiples hilos
 
-A script can be run with multiple threads, which we call "multithreading."
-Multithreading affects every call to the `ns.hack()`, `ns.grow()`, and `ns.weaken()` methods, multiplying their effects by the number of threads used.
-For example, if a script run with 1 thread is able to hack \$10,000, then running the same script with 5 threads would hack \$50,000.
+Un script se puede ejecutar con varios hilos, lo que denominamos "multithreading".
+La ejecución multihilo afecta a cada llamada a los métodos `ns.hack()`, `ns.grow()` y `ns.weaken()`, multiplicando sus efectos por el número de hilos utilizados.
+Por ejemplo, si un script ejecutado con 1 hilo puede hackear \$10,000, entonces ejecutar el mismo script con 5 hilos hackearía \$50,000.
 
-[Note -- Scripts will not actually become multithreaded in the real-world sense - Javascript is a "single-threaded" coding language.]
+[Nota: los scripts no se volverán realmente multihilo en el sentido del mundo real: JavaScript es un lenguaje de programación "de un solo hilo".]
 
-When "multithreading" a script, the total [RAM](ram.md) cost can be calculated by simply multiplying the [RAM](ram.md) cost of a single instance of your script by the number of threads you will use. [See [`ns.getScriptRam()`](../../../../../markdown/bitburner.ns.getscriptram.md) or the `mem` terminal command detailed below]
+Al ejecutar un script con "múltiples hilos", el coste total de [RAM](ram.md) se puede calcular simplemente multiplicando el coste de [RAM](ram.md) de una sola instancia de tu script por el número de hilos que usarás. [Consulta [`ns.getScriptRam()`](../../../../../markdown/bitburner.ns.getscriptram.md) o el comando de terminal `mem` que se detalla a continuación]
 
-## Never-ending scripts
+## Scripts infinitos
 
-Sometimes it might be necessary for a script to never end and keep doing a particular task.
-In that case you would want to write your script in a never-ending loop, like `while (true)`.
+A veces puede ser necesario que un script nunca termine y siga realizando una tarea concreta.
+En ese caso, querrás escribir tu script en un bucle infinito, como `while (true)`.
 
-However, if you are not careful, this can crash your game.
-If the code inside the loop doesn't `await` for some time, it will never give other scripts and the game itself time to process.
+Sin embargo, si no tienes cuidado, esto puede hacer que tu juego se bloquee.
+Si el código dentro del bucle no usa `await` durante algún tiempo, nunca dará tiempo a que otros scripts y al propio juego se procesen.
 
-To help you find this potential bug, any `while (true)` loop without any `await` statement inside it will be marked.
-A red decoration will appear on the left side of the script editor, telling you about the issue.
+Para ayudarte a encontrar este posible error, se marcará cualquier bucle `while (true)` que no contenga ninguna declaración `await`.
+Aparecerá una marca roja en el lado izquierdo del editor de scripts, indicándote el problema.
 
-If you are really sure that this is not an oversight, you can suppress the warning using the comment `// @ignore-infinite` directly above the loop.
+Si estás realmente seguro de que no es un descuido, puedes suprimir la advertencia usando el comentario `// @ignore-infinite` directamente encima del bucle.
 
-## Working with Scripts in Terminal
+## Trabajar con scripts en la Terminal
 
-Here are some [terminal](terminal.md) commands you will find useful when working with scripts:
+Aquí tienes algunos comandos de [terminal](terminal.md) que te resultarán útiles al trabajar con scripts:
 
 **check [script] [args...]**
 
-Prints the logs of the script specified by the name and arguments to [Terminal](terminal.md).
-Remember that scripts are uniquely identified by their arguments as well as their name, and
-Arguments should be separated by a space.
-For example, if you ran a script `foo.js` with the argument `foodnstuff` then in order to 'check' it you must also add `foodnstuff` as an argument for the `check` command:
+Imprime los registros del script especificado por el nombre y los argumentos en la [Terminal](terminal.md).
+Recuerda que los scripts se identifican de forma única por sus argumentos además de por su nombre, y
+los argumentos deben estar separados por un espacio.
+Por ejemplo, si ejecutaste un script `foo.js` con el argumento `foodnstuff`, entonces para 'check'arlo debes añadir también `foodnstuff` como argumento del comando `check`:
 
     $ check foo.js foodnstuff
 
 **free**
 
-Shows the current server's [RAM](ram.md) usage and availability
+Muestra el uso y la disponibilidad actuales de [RAM](ram.md) del servidor actual
 
-**kill [pid]** or **kill [script] [args...]**
+**kill [pid]** o **kill [script] [args...]**
 
-Stops a script that is running with the specified PID, or script name and arguments.
-Remember that scripts are identified by their arguments as well as their name, and
-Arguments should be separated by a space.
-For example, if you ran a script `foo.js` with the arguments `1` and `2`, then just typing `kill foo.js` will not work.
-Instead use:
+Detiene un script que se está ejecutando con el PID especificado, o con el nombre de script y los argumentos.
+Recuerda que los scripts se identifican por sus argumentos además de por su nombre, y
+los argumentos deben estar separados por un espacio.
+Por ejemplo, si ejecutaste un script `foo.js` con los argumentos `1` y `2`, simplemente escribir `kill foo.js` no funcionará.
+En su lugar, usa:
 
     $ kill foo.js 1 2
 
 **mem [script] [-t] [n]**
 
-Check how much [RAM](ram.md) a script requires to run with "n" threads
+Comprueba cuánta [RAM](ram.md) necesita un script para ejecutarse con "n" hilos
 
     $ mem [scriptname] -t n
     $ mem hack.js -t 500
 
 **nano [script]**
 
-Create/Edit a script.
-The name of a script must end with a script extension (.js, .jsx, .ts, .tsx). You can also create a text file with a text extension (.txt, .json, .css).
+Crea o edita un script.
+El nombre de un script debe terminar con una extensión de script (.js, .jsx, .ts, .tsx). También puedes crear un archivo de texto con una extensión de texto (.txt, .json, .css).
 
 **ps**
 
-Displays all scripts that are actively running on the current [server](servers.md)
+Muestra todos los scripts que se están ejecutando activamente en el [servidor](servers.md) actual
 
 **rm [script]**
 
-Permanently delete a script from the [server](servers.md). Can only be undone with a save import.
+Elimina permanentemente un script del [servidor](servers.md). Solo se puede deshacer importando una partida guardada.
 
 **run [script] [-t] [n] [args...]**
 
-Run a script with n threads and the specified arguments.
-Each argument should be separated by a space.
-Both the thread count and arguments are optional.
-If neither are specified, then the script will be run with a single thread and no arguments.
+Ejecuta un script con n hilos y los argumentos especificados.
+Cada argumento debe estar separado por un espacio.
+Tanto el número de hilos como los argumentos son opcionales.
+Si no se especifica ninguno, el script se ejecutará con un solo hilo y sin argumentos.
 
-Examples:
+Ejemplos:
 
-Run `foo.js` single-threaded with no arguments::
+Ejecutar `foo.js` con un solo hilo y sin argumentos::
 
     $ run foo.js
 
-Run `foo.js` with 10 threads and no arguments:
+Ejecutar `foo.js` con 10 hilos y sin argumentos:
 
     $ run foo.js -t 10
 
-Run `foo.js` single-threaded with three arguments: `[foodnstuff, sigma-cosmetics, 10]`:
+Ejecutar `foo.js` con un solo hilo y tres argumentos: `[foodnstuff, sigma-cosmetics, 10]`:
 
     $ run foo.js foodnstuff sigma-cosmetics 10
 
-Run `foo.js` with 50 threads and a single argument: `foodnstuff`:
+Ejecutar `foo.js` con 50 hilos y un solo argumento: `foodnstuff`:
 
     $ run foo.js -t 50 foodnstuff
 
-**tail [pid]** or **tail [script] [args...]**
+**tail [pid]** o **tail [script] [args...]**
 
-Displays the logs of the script specified by the PID or filename and arguments.
-Remember that scripts are identified by their arguments as well as their filename.
-For example, if you ran a script `foo.js` with the argument `foodnstuff`, in order to `tail` it you must also add the `foodnstuff` argument to the `tail` command as so:
+Muestra los registros del script especificado por el PID o por el nombre de archivo y los argumentos.
+Recuerda que los scripts se identifican por sus argumentos además de por su nombre de archivo.
+Por ejemplo, si ejecutaste un script `foo.js` con el argumento `foodnstuff`, para hacerle `tail` también debes añadir el argumento `foodnstuff` al comando `tail` así:
 
     $ tail foo.js foodnstuff
 
 **top**
 
-Prints all scripts running on the server and their [RAM](ram.md) usage.
+Muestra todos los scripts que se ejecutan en el servidor y su uso de [RAM](ram.md).
 
     $ top

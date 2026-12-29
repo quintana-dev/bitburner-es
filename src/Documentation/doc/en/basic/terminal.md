@@ -1,76 +1,76 @@
 # Terminal
 
-The Terminal is a console emulator program that lets you interface with other [Servers](servers.md) in the game.
-It can be accessed by clicking the `Terminal` tab on the navigation menu on the left-hand side of the game (you may need to expand the 'Hacking' header in order to see the `Terminal` tab).
-Alternatively, the shortcut Alt + t can be used to open the Terminal.
+La Terminal es un programa emulador de consola que te permite interactuar con otros [Servidores](servers.md) del juego.
+Se puede acceder a ella haciendo clic en la pestaña `Terminal` del menú de navegación en el lado izquierdo del juego (es posible que tengas que expandir el encabezado 'Hacking' para ver la pestaña `Terminal`).
+Como alternativa, se puede usar el atajo Alt + t para abrir la Terminal.
 
-## Filesystem (Directories)
+## Sistema de archivos (Directorios)
 
-The Terminal contains a very basic filesystem to help you organize files into different directories.
-Note that this is **not** a _true_ filesystem implementation and instead relies almost entirely on string manipulation.
-For this reason, some features found in real-world filesystems do not exist in our Terminal. For example:
+La Terminal contiene un sistema de archivos muy básico para ayudarte a organizar archivos en diferentes directorios.
+Ten en cuenta que **no** es una implementación de sistema de archivos _real_, sino que se basa casi por completo en manipulación de cadenas.
+Por esta razón, algunas características que se encuentran en los sistemas de archivos del mundo real no existen en nuestra Terminal. Por ejemplo:
 
-- Tab autocompletion does not work with relative paths
-- **`mv` and `rm` commands only accept full filepaths in their arguments.**
-  **They do not act on directories.**
+- El autocompletado con tabulador no funciona con rutas relativas
+- **Los comandos `mv` y `rm` solo aceptan rutas de archivo completas en sus argumentos.**
+  **No actúan sobre directorios.**
 
-These features are typically in Linux filesystems and have not yet been added to the game.
+Estas características suelen estar presentes en los sistemas de archivos Linux y aún no se han añadido al juego.
 
-## Directories
+## Directorios
 
-In order to create a directory, simply name a file using a full absolute Linux-style path:
+Para crear un directorio, simplemente nombra un archivo usando una ruta absoluta completa al estilo Linux:
 
     /scripts/myScript.js
 
-This will automatically create a "directory" called `scripts`.
-This will also work for subdirectories:
+Esto creará automáticamente un "directorio" llamado `scripts`.
+También funcionará para subdirectorios:
 
     /scripts/hacking/helpers/myHelperScripts.js
 
-Files in the root directory do not need to begin with a forward slash:
+Los archivos en el directorio raíz no necesitan comenzar con una barra inclinada:
 
     thisIsAFileInTheRootDirectory.txt
 
-Note that **there is no way to manually create or remove directories.**
-Creation and deletion of "directories" is automatically handled as you create, rename, or delete files in game.
+Ten en cuenta que **no hay forma de crear o eliminar directorios manualmente.**
+La creación y eliminación de "directorios" se gestiona automáticamente a medida que creas, renombras o eliminas archivos en el juego.
 
-## Absolute vs Relative Paths
+## Rutas absolutas y relativas
 
-Many Terminal commands accept both absolute and relative paths for specifying a file.
+Muchos comandos de la Terminal aceptan tanto rutas absolutas como relativas para especificar un archivo.
 
-An absolute path specifies the location of the file from the root directory (/).
-Any path that begins with the forward slash is an absolute path:
+Una ruta absoluta especifica la ubicación del archivo desde el directorio raíz (/).
+Cualquier ruta que comience con la barra inclinada es una ruta absoluta:
 
     $ nano /scripts/myScript.js
     $ cat /serverList.txt
 
-A relative path specifies the location of the file relative to the current working directory.
-Any path that does **not** begin with a forward slash is a relative path.
-Note that the Linux-style dot symbols will work for relative paths:
+Una ruta relativa especifica la ubicación del archivo en relación con el directorio de trabajo actual.
+Cualquier ruta que **no** comience con una barra inclinada es una ruta relativa.
+Ten en cuenta que los símbolos de punto al estilo Linux funcionarán para rutas relativas:
 
-    . (a single dot) - represents the current directory
-    .. (two dots) - represents the parent directory
+    . (un solo punto) - representa el directorio actual
+    .. (dos puntos) - representa el directorio superior
 
     $ cd ..
     $ nano ../scripts/myScript.js
     $ nano ../../helper.js
 
-For additional details about specifying paths and references in scripts, see [Scripts](scripts.md).
+Para obtener detalles adicionales sobre cómo especificar rutas y referencias en scripts, consulta [Scripts](scripts.md).
 
-## Argument Parsing
+## Análisis de argumentos
 
-When evaluating a terminal command, arguments are initially parsed based on whitespace (usually spaces).
-Each whitespace character signifies the end of an argument, and potentially the start of new one.
-For most terminal commands, this is all you need to know.
+Al evaluar un comando de terminal, los argumentos se analizan inicialmente según los espacios en blanco (normalmente espacios).
+Cada carácter de espacio en blanco indica el final de un argumento y, potencialmente, el inicio de uno nuevo.
+Para la mayoría de los comandos de terminal, esto es todo lo que necesitas saber.
 
-When running scripts, however, it may be important to know specific detail, especially two main points:
+Sin embargo, al ejecutar scripts, puede ser importante conocer detalles específicos, especialmente dos puntos principales:
 
-- Quotation marks can be used to wrap a single argument and force it to be parsed as a string.
-  Any whitespace inside the quotation marks will not cause a new argument to be parsed.
-- Anything that can represent a number is automatically cast to a number, unless it's surrounded by quotation marks.
+- Se pueden usar comillas para envolver un solo argumento y forzar que se analice como una cadena.
+  Cualquier espacio en blanco dentro de las comillas no hará que se analice un nuevo argumento.
+- Cualquier cosa que pueda representar un número se convierte automáticamente a número, a menos que esté rodeada de comillas.
 
-Here's an example to show how these rules work.
-Consider the following script `argType.js`:
+Aquí tienes un ejemplo que muestra cómo funcionan estas reglas.
+Considera el siguiente script `argType.js`:
 
     export async function main(ns) {
         ns.tprint("Number of args: " + ns.args.length);
@@ -79,11 +79,11 @@ Consider the following script `argType.js`:
         }
     }
 
-Then if we run the following terminal command:
+Entonces, si ejecutamos el siguiente comando de terminal:
 
     $ run argType.js 123 1e3 "5" "this is a single argument"
 
-We'll see the following in the Terminal:
+Veremos lo siguiente en la Terminal:
 
     Running script with 1 thread(s), pid 1 and args: [123, 1000, "5", "this is a single argument"].
     argType.js: Number of args: 4
@@ -92,17 +92,15 @@ We'll see the following in the Terminal:
     argType.js: string
     argType.js: string
 
-## Chaining Commands
+## Encadenar comandos
 
-You can run multiple Terminal commands at once by separating each command
-with a semicolon (;). For example:
+Puedes ejecutar varios comandos de Terminal a la vez separando cada comando
+con un punto y coma (;). Por ejemplo:
 
     $ run foo.js; tail foo.js
 
-Chained commands do **not** wait for functions like `hack` or `wget` to finish executing, and so may not always work as expected.
+Los comandos encadenados **no** esperan a que funcionen como `hack` o `wget` terminen su ejecución, por lo que puede que no siempre funcionen como se espera.
 
-## Quirks
+## Peculiaridades
 
-When your scripts render a text box (e.g., `<input>`, `<textarea>`) with the `autoFocus` attribute in the terminal or
-the tail log window, it may not focus automatically as expected. To be precise, the text box receives focus, but the
-terminal may immediately reclaim it. This depends on the specific timing of the render.
+Cuando tus scripts renderizan un cuadro de texto (por ejemplo, `<input>`, `<textarea>`) con el atributo `autoFocus` en la terminal o en la ventana de registro de tail, es posible que no reciba el foco automáticamente como se espera. Para ser precisos, el cuadro de texto recibe el foco, pero la terminal puede volver a recuperarlo de inmediato. Esto depende del momento específico del renderizado.

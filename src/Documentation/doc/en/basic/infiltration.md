@@ -1,90 +1,89 @@
-# Infiltration
+# Infiltración
 
-Infiltration is a gameplay mechanic that allows you to infiltrate a [Company](companies.md)'s facility to try and steal the [Company](companies.md)'s classified secrets.
-These secrets can be sold for money or for [Reputation](reputation.md) with a [Faction](factions.md).
+La infiltración es una mecánica de juego que te permite infiltrarte en las instalaciones de una [Empresa](companies.md) para intentar robar sus secretos clasificados.
+Estos secretos se pueden vender por dinero o por [Reputación](reputation.md) con una [Facción](factions.md).
 
-## Overview
+## Descripción general
 
-Many companies have facilities that you can attempt to infiltrate.
-By infiltrating, you can steal classified [Company](companies.md) secrets and then sell these for money or for [Faction](factions.md) [Reputation](reputation.md).
-To try and infiltrate a [Company](companies.md), visit a [Company](companies.md) through the [World](world.md) menu.
-There will be an option that says 'Infiltrate [Company](companies.md)'.
+Muchas empresas tienen instalaciones en las que puedes intentar infiltrarte.
+Al infiltrarte, puedes robar secretos clasificados de la [Empresa](companies.md) y luego venderlos por dinero o por [Reputación](reputation.md) de [Facción](factions.md).
+Para intentar infiltrarte en una [Empresa](companies.md), visita una [Empresa](companies.md) a través del menú [Mundo](world.md).
+Habrá una opción que dice 'Infiltrate [Company](companies.md)'.
 
-When infiltrating a [Company](companies.md), you will be presented with short active challenges.
+Cuando te infiltras en una [Empresa](companies.md), se te presentarán breves desafíos activos.
 
-- None of the challenges uses the mouse.
-- Most challenges use spacebar as the `action`.
-- Some challenges use WASD or arrows interchangeably.
-- A few others use the rest of the keyboard.
+- Ninguno de los desafíos usa el ratón.
+- La mayoría de los desafíos usan la barra espaciadora como `action`.
+- Algunos desafíos usan WASD o las flechas de forma intercambiable.
+- Unos pocos usan el resto del teclado.
 
-Each location that can be infiltrated has 3 important values:
+Cada ubicación en la que se puede infiltrar tiene 3 valores importantes:
 
-- Difficulty: It affects how difficult the challenges are. This value depends on your "common" stats (combat stats and charisma). It's reduced when you improve your stats. It is not recommended to attempt infiltrations when the difficulty is above normal. You will not be able to infiltrate a location if the difficulty of that location is "Impossible" (100 in UI; 3.5 in NS API).
-- Max clearance level: It is the number of challenges you need to pass to receive the infiltration reward.
-- Starting security level: It affects the difficulty and rewards.
+- Dificultad: afecta a lo difíciles que son los desafíos. Este valor depende de tus estadísticas "comunes" (estadísticas de combate y carisma). Se reduce cuando mejoras tus estadísticas. No se recomienda intentar infiltraciones cuando la dificultad está por encima de lo normal. No podrás infiltrarte en una ubicación si la dificultad de esa ubicación es "Impossible" (100 en la interfaz; 3.5 en la API de NS).
+- Nivel de autorización máximo: es el número de desafíos que necesitas superar para recibir la recompensa de la infiltración.
+- Nivel de seguridad inicial: afecta a la dificultad y a las recompensas.
 
-Every time you successfully complete an infiltration challenge and go to the higher clearance level, the "effective" difficulty is increased. The difficulty value in the introduction screen is the initial value for the first clearance level. When you go to higher levels, this value will be increased, so the challenges will become harder.
+Cada vez que completas con éxito un desafío de infiltración y pasas al nivel de autorización superior, la dificultad "efectiva" aumenta. El valor de dificultad en la pantalla de introducción es el valor inicial para el primer nivel de autorización. Cuando pasas a niveles superiores, este valor aumenta, por lo que los desafíos se vuelven más difíciles.
 
-Every time you fail an infiltration challenge, you will take damage based on the starting security level of the location.
-If your HP is reduced to 0, you will be hospitalized, and the infiltration will immediately end.
+Cada vez que fallas un desafío de infiltración, recibirás daño según el nivel de seguridad inicial de la ubicación.
+Si tus HP se reducen a 0, serás hospitalizado y la infiltración terminará de inmediato.
 
-Infiltration rewards depend on:
+Las recompensas de infiltración dependen de:
 
-- Max clearance level. Higher max clearance level = Higher rewards.
-- Starting security level. Higher starting security level = Higher rewards.
-- "SoA - phyzical WKS harmonizer" augmentation.
-- Market demand. This is a multiplier.
-- An endgame stat. You will know what it is when you reach the endgame.
-- An endgame multiplier. You will know what it is when you reach the endgame.
+- Nivel de autorización máximo. Mayor nivel de autorización máximo = mayores recompensas.
+- Nivel de seguridad inicial. Mayor nivel de seguridad inicial = mayores recompensas.
+- Aumento "SoA - phyzical WKS harmonizer".
+- Demanda del mercado. Es un multiplicador.
+- Una estadística del final del juego. Sabrás cuál es cuando llegues al final del juego.
+- Un multiplicador del final del juego. Sabrás cuál es cuando llegues al final del juego.
 
-Every time you complete an infiltration, the market demand reduces, so you receive fewer rewards. The market demand naturally recovers over time. The effective value of this multiplier is always in the range of [0, 1]. The UI may show a negative value to indicate how low it currently is.
+Cada vez que completas una infiltración, la demanda del mercado se reduce, por lo que recibes menos recompensas. La demanda del mercado se recupera de forma natural con el tiempo. El valor efectivo de este multiplicador siempre está en el rango de [0, 1]. La interfaz puede mostrar un valor negativo para indicar lo bajo que está actualmente.
 
-The most common misconception of infiltration rewards is that they depend on your skill levels. This is wrong. The rewards do **NOT** depend on your skill levels.
+La idea errónea más común sobre las recompensas de infiltración es que dependen de tus niveles de habilidad. Esto es incorrecto. Las recompensas **NO** dependen de tus niveles de habilidad.
 
-Tips for increasing the infiltration rewards:
+Consejos para aumentar las recompensas de infiltración:
 
-- Improve stats. Having higher stats does not increase the rewards, but it allows you to infiltrate harder locations. Training at gyms, committing crimes, and working for companies/factions are good and easy ways to improve stats. After getting higher stats, you can infiltrate harder locations (higher max clearance level, higher starting security level) to get higher rewards.
-- Increase the endgame stat mentioned above.
-- Buy SoA augmentations (especially "SoA - phyzical WKS harmonizer").
+- Mejora tus estadísticas. Tener estadísticas más altas no aumenta las recompensas, pero te permite infiltrarte en ubicaciones más difíciles. Entrenar en gimnasios, cometer crímenes y trabajar para empresas/facciones son formas buenas y fáciles de mejorar las estadísticas. Después de obtener estadísticas más altas, puedes infiltrarte en ubicaciones más difíciles (mayor nivel de autorización máximo, mayor nivel de seguridad inicial) para obtener mayores recompensas.
+- Aumenta la estadística del final del juego mencionada anteriormente.
+- Compra aumentos de SoA (especialmente "SoA - phyzical WKS harmonizer").
 
-## Challenge list
+## Lista de desafíos
 
-### Attack the distracted sentinel
+### Ataca al centinela distraído
 
-Press space bar to attack when the sentinel drops his guard and is distracted. Do not alert him!
+Pulsa la barra espaciadora para atacar cuando el centinela baje la guardia y esté distraído. ¡No lo alertes!
 
-There are 3 phases:
+Hay 3 fases:
 
-1. Guarding - The sentinel is guarding. Attacking will result in a failure.
-2. Distracted - The sentinel is distracted. Attacking will result in a victory.
-3. Alerted - The sentinel is alerted. Attacking will result in a failure.
+1. Vigilando: el centinela está vigilando. Atacar resultará en un fallo.
+2. Distraído: el centinela está distraído. Atacar resultará en una victoria.
+3. Alertado: el centinela está alertado. Atacar resultará en un fallo.
 
-### Close the brackets
+### Cierra los corchetes
 
-Enter all the matching brackets in reverse order.
+Introduce todos los corchetes correspondientes en orden inverso.
 
-### Type it backward
+### Escríbelo al revés
 
-Type the words that are written backward.
+Escribe las palabras que están escritas al revés.
 
-### Say something nice about the guard.
+### Di algo agradable sobre el guardia.
 
-Use the arrows to find a compliment for the guard.
+Usa las flechas para encontrar un cumplido para el guardia.
 
-### Enter the Code!
+### ¡Introduce el código!
 
-Match the arrows as they appear.
+Coincide con las flechas tal como aparecen.
 
-### Match the symbols!
+### ¡Combina los símbolos!
 
-Move the cursor to the matching symbol and press space to confirm.
+Mueve el cursor hasta el símbolo correspondiente y pulsa espacio para confirmar.
 
-### Remember all the mines!
+### ¡Recuerda todas las minas!
 
-At first, the cursor cannot be moved - remember the positions of the mines.  
-Next, move the cursor and press space to mark the mines on the board.
+Al principio, el cursor no se puede mover: recuerda las posiciones de las minas.  
+Después, mueve el cursor y pulsa espacio para marcar las minas en el tablero.
 
-### Cut the wires
+### Corta los cables
 
-Follow the instructions and press the numbers `1` through `9` to cut the appropriate
-wires.
+Sigue las instrucciones y pulsa los números `1` a `9` para cortar los cables adecuados.

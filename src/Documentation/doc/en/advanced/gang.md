@@ -1,37 +1,37 @@
-# Gangs
+# Pandillas
 
-In the wake of crisis and war, Gang activity surged. Stronger than ever in a lawless world - Enhanced with fantastic technology, no longer held back by ethics and morals, 'free from the shadows'....
+A raíz de la crisis y la guerra, la actividad de las pandillas se disparó. Más fuertes que nunca en un mundo sin ley, mejoradas con tecnología fantástica, ya no frenadas por la ética y la moral, "libres de las sombras"...
 
-Seen by most of the population as nihilistic, murderous and vile, occasional rumors suggest Gangs sometimes involve themselves with vigilantism, hacktivism, perhaps even plotting against The Enders, seeking to destroy a world they cannot save.
+Vistas por la mayor parte de la población como nihilistas, asesinas y viles, rumores ocasionales sugieren que las pandillas a veces se involucran en el vigilantismo, el hacktivismo, tal vez incluso en conspirar contra The Enders, buscando destruir un mundo que no pueden salvar.
 
-## Starting and Recruiting
+## Iniciar y reclutar
 
-Outside of [BitNode-2](bitnodes.md), you need to have -54000 karma or lower to create a Gang. It takes a long time to reduce your karma, but Gang is a great help. If you have access to [Sleeves](sleeves.md), you can make them commit crimes and "farm karma" for you.
+Fuera del [BitNode-2](bitnodes.md), necesitas tener -54000 de karma o menos para crear una Pandilla. Lleva mucho tiempo reducir tu karma, pero la Pandilla es una gran ayuda. Si tienes acceso a [Mangas](sleeves.md), puedes hacer que cometan crímenes y "cultiven karma" por ti.
 
-Creating a Gang in other [BitNodes](bitnodes.md) will offer more [Augmentations](../basic/augmentations.md) than other [Factions](../basic/factions.md), but they will not be a way to destroy the [BitNode](bitnodes.md) alone.
+Crear una Pandilla en otros [BitNodes](bitnodes.md) ofrecerá más [Aumentos](../basic/augmentations.md) que otras [Facciones](../basic/factions.md), pero no será una forma de destruir el [BitNode](bitnodes.md) por sí sola.
 
-After creating a gang, you will be able to start recruiting, adding members to your gang as you gain Respect. While in a BitNode, your gang and gang member stats will not reset if you install augmentations.
+Después de crear una pandilla, podrás empezar a reclutar, añadiendo miembros a tu pandilla a medida que ganas Respeto. Mientras estés en un BitNode, las estadísticas de tu pandilla y de sus miembros no se reiniciarán si instalas aumentos.
 
-## Respect
+## Respeto
 
-Earned as your gang members complete tasks, Respect affects your gang's productivity, including your Faction Reputation (needed to buy augmentations from your Gang Faction), and the number of recruits you can have. An individual gang member's Respect is lost or reset if they Ascend, or are killed in a Territory Warfare clash.
+Ganado a medida que los miembros de tu pandilla completan tareas, el Respeto afecta a la productividad de tu pandilla, incluida la Reputación de tu Facción (necesaria para comprar aumentos de la Facción de tu Pandilla) y el número de reclutas que puedes tener. El Respeto de un miembro individual de la pandilla se pierde o se reinicia si asciende o muere en un enfrentamiento de Guerra de Territorio.
 
-## Ascending
+## Ascender
 
-When experienced enough, gang members are offered Ascension, a permanent boost to their stat multipliers at the cost of resetting their base stats and equipment to 0, and reducing your Gang Reputation by the same amount as that member had earned since they last Ascended.
+Cuando tienen suficiente experiencia, a los miembros de la pandilla se les ofrece la Ascensión, una mejora permanente de sus multiplicadores de estadísticas a costa de reiniciar sus estadísticas base y equipo a 0, y de reducir la Reputación de tu Pandilla en la misma cantidad que ese miembro había ganado desde su última Ascensión.
 
-## Equipping and Managing
+## Equipar y gestionar
 
-Buying Equipment for a gang member will give them a stat boost until they Ascend or are killed, at which point most equipment will reset.
+Comprar Equipo para un miembro de la pandilla les dará una mejora de estadísticas hasta que asciendan o mueran, momento en el que la mayor parte del equipo se reiniciará.
 
-Augmentations you install on gang members (in the Gang Equipment subpage) do not reset when they Ascend.
+Los Aumentos que instalas en los miembros de la pandilla (en la subpágina Gang Equipment) no se reinician cuando ascienden.
 
-Active gang members earn stats, respect and money based on their current stats, their equipment, and the effects of Ascending.
+Los miembros activos de la pandilla ganan estadísticas, respeto y dinero según sus estadísticas actuales, su equipo y los efectos de la Ascensión.
 
-## Wanted, Territory and Clashes
+## Nivel de búsqueda, Territorio y Enfrentamientos
 
-Your gang's "Wanted Level" can make tasks much less productive, and is affected by the tasks assigned to gang members. "Ethical Hacking" or "Vigilante Justice" tasks can lower Wanted Level.
+El "Nivel de búsqueda" (Wanted Level) de tu pandilla puede hacer que las tareas sean mucho menos productivas, y se ve afectado por las tareas asignadas a los miembros de la pandilla. Las tareas "Ethical Hacking" o "Vigilante Justice" pueden bajar el Nivel de búsqueda.
 
-"Territory Warfare" is a special task that builds Power for your gang. If "Territory Clashes" are enabled [see the Territory subpage of your Gang page], members have a chance to win or lose territory by clashing with other gangs. The % of Territory you control affects most aspects of your gang productivity.
+"Territory Warfare" es una tarea especial que acumula Poder para tu pandilla. Si los "Territory Clashes" están activados [consulta la subpágina Territory de tu página de Pandilla], los miembros tienen la oportunidad de ganar o perder territorio al enfrentarse con otras pandillas. El % de Territorio que controlas afecta a la mayoría de los aspectos de la productividad de tu pandilla.
 
-Note that gang members can die during clashes, even if your gang wins.
+Ten en cuenta que los miembros de la pandilla pueden morir durante los enfrentamientos, incluso si tu pandilla gana.

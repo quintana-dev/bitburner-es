@@ -26,24 +26,24 @@ export function SoftResetButton({
     }
   }
 
-  const confirmationMessage = `Soft Reset will:
+  const confirmationMessage = `El Reinicio suave hará lo siguiente:
 
-  - Reset basic stats and money
-  - Accumulate Favor for companies and factions
-  - Install Augmentations if you have any purchased
-  - Reset servers, programs, recent scripts and terminal 
-  - Scripts on your home server will stop, but aren't deleted
-  - Stop some special mechanics (crime, study, ${knowAboutBitverse() ? `Bladeburner action, Grafting task, ` : ""}etc.)
-  - You will not lose overall progress or access to special mechanics
+  - Reiniciar tus estadísticas básicas y tu dinero
+  - Acumular Favor para empresas y facciones
+  - Instalar Aumentos si tienes alguno comprado
+  - Reiniciar servidores, programas, scripts recientes y terminal 
+  - Los scripts en tu servidor home se detendrán, pero no se eliminarán
+  - Detener algunas mecánicas especiales (crimen, estudio, ${knowAboutBitverse() ? `acción de Bladeburner, tarea de Injerto, ` : ""}etc.)
+  - No perderás el progreso general ni el acceso a mecánicas especiales
 
-Are you sure? 
+¿Estás seguro? 
   `;
 
   return (
     <>
-      <Tooltip title="Perform a Soft Reset - similar to installing Augmentations, even if you have none.">
+      <Tooltip title="Realiza un Reinicio suave, similar a instalar Aumentos, incluso si no tienes ninguno.">
         <Button startIcon={<RestartAltIcon />} color={color} onClick={handleButtonClick}>
-          Soft Reset
+          Reinicio suave
         </Button>
       </Tooltip>
       <ConfirmationModal
@@ -51,7 +51,7 @@ Are you sure?
         open={modalOpened}
         onClose={() => setModalOpened(false)}
         confirmationText={<span style={{ whiteSpace: "pre-wrap" }}>{confirmationMessage}</span>}
-        additionalButton={<Button onClick={() => setModalOpened(false)}>Cancel</Button>}
+        additionalButton={<Button onClick={() => setModalOpened(false)}>Cancelar</Button>}
       />
     </>
   );

@@ -1,12 +1,12 @@
-# Autocomplete
+# Autocompletado
 
-The BitBurner terminal offers tab-completion, where pressing tab after typing a command offers suggestions for arguments to pass. You can customize this behavior for your scripts.
+La terminal de BitBurner ofrece autocompletado con tabulador, donde pulsar tab después de escribir un comando ofrece sugerencias para los argumentos a pasar. Puedes personalizar este comportamiento para tus scripts.
 
-This relies on an exported function named "autocomplete" that is placed _outside_ of main, in the base scope of the script.
+Esto depende de una función exportada llamada "autocomplete" que se coloca _fuera_ de main, en el ámbito base del script.
 
-This function must return an array, the contents of which make up the autocomplete options.
+Esta función debe devolver un array, cuyo contenido forma las opciones de autocompletado.
 
-A basic example as a complete script;
+Un ejemplo básico como script completo:
 
 ```javascript
 /**
@@ -25,13 +25,13 @@ export function main(ns) {
 }
 ```
 
-Running this script from the terminal like `run script.js` or `./script.js` and pressing tab, would offer "argument0", "argument1" and "argument2" as autocomplete options.
+Ejecutar este script desde la terminal como `run script.js` o `./script.js` y pulsar tab ofrecería "argument0", "argument1" y "argument2" como opciones de autocompletado.
 
 ## AutocompleteData
 
-To make this feature more useful, an [AutocompleteData](../../../../../markdown/bitburner.autocompletedata.md) object is provided to the autocomplete function that holds information commonly passed as arguments to scripts, such as server names and filenames.
+Para hacer esta función más útil, se proporciona a la función autocomplete un objeto [AutocompleteData](../../../../../markdown/bitburner.autocompletedata.md) que contiene información que normalmente se pasa como argumentos a los scripts, como nombres de servidores y nombres de archivos.
 
-AutocompleteData is an object with the following properties;
+AutocompleteData es un objeto con las siguientes propiedades:
 
 ```javascript
   {
@@ -47,7 +47,7 @@ AutocompleteData is an object with the following properties;
   }
 ```
 
-Here is a more complete example, utilising and returning information from the AutocompleteData object.
+Aquí tienes un ejemplo más completo, que utiliza y devuelve información del objeto AutocompleteData.
 
 ```javascript
 /**
@@ -68,11 +68,11 @@ export function autocomplete(data, args) {
 
 ## args
 
-The args array is also passed to the autocomplete function as a second parameter. Similar to ns.args passed to `main` in normal scripts, this array contains the arguments currently inputted into the terminal.
+El array args también se pasa a la función autocomplete como segundo parámetro. Al igual que ns.args se pasa a `main` en los scripts normales, este array contiene los argumentos introducidos actualmente en la terminal.
 
-This can be used to remove already passed arguments from the autocomplete suggestions.
+Esto se puede usar para eliminar de las sugerencias de autocompletado los argumentos ya pasados.
 
-For example;
+Por ejemplo:
 
 ```javascript
 /**
@@ -88,11 +88,11 @@ export function autocomplete(data, args) {
 }
 ```
 
-In that example typing `run script.js` and pressing tab would initially suggest every server for autocomplete. Then if "n00dles" is added to the arguments and tab is pressed again, "n00dles" would no longer be suggested in subsequent autocomplete calls.
+En ese ejemplo, escribir `run script.js` y pulsar tab sugeriría inicialmente todos los servidores para el autocompletado. Luego, si se añade "n00dles" a los argumentos y se vuelve a pulsar tab, "n00dles" ya no se sugeriría en llamadas posteriores al autocompletado.
 
 ## data.flags
 
-This is a function that works nearly identically to `ns.flags()`. The only difference is that it allows unknown options. For example:
+Esta es una función que funciona de manera casi idéntica a `ns.flags()`. La única diferencia es que permite opciones desconocidas. Por ejemplo:
 
 ```js
 export function autocomplete(data, args) {
@@ -106,21 +106,21 @@ export async function main(ns) {
 }
 ```
 
-If you type `run a.js --f` in the terminal and press tab, `parsedFlags` in `autocomplete` is `{_: ["--f"], foo: true}`.
+Si escribes `run a.js --f` en la terminal y pulsas tab, `parsedFlags` en `autocomplete` es `{_: ["--f"], foo: true}`.
 
-- `f` is not defined in the schema, so it's added to `_`.
-- The command does not specify `foo`, so `foo` is set to the default value.
+- `f` no está definido en el esquema, por lo que se añade a `_`.
+- El comando no especifica `foo`, por lo que `foo` se establece en el valor predeterminado.
 
-If you type `run a.js --f` in the terminal and press enter, an error will be thrown:
+Si escribes `run a.js --f` en la terminal y pulsas enter, se lanzará un error:
 
 ```
 ArgError: unknown or unexpected option: --f
 ```
 
-This is because `f` is not defined in the schema, and `ns.flags` does not allow unknown options.
+Esto se debe a que `f` no está definido en el esquema y `ns.flags` no permite opciones desconocidas.
 
-# Notes
+# Notas
 
-- The autocomplete function in the file is called each time the tab key is pressed following `run file.js` or `./file.js` in the terminal.
-- The autocomplete function is separate from `main`, and does not receive an `ns` context as a parameter. This means no `ns` game commands will work in autocomplete functions.
-- If a multi-element array is returned then multiple options are displayed. If a single-element array is returned then that element is auto-filled to the terminal. This is handy for the "--tail" run argument, for example.
+- La función autocomplete del archivo se llama cada vez que se pulsa la tecla tab después de `run file.js` o `./file.js` en la terminal.
+- La función autocomplete está separada de `main` y no recibe un contexto `ns` como parámetro. Esto significa que ningún comando de juego `ns` funcionará en las funciones de autocompletado.
+- Si se devuelve un array de varios elementos, se muestran varias opciones. Si se devuelve un array de un solo elemento, ese elemento se rellena automáticamente en la terminal. Esto es útil para el argumento de ejecución "--tail", por ejemplo.

@@ -474,7 +474,7 @@ function applyEffectOfHashUpgrade(upgName: HashUpgradeEnum, upgTarget: string, c
     case HashUpgradeEnum.SellForCorporationFunds: {
       const corp = Player.corporation;
       if (corp === null) {
-        return { success: false, message: "You have not created a corporation." };
+        return { success: false, message: "No has creado una corporación." };
       }
       corp.gainFunds(upg.value * count, "hacknet");
       break;
@@ -482,15 +482,15 @@ function applyEffectOfHashUpgrade(upgName: HashUpgradeEnum, upgTarget: string, c
     case HashUpgradeEnum.ReduceMinimumSecurity: {
       const target = GetServer(upgTarget);
       if (target == null) {
-        return { success: false, message: `'${upgTarget}' is not a server.` };
+        return { success: false, message: `'${upgTarget}' no es un servidor.` };
       }
       if (!(target instanceof Server)) {
-        return { success: false, message: `'${upgTarget}' is not a normal server.` };
+        return { success: false, message: `'${upgTarget}' no es un servidor normal.` };
       }
       if (!checkServerOwnership(target, ServerOwnershipType.Foreign)) {
         return {
           success: false,
-          message: `'${upgTarget}' is not a valid target. You can only perform this action on servers that you do not own.`,
+          message: `'${upgTarget}' no es un objetivo válido. Solo puedes realizar esta acción en servidores que no te pertenezcan.`,
         };
       }
 
@@ -500,15 +500,15 @@ function applyEffectOfHashUpgrade(upgName: HashUpgradeEnum, upgTarget: string, c
     case HashUpgradeEnum.IncreaseMaximumMoney: {
       const target = GetServer(upgTarget);
       if (target == null) {
-        return { success: false, message: `'${upgTarget}' is not a server.` };
+        return { success: false, message: `'${upgTarget}' no es un servidor.` };
       }
       if (!(target instanceof Server)) {
-        return { success: false, message: `'${upgTarget}' is not a normal server.` };
+        return { success: false, message: `'${upgTarget}' no es un servidor normal.` };
       }
       if (!checkServerOwnership(target, ServerOwnershipType.Foreign)) {
         return {
           success: false,
-          message: `'${upgTarget}' is not a valid target. You can only perform this action on servers that you do not own.`,
+          message: `'${upgTarget}' no es un objetivo válido. Solo puedes realizar esta acción en servidores que no te pertenezcan.`,
         };
       }
 
@@ -529,7 +529,7 @@ function applyEffectOfHashUpgrade(upgName: HashUpgradeEnum, upgTarget: string, c
     case HashUpgradeEnum.ExchangeForCorporationResearch: {
       const corp = Player.corporation;
       if (corp === null) {
-        return { success: false, message: "You have not created a corporation." };
+        return { success: false, message: "No has creado una corporación." };
       }
       for (const division of corp.divisions.values()) {
         division.researchPoints += upg.value * count;
@@ -539,7 +539,7 @@ function applyEffectOfHashUpgrade(upgName: HashUpgradeEnum, upgTarget: string, c
     case HashUpgradeEnum.ExchangeForBladeburnerRank: {
       const bladeburner = Player.bladeburner;
       if (bladeburner === null) {
-        return { success: false, message: "You have not joined Bladeburner." };
+        return { success: false, message: "No te has unido a Bladeburner." };
       }
       bladeburner.changeRank(Player, upg.value * count);
       break;
@@ -547,7 +547,7 @@ function applyEffectOfHashUpgrade(upgName: HashUpgradeEnum, upgTarget: string, c
     case HashUpgradeEnum.ExchangeForBladeburnerSP: {
       const bladeburner = Player.bladeburner;
       if (bladeburner === null) {
-        return { success: false, message: "You have not joined Bladeburner." };
+        return { success: false, message: "No te has unido a Bladeburner." };
       }
 
       bladeburner.skillPoints += upg.value * count;
@@ -561,7 +561,7 @@ function applyEffectOfHashUpgrade(upgName: HashUpgradeEnum, upgTarget: string, c
     }
     case HashUpgradeEnum.CompanyFavor: {
       if (!isMember("CompanyName", upgTarget)) {
-        return { success: false, message: `'${upgTarget}' is not a company.` };
+        return { success: false, message: `'${upgTarget}' no es una empresa.` };
       }
       Companies[upgTarget].setFavor(Companies[upgTarget].favor + 5 * count);
       break;

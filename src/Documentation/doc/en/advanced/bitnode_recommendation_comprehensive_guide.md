@@ -1,253 +1,253 @@
-# Introduction
+# Introducción
 
-After a player destroys their first [BitNode](./bitnodes.md), they are usually overwhelmed and do not know which BitNode they should do next. Some BitNodes even have peculiarities that tend to catch newbies off guard and ruin their run.
+Después de que un jugador destruye su primer [BitNode](./bitnodes.md), suele sentirse abrumado y no sabe qué BitNode debería hacer después. Algunos BitNodes incluso tienen peculiaridades que tienden a pillar desprevenidos a los novatos y arruinar su partida.
 
-At first, we need to make this clear: There is no "perfect" BitNode order. Everybody has their own preferred play style, so a good order for this player may be a bad order for other players. This is why this guide does not show a single specific order.
+Al principio, necesitamos aclarar esto: no hay un orden "perfecto" de BitNodes. Cada persona tiene su propio estilo de juego preferido, así que un buen orden para un jugador puede ser un mal orden para otros. Por eso esta guía no muestra un único orden específico.
 
-Doing BitNodes in chronological order (BN1->BN2->BN3->BN4->BN5->etc.) is a classic mistake. Don't do that.
+Hacer los BitNodes en orden cronológico (BN1->BN2->BN3->BN4->BN5->etc.) es un error clásico. No lo hagas.
 
-# BitNode characteristic
+# Características de los BitNodes
 
-With each BitNode, you need to consider:
+Con cada BitNode, debes considerar:
 
-- Does it unlock a new mechanic?
-- Is the new mechanic a new "gameplay" or a "utility" one (a mechanic that helps other mechanics)?
-- How does this new mechanic interact with other mechanics?
-- Are there peculiarities that I should know beforehand?
-- How harsh are the BitNode's multipliers?
+- ¿Desbloquea una mecánica nueva?
+- ¿La nueva mecánica es de "jugabilidad" o de "utilidad" (una mecánica que ayuda a otras mecánicas)?
+- ¿Cómo interactúa esta nueva mecánica con otras mecánicas?
+- ¿Hay peculiaridades que deba conocer de antemano?
+- ¿Cuán duras son los multiplicadores del BitNode?
 
-Some BitNodes unlock new mechanics, while others improve or change original mechanics in BitNode 1. This is a very rough introduction:
+Algunos BitNodes desbloquean mecánicas nuevas, mientras que otros mejoran o cambian mecánicas originales del BitNode 1. Esta es una introducción muy general:
 
-- New gameplay:
-  - Gang (BitNode 2): Simple and useful.
-  - Corporation (BitNode 3): Extremely complicated, extremely powerful, and extremely fast.
-  - Bladeburner (BitNode 6, BitNode7): Relatively simple, slow, and not be nerfed too much in most BitNodes.
-- Utility mechanics:
-  - Singularity (BitNode 4): Automation APIs.
-  - Intelligence (BitNode 5): Permanent stat that buffs many things and permanent access to `Formulas.exe`.
-  - HackNet server (BitNode 9): Replace HackNet Node with HackNet Server. Buff many mechanics.
-  - Sleeves + Grafting (BitNode 10): Help other mechanics.
-  - Stanek's Gift (BitNode 13): Buff many mechanics.
-- Other:
-  - BitNode 8: Enhance the stock market.
-  - BitNode 11: It gives some rewards, but they are not very interesting.
-  - BitNode 12: Grant free NeuroFlux Governor (NFG) based on the Source-File level.
-  - BitNode 14: Enhance IPvGO.
-  - BitNode 15: Enhanced darknet.
+- Nueva jugabilidad:
+  - Pandilla (BitNode 2): Simple y útil.
+  - Corporación (BitNode 3): Extremadamente complicada, extremadamente poderosa y extremadamente rápida.
+  - Bladeburner (BitNode 6, BitNode 7): Relativamente simple, lento y no se ve nerfeado demasiado en la mayoría de los BitNodes.
+- Mecánicas de utilidad:
+  - Singularity (BitNode 4): API de automatización.
+  - Inteligencia (BitNode 5): Estadística permanente que mejora muchas cosas y acceso permanente a `Formulas.exe`.
+  - Servidor de HackNet (BitNode 9): Reemplaza el Nodo de HackNet por el Servidor de HackNet. Mejora muchas mecánicas.
+  - Mangas + Injerto (BitNode 10): Ayudan a otras mecánicas.
+  - Regalo de Stanek (BitNode 13): Mejora muchas mecánicas.
+- Otros:
+  - BitNode 8: Mejora la bolsa de valores.
+  - BitNode 11: Da algunas recompensas, pero no son muy interesantes.
+  - BitNode 12: Otorga NeuroFlux Governor (NFG) gratis según el nivel del Source-File.
+  - BitNode 14: Mejora IPvGO.
+  - BitNode 15: Darknet mejorada.
 
-Some mechanics synergize well with other mechanics. For example, in order to create a gang outside of BitNode 2, you need to "farm karma" (more about this later), and Sleeves can help you do it faster.
+Algunas mecánicas se combinan bien con otras. Por ejemplo, para crear una pandilla fuera del BitNode 2, necesitas "cultivar karma" (hablaremos más de esto después), y las Mangas pueden ayudarte a hacerlo más rápido.
 
-Some mechanics have peculiarities that you should know beforehand. For example, enabling territory clashes too soon will make the player lose all territory and ruin their gang.
+Algunas mecánicas tienen peculiaridades que debes conocer de antemano. Por ejemplo, activar los enfrentamientos de territorio demasiado pronto hará que el jugador pierda todo el territorio y arruine su pandilla.
 
-All BitNodes have a unique set of multipliers that affect the difficulty of that BitNode. You can see these multipliers when choosing a BitNode in the BitVerse. [Source-File](./sourcefiles.md) 5 gives you access to these multipliers when you are already in a BitNode. Some BitNodes are much harder than others. It's recommended to unlock other Source-Files before trying to beat these hard BitNodes.
+Todos los BitNodes tienen un conjunto único de multiplicadores que afectan a la dificultad de ese BitNode. Puedes ver esos multiplicadores al elegir un BitNode en el BitVerse. El [Source-File](./sourcefiles.md) 5 te da acceso a esos multiplicadores cuando ya estás en un BitNode. Algunos BitNodes son mucho más difíciles que otros. Se recomienda desbloquear otros Source-Files antes de intentar superar estos BitNodes difíciles.
 
-# BitNode analysis
+# Análisis de BitNodes
 
 ## BitNode 1
 
-This is the easiest BitNode, and its Source-File gives a very strong buff to most multipliers. You should repeat this BitNode to get its powerful buff.
+Este es el BitNode más fácil, y su Source-File otorga una bonificación muy fuerte a la mayoría de los multiplicadores. Deberías repetir este BitNode para obtener su poderosa bonificación.
 
 ## BitNode 2
 
-This BitNode unlocks [Gang](./gang.md). Gang is a simple and useful mechanic.
+Este BitNode desbloquea [Pandilla](./gang.md). La Pandilla es una mecánica simple y útil.
 
-- Its benefits do not reset when you install augmentations or soft reset.
-- Good income.
-- Give you access to most augmentations. If you are in BitNode 2, your Gang will offer The Red Pill. This is arguably the biggest benefit of Gang. Farming reputation with factions to get access to their augmentations is the most time-consuming thing of a run. With Gang, you have access to most augmentations, so you only need to join 1 more faction to get NFG.
+- Sus beneficios no se reinician cuando instalas aumentos ni al hacer un reinicio suave.
+- Buenos ingresos.
+- Te da acceso a la mayoría de los aumentos. Si estás en el BitNode 2, tu Pandilla ofrecerá The Red Pill. Este es posiblemente el mayor beneficio de la Pandilla. Cultivar reputación con facciones para acceder a sus aumentos es lo que más tiempo consume en una partida. Con la Pandilla, tienes acceso a la mayoría de los aumentos, así que solo necesitas unirte a 1 facción más para obtener NFG.
 
-In order to create a gang, you need to "farm karma". Committing crimes reduces your karma, and Gang is unlocked when your karma is less than or equal to 54000 (this is a constant in all BitNodes). Farming karma is very slow, and Sleeves (BitNode 10) speed it up tremendously. Sleeves are copies of yourself, and you can let them do many tasks. When you set them to "Commit Crime", their action also reduces your karma as if you do it yourself.
+Para crear una pandilla, necesitas "cultivar karma". Cometer crímenes reduce tu karma, y la Pandilla se desbloquea cuando tu karma es menor o igual a 54000 (esto es una constante en todos los BitNodes). Cultivar karma es muy lento, y las Mangas (BitNode 10) lo aceleran enormemente. Las Mangas son copias de ti mismo, y puedes dejarlas hacer muchas tareas. Cuando las pones en "Commit Crime", su acción también reduce tu karma como si lo hicieras tú mismo.
 
-When you enter this BitNode, there are two things that you need to keep in mind:
+Al entrar en este BitNode, hay dos cosas que debes tener en cuenta:
 
-- There is no karma requirement in BitNode 2, but creating a gang too soon is a mistake. Having an adequate income boosts the early stage of Gang significantly. Outside BitNode 2, this is not a problem. When you finish farming karma, you usually have a decent income.
-- Territory is important. Enabling territory clashes when your gang is still too weak is a serious mistake. You may lose all territory. On the other hand, enabling territory clashes too late is also bad. You need to find a balance here. In short, do it soon, but not too soon.
+- No hay requisito de karma en el BitNode 2, pero crear una pandilla demasiado pronto es un error. Tener unos ingresos adecuados impulsa significativamente la etapa inicial de la Pandilla. Fuera del BitNode 2, esto no es un problema. Cuando terminas de cultivar karma, normalmente tienes unos ingresos decentes.
+- El territorio es importante. Activar los enfrentamientos de territorio cuando tu pandilla aún es demasiado débil es un error grave. Puedes perder todo el territorio. Por otro lado, activar los enfrentamientos demasiado tarde también es malo. Necesitas encontrar un equilibrio aquí. En resumen, hazlo pronto, pero no demasiado pronto.
 
 ## BitNode 3
 
-This BitNode unlocks [Corporation](./corporations.md). Corporation is one of the most controversial mechanics in Bitburner. As I said before, it's extremely complicated, extremely powerful, and extremely fast. If you have a good corporation script, you can ignore all other mechanics and speedrun most BitNodes. However, "having a good corporation script" is a serious challenge. Writing that "good script" may take days or weeks, assuming that you read the documentation carefully and have good advice from other experienced players (please join our [Discord](https://discord.gg/TFc3hKD) server and discuss there). If you try to do it blindly, Corporation is the worst mechanic.
+Este BitNode desbloquea [Corporación](./corporations.md). La Corporación es una de las mecánicas más controvertidas de Bitburner. Como dije antes, es extremadamente complicada, extremadamente poderosa y extremadamente rápida. Si tienes un buen script de corporación, puedes ignorar todas las demás mecánicas y hacer speedrun de la mayoría de los BitNodes. Sin embargo, "tener un buen script de corporación" es un desafío serio. Escribir ese "buen script" puede llevar días o semanas, suponiendo que leas la documentación con atención y tengas buenos consejos de otros jugadores experimentados (únete a nuestro servidor de [Discord](https://discord.gg/TFc3hKD) y coméntalo allí). Si intentas hacerlo a ciegas, la Corporación es la peor mecánica.
 
-If you want to try this mechanic, you must remember this advice: When in doubt, check the in-game documentation. Corporation has the most extensive documentation in Bitburner. Note that you do not have to read all of them in one go. I recommend that you read the first 4 sections. They are the most important sections for newbies. After that, you can read the following sections at your leisure.
+Si quieres probar esta mecánica, debes recordar este consejo: cuando tengas dudas, consulta la documentación del juego. La Corporación tiene la documentación más extensa de Bitburner. Ten en cuenta que no tienes que leerla toda de una vez. Recomiendo leer las 4 primeras secciones. Son las más importantes para los novatos. Después, puedes leer las secciones siguientes con calma.
 
 ## BitNode 4
 
-This BitNode unlocks Singularity APIs in the `singularity` namespace (`ns.singularity`). Do you hate doing things manually (e.g., buying TOR, buying programs, connecting servers, installing backdoor)? These APIs let you do all of them programmatically.
+Este BitNode desbloquea las API de Singularity en el espacio de nombres `singularity` (`ns.singularity`). ¿Odias hacer las cosas manualmente (por ejemplo, comprar TOR, comprar programas, conectar servidores, instalar backdoors)? Estas API te permiten hacer todo eso mediante programación.
 
-If you use these APIs outside BitNode 4 and do not have Source-File 4.2 or Source-File 4.3, the RAM cost is multiplied by 4 or 16, respectively. This means that if you want to use this Source-File in other BitNodes, you have to complete this BitNode three times in one go. Otherwise, you will have to pay the massive RAM cost.
+Si usas estas API fuera del BitNode 4 y no tienes el Source-File 4.2 o el Source-File 4.3, el coste de RAM se multiplica por 4 o 16, respectivamente. Esto significa que si quieres usar este Source-File en otros BitNodes, tienes que completar este BitNode tres veces seguidas. De lo contrario, tendrás que pagar el enorme coste de RAM.
 
-This BitNode's multipliers are a bit harsh, especially if you only have Source-File 1. Keep this in mind if you choose it as the second BitNode after completing BitNode 1.
+Los multiplicadores de este BitNode son un poco duros, especialmente si solo tienes el Source-File 1. Tenlo en cuenta si lo eliges como segundo BitNode después de completar el BitNode 1.
 
 ## BitNode 5
 
-This BitNode unlocks:
+Este BitNode desbloquea:
 
-- [Intelligence](./intelligence.md): It's a permanent stat that buffs many things.
-- BitNode's multiplier data in UI and NS APIs.
-- Permanent access to `Formulas.exe`. Formulas APIs are useful for many mechanics, not just hacking. Having free access to them is a very good benefit.
+- [Inteligencia](./intelligence.md): es una estadística permanente que mejora muchas cosas.
+- Los datos de multiplicadores del BitNode en la interfaz y en las API de NS.
+- Acceso permanente a `Formulas.exe`. Las API de Formulas son útiles para muchas mecánicas, no solo para hackear. Tener acceso gratuito a ellas es un beneficio muy bueno.
 
-Source-File 5 also buffs hacking-related multipliers. Hacking is a core mechanic, so it's always good to have higher hacking-related multipliers.
+El Source-File 5 también mejora los multiplicadores relacionados con el hackeo. El hackeo es una mecánica central, así que siempre es bueno tener multiplicadores relacionados con el hackeo más altos.
 
-## BitNode 6 and BitNode 7
+## BitNode 6 y BitNode 7
 
-These BitNodes unlock [Bladeburner](./bladeburners.md). Bladeburner gives you an alternative way to destroy WD. In Bladeburner, you can do many actions (General, Contracts, Operations, Black Operations) to get money, experience, Bladeburner's rank, etc. You can destroy WD after completing the last Black Operation.
+Estos BitNodes desbloquean [Bladeburner](./bladeburners.md). Bladeburner te da una forma alternativa de destruir WD. En Bladeburner, puedes realizar muchas acciones (Generales, Contratos, Operaciones, Operaciones Negras) para obtener dinero, experiencia, rango de Bladeburner, etc. Puedes destruir WD después de completar la última Operación Negra.
 
-Bladeburner is a slow mechanic, but it's rarely nerfed in other BitNodes. Even when it's nerfed, the nerf is not too severe. This is why Bladeburner is a good choice in extremely hard BitNodes (e.g., BitNode 9, BitNode 13).
+Bladeburner es una mecánica lenta, pero rara vez se nerfea en otros BitNodes. Incluso cuando se nerfea, el nerfeo no es demasiado severo. Por eso Bladeburner es una buena opción en BitNodes extremadamente difíciles (por ejemplo, BitNode 9, BitNode 13).
 
-Both BitNodes grant Bladeburner access outside these BitNodes. The differences are:
+Ambos BitNodes otorgan acceso a Bladeburner fuera de estos BitNodes. Las diferencias son:
 
-- BitNode 6 does not have Bladeburner's penalty modifiers. Its Source-File buffs combat stats' multipliers.
-- BitNode 7 has Bladeburner's penalty modifiers. Its Source-File buffs Bladeburner's multipliers. Source-File 7.3 gives you free access to "The Blade's Simulacrum" augmentation. You will immediately receive this augmentation after joining the Bladeburner division.
+- El BitNode 6 no tiene modificadores de penalización de Bladeburner. Su Source-File mejora los multiplicadores de las estadísticas de combate.
+- El BitNode 7 tiene modificadores de penalización de Bladeburner. Su Source-File mejora los multiplicadores de Bladeburner. El Source-File 7.3 te da acceso gratuito al aumento "The Blade's Simulacrum". Recibirás inmediatamente este aumento después de unirte a la división Bladeburner.
 
-When you are performing Bladeburner action, you cannot do other actions (working, committing crimes, etc.). It's a downside of Bladeburner. "The Blade's Simulacrum" augmentation removes this restriction by allowing you to perform Bladeburner actions and other actions at the same time.
+Cuando realizas una acción de Bladeburner, no puedes hacer otras acciones (trabajar, cometer crímenes, etc.). Es una desventaja de Bladeburner. El aumento "The Blade's Simulacrum" elimina esta restricción al permitirte realizar acciones de Bladeburner y otras acciones al mismo tiempo.
 
-This mechanic is time-gated by the slow generation speed of contracts/operations. Sleeves speed it up a lot.
+Esta mecánica está limitada por el tiempo debido a la lenta velocidad de generación de contratos/operaciones. Las Mangas lo aceleran mucho.
 
-You must be careful with chaos and Synthoid population. The UI shows you many hints about the effect of dangerous actions on chaos and Synthoid population. You should keep an eye on those hints. Generally, you must keep the chaos level low and not kill too much Synthoid population.
+Debes tener cuidado con el caos y la población de Synthoids. La interfaz te muestra muchas pistas sobre el efecto de las acciones peligrosas en el caos y la población de Synthoids. Deberías estar atento a esas pistas. En general, debes mantener el nivel de caos bajo y no matar demasiada población de Synthoids.
 
 ## BitNode 8
 
-This BitNode unlocks 2 new features for the stock market: short stock and limit/stop order.
+Este BitNode desbloquea 2 características nuevas para la bolsa de valores: corto de acciones y órdenes límite/stop.
 
-This is a very challenging BitNode. It disables most normal ways to earn money so that you have to use the stock market as your source of income. Before having access to 4S Market Data, finding good stocks to invest in is pretty hard. You need to have a good pre-4S stock market script; otherwise, it's a slow run. You should take a look at stock manipulation. Hacking does not give you money, but hacking and growing a server that has a corresponding stock still influence that stock's price.
+Este es un BitNode muy desafiante. Desactiva la mayoría de las formas normales de ganar dinero, de modo que tienes que usar la bolsa de valores como fuente de ingresos. Antes de tener acceso a 4S Market Data, encontrar buenas acciones en las que invertir es bastante difícil. Necesitas tener un buen script de bolsa de valores anterior a 4S; de lo contrario, será una partida lenta. Deberías echar un vistazo a la manipulación de acciones. Hackear no te da dinero, pero hackear y cultivar un servidor que tiene una acción correspondiente sigue influyendo en el precio de esa acción.
 
-Grafting is very useful in this BitNode. Losing capital after each reset sets you back a lot. Grafting allows you to continuously install augmentations without resetting.
+El injerto es muy útil en este BitNode. Perder capital después de cada reinicio te hace retroceder mucho. El injerto te permite instalar aumentos continuamente sin reiniciar.
 
 ## BitNode 9
 
-This BitNode replaces HackNet Node with [HackNet Server](./hacknetservers.md).
+Este BitNode reemplaza el Nodo de HackNet por el [Servidor de HackNet](./hacknetservers.md).
 
-HackNet Servers generate `hash`. You can sell `hash` for money or a variety of upgrades that boost other mechanics. You can also run scripts on these servers, but doing it reduces the amount of `hash` produced.
+Los Servidores de HackNet generan `hash`. Puedes vender `hash` por dinero o por una variedad de mejoras que potencian otras mecánicas. También puedes ejecutar scripts en estos servidores, pero hacerlo reduce la cantidad de `hash` producido.
 
-Among the benefits of its Source-File, 2 most important ones are:
+Entre los beneficios de su Source-File, los 2 más importantes son:
 
-- Source-File 9.2: Start with 128GB of RAM on your home computer when entering a new BitNode.
-- Source-File 9.3: Grant a highly upgraded Hacknet Server when entering a new BitNode. This effect only applies when entering a new BitNode, not when installing augmentations.
+- Source-File 9.2: Empezar con 128GB de RAM en tu computadora local al entrar en un nuevo BitNode.
+- Source-File 9.3: Otorgar un Servidor de Hacknet muy mejorado al entrar en un nuevo BitNode. Este efecto solo se aplica al entrar en un nuevo BitNode, no al instalar aumentos.
 
-This BitNode's multipliers are extremely harsh. You should prepare carefully before entering it.
+Los multiplicadores de este BitNode son extremadamente duros. Deberías prepararte con cuidado antes de entrar en él.
 
-This BitNode disables private servers and significantly raises the RAM cost of your home computer. It also heavily nerfs hacking-related multipliers. You must find a way to properly utilize HackNet servers and their variety of upgrades. Inside this BitNode, you get the effect of Source-File 9.3 even before getting that Source-File. The free highly upgraded Hacknet Server is an extremely important asset at the start of the run.
+Este BitNode desactiva los servidores privados y aumenta significativamente el coste de RAM de tu computadora local. También nerfea mucho los multiplicadores relacionados con el hackeo. Debes encontrar la forma de utilizar adecuadamente los servidores de HackNet y su variedad de mejoras. Dentro de este BitNode, obtienes el efecto del Source-File 9.3 incluso antes de obtener ese Source-File. El Servidor de Hacknet gratuito muy mejorado es un activo extremadamente importante al comienzo de la partida.
 
 ## BitNode 10
 
-This BitNode unlocks [Sleeves](./sleeves.md) and [Grafting](./grafting.md).
+Este BitNode desbloquea [Mangas](./sleeves.md) e [Injerto](./grafting.md).
 
-Sleeves are your "copies", so they can do most things that you can do (studying, working, committing crimes, etc.). This mechanic synergizes well with mechanics involving slow tasks that can be boosted by doing things simultaneously (e.g., farming karma for Gang, generating contracts/operations for Bladeburner). You can buy up to 5 Sleeves from "The Covenant" faction. Each Source-File level grants you a Sleeve.
+Las Mangas son tus "copias", así que pueden hacer la mayoría de las cosas que tú puedes hacer (estudiar, trabajar, cometer crímenes, etc.). Esta mecánica se combina bien con mecánicas que implican tareas lentas que se pueden acelerar haciendo cosas simultáneamente (por ejemplo, cultivar karma para la Pandilla, generar contratos/operaciones para Bladeburner). Puedes comprar hasta 5 Mangas a la facción "The Covenant". Cada nivel de Source-File te otorga una Manga.
 
-Grafting is a special way of installing augmentations.
+El injerto es una forma especial de instalar aumentos.
 
-- Grafting bypasses the need of resetting the main body and farming faction reputation.
-  - The augmentation is installed immediately after the grafting process finishes.
-  - The requirement of faction reputation is ignored when grafting.
-- Grafting gives you a debuff that decreases many multipliers. This debuff can be removed by installing a special augmentation.
+- El injerto evita la necesidad de reiniciar el cuerpo principal y cultivar reputación de facción.
+  - El aumento se instala inmediatamente después de que termina el proceso de injerto.
+  - El requisito de reputación de facción se ignora al injertar.
+- El injerto te da una penalización que reduce muchos multiplicadores. Esta penalización se puede eliminar instalando un aumento especial.
 
-You should keep these things in mind:
+Debes tener en cuenta estas cosas:
 
-- You cannot buy Sleeves and their memory upgrades outside this BitNode.
-- Sleeves are expensive. The last Sleeve costs 100e15 (100q). You will need a [batcher](../programming/hackingalgorithms.md) or a corporation.
-- Due to the debuff, grafting is sometimes underestimated and underutilized. When grafting, you need to choose the augmentations carefully. If you choose appropriate ones, grafting is a very strong mechanic.
+- No puedes comprar Mangas ni sus mejoras de memoria fuera de este BitNode.
+- Las Mangas son caras. La última Manga cuesta 100e15 (100q). Necesitarás un [batcher](../programming/hackingalgorithms.md) o una corporación.
+- Debido a la penalización, el injerto a veces se subestima y se infrautiliza. Al injertar, necesitas elegir los aumentos con cuidado. Si eliges los adecuados, el injerto es una mecánica muy fuerte.
 
-This BitNode's multipliers are fairly harsh. You will need a source of high income for the last Sleeve anyway, so harsh multipliers should not be a big problem. Utilizing the grafting mechanic properly lessens the harsh multipliers.
+Los multiplicadores de este BitNode son bastante duros. De todos modos necesitarás una fuente de altos ingresos para la última Manga, así que los multiplicadores duros no deberían ser un gran problema. Utilizar adecuadamente la mecánica de injerto alivia los multiplicadores duros.
 
 ## BitNode 11
 
-This BitNode does not unlock or enhance any mechanics.
+Este BitNode no desbloquea ni mejora ninguna mecánica.
 
-Its Source-File's rewards:
+Las recompensas de su Source-File:
 
-- Company favor increases the player's salary and reputation gain.
-- Increase the player's company salary and reputation gain multipliers.
-- Reduce the price increase for every augmentation bought.
+- El favor de empresa aumenta el salario y la ganancia de reputación del jugador.
+- Aumenta los multiplicadores de salario de empresa y ganancia de reputación del jugador.
+- Reduce el aumento de precio por cada aumento comprado.
 
-This BitNode's multipliers are harsh, but its rewards are mediocre, especially when comparing them to rewards in other BitNodes.
+Los multiplicadores de este BitNode son duros, pero sus recompensas son mediocres, especialmente en comparación con las recompensas de otros BitNodes.
 
 ## BitNode 12
 
-This is a special BitNode. In other BitNodes, the BitNode's multipliers are always the same, regardless of how many times you enter it, and the rewards only scale up to Source-File level 3. In BitNode 12, the BitNode's multipliers and the rewards scale to the Source File level, and the Source File level does not have a theoretical upper limit. For example, if you complete BitNode 12 one hundred times, you will have Source-File 12.100, and both the BitNode's multipliers and the rewards scale up to that level.
+Este es un BitNode especial. En otros BitNodes, los multiplicadores del BitNode son siempre los mismos, sin importar cuántas veces entres en él, y las recompensas solo escalan hasta el nivel 3 de Source-File. En el BitNode 12, los multiplicadores del BitNode y las recompensas escalan con el nivel de Source-File, y el nivel de Source-File no tiene un límite superior teórico. Por ejemplo, si completas el BitNode 12 cien veces, tendrás el Source-File 12.100, y tanto los multiplicadores del BitNode como las recompensas escalarán hasta ese nivel.
 
-Source-File 12 grants free NFG levels based on the Source-File's level.
+El Source-File 12 otorga niveles de NFG gratis según el nivel del Source-File.
 
-In this BitNode, you need to constantly change your strategy, depending on the current BitNode's multipliers. These multipliers become increasingly harsher when you go higher. It's recommended to unlock all mechanics before trying high levels.
+En este BitNode, necesitas cambiar tu estrategia constantemente, según los multiplicadores actuales del BitNode. Estos multiplicadores se vuelven cada vez más duros a medida que subes. Se recomienda desbloquear todas las mecánicas antes de intentar niveles altos.
 
-Note that, although there is no limit in theory, there is still a practical limit to how high you can go. You won't need to worry about that limit for a long time, though.
+Ten en cuenta que, aunque en teoría no hay límite, todavía existe un límite práctico de hasta dónde puedes llegar. No obstante, no necesitarás preocuparte por ese límite durante mucho tiempo.
 
 ## BitNode 13
 
-This BitNode unlocks [Stanek's Gift](./stanek.md). Stanek's Gift is a grid that you can freely put fragments on. There are many types of fragments, and each type boosts a different mechanic.
+Este BitNode desbloquea el [Regalo de Stanek](./stanek.md). El Regalo de Stanek es una cuadrícula en la que puedes colocar fragmentos libremente. Hay muchos tipos de fragmentos, y cada tipo potencia una mecánica diferente.
 
-This mechanic is versatile. It can boost many different mechanics. You can freely decide how to boost them by choosing appropriate fragments and arranging those fragments on the grid as you like.
+Esta mecánica es versátil. Puede potenciar muchas mecánicas diferentes. Puedes decidir libremente cómo potenciarlas eligiendo los fragmentos adecuados y organizándolos en la cuadrícula como quieras.
 
-Stanek's Gift decreases many multipliers by 10%. "Church of the Machine God" faction offers 2 augmentations to gradually remove this penalty.
+El Regalo de Stanek reduce muchos multiplicadores en un 10%. La facción "Church of the Machine God" ofrece 2 aumentos para eliminar gradualmente esta penalización.
 
-You must accept Stanek's Gift before purchasing any augmentations. NFG is the only exception. Due to the effect of Source-File 7.3, you must accept Stanek's Gift before joining the Bladeburner division if you have that Source-File.
+Debes aceptar el Regalo de Stanek antes de comprar cualquier aumento. NFG es la única excepción. Debido al efecto del Source-File 7.3, debes aceptar el Regalo de Stanek antes de unirte a la división Bladeburner si tienes ese Source-File.
 
-This BitNode's multipliers are extremely harsh. You should prepare carefully before entering it. Utilizing the Gift's bonuses is crucial to lessen the harsh multipliers.
+Los multiplicadores de este BitNode son extremadamente duros. Deberías prepararte con cuidado antes de entrar en él. Utilizar las bonificaciones del Regalo es crucial para aliviar los multiplicadores duros.
 
 ## BitNode 14
 
-This BitNode's Source-File buffs IPvGO's benefits and unlocks the ability to use cheat APIs. Cheat APIs may help you tremendously if you use them strategically, especially when playing against hard opponents. The Source-File's rewards:
+El Source-File de este BitNode mejora los beneficios de IPvGO y desbloquea la capacidad de usar las API de trampa. Las API de trampa pueden ayudarte enormemente si las usas estratégicamente, especialmente al jugar contra oponentes difíciles. Las recompensas del Source-File:
 
-- Higher stat multipliers from Node Power.
-- Unlock `ns.go.cheat` APIs.
-- Higher maximum favor that you can gain for each faction from IPvGO.
+- Multiplicadores de estadísticas más altos por Node Power.
+- Desbloquea las API `ns.go.cheat`.
+- Mayor favor máximo que puedes ganar para cada facción por IPvGO.
 
-The last reward is pretty interesting. If you can consistently win several games in a row and get a higher favor bonus, you will cut down the time to reach 150 favor points with IPvGO factions and have access to their augmentations much sooner.
+La última recompensa es bastante interesante. Si puedes ganar varias partidas seguidas de forma consistente y obtener una bonificación de favor más alta, reducirás el tiempo para alcanzar 150 puntos de favor con las facciones de IPvGO y tendrás acceso a sus aumentos mucho antes.
 
-This BitNode's multipliers are fairly harsh, but IPvGO's multipliers are buffed significantly. If you use IPvGO, even a slightly improved version of the tutorial script will help you complete this BitNode without much trouble.
+Los multiplicadores de este BitNode son bastante duros, pero los multiplicadores de IPvGO se mejoran significativamente. Si usas IPvGO, incluso una versión ligeramente mejorada del script del tutorial te ayudará a completar este BitNode sin muchos problemas.
 
 ## BitNode 15
 
-This BitNode increases the size and depth of the dark net. This increases the reward potential from the darknet in general. Since there are more servers, there are more opportunities for reward caches and more ram to run `phishingAttack` for money and `promoteStock` for boosting a stock with a good forecast. The Source-File's rewards:
+Este BitNode aumenta el tamaño y la profundidad de la dark net. Esto aumenta el potencial de recompensas de la darknet en general. Como hay más servidores, hay más oportunidades de cachés de recompensas y más RAM para ejecutar `phishingAttack` por dinero y `promoteStock` para impulsar una acción con un buen pronóstico. Las recompensas del Source-File:
 
-- Permanently unlock the TOR router and `DarkscapeNavigator.exe`, and unlock the full dark web on all BitNodes.
-- Your charisma level increases job salary and rep gain; increased authentication speed.
-- Your charisma level increases faction work rep gain; increased xp and money gained from .caches.
+- Desbloquea permanentemente el router TOR y `DarkscapeNavigator.exe`, y desbloquea toda la dark web en todos los BitNodes.
+- Tu nivel de carisma aumenta el salario del empleo y la ganancia de reputación; mayor velocidad de autenticación.
+- Tu nivel de carisma aumenta la ganancia de reputación del trabajo de facción; mayor experiencia y dinero obtenidos de los archivos .cache.
 
-The first Source-File level also allows the use of the dark net to get The Red Pill from the final lab in all BitNodes (except for BN8), which in some cases may be quicker than unlocking it via Daedalus.
+El primer nivel del Source-File también permite usar la dark net para obtener The Red Pill del laboratorio final en todos los BitNodes (excepto BN8), lo que en algunos casos puede ser más rápido que desbloquearlo a través de Daedalus.
 
-However, the complexity of dealing with the deep dark net and the number of different puzzles to solve make BN15 not a simple BitNode to approach. Before tackling BN15, you will want to experiment with the basic version in other nodes to get a feel for it.
+Sin embargo, la complejidad de lidiar con la dark net profunda y la cantidad de acertijos diferentes por resolver hacen que BN15 no sea un BitNode simple de abordar. Antes de abordar BN15, querrás experimentar con la versión básica en otros nodos para familiarizarte con él.
 
-# Order advice
+# Consejos de orden
 
-## The first choice
+## La primera elección
 
-Repeating BitNode 1 is the best choice.
+Repetir el BitNode 1 es la mejor elección.
 
-- There is no penalty modifier in BitNode 1. It's the best place for you to improve your scripts and prepare for harder BitNodes.
-- The buff is huge. When you upgrade Source-File 1.1 to Source-File 1.2, you get a buff equivalent to 8 levels of NFG.
+- No hay modificador de penalización en el BitNode 1. Es el mejor lugar para mejorar tus scripts y prepararte para BitNodes más difíciles.
+- La bonificación es enorme. Cuando mejoras el Source-File 1.1 al Source-File 1.2, obtienes una bonificación equivalente a 8 niveles de NFG.
 
-You should repeat it at least once to get Source-File 1.2. Most people complete this BitNode in one go and get Source-File 1.3.
+Deberías repetirlo al menos una vez para obtener el Source-File 1.2. La mayoría de la gente completa este BitNode de una sola vez y obtiene el Source-File 1.3.
 
-## Early BitNodes
+## BitNodes iniciales
 
-If you want to try different gameplay, BitNode 2 is a good choice. Gang is simple and useful in most BitNodes.
+Si quieres probar una jugabilidad diferente, el BitNode 2 es una buena elección. La Pandilla es simple y útil en la mayoría de los BitNodes.
 
-BitNode 5 is another good choice. Intelligence boosts many things, and it's permanent. Free access to Formulas APIs is very nice. A buff to hacking-related multipliers is useful in all BitNodes.
+El BitNode 5 es otra buena elección. La Inteligencia mejora muchas cosas y es permanente. El acceso gratuito a las API de Formulas es muy agradable. Una bonificación a los multiplicadores relacionados con el hackeo es útil en todos los BitNodes.
 
-## Situational BitNodes and Hard BitNodes
+## BitNodes situacionales y BitNodes difíciles
 
-If you hate doing things manually and want to automate everything, you will have to use Singularity APIs of BitNode 4. Note that this BitNode is not easy. Its multipliers are harsh, especially if you skip early BitNodes and only have Source-File 1. You also need to complete it entirely and get Source-File 4.3. Otherwise, you will have to pay the massive RAM cost. If you don't mind doing things manually, Source-File 4 is not really important.
+Si odias hacer las cosas manualmente y quieres automatizar todo, tendrás que usar las API de Singularity del BitNode 4. Ten en cuenta que este BitNode no es fácil. Sus multiplicadores son duros, especialmente si te saltas los BitNodes iniciales y solo tienes el Source-File 1. También necesitas completarlo por completo y obtener el Source-File 4.3. De lo contrario, tendrás que pagar el enorme coste de RAM. Si no te importa hacer las cosas manualmente, el Source-File 4 no es realmente importante.
 
-Both BitNode 6 and BitNode 7 unlock Bladeburner. It's slow, but it's a good choice to beat extremely hard BitNodes (BitNode 9, BitNode 13). Ideally, you should complete both of them. However, if you decide to only use Bladeburner when needed and do not want to spend too much time doing both BitNodes, you can choose to complete only one of them. BitNode 6 is easier than BitNode 7, but Source-File 7 buffs Bladeburner's multipliers and gives you free access to "The Blade's Simulacrum" augmentation.
+Tanto el BitNode 6 como el BitNode 7 desbloquean Bladeburner. Es lento, pero es una buena elección para superar BitNodes extremadamente difíciles (BitNode 9, BitNode 13). Idealmente, deberías completar ambos. Sin embargo, si decides usar Bladeburner solo cuando sea necesario y no quieres gastar demasiado tiempo haciendo ambos BitNodes, puedes optar por completar solo uno. El BitNode 6 es más fácil que el BitNode 7, pero el Source-File 7 mejora los multiplicadores de Bladeburner y te da acceso gratuito al aumento "The Blade's Simulacrum".
 
-BitNode 10 unlocks 2 strong mechanics at the same time. Sleeves synergize well with many mechanics, especially Gang and Bladeburner. Grafting is useful in all BitNodes. Most people complete this BitNode in one go to get 8 Sleeves, but if you are in a rush, you can complete it once and get only Source-File 10.1. If you buy all 5 Sleeves from "The Covenant" faction, you will have 6 Sleeves and access to Grafting. That's not ideal, but still good enough.
+El BitNode 10 desbloquea 2 mecánicas fuertes al mismo tiempo. Las Mangas se combinan bien con muchas mecánicas, especialmente con la Pandilla y Bladeburner. El injerto es útil en todos los BitNodes. La mayoría de la gente completa este BitNode de una sola vez para obtener 8 Mangas, pero si tienes prisa, puedes completarlo una vez y obtener solo el Source-File 10.1. Si compras las 5 Mangas a la facción "The Covenant", tendrás 6 Mangas y acceso al injerto. No es lo ideal, pero sigue siendo suficientemente bueno.
 
-BitNode 14 enhances IPvGO. IPvGO is _not_ locked behind this BitNode. It's available at the start of the game. You can play it by going to CIA (Sector-12) or using APIs in `ns.go`. If you have not touched that mechanic, you should do it now. IPvGO is tuned so that it still gives adequate benefits even if your script is only a slightly improved version of the tutorial script. Source-File 14 improves IPvGO's benefits and unlocks cheat APIs, which you can use to improve your win rate.
+El BitNode 14 mejora IPvGO. IPvGO _no_ está bloqueado detrás de este BitNode. Está disponible al principio del juego. Puedes jugarlo yendo a la CIA (Sector-12) o usando las API en `ns.go`. Si no has probado esa mecánica, deberías hacerlo ahora. IPvGO está ajustado para que siga dando beneficios adecuados incluso si tu script es solo una versión ligeramente mejorada del script del tutorial. El Source-File 14 mejora los beneficios de IPvGO y desbloquea las API de trampa, que puedes usar para mejorar tu tasa de victorias.
 
-BitNode 9 and BitNode 13 unlock HackNet server and Stanek's Gift, respectively. They are powerful mechanics that buff other mechanics, but these BitNodes are extremely hard. You should prepare carefully before entering them.
+El BitNode 9 y el BitNode 13 desbloquean el Servidor de HackNet y el Regalo de Stanek, respectivamente. Son mecánicas poderosas que potencian otras mecánicas, pero estos BitNodes son extremadamente difíciles. Deberías prepararte con cuidado antes de entrar en ellos.
 
-BitNode 15 enhances the dark net. Darknet is _not_ locked behind this BitNode. It's available at the start of the game. You can unlock it by buying the `DarkscapeNavigator.exe` from the terminal once you have a TOR router. If you haven't experimented with the mechanic, you should do so before entering BN15. You _can_ complete BN15 with a simple script that only solves a few of the basic server puzzle types to get passwords and copies itself around, but it will be much slower than going through and solving a good fraction of the authentication puzzles.
+El BitNode 15 mejora la dark net. La darknet _no_ está bloqueada detrás de este BitNode. Está disponible al principio del juego. Puedes desbloquearla comprando `DarkscapeNavigator.exe` desde la terminal una vez que tengas un router TOR. Si no has experimentado con la mecánica, deberías hacerlo antes de entrar en BN15. _Puedes_ completar BN15 con un script simple que solo resuelva algunos de los tipos básicos de acertijos de servidor para obtener contraseñas y se copie a sí mismo, pero será mucho más lento que repasar y resolver una buena fracción de los acertijos de autenticación.
 
-## Challenging BitNodes
+## BitNodes desafiantes
 
-It's hard to recommend the priority of these BitNodes. They offer unique challenges. Some people can tackle them as early BitNodes without any problems. Some people complete them at the end, for the sake of completion. Some people despise and never touch them.
+Es difícil recomendar la prioridad de estos BitNodes. Ofrecen desafíos únicos. Algunas personas pueden abordarlos como BitNodes iniciales sin problemas. Otras personas los completan al final, por completitud. Otras los detestan y nunca los tocan.
 
-BitNode 3: This BitNode is not exactly hard. You can avoid the Corporation mechanic and complete it without any problems by using any mechanics that you have. Many people use Gang or just hacking scripts to beat it. However, that is not the point of BitNode 3. This BitNode unlocks Corporation, which is one of the most controversial mechanics in Bitburner. You either love it or hate it. Feel free to choose your path.
+BitNode 3: este BitNode no es exactamente difícil. Puedes evitar la mecánica de Corporación y completarlo sin problemas usando cualquiera de las mecánicas que tengas. Mucha gente usa la Pandilla o simplemente scripts de hackeo para superarlo. Sin embargo, ese no es el objetivo del BitNode 3. Este BitNode desbloquea la Corporación, que es una de las mecánicas más controvertidas de Bitburner. O la amas o la odias. Siéntete libre de elegir tu camino.
 
-BitNode 8: You are forced to engage the stock market in this BitNode. The hardest part is to write a good (or at least usable) pre-4S stock market script. Even with good scripts, it still takes a long time to complete this BitNode. This is an interesting challenge.
+BitNode 8: estás obligado a usar la bolsa de valores en este BitNode. La parte más difícil es escribir un buen script de bolsa de valores anterior a 4S (o al menos utilizable). Incluso con buenos scripts, completar este BitNode lleva mucho tiempo. Es un desafío interesante.
 
-## Special BitNodes
+## BitNodes especiales
 
-BitNode 12 is a unique BitNode. In the first dozen levels, it's an easy one, and you can beat it with any mechanics. When the difficulty ramps up due to increasingly harsher multipliers, you have to constantly change your strategy and use different mechanics. Thinking outside the box and exploiting oversights in the interaction of mechanics are the keys to success. You should try this BitNode after unlocking all mechanics.
+El BitNode 12 es un BitNode único. En la primera docena de niveles, es fácil y puedes superarlo con cualquier mecánica. Cuando la dificultad aumenta debido a multiplicadores cada vez más duros, tienes que cambiar constantemente tu estrategia y usar diferentes mecánicas. Pensar de forma creativa y aprovechar descuidos en la interacción de las mecánicas son las claves del éxito. Deberías probar este BitNode después de desbloquear todas las mecánicas.
 
-## Bad BitNodes
+## BitNodes malos
 
-BitNode 11 is hard, but its rewards are mediocre. You should only do it at the end, for the sake of completion.
+El BitNode 11 es difícil, pero sus recompensas son mediocres. Solo deberías hacerlo al final, por completitud.

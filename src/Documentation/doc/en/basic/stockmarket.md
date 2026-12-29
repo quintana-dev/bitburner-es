@@ -1,185 +1,185 @@
-# Stock Market
+# Bolsa de Valores
 
-The Stock Market refers to the World Stock Exchange (WSE), through which you can buy and sell stocks in order to make money.
+La Bolsa de Valores se refiere a la Bolsa de Valores Mundial (WSE), a través de la cual puedes comprar y vender acciones para ganar dinero.
 
-The WSE can be found in the `City` tab, and is accessible in every city.
+La WSE se encuentra en la pestaña `City` y es accesible en todas las ciudades.
 
-## Fundamentals
+## Fundamentos
 
-The Stock Market is not as simple as "buy at price X and sell at price Y".
-The following are several fundamental concepts you need to understand about the stock market.
+La Bolsa de Valores no es tan simple como "comprar a precio X y vender a precio Y".
+A continuación se presentan varios conceptos fundamentales que necesitas entender sobre la bolsa de valores.
 
-For those that have experience with finance/trading/investing, please be aware that the game's stock market does not function exactly like it does in the real world.
-So these concepts below should seem similar, but won't be exactly the same.
+Para quienes tengan experiencia en finanzas/trading/inversión, ten en cuenta que la bolsa de valores del juego no funciona exactamente como en el mundo real.
+Así que estos conceptos a continuación deberían parecer similares, pero no serán exactamente iguales.
 
-## Positions: Long vs Short
+## Posiciones: Largo vs Corto
 
-First off, note that _all_ transactions have a flat commission fee, so
-high-frequency trading is not a good strategy.
+En primer lugar, ten en cuenta que _todas_ las transacciones tienen una comisión fija, por lo que
+el trading de alta frecuencia no es una buena estrategia.
 
-When making a transaction on the stock market, there are two types of positions: Long and Short.
-A Long position is the typical scenario where you buy a stock and earn a profit if the price of that stock increases.
-Meanwhile, a Short position is the exact opposite.
+Al realizar una transacción en la bolsa de valores, hay dos tipos de posiciones: Largo y Corto.
+Una posición Larga es el escenario típico en el que compras una acción y obtienes ganancias si el precio de esa acción aumenta.
+Mientras tanto, una posición Corta es exactamente lo contrario.
 
-In a Short position, you borrow shares of a stock to sell and earn a profit if the price of that stock decreases.
-This is also called 'shorting' a stock. The proceeds from the sale are held as
-collateral, called 'margin'. You also have to add additional margin equal to
-the current value of the stock - this is the cost to 'purchase' the short.
+En una posición Corta, pides prestadas acciones de una acción para venderlas y obtienes ganancias si el precio de esa acción disminuye.
+Esto también se llama 'vender en corto' una acción. Las ganancias de la venta se retienen como
+garantía, llamada 'margen'. También tienes que añadir margen adicional igual al
+valor actual de la acción; este es el coste de 'comprar' el corto.
 
-When you close a short position, you buy back the shares to pay back the securities loan.
-You then get the margin back, minus whatever was used to repurchase the shares.
-So, your profit is still the change in price times the number of shares.
-Beware that, unlike Long positions which have unlimited upside and limited
-downside, shorts have limited upside and unlimited downside, and selling a
-sufficiently underwater short can cause your money to go negative.
+Cuando cierras una posición corta, recompras las acciones para pagar el préstamo de valores.
+Luego recuperas el margen, menos lo que se haya usado para recomprar las acciones.
+Por lo tanto, tu ganancia sigue siendo el cambio de precio multiplicado por el número de acciones.
+Ten cuidado: a diferencia de las posiciones Largas, que tienen ganancias ilimitadas y pérdidas
+limitadas, los cortos tienen ganancias limitadas y pérdidas ilimitadas, y vender un corto
+suficientemente en pérdidas puede hacer que tu dinero se vuelva negativo.
 
-Shorting stocks is not available immediately, and must be unlocked later in the game.
+Los cortos de acciones no están disponibles de inmediato y deben desbloquearse más adelante en el juego.
 
-## Forecast & Second-Order Forecast
+## Pronóstico y pronóstico de segundo orden
 
-A stock's forecast is its likelihood of increasing or decreasing in value.
-The forecast is typically represented by its probability of increasing in either a decimal or percentage form.
-For example, a forecast of `70%` means the stock has a `70%` chance of increasing and a `30%` chance of decreasing.
+El pronóstico de una acción es su probabilidad de aumentar o disminuir de valor.
+El pronóstico normalmente se representa por su probabilidad de aumentar, ya sea en forma decimal o en porcentaje.
+Por ejemplo, un pronóstico de `70%` significa que la acción tiene un `70%` de probabilidad de aumentar y un `30%` de probabilidad de disminuir.
 
-A stock's second-order forecast is the target value that its forecast trends towards.
-For example, if a stock has a forecast of `60%` and a second-order forecast of `70%`, then the stock's forecast should slowly trend towards `70%` over time.
-However, this is determined by RNG so there is a chance that it may never reach `70%`.
+El pronóstico de segundo orden de una acción es el valor objetivo hacia el que tiende su pronóstico.
+Por ejemplo, si una acción tiene un pronóstico de `60%` y un pronóstico de segundo orden de `70%`, entonces el pronóstico de la acción debería tender lentamente hacia `70%` con el tiempo.
+Sin embargo, esto está determinado por RNG, así que existe la posibilidad de que nunca llegue a `70%`.
 
-Both the forecast and the second-order forecast change over time.
+Tanto el pronóstico como el pronóstico de segundo orden cambian con el tiempo.
 
-A stock's forecast can be viewed after purchasing Four Sigma (4S) Market Data access.
-This lets you see the forecast info on the Stock Market UI.
-If you also purchase access to the 4S Market Data TIX API, then you can view a stock's forecast using the `stock.getForecast` function.
+El pronóstico de una acción se puede ver después de comprar el acceso a Four Sigma (4S) Market Data.
+Esto te permite ver la información del pronóstico en la interfaz de la Bolsa de Valores.
+Si también compras el acceso a la API de TIX de 4S Market Data, puedes ver el pronóstico de una acción usando la función `stock.getForecast`.
 
-A stock's second-order forecast is always hidden.
+El pronóstico de segundo orden de una acción siempre está oculto.
 
-## Spread (Bid Price & Ask Price)
+## Spread (Precio de compra y precio de venta)
 
-The **bid price** is the maximum price at which someone will buy a stock on the stock market.
+El **precio de compra (bid price)** es el precio máximo al que alguien comprará una acción en la bolsa de valores.
 
-The **ask price** is the minimum price that a seller is willing to receive for a stock on the stock market
+El **precio de venta (ask price)** es el precio mínimo que un vendedor está dispuesto a recibir por una acción en la bolsa de valores.
 
-The ask price will always be higher than the bid price (This is because if a seller is willing to receive less than the bid price, that transaction is guaranteed to happen).
-The difference between the bid and ask price is known as the **spread**.
-A stock's "price" will be the average of the bid and ask price.
+El precio de venta siempre será mayor que el precio de compra (esto se debe a que, si un vendedor está dispuesto a recibir menos que el precio de compra, esa transacción está garantizada).
+La diferencia entre el precio de compra y el de venta se conoce como **spread**.
+El "precio" de una acción será el promedio del precio de compra y del precio de venta.
 
-The bid and ask price are important because these are the prices at which a transaction actually occurs.
-If you purchase a stock in the long position, the cost of your purchase depends on that stock's ask price.
-If you then try to sell that stock (still in the long position), the price at which you sell is the stock's bid price.
-Note that this is reversed for a short position.
-Purchasing a stock in the short position will occur at the stock's bid price, and selling a stock in the short position will occur at the stock's ask price.
+Los precios de compra y venta son importantes porque son los precios a los que realmente ocurre una transacción.
+Si compras una acción en una posición larga, el coste de tu compra depende del precio de venta de esa acción.
+Si luego intentas vender esa acción (todavía en la posición larga), el precio al que vendes es el precio de compra de la acción.
+Ten en cuenta que esto se invierte para una posición corta.
+Comprar una acción en una posición corta ocurrirá al precio de compra de la acción, y vender una acción en una posición corta ocurrirá al precio de venta de la acción.
 
-## Transactions Influencing Stock Forecast
+## Transacciones que influyen en el pronóstico de las acciones
 
-Buying or selling a large number of shares of a stock will influence that stock's forecast & second-order forecast.
-The forecast is the likelihood that the stock will increase or decrease in price.
-The magnitude of this effect depends on the number of shares being transacted.
-More shares will have a bigger effect.
+Comprar o vender una gran cantidad de acciones de una acción influirá en el pronóstico y el pronóstico de segundo orden de esa acción.
+El pronóstico es la probabilidad de que la acción aumente o disminuya de precio.
+La magnitud de este efecto depende del número de acciones que se negocian.
+Más acciones tendrán un efecto mayor.
 
-The effect that transactions have on a stock's second-order forecast is significantly smaller than the effect on its forecast.
+El efecto que tienen las transacciones sobre el pronóstico de segundo orden de una acción es significativamente menor que el efecto sobre su pronóstico.
 
-## Order Types
+## Tipos de órdenes
 
-There are three different types of orders you can make to buy or sell stocks on the exchange:
-Market Order, Limit Order, and Stop Order.
+Hay tres tipos diferentes de órdenes que puedes hacer para comprar o vender acciones en la bolsa:
+Orden de Mercado, Orden Límite y Orden Stop.
 
-Limit Orders and Stop Orders are not available immediately, and must be unlocked later in the game.
+Las Órdenes Límite y las Órdenes Stop no están disponibles de inmediato y deben desbloquearse más adelante en el juego.
 
-When you place a Market Order to buy or sell a stock, the order executes immediately at whatever the current price of the stock is.
-For example if you choose to short a stock with 5000 shares using a Market Order, you immediately purchase those 5000 shares in a Short position at whatever the current market price is for that stock.
+Cuando colocas una Orden de Mercado para comprar o vender una acción, la orden se ejecuta de inmediato al precio actual de la acción.
+Por ejemplo, si eliges hacer un corto de una acción con 5000 acciones usando una Orden de Mercado, compras de inmediato esas 5000 acciones en una posición Corta al precio de mercado actual de esa acción.
 
-A Limit Order is an order that only executes under certain conditions.
-A Limit Order is used to buy or sell a stock at a specified price or better.
-For example, lets say you purchased a Long position of 100 shares of some stock at a price of \$10 per share.
-You can place a Limit Order to sell those 100 shares at \$50 or better.
-The Limit Order will execute when the price of the stock reaches a value of \$50 or higher.
+Una Orden Límite es una orden que solo se ejecuta bajo ciertas condiciones.
+Una Orden Límite se usa para comprar o vender una acción a un precio especificado o mejor.
+Por ejemplo, supongamos que compraste una posición Larga de 100 acciones de una acción a un precio de \$10 por acción.
+Puedes colocar una Orden Límite para vender esas 100 acciones a \$50 o mejor.
+La Orden Límite se ejecutará cuando el precio de la acción alcance un valor de \$50 o superior.
 
-A Stop Order is the opposite of a Limit Order.
-It is used to buy or sell a stock at a specified price (before the price gets 'worse').
-For example, lets say you purchased a Short position of 100 shares of some stock at a price of \$100 per share.
-The current price of the stock is \$80 (a profit of \$20 per share).
-You can place a Stop Order to sell the Short position if the stock's price reaches \$90 or higher.
-This can be used to lock in your profits and limit any losses.
+Una Orden Stop es lo contrario de una Orden Límite.
+Se usa para comprar o vender una acción a un precio especificado (antes de que el precio se vuelva 'peor').
+Por ejemplo, supongamos que compraste una posición Corta de 100 acciones de una acción a un precio de \$100 por acción.
+El precio actual de la acción es \$80 (una ganancia de \$20 por acción).
+Puedes colocar una Orden Stop para vender la posición Corta si el precio de la acción alcanza \$90 o más.
+Esto se puede usar para asegurar tus ganancias y limitar cualquier pérdida.
 
-Here is a summary of how each order works and when they execute:
+Aquí tienes un resumen de cómo funciona cada orden y cuándo se ejecutan:
 
-**In a LONG Position:**
+**En una Posición LARGA:**
 
-A Limit Order to buy will execute if the stock's price <= order's price
+Una Orden Límite de compra se ejecutará si el precio de la acción <= precio de la orden
 
-A Limit Order to sell will execute if the stock's price >= order's price
+Una Orden Límite de venta se ejecutará si el precio de la acción >= precio de la orden
 
-A Stop Order to buy will execute if the stock's price >= order's price
+Una Orden Stop de compra se ejecutará si el precio de la acción >= precio de la orden
 
-A Stop Order to sell will execute if the stock's price <= order's price
+Una Orden Stop de venta se ejecutará si el precio de la acción <= precio de la orden
 
-**In a SHORT Position:**
+**En una Posición CORTA:**
 
-A Limit Order to buy will execute if the stock's price >= order's price
+Una Orden Límite de compra se ejecutará si el precio de la acción >= precio de la orden
 
-A Limit Order to sell will execute if the stock's price <= order's price
+Una Orden Límite de venta se ejecutará si el precio de la acción <= precio de la orden
 
-A Stop Order to buy will execute if the stock's price <= order's price
+Una Orden Stop de compra se ejecutará si el precio de la acción <= precio de la orden
 
-A Stop Order to sell will execute if the stock's price >= order's price.
+Una Orden Stop de venta se ejecutará si el precio de la acción >= precio de la orden.
 
-## Player Actions Influencing Stocks
+## Acciones del jugador que influyen en las acciones
 
-It is possible for your actions elsewhere in the game to influence the stock market.
+Es posible que tus acciones en otras partes del juego influyan en la bolsa de valores.
 
-### Hacking
+### Hackeo
 
-If a server has a corresponding stock (e.g. _foodnstuff_ server -> FoodNStuff stock), then hacking that server can decrease the stock's second-order forecast.
-This causes the corresponding stock's forecast to trend downwards in value over time.
+Si un servidor tiene una acción correspondiente (por ejemplo, servidor _foodnstuff_ -> acción FoodNStuff), hackear ese servidor puede disminuir el pronóstico de segundo orden de la acción.
+Esto hace que el pronóstico de la acción correspondiente tienda a la baja con el tiempo.
 
-This effect only occurs if you set the stock option to true when calling the `hack` function.
-The chance that hacking a server will cause this effect is based on what percentage of the server's total money you steal.
+Este efecto solo ocurre si estableces la opción stock en true al llamar a la función `hack`.
+La probabilidad de que hackear un servidor cause este efecto se basa en qué porcentaje del dinero total del servidor robas.
 
-A single hack will have a minor effect, but continuously hacking a server for lots of money over time will have a noticeable effect in making the stock's forecast trend downwards.
+Un solo hackeo tendrá un efecto menor, pero hackear continuamente un servidor para obtener mucho dinero con el tiempo tendrá un efecto notable en hacer que el pronóstico de la acción tienda a la baja.
 
-### Growing
+### Cultivo
 
-If a server has a corresponding stock (e.g. `foodnstuff` server -> FoodNStuff stock), then growing that server's money can increase the stock's second-order forecast.
-This causes the corresponding stock's forecast to trend upwards in value over time.
+Si un servidor tiene una acción correspondiente (por ejemplo, servidor `foodnstuff` -> acción FoodNStuff), entonces cultivar el dinero de ese servidor puede aumentar el pronóstico de segundo orden de la acción.
+Esto hace que el pronóstico de la acción correspondiente tienda al alza con el tiempo.
 
-This effect only occurs if you set the `stock` option to true when calling the `grow` function.
-The chance that growing a server will cause this effect is based on what percentage of the server's total money to add to it.
+Este efecto solo ocurre si estableces la opción `stock` en true al llamar a la función `grow`.
+La probabilidad de que cultivar un servidor cause este efecto se basa en qué porcentaje del dinero total del servidor añades.
 
-A single grow operation will have a minor effect, but continuously growing a server for lots of money over time will have a noticeable effect in making the stock's forecast trend upwards.
+Una sola operación de grow tendrá un efecto menor, pero cultivar continuamente un servidor para obtener mucho dinero con el tiempo tendrá un efecto notable en hacer que el pronóstico de la acción tienda al alza.
 
-### Working for a Company
+### Trabajar para una Empresa
 
-If a [Company](companies.md) has a corresponding stock, then working for that [Company](companies.md) will increase the corresponding stock's second-order forecast.
-This will cause the stock's forecast to (slowly) trend upwards in value over time.
+Si una [Empresa](companies.md) tiene una acción correspondiente, entonces trabajar para esa [Empresa](companies.md) aumentará el pronóstico de segundo orden de la acción correspondiente.
+Esto hará que el pronóstico de la acción tienda (lentamente) al alza con el tiempo.
 
-The potency of this effect is based on how effective you are when you work (i.e. it's based on your stats and multipliers).
+La potencia de este efecto se basa en lo eficaz que seas cuando trabajas (es decir, se basa en tus estadísticas y multiplicadores).
 
-## Automating the Stock Market
+## Automatizar la Bolsa de Valores
 
-You can write scripts to perform automatic and algorithmic trading on the Stock Market.
-See [Stock API](../../../../../markdown/bitburner.stock.md) for more details.
+Puedes escribir scripts para realizar trading automático y algorítmico en la Bolsa de Valores.
+Consulta la [API de acciones](../../../../../markdown/bitburner.stock.md) para más detalles.
 
-## Under the Hood
+## Entre bastidores
 
-Stock prices are updated every ~6 seconds.
+Los precios de las acciones se actualizan cada ~6 segundos.
 
-Whether a stock's price moves up or down is random.
-However, stocks have properties that can influence the way their price moves.
-These properties are hidden, although some of them can be made visible by purchasing the Four Sigma (4S) Market Data upgrade.
-Some examples of these properties are:
+Que el precio de una acción suba o baje es aleatorio.
+Sin embargo, las acciones tienen propiedades que pueden influir en cómo se mueve su precio.
+Estas propiedades están ocultas, aunque algunas pueden hacerse visibles comprando la mejora Four Sigma (4S) Market Data.
+Algunos ejemplos de estas propiedades son:
 
-- Volatility
-- Likelihood of increasing or decreasing (i.e. the stock's forecast)
-- Likelihood of forecast increasing or decreasing (i.e. the stock's second-order forecast)
-- How easily a stock's price/forecast is influenced by transactions
-- Spread percentage
-- Maximum price (not a real maximum, more of a "soft cap")
+- Volatilidad
+- Probabilidad de aumentar o disminuir (es decir, el pronóstico de la acción)
+- Probabilidad de que el pronóstico aumente o disminuya (es decir, el pronóstico de segundo orden de la acción)
+- Con qué facilidad el precio/pronóstico de una acción se ve influido por las transacciones
+- Porcentaje de spread
+- Precio máximo (no es un máximo real, más bien un "límite suave")
 
-Each stock has its own unique values for these properties.
+Cada acción tiene sus propios valores únicos para estas propiedades.
 
-## Offline Progression
+## Progreso sin conexión
 
-The Stock Market does not change or process anything while the game has closed.
-However, it does accumulate time when offline.
-This accumulated time allows the stock market to run `50%` faster when the game is opened again.
-This means that stock prices will update every ~4 seconds instead of 6.
+La Bolsa de Valores no cambia ni procesa nada mientras el juego está cerrado.
+Sin embargo, acumula tiempo mientras está sin conexión.
+Este tiempo acumulado permite que la bolsa de valores funcione un `50%` más rápido cuando se vuelve a abrir el juego.
+Esto significa que los precios de las acciones se actualizarán cada ~4 segundos en lugar de 6.

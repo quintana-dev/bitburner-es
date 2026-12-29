@@ -45,7 +45,7 @@ export const GoStatusPage = (): React.ReactElement => {
         <TableBody>
           <TableRow>
             <TableCell className={classes.cellNone}>
-              <strong>Faccción:</strong>
+              <strong>Facción:</strong>
             </TableCell>
             <TableCell className={classes.cellNone}>
               <strong>Efecto:</strong>

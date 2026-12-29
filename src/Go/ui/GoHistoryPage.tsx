@@ -27,7 +27,7 @@ export const GoHistoryPage = (): React.ReactElement => {
       <Grid container>
         <Grid item>
           <div className={classes.statusPageScore}>
-            <Typography variant="h5">Previous Subnet:</Typography>
+            <Typography variant="h5">Subred anterior:</Typography>
             <GoScoreSummaryTable score={score} opponent={opponent} />
           </div>
         </Grid>
@@ -44,7 +44,7 @@ export const GoHistoryPage = (): React.ReactElement => {
       </Grid>
       <br />
       <br />
-      <Typography variant="h5">Faction Stats:</Typography>
+      <Typography variant="h5">Estadísticas de facciones:</Typography>
       <Grid container style={{ maxWidth: "1020px" }}>
         {opponentsToShow.map((faction, index) => {
           const data = getOpponentStats(faction);
@@ -64,7 +64,7 @@ export const GoHistoryPage = (): React.ReactElement => {
                 <TableBody>
                   <TableRow>
                     <TableCell className={classes.cellNone}>
-                      Wins:{faction === GoOpponent.none ? " (Black / White)" : ""}
+                      Victorias:{faction === GoOpponent.none ? " (Negras / Blancas)" : ""}
                     </TableCell>
                     <TableCell className={classes.cellNone}>
                       {data.wins} / {data.losses + data.wins}
@@ -72,13 +72,13 @@ export const GoHistoryPage = (): React.ReactElement => {
                   </TableRow>
                   <TableRow>
                     <TableCell className={classes.cellNone}>
-                      Current winstreak{faction === GoOpponent.none ? " for black" : ""}:
+                      Racha de victorias actual{faction === GoOpponent.none ? " para negras" : ""}:
                     </TableCell>
                     <TableCell className={classes.cellNone}>{data.winStreak}</TableCell>
                   </TableRow>
                   <TableRow>
                     <TableCell className={`${classes.cellNone} ${classes.cellBottomPadding}`}>
-                      Highest winstreak{faction === GoOpponent.none ? " for black" : ""}:
+                      Racha de victorias más alta{faction === GoOpponent.none ? " para negras" : ""}:
                     </TableCell>
                     <TableCell className={`${classes.cellNone} ${classes.cellBottomPadding}`}>
                       {data.highestWinStreak}
@@ -87,26 +87,31 @@ export const GoHistoryPage = (): React.ReactElement => {
                   <Tooltip
                     title={
                       <>
-                        The total number of empty points and routers <br /> you took control of, across all subnets
+                        El número total de puntos vacíos y routers <br /> de los que tomaste el control, en todas las
+                        subredes
                       </>
                     }
                   >
                     <TableRow>
-                      <TableCell className={classes.cellNone}>Captured nodes:</TableCell>
+                      <TableCell className={classes.cellNone}>Nodos capturados:</TableCell>
                       <TableCell className={classes.cellNone}>{data.nodes}</TableCell>
                     </TableRow>
                   </Tooltip>
                   <Tooltip
                     title={
                       <>
-                        Node power is what stat bonuses scale from, and is gained on each completed subnet. <br />
-                        It is calculated from the number of nodes you control, multiplied by modifiers for the <br />
-                        opponent difficulty, if you won or lost, and your current winstreak.
+                        El poder de nodo es la base sobre la que se escalan las bonificaciones de estadísticas y se
+                        obtiene en cada subred completada. <br />
+                        Se calcula a partir del número de nodos que controlas, multiplicado por los modificadores de{" "}
+                        <br />
+                        dificultad del oponente, si ganaste o perdiste, y tu racha de victorias actual.
                       </>
                     }
                   >
                     <TableRow>
-                      <TableCell className={`${classes.cellNone} ${classes.cellBottomPadding}`}>Node power:</TableCell>
+                      <TableCell className={`${classes.cellNone} ${classes.cellBottomPadding}`}>
+                        Poder de nodo:
+                      </TableCell>
                       <TableCell className={`${classes.cellNone} ${classes.cellBottomPadding}`}>
                         {formatNumber(data.nodePower, 2)}
                       </TableCell>
@@ -115,12 +120,12 @@ export const GoHistoryPage = (): React.ReactElement => {
                   <Tooltip
                     title={
                       <>
-                        Two wins in a row against an opponent will give you {getMaxRep() / 200} reputation converted to
-                        favor with that faction (up to a max of {getMaxRep()} reputation), if you are a member of that
-                        faction.
+                        Dos victorias seguidas contra un oponente te darán {getMaxRep() / 200} de reputación convertida
+                        en favor con esa facción (hasta un máximo de {getMaxRep()} de reputación), si eres miembro de
+                        esa facción.
                         <br />
-                        The reputation is immediately applied as favor, meaning it will increase reputation gain right
-                        away without needing an install.
+                        La reputación se aplica inmediatamente como favor, lo que significa que aumentará la ganancia de
+                        reputación de inmediato sin necesidad de instalar.
                       </>
                     }
                   >
@@ -128,23 +133,23 @@ export const GoHistoryPage = (): React.ReactElement => {
                       <Tooltip
                         title={
                           <>
-                            Two wins in a row against an opponent will give you {getMaxRep() / 200} reputation converted
-                            to favor with that faction (up to a max of {getMaxRep()} reputation), if you are a member of
-                            that faction.
+                            Dos victorias seguidas contra un oponente te darán {getMaxRep() / 200} de reputación
+                            convertida en favor con esa facción (hasta un máximo de {getMaxRep()} de reputación), si
+                            eres miembro de esa facción.
                             <br />
-                            The reputation is immediately applied as favor, meaning it will increase reputation gain
-                            right away without needing an install.
+                            La reputación se aplica inmediatamente como favor, lo que significa que aumentará la
+                            ganancia de reputación de inmediato sin necesidad de instalar.
                           </>
                         }
                       >
                         <>
                           <TableCell className={classes.cellNone}>
-                            Rep converted to favor
+                            Reputación convertida en favor
                             <br />
-                            from winstreaks:
+                            por rachas de victorias:
                           </TableCell>
                           <TableCell className={classes.cellNone}>
-                            {data.rep ?? 0} {data.rep === getMaxRep() ? "(max)" : ""}
+                            {data.rep ?? 0} {data.rep === getMaxRep() ? "(máx)" : ""}
                           </TableCell>
                         </>
                       </Tooltip>
@@ -153,9 +158,9 @@ export const GoHistoryPage = (): React.ReactElement => {
                 </TableBody>
               </Table>
               <br />
-              <Tooltip title={<>The total stat multiplier gained via your current node power.</>}>
+              <Tooltip title={<>El multiplicador total de estadísticas obtenido mediante tu poder de nodo actual.</>}>
                 <Typography>
-                  <strong className={classes.keyText}>Bonus:</strong>
+                  <strong className={classes.keyText}>Bonificación:</strong>
                   <br />
                   <strong className={classes.keyText}>{getBonusText(faction)}</strong>
                 </Typography>

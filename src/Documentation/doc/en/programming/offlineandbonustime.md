@@ -1,27 +1,27 @@
-# How Scripts Work Offline
+# Cómo funcionan los scripts sin conexión
 
-The scripts you write and execute in the BitVerse are real, working JavaScript.
-For this reason, it is not possible for Bitburner scripts to run when
+Los scripts que escribes y ejecutas en el BitVerse son JavaScript real y funcional.
+Por esta razón, no es posible que los scripts de Bitburner se ejecuten cuando
 
-- the game is closed
-- the browser tab is inactive (if playing Bitburner in a web browser)
-- or your system is sleeping
+- el juego está cerrado
+- la pestaña del navegador está inactiva (si juegas a Bitburner en un navegador web)
+- o tu sistema está suspendido
 
-all of which we call being "offline" for game purposes.
+todo lo cual denominamos estar "sin conexión" a efectos del juego.
 
-It is important to know that logic such as `if`/`else` statements and most functions such as `ns.purchaseHacknetNode()`, `ns.hack()`, and `ns.nuke()` will not work while the game is offline.
+Es importante saber que la lógica como las declaraciones `if`/`else` y la mayoría de las funciones como `ns.purchaseHacknetNode()`, `ns.hack()` y `ns.nuke()` no funcionarán mientras el juego está sin conexión.
 
-However, scripts WILL continue to generate money and hacking exp for you while offline.
-This offline production is based on the average online production of all your hacking scripts since your last augmentation, as shown on your Active Scripts page.
+Sin embargo, los scripts SÍ seguirán generando dinero y experiencia de hackeo para ti mientras estás sin conexión.
+Esta producción sin conexión se basa en la producción en línea promedio de todos tus scripts de hackeo desde tu último aumento, como se muestra en tu página Scripts Activos.
 
-`ns.grow()` and `ns.weaken()` methods are also applied when the game is offline, although at a slower rate.
-This is done by having each script track the rate at which the `ns.grow()` and `ns.weaken()` commands are called while online,
-then determining how many calls would have been made while offline, and their effect is applied.
+Los métodos `ns.grow()` y `ns.weaken()` también se aplican cuando el juego está sin conexión, aunque a un ritmo más lento.
+Esto se hace haciendo que cada script registre la frecuencia con la que se llaman a los comandos `ns.grow()` y `ns.weaken()` mientras está en línea,
+luego determinando cuántas llamadas se habrían hecho sin conexión y aplicando su efecto.
 
-Also, note that because of the way the JavaScript engine works, whenever you reload or re-open the game all of your Active Scripts will start again from the BEGINNING of their code. The game does not keep track of where exactly the execution of a script is when it saves/loads.
+Además, ten en cuenta que, debido a cómo funciona el motor de JavaScript, cada vez que recargas o vuelves a abrir el juego, todos tus Scripts Activos comenzarán de nuevo desde el PRINCIPIO de su código. El juego no registra dónde se encuentra exactamente la ejecución de un script cuando guarda/carga.
 
-# Bonus Time
+# Tiempo de bonificación
 
-Because of the above details, some activities in Bitburner accumulate "Bonus Time" while the game is closed or in an inactive browser tab. For mechanics that have a Bonus Time effect, the rate of the associated activity or task is significantly increased.
+Por los detalles anteriores, algunas actividades en Bitburner acumulan "Tiempo de bonificación" mientras el juego está cerrado o en una pestaña inactiva del navegador. Para las mecánicas que tienen un efecto de Tiempo de bonificación, la velocidad de la actividad o tarea asociada aumenta significativamente.
 
-For example, if your opponent in [IPvGO](../programming/go_algorithms.md) takes 1 second to play a move under normal conditions, it will only take 200ms if the Bonus Time effect is 5x. The specific details and effects of Bonus Time vary by mechanic.
+Por ejemplo, si tu oponente en [IPvGO](../programming/go_algorithms.md) tarda 1 segundo en jugar una jugada en condiciones normales, solo tardará 200ms si el efecto de Tiempo de bonificación es de 5x. Los detalles y efectos específicos del Tiempo de bonificación varían según la mecánica.

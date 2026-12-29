@@ -1,27 +1,27 @@
-# Hacking
+# Hackeo
 
-In the year 2077, currency has become digital and decentralized.
-People and corporations store their money on [servers](servers.md).
-By hacking these [servers](servers.md), you can steal their money and gain experience.
+En el año 2077, la moneda se ha vuelto digital y descentralizada.
+Las personas y las corporaciones almacenan su dinero en [servidores](servers.md).
+Al hackear estos [servidores](servers.md), puedes robar su dinero y ganar experiencia.
 
-## Gaining Root Access
+## Obtener acceso root
 
-The first step to hacking a [server](servers.md) is to gain root access to that [server](servers.md).
-This can be done using the `NUKE.exe` virus.
-You start the game with a copy of the `NUKE.exe` virus on your home computer.
-The `NUKE.exe` virus attacks the target [server](servers.md)'s open ports using buffer overflow exploits.
-When successful, you are granted root administrative access to the machine.
+El primer paso para hackear un [servidor](servers.md) es obtener acceso root a ese [servidor](servers.md).
+Esto se puede hacer usando el virus `NUKE.exe`.
+Empiezas el juego con una copia del virus `NUKE.exe` en tu computadora local.
+El virus `NUKE.exe` ataca los puertos abiertos del [servidor](servers.md) objetivo usando exploits de desbordamiento de búfer.
+Cuando lo consigue, se te concede acceso administrativo root a la máquina.
 
-In order for the `NUKE.exe` virus to succeed, the target [server](servers.md) needs to have enough open ports.
-Some [servers](servers.md) have no security and will not need any ports opened.
-Some will have very high security and will need many ports opened.
-In order to open ports on another [server](servers.md), you will need to run programs that attack the [server](servers.md) to open specific ports.
-These programs can be coded once your hacking skill gets high enough, or they can be purchased if you can find a seller.
+Para que el virus `NUKE.exe` tenga éxito, el [servidor](servers.md) objetivo necesita tener suficientes puertos abiertos.
+Algunos [servidores](servers.md) no tienen seguridad y no necesitan que se abra ningún puerto.
+Otros tendrán una seguridad muy alta y necesitarán que se abran muchos puertos.
+Para abrir puertos en otro [servidor](servers.md), necesitarás ejecutar programas que ataquen al [servidor](servers.md) para abrir puertos específicos.
+Estos programas se pueden programar una vez que tu habilidad de hackeo sea lo suficientemente alta, o se pueden comprar si encuentras un vendedor.
 
-**There are two ways to execute port-opening programs and the NUKE virus:**
+**Hay dos formas de ejecutar los programas de apertura de puertos y el virus NUKE:**
 
-- Connect to the target [server](servers.md) through the [Terminal](terminal.md) and use the `run` command: `$ run [programName]`
-- Use a function:
+- Conéctate al [servidor](servers.md) objetivo a través de la [Terminal](terminal.md) y usa el comando `run`: `$ run [programName]`
+- Usa una función:
   - `nuke`
   - `brutessh`
   - `ftpcrack`
@@ -29,59 +29,59 @@ These programs can be coded once your hacking skill gets high enough, or they ca
   - `httpworm`
   - `sqlinject`
 
-**There are two ways to determine how many ports need to be opened
-on a [server](servers.md) in order to successfully NUKE it:**
+**Hay dos formas de determinar cuántos puertos se deben abrir
+en un [servidor](servers.md) para usar NUKE con éxito:**
 
-- Connect to that [server](servers.md) through the [Terminal](terminal.md) and use the `analyze` command.
-- Use the `getServerNumPortsRequired` function.
+- Conéctate a ese [servidor](servers.md) a través de la [Terminal](terminal.md) y usa el comando `analyze`.
+- Usa la función `getServerNumPortsRequired`.
 
-Once you have enough ports opened on a [server](servers.md) and have ran the NUKE virus to gain root access, you will be able to hack it.
+Una vez que hayas abierto suficientes puertos en un [servidor](servers.md) y hayas ejecutado el virus NUKE para obtener acceso root, podrás hackearlo.
 
-### For specific details of how Hacking work "offline"
+### Para obtener detalles específicos de cómo funciona el Hackeo "sin conexión"
 
-See [Offline And Bonus Time](../programming/offlineandbonustime.md).
+Consulta [Sin conexión y tiempo de bonificación](../programming/offlineandbonustime.md).
 
-## General Hacking Mechanics
+## Mecánicas generales de hackeo
 
-When you execute the `hack` command, either manually through the [Terminal](terminal.md) or automatically through a script, you attempt to hack the [server](servers.md).
-This action takes time.
-The more advanced a [server](servers.md)'s security is, the more time it will take.
-Your hacking skill level also affects the hacking time, with a higher hacking skill leading to shorter hacking times.
-Also, running the hack command manually through [Terminal](terminal.md)
-is faster than hacking from a script.
+Cuando ejecutas el comando `hack`, ya sea manualmente a través de la [Terminal](terminal.md) o automáticamente mediante un script, intentas hackear el [servidor](servers.md).
+Esta acción lleva tiempo.
+Cuanto más avanzada sea la seguridad de un [servidor](servers.md), más tiempo llevará.
+Tu nivel de habilidad de hackeo también afecta al tiempo de hackeo, de modo que una habilidad de hackeo más alta conduce a tiempos de hackeo más cortos.
+Además, ejecutar el comando hack manualmente a través de la [Terminal](terminal.md)
+es más rápido que hackear desde un script.
 
-Your attempt to hack a [server](servers.md) will not always succeed.
-The chance you have to successfully hack a [server](servers.md) is also determined by the [server](servers.md)'s security and your hacking skill level.
-Even if your hacking attempt is unsuccessful, you will still gain experience points.
+Tu intento de hackear un [servidor](servers.md) no siempre tendrá éxito.
+La probabilidad que tienes de hackear con éxito un [servidor](servers.md) también está determinada por la seguridad del [servidor](servers.md) y tu nivel de habilidad de hackeo.
+Incluso si tu intento de hackeo no tiene éxito, seguirás ganando puntos de experiencia.
 
-When you successfully hack a [server](servers.md).
-You steal a certain percentage of that [server](servers.md)'s total money.
-This percentage is, once again, determined by the [server](servers.md)'s security and your hacking skill level.
-The amount of money on a [server](servers.md) is not limitless.
-So, if you constantly hack a [server](servers.md) and deplete its money, then you will encounter diminishing returns in your hacking (since you are only hacking a certain percentage).
-You can increase the amount of money on a [server](servers.md) using a script and the `grow` function.
+Cuando hackeas con éxito un [servidor](servers.md),
+robas un cierto porcentaje del dinero total de ese [servidor](servers.md).
+Este porcentaje está, de nuevo, determinado por la seguridad del [servidor](servers.md) y tu nivel de habilidad de hackeo.
+La cantidad de dinero en un [servidor](servers.md) no es ilimitada.
+Por lo tanto, si hackeas constantemente un [servidor](servers.md) y agotas su dinero, encontrarás rendimientos decrecientes en tu hackeo (ya que solo estás hackeando un cierto porcentaje).
+Puedes aumentar la cantidad de dinero en un [servidor](servers.md) usando un script y la función `grow`.
 
-## Server Security
+## Seguridad del servidor
 
-Each [server](servers.md) has a security level, typically between `1` and `100`.
-A higher number means the [server](servers.md) has stronger security.
+Cada [servidor](servers.md) tiene un nivel de seguridad, normalmente entre `1` y `100`.
+Un número más alto significa que el [servidor](servers.md) tiene una seguridad más fuerte.
 
-As mentioned above, a [server](servers.md)'s security level is an important factor to consider when hacking.
-You can check a [server](servers.md)'s security level using the `analyze` [Terminal](terminal.md) command.
-You can also check a [server](servers.md)'s security in a script, using the `getServerSecurityLevel` function.
+Como se mencionó anteriormente, el nivel de seguridad de un [servidor](servers.md) es un factor importante a considerar al hackear.
+Puedes comprobar el nivel de seguridad de un [servidor](servers.md) usando el comando de [Terminal](terminal.md) `analyze`.
+También puedes comprobar la seguridad de un [servidor](servers.md) en un script usando la función `getServerSecurityLevel`.
 
-Whenever a [server](servers.md) is hacked manually or through a script, its security level increases by a small amount.
-Calling the `grow` function in a script will also increase security level of the target [server](servers.md).
-These actions will make it harder for you to hack the [server](servers.md), and decrease the amount of money you can steal.
-You can lower a [server](servers.md)'s security level in a script using the `weaken` function.
+Cada vez que se hackea un [servidor](servers.md), ya sea manualmente o mediante un script, su nivel de seguridad aumenta en una pequeña cantidad.
+Llamar a la función `grow` en un script también aumentará el nivel de seguridad del [servidor](servers.md) objetivo.
+Estas acciones harán que te resulte más difícil hackear el [servidor](servers.md) y reducirán la cantidad de dinero que puedes robar.
+Puedes reducir el nivel de seguridad de un [servidor](servers.md) en un script usando la función `weaken`.
 
-Each server has a minimum security level. The [server](servers.md)'s security level will not fall below this value if you try to `weaken` it. You can get this value with the `getServerMinSecurityLevel` function.
+Cada servidor tiene un nivel de seguridad mínimo. El nivel de seguridad del [servidor](servers.md) no bajará de este valor si intentas usar `weaken` sobre él. Puedes obtener este valor con la función `getServerMinSecurityLevel`.
 
 ## Backdoors
 
-[Servers](servers.md) that can be hacked can also have backdoors installed.
-These backdoors will provide you with a benefit - the services may be cheaper, penalties may be reduced or there may be other results.
-Honeypots exist and will let factions know when you have succeeded at backdooring their system.
-Once you have a backdoor installed, you can connect to that [server](servers.md) directly.
+Los [Servidores](servers.md) que se pueden hackear también pueden tener backdoors instalados.
+Estos backdoors te proporcionarán un beneficio: los servicios pueden ser más baratos, las penalizaciones pueden reducirse o puede haber otros resultados.
+Existen honeypots y harán saber a las facciones cuándo has logrado instalar un backdoor en su sistema.
+Una vez que tengas un backdoor instalado, puedes conectarte a ese [servidor](servers.md) directamente.
 
-When you visit a location in the city and see that the name is partially scrambled, this indicates that you have backdoored the [server](servers.md) related to the location.
+Cuando visitas una ubicación en la ciudad y ves que el nombre está parcialmente desordenado, esto indica que has instalado un backdoor en el [servidor](servers.md) relacionado con la ubicación.

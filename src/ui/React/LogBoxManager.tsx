@@ -233,12 +233,12 @@ function LogWindow({ hidden, script, onClose }: LogWindowProps): React.ReactElem
       const baseScript = server.scripts.get(script.filename);
       if (!baseScript) {
         return dialogBoxCreate(
-          `Could not launch script. The script ${script.filename} no longer exists on the server ${server.hostname}.`,
+          `No se pudo iniciar el script. El script ${script.filename} ya no existe en el servidor ${server.hostname}.`,
         );
       }
       const ramUsage = baseScript.getRamUsage(server.scripts);
       if (!ramUsage) {
-        return dialogBoxCreate(`Could not calculate ram usage for ${script.filename} on ${server.hostname}.`);
+        return dialogBoxCreate(`No se pudo calcular el uso de RAM de ${script.filename} en ${server.hostname}.`);
       }
       // Reset some things, because we're reusing the RunningScript instance
       script.ramUsage = ramUsage;
@@ -388,23 +388,23 @@ function LogWindow({ hidden, script, onClose }: LogWindowProps): React.ReactElem
 
               <span style={{ minWidth: "fit-content", height: `${minWindowSize[1]}px` }}>
                 {!workerScripts.has(script.pid) ? (
-                  <IconButton title="Re-run script" className={classes.titleButton} onClick={run} onTouchEnd={run}>
+                  <IconButton title="Volver a ejecutar el script" className={classes.titleButton} onClick={run} onTouchEnd={run}>
                     <PlayCircleIcon />
                   </IconButton>
                 ) : (
-                  <IconButton title="Stop script" className={classes.titleButton} onClick={kill} onTouchEnd={kill}>
+                  <IconButton title="Detener script" className={classes.titleButton} onClick={kill} onTouchEnd={kill}>
                     <StopCircleIcon color="error" />
                   </IconButton>
                 )}
                 <IconButton
-                  title={propsRef.current.minimized ? "Expand" : "Minimize"}
+                  title={propsRef.current.minimized ? "Expandir" : "Minimizar"}
                   className={classes.titleButton}
                   onClick={minimize}
                   onTouchEnd={minimize}
                 >
                   {propsRef.current.minimized ? <ExpandMoreIcon /> : <ExpandLessIcon />}
                 </IconButton>
-                <IconButton title="Close window" className={classes.titleButton} onClick={onClose} onTouchEnd={onClose}>
+                <IconButton title="Cerrar ventana" className={classes.titleButton} onClick={onClose} onTouchEnd={onClose}>
                   <CloseIcon />
                 </IconButton>
               </span>

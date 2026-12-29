@@ -33,10 +33,10 @@ export function BuybackSharesModal(props: IProps): React.ReactElement {
       dialogBoxCreate(
         <>
           <Typography>
-            You bought {formatShares(shares)} shares for <Money money={cost} />.
+            Compraste {formatShares(shares)} acciones por <Money money={cost} />.
           </Typography>
           <Typography>
-            <b>{corp.name}</b>'s stock price rose to <Money money={sharePrice} /> per share.
+            El precio de las acciones de <b>{corp.name}</b> subió a <Money money={sharePrice} /> por acción.
           </Typography>
         </>,
       );
@@ -55,25 +55,25 @@ export function BuybackSharesModal(props: IProps): React.ReactElement {
   return (
     <Modal open={props.open} onClose={props.onClose}>
       <Typography component="div">
-        Enter the number of outstanding shares you would like to buy back.
+        Ingresa la cantidad de acciones en circulación que quieres recomprar.
         <ul>
-          <li>Buying back shares will cause the stock price to rise due to market forces.</li>
-          <li>These shares must be bought at a 10% premium over the market price.</li>
-          <li>You purchase these shares with your own money (NOT your Corporation's funds).</li>
+          <li>Recomprar acciones hará que el precio de las acciones suba debido a las fuerzas del mercado.</li>
+          <li>Estas acciones deben comprarse con una prima del 10% sobre el precio de mercado.</li>
+          <li>Compras estas acciones con tu propio dinero (NO con los fondos de tu corporación).</li>
         </ul>
-        <b>{corp.name}</b> currently has {formatShares(corp.issuedShares)} outstanding stock shares, valued at{" "}
-        <Money money={corp.sharePrice} /> per share.
+        <b>{corp.name}</b> tiene actualmente {formatShares(corp.issuedShares)} acciones en circulación, valoradas en{" "}
+        <Money money={corp.sharePrice} /> por acción.
       </Typography>
       <br />
       <NumberInput
         defaultValue={shares || ""}
         autoFocus={true}
-        placeholder="Shares to buyback"
+        placeholder="Acciones a recomprar"
         onChange={setShares}
         onKeyDown={onKeyDown}
       />
       <ButtonWithTooltip disabledTooltip={disabledText} onClick={buy}>
-        Buy shares
+        Comprar acciones
         {cost > 0 ? (
           <>
             &nbsp;-&nbsp;
@@ -89,7 +89,7 @@ export function BuybackSharesModal(props: IProps): React.ReactElement {
           disabledText
         ) : (
           <>
-            <b>{corp.name}</b>'s stock price will settle at <Money money={sharePrice} /> per share.
+            El precio de las acciones de <b>{corp.name}</b> se establecerá en <Money money={sharePrice} /> por acción.
           </>
         )}
       </Typography>

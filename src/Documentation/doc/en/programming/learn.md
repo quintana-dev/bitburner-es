@@ -1,35 +1,35 @@
-# Learn to Program in JavaScript
+# Aprende a programar en JavaScript
 
-## For Beginner Programmers
+## Para programadores principiantes
 
-If you have little to no programming experience, that's okay!
-You don't need to be a great programmer in order to enjoy or play this game.
-In fact, this game could help you learn some basic programming concepts.
+Si tienes poca o ninguna experiencia en programación, ¡no pasa nada!
+No necesitas ser un gran programador para disfrutar o jugar a este juego.
+De hecho, este juego puede ayudarte a aprender algunos conceptos básicos de programación.
 
-Here are some good tutorials for learning programming/JavaScript as a beginner:
+Aquí tienes algunos buenos tutoriales para aprender programación/JavaScript como principiante:
 
 - [Learn-JS](https://www.learn-js.org/en/Welcome)
 - [programiz](https://www.programiz.com/javascript/get-started)
 - [Speaking JavaScript](https://exploringjs.com/es5/)
-  This is a bit on the longer side.
-  You can skip all of the historical background stuff.
-  Recommended chapters: 1, 7-18
+  Es un poco extenso.
+  Puedes saltarte toda la parte de contexto histórico.
+  Capítulos recomendados: 1, 7-18
 
-## For Experienced Programmers
+## Para programadores con experiencia
 
-The following section lists several good tutorials/resources for those who have experience programming but who have not worked extensively with JavaScript before.
+La siguiente sección enumera varios tutoriales y recursos útiles para quienes tienen experiencia en programación pero que no han trabajado extensamente con JavaScript antes.
 
-Before that, however, it's important to clarify some terminology about the different versions of JavaScript.
-These are summarized in this article:
+Antes de eso, sin embargo, es importante aclarar algo de terminología sobre las diferentes versiones de JavaScript.
+Estas se resumen en este artículo:
 
 [WTF is ES6, ES8, ES2017, ECMAScript...](https://codeburst.io/javascript-wtf-is-es6-es8-es-2017-ecmascript-dca859e4821c)
 
-An important takeaway from this article is that ES6, also known as ES2015, introduced many major features that are commonly seen in modern JavaScript programming.
-However, this means that ES5 engines and interpreters will fail if they encounters these ES6 features.
-You'll see why this is important further down.
+Una conclusión importante de este artículo es que ES6, también conocido como ES2015, introdujo muchas características importantes que se ven habitualmente en la programación moderna de JavaScript.
+Sin embargo, esto significa que los motores e intérpretes de ES5 fallarán si se encuentran con estas características de ES6.
+Verás por qué esto es importante más abajo.
 
-- [MDN Introduction to JS](https://developer.mozilla.org/en-US/docs/Web/JavaScript/A_re-introduction_to_JavaScript)
+- [Introducción a JS de MDN](https://developer.mozilla.org/en-US/docs/Web/JavaScript/A_re-introduction_to_JavaScript)
 - [Eloquent JavaScript (ES6+)](https://eloquentjavascript.net/)
-  Recommended Chapters: Introduction, 1-6
-- [Modern JavaScript Tutorial (ES6+)](https://javascript.info/)
-  Recommended Chapters: 2, 4-6
+  Capítulos recomendados: Introducción, 1-6
+- [Tutorial de JavaScript moderno (ES6+)](https://javascript.info/)
+  Capítulos recomendados: 2, 4-6

@@ -76,7 +76,7 @@ export const encryption: Pick<
       return [
         "El cifrado Vigenère es un tipo de sustitución polialfabética. Utiliza ",
         "el cuadrado de Vigenère para cifrar y descifrar texto plano con una palabra clave.\n\n",
-        "  Vigenère square:\n",
+        "  Cuadrado de Vigenère:\n",
         "         A B C D E F G H I J K L M N O P Q R S T U V W X Y Z \n",
         "       +----------------------------------------------------\n",
         "     A | A B C D E F G H I J K L M N O P Q R S T U V W X Y Z \n",

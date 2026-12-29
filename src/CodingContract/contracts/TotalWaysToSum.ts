@@ -9,13 +9,13 @@ export const totalWaysToSum: Pick<
   [CodingContractName.TotalWaysToSum]: {
     desc: (n: number): string => {
       return [
-        "It is possible write four as a sum in exactly four different ways:\n\n",
+        "Es posible escribir cuatro como una suma de exactamente cuatro formas diferentes:\n\n",
         "    3 + 1\n",
         "    2 + 2\n",
         "    2 + 1 + 1\n",
         "    1 + 1 + 1 + 1\n\n",
-        `How many different distinct ways can the number ${n} be written as a sum of at least`,
-        "two positive integers?",
+        `¿De cuántas formas distintas se puede escribir el número ${n} como una suma de al menos`,
+        "dos enteros positivos?",
       ].join(" ");
     },
     difficulty: 1,
@@ -46,10 +46,10 @@ export const totalWaysToSum: Pick<
       const n: number = data[0];
       const s: number[] = data[1];
       return [
-        `How many different distinct ways can the number ${n} be written`,
-        "as a sum of integers contained in the set:\n\n",
+        `¿De cuántas formas distintas se puede escribir el número ${n}`,
+        "como una suma de enteros contenidos en el conjunto:\n\n",
         `[${s}]?\n\n`,
-        "You may use each integer in the set zero or more times.",
+        "Puedes usar cada entero del conjunto cero o más veces.",
       ].join(" ");
     },
     difficulty: 2,

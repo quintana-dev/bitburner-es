@@ -11,7 +11,7 @@ import { RecentScriptAccordion } from "./RecentScriptAccordion";
 export function RecentScriptsPage(): React.ReactElement {
   return (
     <>
-      <Typography>List of all recently killed scripts.</Typography>
+      <Typography>Lista de todos los scripts finalizados recientemente.</Typography>
       {recentScripts.map((r) => (
         <RecentScriptAccordion key={r.id} recentScript={r} />
       ))}

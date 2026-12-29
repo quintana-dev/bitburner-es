@@ -36,6 +36,12 @@ enum SelectorOrderType {
   Stop = "Stop Order",
 }
 
+const orderTypeLabels: Record<SelectorOrderType, string> = {
+  [SelectorOrderType.Market]: "Orden de mercado",
+  [SelectorOrderType.Limit]: "Orden limitada",
+  [SelectorOrderType.Stop]: "Orden stop",
+};
+
 interface IProps {
   orders: Order[];
   rerenderAllTickers: () => void;
@@ -74,8 +80,8 @@ export function StockTicker(props: IProps): React.ReactElement {
 
     return (
       <>
-        Purchasing {formatShares(qty)} shares ({position === PositionType.Long ? "Long" : "Short"}
-        ) will cost <Money money={cost} />.
+        Comprar {formatShares(qty)} acciones ({position === PositionType.Long ? "Larga" : "Corta"}
+        ) costará <Money money={cost} />.
       </>
     );
   }
@@ -93,10 +99,10 @@ export function StockTicker(props: IProps): React.ReactElement {
 
     if (position === PositionType.Long) {
       if (qty > stock.playerShares) {
-        return <>You do not have this many shares in the Long position</>;
+        return <>No tienes esta cantidad de acciones en la posición larga</>;
       }
     } else if (qty > stock.playerShortShares) {
-      return <>You do not have this many shares in the Short position</>;
+      return <>No tienes esta cantidad de acciones en la posición corta</>;
     }
 
     const cost = getSellTransactionGain(stock, qty, position);
@@ -106,8 +112,8 @@ export function StockTicker(props: IProps): React.ReactElement {
 
     return (
       <>
-        Selling {formatShares(qty)} shares ({position === PositionType.Long ? "Long" : "Short"}) will result in a gain
-        of <Money money={cost} />.
+        Vender {formatShares(qty)} acciones ({position === PositionType.Long ? "Larga" : "Corta"}) te dará una ganancia
+        de <Money money={cost} />.
       </>
     );
   }
@@ -115,7 +121,7 @@ export function StockTicker(props: IProps): React.ReactElement {
   function handleBuyButtonClick(): void {
     const shares = getQuantity();
     if (isNaN(shares)) {
-      dialogBoxCreate(`Invalid input for quantity (number of shares): ${qty}`);
+      dialogBoxCreate(`Entrada no válida para la cantidad (número de acciones): ${qty}`);
       return;
     }
 
@@ -132,8 +138,8 @@ export function StockTicker(props: IProps): React.ReactElement {
       case SelectorOrderType.Limit: {
         setOpen(true);
         setModalProps({
-          text: "Enter the price for your Limit Order",
-          placeText: "Place Buy Limit Order",
+          text: "Ingresa el precio para tu orden limitada",
+          placeText: "Colocar orden de compra limitada",
           place: (price: number) => placeOrder(props.stock, shares, price, OrderType.LimitBuy, position),
         });
         break;
@@ -141,8 +147,8 @@ export function StockTicker(props: IProps): React.ReactElement {
       case SelectorOrderType.Stop: {
         setOpen(true);
         setModalProps({
-          text: "Enter the price for your Stop Order",
-          placeText: "Place Buy Stop Order",
+          text: "Ingresa el precio para tu orden stop",
+          placeText: "Colocar orden de compra stop",
           place: (price: number) => placeOrder(props.stock, shares, price, OrderType.StopBuy, position),
         });
         break;
@@ -170,7 +176,7 @@ export function StockTicker(props: IProps): React.ReactElement {
         break;
       }
       default: {
-        dialogBoxCreate(`ERROR: 'Buy Max' only works for Market Orders`);
+        dialogBoxCreate(`ERROR: 'Comprar MAX' solo funciona con órdenes de mercado`);
         break;
       }
     }
@@ -211,7 +217,7 @@ export function StockTicker(props: IProps): React.ReactElement {
   function handleSellButtonClick(): void {
     const shares = getQuantity();
     if (isNaN(shares)) {
-      dialogBoxCreate(`Invalid input for quantity (number of shares): ${qty}`);
+      dialogBoxCreate(`Entrada no válida para la cantidad (número de acciones): ${qty}`);
       return;
     }
 
@@ -228,8 +234,8 @@ export function StockTicker(props: IProps): React.ReactElement {
       case SelectorOrderType.Limit: {
         setOpen(true);
         setModalProps({
-          text: "Enter the price for your Limit Order",
-          placeText: "Place Sell Limit Order",
+          text: "Ingresa el precio para tu orden limitada",
+          placeText: "Colocar orden de venta limitada",
           place: (price: number) => placeOrder(props.stock, shares, price, OrderType.LimitSell, position),
         });
         break;
@@ -237,8 +243,8 @@ export function StockTicker(props: IProps): React.ReactElement {
       case SelectorOrderType.Stop: {
         setOpen(true);
         setModalProps({
-          text: "Enter the price for your Stop Order",
-          placeText: "Place Sell Stop Order",
+          text: "Ingresa el precio para tu orden stop",
+          placeText: "Colocar orden de venta stop",
           place: (price: number) => placeOrder(props.stock, shares, price, OrderType.StopSell, position),
         });
         break;
@@ -262,7 +268,7 @@ export function StockTicker(props: IProps): React.ReactElement {
         break;
       }
       default: {
-        dialogBoxCreate(`ERROR: 'Sell All' only works for Market Orders`);
+        dialogBoxCreate(`ERROR: 'Vender TODO' solo funciona con órdenes de mercado`);
         break;
       }
     }
@@ -287,25 +293,25 @@ export function StockTicker(props: IProps): React.ReactElement {
       <Collapse in={tickerOpen} unmountOnExit>
         <Box sx={{ mx: 4 }}>
           <Box display="flex" alignItems="center">
-            <TextField onChange={handleQuantityChange} placeholder="Quantity (Shares)" value={qty} />
+            <TextField onChange={handleQuantityChange} placeholder="Cantidad (Acciones)" value={qty} />
             <Select onChange={handlePositionTypeChange} value={position}>
-              <MenuItem value={PositionType.Long}>Long</MenuItem>
-              {hasShortAccess() && <MenuItem value={PositionType.Short}>Short</MenuItem>}
+              <MenuItem value={PositionType.Long}>Largo</MenuItem>
+              {hasShortAccess() && <MenuItem value={PositionType.Short}>Corto</MenuItem>}
             </Select>
             <Select onChange={handleOrderTypeChange} value={orderType}>
-              <MenuItem value={SelectorOrderType.Market}>{SelectorOrderType.Market}</MenuItem>
-              {hasOrderAccess() && <MenuItem value={SelectorOrderType.Limit}>{SelectorOrderType.Limit}</MenuItem>}
-              {hasOrderAccess() && <MenuItem value={SelectorOrderType.Stop}>{SelectorOrderType.Stop}</MenuItem>}
+              <MenuItem value={SelectorOrderType.Market}>{orderTypeLabels[SelectorOrderType.Market]}</MenuItem>
+              {hasOrderAccess() && <MenuItem value={SelectorOrderType.Limit}>{orderTypeLabels[SelectorOrderType.Limit]}</MenuItem>}
+              {hasOrderAccess() && <MenuItem value={SelectorOrderType.Stop}>{orderTypeLabels[SelectorOrderType.Stop]}</MenuItem>}
             </Select>
 
-            <StockTickerTxButton onClick={handleBuyButtonClick} text={"Buy"} tooltip={getBuyTransactionCostContent()} />
+            <StockTickerTxButton onClick={handleBuyButtonClick} text={"Comprar"} tooltip={getBuyTransactionCostContent()} />
             <StockTickerTxButton
               onClick={handleSellButtonClick}
-              text={"Sell"}
+              text={"Vender"}
               tooltip={getSellTransactionCostContent()}
             />
-            <StockTickerTxButton onClick={handleBuyMaxButtonClick} text={"Buy MAX"} />
-            <StockTickerTxButton onClick={handleSellAllButtonClick} text={"Sell ALL"} />
+            <StockTickerTxButton onClick={handleBuyMaxButtonClick} text={"Comprar MAX"} />
+            <StockTickerTxButton onClick={handleSellAllButtonClick} text={"Vender TODO"} />
           </Box>
           <StockTickerPositionText stock={props.stock} />
           <StockTickerOrderList orders={props.orders} stock={props.stock} />

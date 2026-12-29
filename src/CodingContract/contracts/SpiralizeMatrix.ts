@@ -7,8 +7,8 @@ export const spiralizeMatrix: Pick<CodingContractTypes, CodingContractName.Spira
   [CodingContractName.SpiralizeMatrix]: {
     desc: (n: number[][]): string => {
       let d: string = [
-        "Given the following array of arrays of numbers representing a 2D matrix,",
-        "return the elements of the matrix as an array in spiral order:\n\n",
+        "Dado el siguiente arreglo de arreglos de números que representa una matriz 2D,",
+        "devuelve los elementos de la matriz como un arreglo en orden espiral:\n\n",
       ].join(" ");
       // for (const line of n) {
       //   d += `${line.toString()},\n`;
@@ -19,20 +19,20 @@ export const spiralizeMatrix: Pick<CodingContractTypes, CodingContractName.Spira
         .join("\n");
       d += "\n    ]\n";
       d += [
-        "\nHere is an example of what spiral order should be:\n\n",
+        "\nAquí tienes un ejemplo de lo que debería ser el orden espiral:\n\n",
         "    [\n",
         "        [1, 2, 3]\n",
         "        [4, 5, 6]\n",
         "        [7, 8, 9]\n",
         "    ]\n\n",
-        "Answer: [1, 2, 3, 6, 9, 8 ,7, 4, 5]\n\n",
-        "Note that the matrix will not always be square:\n\n",
+        "Respuesta: [1, 2, 3, 6, 9, 8 ,7, 4, 5]\n\n",
+        "Ten en cuenta que la matriz no siempre será cuadrada:\n\n",
         "    [\n",
         "        [1,  2,  3,  4]\n",
         "        [5,  6,  7,  8]\n",
         "        [9, 10, 11, 12]\n",
         "    ]\n\n",
-        "Answer: [1, 2, 3, 4, 8, 12, 11, 10, 9, 5, 6, 7]",
+        "Respuesta: [1, 2, 3, 4, 8, 12, 11, 10, 9, 5, 6, 7]",
       ].join(" ");
 
       return d;

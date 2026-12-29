@@ -16,9 +16,9 @@ export function DeleteGameButton({ color = "primary" }: IProps): React.ReactElem
 
   return (
     <>
-      <Tooltip title="This will permanently delete your local save game. Did you export it before?">
+      <Tooltip title="Esto eliminará permanentemente tu partida guardada local. ¿La exportaste antes?">
         <Button startIcon={<DeleteIcon />} color={color} onClick={() => setModalOpened(true)}>
-          Delete Save
+          Eliminar partida
         </Button>
       </Tooltip>
       <ConfirmationModal
@@ -33,8 +33,8 @@ export function DeleteGameButton({ color = "primary" }: IProps): React.ReactElem
         }}
         open={modalOpened}
         onClose={() => setModalOpened(false)}
-        confirmationText={"Really delete your game? (It's permanent!)"}
-        additionalButton={<Button onClick={() => setModalOpened(false)}>Cancel</Button>}
+        confirmationText={"¿Seguro que quieres eliminar tu partida? (¡Es permanente!)"}
+        additionalButton={<Button onClick={() => setModalOpened(false)}>Cancelar</Button>}
       />
     </>
   );

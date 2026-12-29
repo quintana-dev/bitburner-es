@@ -19,16 +19,16 @@ export const IndustryDescription = ({ industry, corp }: IProps) => {
       {data.description}
       <br />
       <br />
-      Required Materials: {Object.keys(data.requiredMaterials).toString().replace(/,/gi, ", ")}
+      Materiales requeridos: {Object.keys(data.requiredMaterials).toString().replace(/,/gi, ", ")}
       <br />
-      Produces Materials: {data.producedMaterials ? data.producedMaterials.toString().replace(/,/gi, ", ") : "NONE"}
+      Materiales producidos: {data.producedMaterials ? data.producedMaterials.toString().replace(/,/gi, ", ") : "NINGUNO"}
       <br />
-      Produces products: {data.product ? "YES" : "NO"}
+      Produce productos: {data.product ? "SÍ" : "NO"}
       <br />
       <br />
-      Starting cost: <MoneyCost money={data.startingCost} corp={corp} />
+      Costo inicial: <MoneyCost money={data.startingCost} corp={corp} />
       <br />
-      Recommended starting Industry: {data.recommendStarting ? "YES" : "NO"}
+      Industria inicial recomendada: {data.recommendStarting ? "SÍ" : "NO"}
     </Typography>
   );
 };

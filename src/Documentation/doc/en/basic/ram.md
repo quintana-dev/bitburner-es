@@ -1,8 +1,8 @@
 # RAM
 
-In Bitburner, RAM determines how many [Scripts](scripts.md) can run on a [Server](servers.md).
+En Bitburner, la RAM determina cuántos [Scripts](scripts.md) pueden ejecutarse en un [Servidor](servers.md).
 
-Multiplying the number of threads a [Script](scripts.md) uses multiplies its RAM cost, but also multiplies the effectiveness of several functions such as `ns.hack()`, `ns.grow()`, and `ns.weaken()`.
+Multiplicar el número de hilos que usa un [Script](scripts.md) multiplica su coste de RAM, pero también multiplica la efectividad de varias funciones como `ns.hack()`, `ns.grow()` y `ns.weaken()`.
 
-You can purchase more RAM for your home computer from tech vendors.
-You can also use cloud or hacked servers as a source of additional RAM.
+Puedes comprar más RAM para tu computadora local a los vendedores de tecnología.
+También puedes usar servidores en la nube o hackeados como fuente de RAM adicional.

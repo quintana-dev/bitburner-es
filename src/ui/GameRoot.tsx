@@ -126,7 +126,7 @@ export let Router: IRouter = {
    * that case, throwing an error is the only option.
    */
   allowRouting: () => {
-    throw new Error("Router.allowRouting() was called before initialization.");
+    throw new Error("Se llamó a Router.allowRouting() antes de la inicialización.");
   },
   hidingMessages: () => true,
   toPage: (page: Page, context?: PageContext<ComplexPage>) => {
@@ -191,7 +191,7 @@ export function GameRoot(): React.ReactElement {
      * - There is a potential problem in AlertManager.tsx. Please check the comment there for more information.
      */
     setTimeout(() => {
-      exceptionAlert(new Error(`pageWithContext is undefined`));
+      exceptionAlert(new Error(`pageWithContext no está definido`));
     }, 1000);
     pageWithContext = { page: Page.Terminal };
   }
@@ -295,13 +295,13 @@ export function GameRoot(): React.ReactElement {
   }, [pageWithContext.page]);
 
   function softReset(): void {
-    dialogBoxCreate("Soft Reset!");
+    dialogBoxCreate("¡Reinicio suave!");
     installAugmentations(true);
     resetErrorBoundary();
     Router.toPage(Page.Terminal);
   }
 
-  let mainPage = <Typography>Cannot load</Typography>;
+  let mainPage = <Typography>No se pudo cargar</Typography>;
   let withSidebar = true;
   const hidePopups = Router.hidingMessages();
   let bypassGame = false;
@@ -513,7 +513,7 @@ export function GameRoot(): React.ReactElement {
       }
       exceptionAlert(
         new Error(
-          `Router was used before the main UI is loaded. pendingRouterActions: ${JSON.stringify(
+          `Se usó Router antes de que se cargara la interfaz principal. pendingRouterActions: ${JSON.stringify(
             pendingRouterActions,
           )}.`,
         ),

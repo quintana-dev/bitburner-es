@@ -43,20 +43,21 @@ export function LimitMaterialProductionModal(props: IProps): React.ReactElement 
   return (
     <Modal open={props.open} onClose={props.onClose}>
       <Typography>
-        Enter a limit to the amount of this material you would like to produce per second. Leave the box empty to set no
-        limit.
+        Ingresa un límite para la cantidad de este material que quieres producir por segundo. Deja el campo vacío para
+        no establecer un límite.
         <br />
         <br />
-        This limit applies only to output; it does not affect input consumption.
+        Este límite se aplica solo a la producción; no afecta al consumo de insumos.
         <br />
         <br />
-        For example, in Agriculture, assume the division's raw production is 1000. You need to consume 500 Water and 200
-        Chemicals to produce 1000 Plants and 1000 Food. If you set the limits for Plants and Food to 200 and 100
-        respectively, you will still consume 500 Water and 200 Chemicals, but only produce 200 Plants and 100 Food.
+        Por ejemplo, en Agricultura, supón que la producción bruta de la división es de 1000. Necesitas consumir 500 de
+        agua y 200 de productos químicos para producir 1000 de plantas y 1000 de alimentos. Si estableces los límites
+        de plantas y alimentos en 200 y 100 respectivamente, seguirás consumiendo 500 de agua y 200 de productos
+        químicos, pero solo producirás 200 de plantas y 100 de alimentos.
       </Typography>
       <br />
-      <TextField autoFocus={true} placeholder="Limit" type="number" onChange={onChange} onKeyDown={onKeyDown} />
-      <Button onClick={limitMaterialProduction}>Limit production</Button>
+      <TextField autoFocus={true} placeholder="Límite" type="number" onChange={onChange} onKeyDown={onKeyDown} />
+      <Button onClick={limitMaterialProduction}>Limitar producción</Button>
     </Modal>
   );
 }

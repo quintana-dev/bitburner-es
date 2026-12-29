@@ -17,8 +17,8 @@ export const CorpUpgrades: Record<CorpUpgradeName, CorpUpgrade> = {
     priceMult: 1.06,
     benefit: 0.03,
     desc:
-      "Advanced AI automatically optimizes the operation and productivity " +
-      "of factories. Each level of this upgrade increases your global production by 3% (additive).",
+      "La IA avanzada optimiza automáticamente el funcionamiento y la productividad " +
+      "de las fábricas. Cada nivel de esta mejora aumenta tu producción global en un 3% (acumulativo).",
   },
 
   //Smart warehouses, increases storage size
@@ -28,8 +28,8 @@ export const CorpUpgrades: Record<CorpUpgradeName, CorpUpgrade> = {
     priceMult: 1.06,
     benefit: 0.1,
     desc:
-      "Advanced AI automatically optimizes your warehouse storage methods. " +
-      "Each level of this upgrade increases your global warehouse storage size by 10% (additive).",
+      "La IA avanzada optimiza automáticamente los métodos de almacenamiento de tu almacén. " +
+      "Cada nivel de esta mejora aumenta el tamaño de almacenamiento global de tu almacén en un 10% (acumulativo).",
   },
 
   //Makes advertising more effective
@@ -39,9 +39,9 @@ export const CorpUpgrades: Record<CorpUpgradeName, CorpUpgrade> = {
     priceMult: 2,
     benefit: 0.005,
     desc:
-      "Purchase data and analysis from Wilson, a marketing research " +
-      "firm. Each level of this upgrade increases the effectiveness of your " +
-      "advertising by 0.5% (additive).",
+      "Compra datos y análisis a Wilson, una empresa de investigación de marketing. " +
+      "Cada nivel de esta mejora aumenta la eficacia de tu " +
+      "publicidad en un 0.5% (acumulativo).",
   },
 
   //Augmentation for employees, increases cre
@@ -51,9 +51,9 @@ export const CorpUpgrades: Record<CorpUpgradeName, CorpUpgrade> = {
     priceMult: 1.06,
     benefit: 0.1,
     desc:
-      "Purchase the Nuoptimal Nootropic " +
-      "Injector augmentation for your employees. Each level of this upgrade " +
-      "globally increases the creativity of your employees by 10% (additive).",
+      "Compra el aumento Nuoptimal Nootropic " +
+      "Injector para tus empleados. Cada nivel de esta mejora " +
+      "aumenta globalmente la creatividad de tus empleados en un 10% (acumulativo).",
   },
 
   //Augmentation for employees, increases cha
@@ -63,8 +63,8 @@ export const CorpUpgrades: Record<CorpUpgradeName, CorpUpgrade> = {
     priceMult: 1.06,
     benefit: 0.1,
     desc:
-      "Purchase the Speech Processor augmentation for your employees. " +
-      "Each level of this upgrade globally increases the charisma of your employees by 10% (additive).",
+      "Compra el aumento Speech Processor para tus empleados. " +
+      "Cada nivel de esta mejora aumenta globalmente el carisma de tus empleados en un 10% (acumulativo).",
   },
 
   //Augmentation for employees, increases int
@@ -74,9 +74,9 @@ export const CorpUpgrades: Record<CorpUpgradeName, CorpUpgrade> = {
     priceMult: 1.06,
     benefit: 0.1,
     desc:
-      "Purchase the Neural Accelerator augmentation for your employees. " +
-      "Each level of this upgrade globally increases the intelligence of your employees " +
-      "by 10% (additive).",
+      "Compra el aumento Neural Accelerator para tus empleados. " +
+      "Cada nivel de esta mejora aumenta globalmente la inteligencia de tus empleados " +
+      "en un 10% (acumulativo).",
   },
 
   //Augmentation for employees, increases eff
@@ -86,8 +86,8 @@ export const CorpUpgrades: Record<CorpUpgradeName, CorpUpgrade> = {
     priceMult: 1.06,
     benefit: 0.1,
     desc:
-      "Purchase the FocusWire augmentation for your employees. Each level " +
-      "of this upgrade globally increases the efficiency of your employees by 10% (additive).",
+      "Compra el aumento FocusWire para tus empleados. Cada nivel " +
+      "de esta mejora aumenta globalmente la eficiencia de tus empleados en un 10% (acumulativo).",
   },
 
   //Improves sales of materials/products
@@ -97,9 +97,9 @@ export const CorpUpgrades: Record<CorpUpgradeName, CorpUpgrade> = {
     priceMult: 1.07,
     benefit: 0.01,
     desc:
-      "Always Be Closing. Purchase these robotic salesmen to increase the amount of " +
-      "materials and products you sell. Each level of this upgrade globally increases your sales " +
-      "by 1% (additive).",
+      "Always Be Closing. Compra estos vendedores robóticos para aumentar la cantidad de " +
+      "materiales y productos que vendes. Cada nivel de esta mejora aumenta globalmente tus ventas " +
+      "en un 1% (acumulativo).",
   },
 
   //Improves scientific research rate
@@ -109,8 +109,8 @@ export const CorpUpgrades: Record<CorpUpgradeName, CorpUpgrade> = {
     priceMult: 1.07,
     benefit: 0.05,
     desc:
-      "Purchase 'Project Insight', a R&D service provided by the secretive " +
-      "Fulcrum Technologies. Each level of this upgrade globally increases the amount of " +
-      "Scientific Research you produce by 5% (additive).",
+      "Compra 'Project Insight', un servicio de I+D proporcionado por la reservada " +
+      "Fulcrum Technologies. Cada nivel de esta mejora aumenta globalmente la cantidad de " +
+      "Investigación científica que produces en un 5% (acumulativo).",
   },
 };

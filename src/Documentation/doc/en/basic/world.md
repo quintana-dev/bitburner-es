@@ -1,13 +1,13 @@
-# World
+# Mundo
 
-In Bitburner, the world consists of six different cities:
+En Bitburner, el mundo consta de seis ciudades diferentes:
 
-- Sector-12 (this is where you start out)
+- Sector-12 (aquí es donde empiezas)
 - Aevum
 - Ishima
 - New Tokyo
 - Chongqing
 - Volhaven
 
-Each city has its own map and [Factions](factions.md).
-Each city also offers different services such as gyms, universities, hardware stores, and places of work.
+Cada ciudad tiene su propio mapa y sus propias [Facciones](factions.md).
+Cada ciudad también ofrece diferentes servicios, como gimnasios, universidades, tiendas de informática y lugares de trabajo.

@@ -32,7 +32,7 @@ export function PurchaseAugmentationModal({ aug, faction, onClose, open }: IProp
         {aug.stats}
         <br />
         <br />
-        Would you like to purchase the {aug.name} Augmentation for&nbsp;
+        ¿Te gustaría adquirir el Aumento {aug.name} por&nbsp;
         <Money money={getAugCost(aug).moneyCost} />?
         <br />
         <br />
@@ -44,7 +44,7 @@ export function PurchaseAugmentationModal({ aug, faction, onClose, open }: IProp
           onClose();
         }}
       >
-        Purchase
+        Adquirir
       </Button>
     </Modal>
   );

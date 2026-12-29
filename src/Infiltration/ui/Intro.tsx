@@ -87,7 +87,7 @@ export function Intro({ state }: IProps): React.ReactElement {
   if (state.startingDifficulty >= MaxDifficultyForInfiltration) {
     warningMessage = (
       <Typography color={Settings.theme.error} textAlign="center">
-        This location is too secure for your current abilities. You cannot infiltrate it.
+        Esta ubicación es demasiado segura para tus habilidades actuales. No puedes infiltrarte en ella.
       </Typography>
     );
   } else if (state.startingDifficulty >= 1.5) {
@@ -96,7 +96,8 @@ export function Intro({ state }: IProps): React.ReactElement {
         color={state.startingDifficulty > 2 ? Settings.theme.error : Settings.theme.warning}
         textAlign="center"
       >
-        This location is too heavily guarded for your current stats. You should train more or find an easier location.
+        Esta ubicación está demasiado vigilada para tus estadísticas actuales. Deberías entrenar más o buscar una
+        ubicación más fácil.
       </Typography>
     );
   }
@@ -105,7 +106,7 @@ export function Intro({ state }: IProps): React.ReactElement {
     <Container sx={{ alignItems: "center" }}>
       <Paper sx={{ p: 1, mb: 1, display: "grid", justifyItems: "center" }}>
         <Typography variant="h4">
-          Infiltrating <b>{state.location.name}</b>
+          Infiltrándote en <b>{state.location.name}</b>
         </Typography>
 
         <Typography variant="h6">
@@ -113,28 +114,29 @@ export function Intro({ state }: IProps): React.ReactElement {
         </Typography>
         <Typography variant="h6">
           <b>
-            Lose {formatHp(calculateDamageAfterFailingInfiltration(state.startingSecurityLevel))} HP for each failure
+            Pierdes {formatHp(calculateDamageAfterFailingInfiltration(state.startingSecurityLevel))} de HP por cada
+            fallo
           </b>
         </Typography>
 
         <Typography variant="h6">
-          <b>Maximum clearance level: </b>
+          <b>Nivel de autorización máximo: </b>
           {state.maxLevel}
         </Typography>
 
         <br />
         <Typography variant="h6">
-          <b>Reward: </b>
+          <b>Recompensa: </b>
         </Typography>
         <Typography component="div">
           <ul style={{ marginTop: 0 }}>
-            <li>Reputation: {formatReputation(repGain)}</li>
-            <li>Money: {formatMoney(moneyGain)}</li>
+            <li>Reputación: {formatReputation(repGain)}</li>
+            <li>Dinero: {formatMoney(moneyGain)}</li>
             {Player.factions.includes(FactionName.ShadowsOfAnarchy) && (
-              <li>SoA reputation: {formatReputation(soaRepGain)}</li>
+              <li>Reputación de SoA: {formatReputation(soaRepGain)}</li>
             )}
             <li>
-              Market demand:{" "}
+              Demanda de mercado:{" "}
               {marketRateMultiplier >= 0
                 ? formatPercent(marketRateMultiplier, marketRateMultiplier !== 100 ? 3 : 0)
                 : `0% (${formatPercent(marketRateMultiplier)})`}
@@ -155,7 +157,7 @@ export function Intro({ state }: IProps): React.ReactElement {
             alignItems: "center",
           }}
         >
-          <b>Difficulty:&nbsp;</b>
+          <b>Dificultad:&nbsp;</b>
           {formatNumberNoSuffix(state.startingDifficulty * (100 / MaxDifficultyForInfiltration))} / 100
         </Typography>
         <Typography sx={{ lineHeight: "1em", whiteSpace: "pre" }}>
@@ -166,7 +168,7 @@ export function Intro({ state }: IProps): React.ReactElement {
         >{`▲            ▲            ▲            ▲           ▲`}</Typography>
         <Typography
           sx={{ lineHeight: "1em", whiteSpace: "pre" }}
-        >{`  Trivial       Normal        Hard        Brutal    Impossible`}</Typography>
+        >{`  Trivial       Normal        Difícil     Brutal    Imposible`}</Typography>
 
         {warningMessage && (
           <>
@@ -178,35 +180,36 @@ export function Intro({ state }: IProps): React.ReactElement {
 
       <Paper sx={{ p: 1, display: "grid", justifyItems: "center" }}>
         <Typography sx={{ width: "75%", textAlign: "center" }}>
-          <b>Infiltration</b> is a series of short minigames that get progressively harder. You take damage for failing
-          them. Reaching the maximum level rewards you with intel that you can trade for money or reputation.
+          <b>Infiltración</b> es una serie de minijuegos cortos que se vuelven progresivamente más difíciles. Recibes
+          daño si fallas. Alcanzar el nivel máximo te recompensa con información que puedes canjear por dinero o
+          reputación.
           <br />
           <br />
-          <b>Gameplay:</b>
+          <b>Jugabilidad:</b>
         </Typography>
         <ul>
           <Typography>
             <li>
-              The minigames you play are randomly selected.
+              Los minijuegos que juegas se eligen al azar.
               <br />
-              It might take you a few tries to get used to them.
+              Puede que necesites varios intentos para acostumbrarte a ellos.
             </li>
-            <li>No game requires use of the mouse.</li>
+            <li>Ningún juego requiere el uso del ratón.</li>
             <li>
-              <b>Spacebar</b> is the default action/confirm button.
+              <b>La barra espaciadora</b> es el botón de acción/confirmación predeterminado.
             </li>
             <li>
-              The <b>arrow keys</b> and <b>WASD</b> can be used interchangeably.
+              Las <b>teclas de flecha</b> y <b>WASD</b> se pueden usar indistintamente.
             </li>
-            <li>Sometimes the rest of the keyboard is used.</li>
+            <li>A veces se usa el resto del teclado.</li>
           </Typography>
         </ul>
 
         <Box sx={{ display: "grid", gridTemplateColumns: "1fr 1fr", width: "100%" }}>
           <Button onClick={start} disabled={state.startingDifficulty >= MaxDifficultyForInfiltration}>
-            Start
+            Empezar
           </Button>
-          <Button onClick={cancel}>Cancel</Button>
+          <Button onClick={cancel}>Cancelar</Button>
         </Box>
       </Paper>
     </Container>

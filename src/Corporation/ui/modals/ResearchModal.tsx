@@ -45,7 +45,7 @@ function Upgrade({ n, division }: INodeProps): React.ReactElement {
     }
 
     dialogBoxCreate(
-      `Researched ${n.researchName}. It may take a market cycle (~${corpConstants.secondsPerMarketCycle} seconds) before the effects of the Research apply.`,
+      `Investigaste ${n.researchName}. Puede pasar un ciclo de mercado (~${corpConstants.secondsPerMarketCycle} segundos) antes de que se apliquen los efectos de la investigación.`,
     );
   }
 
@@ -59,7 +59,7 @@ function Upgrade({ n, division }: INodeProps): React.ReactElement {
       <Tooltip
         title={
           <Typography>
-            Research points: {r.cost}
+            Puntos de investigación: {r.cost}
             <br />
             {r.description}
           </Typography>
@@ -144,21 +144,21 @@ export function ResearchModal(props: IProps): React.ReactElement {
     <Modal open={props.open} onClose={props.onClose}>
       <Upgrade division={props.industry} n={researchTree.root} />
       <Typography component="div" sx={{ mt: 1 }}>
-        Research points: {props.industry.researchPoints.toFixed(3)}
+        Puntos de investigación: {props.industry.researchPoints.toFixed(3)}
         <br />
-        Multipliers from research:
+        Multiplicadores por investigación:
         <StatsTable
           rows={[
-            ["Advertising Multiplier:", formatCorpMultiplier(researchTree.getAdvertisingMultiplier())],
-            ["Employee Charisma Multiplier:", formatCorpMultiplier(researchTree.getEmployeeChaMultiplier())],
-            ["Employee Creativity Multiplier:", formatCorpMultiplier(researchTree.getEmployeeCreMultiplier())],
-            ["Employee Efficiency Multiplier:", formatCorpMultiplier(researchTree.getEmployeeEffMultiplier())],
-            ["Employee Intelligence Multiplier:", formatCorpMultiplier(researchTree.getEmployeeIntMultiplier())],
-            ["Production Multiplier:", formatCorpMultiplier(researchTree.getProductionMultiplier())],
-            ["Product Production Multiplier:", formatCorpMultiplier(researchTree.getProductProductionMultiplier())],
-            ["Sales Multiplier:", formatCorpMultiplier(researchTree.getSalesMultiplier())],
-            ["Scientific Research Multiplier:", formatCorpMultiplier(researchTree.getScientificResearchMultiplier())],
-            ["Storage Multiplier:", formatCorpMultiplier(researchTree.getStorageMultiplier())],
+            ["Multiplicador de publicidad:", formatCorpMultiplier(researchTree.getAdvertisingMultiplier())],
+            ["Multiplicador de carisma de empleados:", formatCorpMultiplier(researchTree.getEmployeeChaMultiplier())],
+            ["Multiplicador de creatividad de empleados:", formatCorpMultiplier(researchTree.getEmployeeCreMultiplier())],
+            ["Multiplicador de eficiencia de empleados:", formatCorpMultiplier(researchTree.getEmployeeEffMultiplier())],
+            ["Multiplicador de inteligencia de empleados:", formatCorpMultiplier(researchTree.getEmployeeIntMultiplier())],
+            ["Multiplicador de producción:", formatCorpMultiplier(researchTree.getProductionMultiplier())],
+            ["Multiplicador de producción de productos:", formatCorpMultiplier(researchTree.getProductProductionMultiplier())],
+            ["Multiplicador de ventas:", formatCorpMultiplier(researchTree.getSalesMultiplier())],
+            ["Multiplicador de investigación científica:", formatCorpMultiplier(researchTree.getScientificResearchMultiplier())],
+            ["Multiplicador de almacenamiento:", formatCorpMultiplier(researchTree.getStorageMultiplier())],
           ]}
         />
       </Typography>

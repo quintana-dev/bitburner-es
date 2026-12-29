@@ -44,38 +44,38 @@ function MakeProductButton(): React.ReactElement {
   let createProductButtonText = "";
   switch (division.industry) {
     case IndustryType.Restaurant:
-      createProductButtonText = "Build Restaurant";
+      createProductButtonText = "Construir restaurante";
       break;
     case IndustryType.Tobacco:
-      createProductButtonText = "Create Product";
+      createProductButtonText = "Crear producto";
       break;
     case IndustryType.Pharmaceutical:
-      createProductButtonText = "Create Drug";
+      createProductButtonText = "Crear fármaco";
       break;
     case IndustryType.Computers:
-      createProductButtonText = "Create Product";
+      createProductButtonText = "Crear producto";
       break;
     case IndustryType.Robotics:
-      createProductButtonText = "Design Robot";
+      createProductButtonText = "Diseñar robot";
       break;
     case IndustryType.Software:
-      createProductButtonText = "Develop Software";
+      createProductButtonText = "Desarrollar software";
       break;
     case IndustryType.Healthcare:
-      createProductButtonText = "Build Hospital";
+      createProductButtonText = "Construir hospital";
       break;
     case IndustryType.RealEstate:
-      createProductButtonText = "Develop Property";
+      createProductButtonText = "Desarrollar propiedad";
       break;
     default:
-      createProductButtonText = "Create Product";
+      createProductButtonText = "Crear producto";
       return <></>;
   }
 
   const disabledText = hasMaxProducts
-    ? `${division.name} already has the maximum number of products (${division.maxProducts})`
+    ? `${division.name} ya tiene el número máximo de productos (${division.maxProducts})`
     : corp.funds < 0
-    ? "Insufficient corporation funds"
+    ? "Fondos insuficientes de la corporación"
     : "";
 
   return (
@@ -119,45 +119,45 @@ export function DivisionOverview(props: DivisionOverviewProps): React.ReactEleme
   return (
     <Paper>
       <Typography>
-        Industry: {division.industry} (Corp Funds: <Money money={corp.funds} />)
+        Industria: {division.industry} (Fondos de la corporación: <Money money={corp.funds} />)
       </Typography>
       <br />
       <StatsTable
         rows={[
-          ["Awareness:", formatBigNumber(division.awareness)],
-          ["Popularity:", formatBigNumber(division.popularity)],
+          ["Notoriedad:", formatBigNumber(division.awareness)],
+          ["Popularidad:", formatBigNumber(division.popularity)],
         ]}
       />
       <Tooltip
         title={
           <>
-            <Typography>Multiplier for this industry's sales due to its awareness and popularity.</Typography>
+            <Typography>Multiplicador de ventas de esta industria debido a su notoriedad y popularidad.</Typography>
             <br />
             <Typography>
-              {division.industry} Industry: 𝞪 = {division.advertisingFactor}
+              Industria {division.industry}: 𝞪 = {division.advertisingFactor}
             </Typography>
             <br />
             <MathNotationOutput notation={MathNotation.CorpAdvertFactor} />
             <br />
             <StatsTable
               rows={[
-                ["Awareness Bonus:", formatCorpMultiplier(Math.pow(awarenessFac, 0.85))],
-                ["Popularity Bonus:", formatCorpMultiplier(Math.pow(popularityFac, 0.85))],
-                ["Ratio Multiplier:", formatCorpMultiplier(Math.pow(ratioFac, 0.85))],
+                ["Bono de notoriedad:", formatCorpMultiplier(Math.pow(awarenessFac, 0.85))],
+                ["Bono de popularidad:", formatCorpMultiplier(Math.pow(popularityFac, 0.85))],
+                ["Multiplicador de proporción:", formatCorpMultiplier(Math.pow(ratioFac, 0.85))],
                 [<b key={1}>Total:</b>, <b key={2}>{formatCorpMultiplier(totalAdvertisingFac)}</b>],
               ]}
             />
           </>
         }
       >
-        <Typography>Advertising Multiplier: {formatCorpMultiplier(totalAdvertisingFac)}</Typography>
+        <Typography>Multiplicador de publicidad: {formatCorpMultiplier(totalAdvertisingFac)}</Typography>
       </Tooltip>
       <br />
       <StatsTable
         rows={[
-          ["Revenue:", <MoneyRate key="revenue" money={division.lastCycleRevenue} />],
-          ["Expenses:", <MoneyRate key="expenses" money={division.lastCycleExpenses} />],
-          ["Profit:", <MoneyRate key="profit" money={profit} />],
+          ["Ingresos:", <MoneyRate key="revenue" money={division.lastCycleRevenue} />],
+          ["Gastos:", <MoneyRate key="expenses" money={division.lastCycleExpenses} />],
+          ["Ganancias:", <MoneyRate key="profit" money={profit} />],
         ]}
       />
       <br />
@@ -165,49 +165,50 @@ export function DivisionOverview(props: DivisionOverviewProps): React.ReactEleme
         <Tooltip
           title={
             <>
-              Production gain from owning production-boosting materials such as
+              Ganancia de producción por poseer materiales que impulsan la producción, como
               <br />
-              hardware, Robots, AI Cores, and Real Estate.
+              hardware, robots, núcleos de IA y bienes raíces.
             </>
           }
         >
-          <Typography>Production Multiplier: {formatCorpMultiplier(division.productionMult)}</Typography>
+          <Typography>Multiplicador de producción: {formatCorpMultiplier(division.productionMult)}</Typography>
         </Tooltip>
         <IconButton onClick={() => setHelpOpen(true)}>
           <HelpIcon />
         </IconButton>
         <StaticModal open={helpOpen} onClose={() => setHelpOpen(false)}>
           <Typography>
-            Owning Hardware, Robots, AI Cores, and Real Estate can boost your Industry's production. The effect these
-            materials have on your production varies between Industries. For example, Real Estate may be very effective
-            for some Industries, but ineffective for others.
+            Poseer hardware, robots, núcleos de IA y bienes raíces puede impulsar la producción de tu industria. El efecto
+            que tienen estos materiales sobre tu producción varía entre industrias. Por ejemplo, los bienes raíces pueden
+            ser muy eficaces para algunas industrias, pero ineficaces para otras.
             <br />
             <br />
-            This division's production multiplier is calculated by summing the individual production multiplier of each
-            of its office locations. This production multiplier is applied to each office. Therefore, it is beneficial
-            to expand into new cities as this can greatly increase the production multiplier of your entire Division.
+            El multiplicador de producción de esta división se calcula sumando el multiplicador de producción individual
+            de cada una de sus ubicaciones de oficina. Este multiplicador de producción se aplica a cada oficina. Por lo
+            tanto, es beneficioso expandirse a nuevas ciudades, ya que esto puede aumentar enormemente el multiplicador de
+            producción de toda tu división.
             <br />
             <br />
-            Below are approximations for how effective each material is at boosting this industry's production
-            multiplier (Bigger bars = more effective):
+            A continuación se muestran aproximaciones de la eficacia de cada material para impulsar el multiplicador de
+            producción de esta industria (barras más grandes = más eficaz):
             <br />
             <br />
             Hardware:&nbsp;&nbsp;&nbsp; {convertEffectFacToGraphic(division.hardwareFactor)}
             <br />
             Robots:&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; {convertEffectFacToGraphic(division.robotFactor)}
             <br />
-            AI Cores:&nbsp;&nbsp;&nbsp; {convertEffectFacToGraphic(division.aiCoreFactor)}
+            Núcleos de IA:&nbsp;&nbsp;&nbsp; {convertEffectFacToGraphic(division.aiCoreFactor)}
             <br />
-            Real Estate: {convertEffectFacToGraphic(division.realEstateFactor)}
+            Bienes raíces: {convertEffectFacToGraphic(division.realEstateFactor)}
           </Typography>
         </StaticModal>
       </Box>
       <Box display="flex" alignItems="center">
-        <Tooltip title={"Scientific Research increases the quality of the materials and products that you produce."}>
-          <Typography>Scientific Research: {formatBigNumber(division.researchPoints)}</Typography>
+        <Tooltip title={"La investigación científica aumenta la calidad de los materiales y productos que produces."}>
+          <Typography>Investigación científica: {formatBigNumber(division.researchPoints)}</Typography>
         </Tooltip>
         <Button sx={{ mx: 1 }} onClick={() => setResearchOpen(true)}>
-          Research
+          Investigación
         </Button>
         <ResearchModal open={researchOpen} onClose={() => setResearchOpen(false)} industry={division} />
       </Box>
@@ -216,19 +217,19 @@ export function DivisionOverview(props: DivisionOverviewProps): React.ReactEleme
         <ButtonWithTooltip
           normalTooltip={
             <>
-              Hire <b>AdVert.Inc</b> to advertise your company. Each level of this upgrade grants your company a static
-              increase of 3 and 1 to its awareness and popularity, respectively. It will then increase your company's
-              awareness by 0.5%, and its popularity by a random percentage between 0.5% and 1.5%. These effects are
-              increased by other upgrades that increase the power of your advertising.
+              Contrata a <b>AdVert.Inc</b> para anunciar tu empresa. Cada nivel de esta mejora otorga a tu empresa un
+              aumento fijo de 3 y 1 a su notoriedad y popularidad, respectivamente. Luego aumentará la notoriedad de tu
+              empresa en un 0.5% y su popularidad en un porcentaje aleatorio entre 0.5% y 1.5%. Estos efectos se
+              incrementan con otras mejoras que aumentan la potencia de tu publicidad.
             </>
           }
-          disabledTooltip={division.getAdVertCost() > corp.funds ? "Insufficient corporation funds" : ""}
+          disabledTooltip={division.getAdVertCost() > corp.funds ? "Fondos insuficientes de la corporación" : ""}
           onClick={() => {
             hireAdVert(corp, division);
             props.rerender();
           }}
         >
-          Hire AdVert -&nbsp; <MoneyCost money={division.getAdVertCost()} corp={corp} />
+          Contratar AdVert -&nbsp; <MoneyCost money={division.getAdVertCost()} corp={corp} />
         </ButtonWithTooltip>
         {division.makesProducts && <MakeProductButton />}
       </Box>

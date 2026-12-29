@@ -131,7 +131,7 @@ export function Overview({ children, mode }: IProps): React.ReactElement {
               {header}
             </Typography>
             <Button
-              aria-label="expand or collapse character overview"
+              aria-label="expandir o contraer la vista del personaje"
               variant="text"
               size="small"
               className={classes.visibilityToggle}

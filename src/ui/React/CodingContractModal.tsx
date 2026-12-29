@@ -79,20 +79,20 @@ export function CodingContractModal(): React.ReactElement {
     <Modal open={eventData !== null} onClose={close}>
       <CopyableText variant="h4" value={eventData.codingContract.type} />
       <Typography>
-        You are attempting to solve a Coding Contract. You have{" "}
-        {pluralize(eventData.codingContract.getMaxNumTries() - eventData.codingContract.tries, "try", "tries")}{" "}
-        remaining, after which the contract will self-destruct.
+        Estás intentando resolver un Contrato de Programación. Te quedan{" "}
+        {pluralize(eventData.codingContract.getMaxNumTries() - eventData.codingContract.tries, "intento", "intentos")}{" "}
+        restantes, después de lo cual el contrato se autodestruirá.
       </Typography>
       <br />
       <Typography>{description}</Typography>
       <br />
       <Typography>
-        If your solution is an empty string, you must leave the text box empty. Do not use "", '', or ``.
+        Si tu solución es una cadena vacía, debes dejar el cuadro de texto vacío. No uses "", '', ni ``.
       </Typography>
       <br />
       <TextField
         autoFocus
-        placeholder="Enter Solution here"
+        placeholder="Ingresa la solución aquí"
         value={answer}
         onChange={onChange}
         onKeyDown={onKeyDown}
@@ -105,7 +105,7 @@ export function CodingContractModal(): React.ReactElement {
                 close();
               }}
             >
-              Solve
+              Resolver
             </Button>
           ),
         }}

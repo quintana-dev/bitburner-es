@@ -43,13 +43,13 @@ export function IssueNewSharesModal(props: IProps): React.ReactElement {
       dialogBoxCreate(
         <>
           <Typography>
-            Issued {formatShares(newShares)} new shares and raised <Money money={profit} />.
+            Emitiste {formatShares(newShares)} nuevas acciones y recaudaste <Money money={profit} />.
           </Typography>
           {privateShares > 0 ? (
-            <Typography>{formatShares(privateShares)} of these shares were bought by private investors.</Typography>
+            <Typography>Los inversores privados compraron {formatShares(privateShares)} de estas acciones.</Typography>
           ) : null}
           <Typography>
-            <b>{corp.name}</b>'s stock price fell to <Money money={corp.sharePrice} />.
+            El precio de las acciones de <b>{corp.name}</b> cayó a <Money money={corp.sharePrice} />.
           </Typography>
         </>,
       );
@@ -69,36 +69,36 @@ export function IssueNewSharesModal(props: IProps): React.ReactElement {
   return (
     <Modal open={props.open} onClose={props.onClose}>
       <Typography component="div">
-        You can issue new equity shares (i.e. stocks) in order to raise capital.
+        Puedes emitir nuevas acciones de capital para recaudar fondos.
         <ul>
-          <li>Issuing new shares will cause dilution, lowering stock price and reducing dividends per share.</li>
-          <li>New shares are sold between the current price and the updated price.</li>
-          <li>The money from issuing new shares will be deposited directly into your Corporation's funds.</li>
+          <li>Emitir nuevas acciones causará dilución, lo que reducirá el precio de las acciones y los dividendos por acción.</li>
+          <li>Las nuevas acciones se venden entre el precio actual y el precio actualizado.</li>
+          <li>El dinero de la emisión de nuevas acciones se depositará directamente en los fondos de tu corporación.</li>
           <li>
-            Private shareholders have first priority for buying new shares, up to half of their existing stake in the
-            company <b>({formatPercent(privateOwnedRatio / 2, 1)})</b>.
+            Los accionistas privados tienen prioridad para comprar nuevas acciones, hasta la mitad de su participación
+            existente en la empresa <b>({formatPercent(privateOwnedRatio / 2, 1)})</b>.
             <br />
-            If they choose to exercise this option, these newly issued shares become private, restricted shares, which
-            means you cannot buy them back.
+            Si eligen ejercer esta opción, estas acciones recién emitidas se convierten en acciones privadas
+            restringidas, lo que significa que no podrás recomprarlas.
           </li>
           <li>
-            You will not be able to issue new shares again for <b>{corp.convertCooldownToString(nextCooldown)}</b>.
+            No podrás emitir nuevas acciones de nuevo durante <b>{corp.convertCooldownToString(nextCooldown)}</b>.
           </li>
         </ul>
-        You can issue at most {formatShares(maxNewShares)} new shares.
+        Puedes emitir como máximo {formatShares(maxNewShares)} nuevas acciones.
         <br />
-        The number of new shares issued must be a multiple of 10 million.
+        La cantidad de nuevas acciones emitidas debe ser un múltiplo de 10 millones.
       </Typography>
       <br />
       <NumberInput
         defaultValue={shares || ""}
         autoFocus
-        placeholder="# New Shares"
+        placeholder="# Nuevas acciones"
         onChange={setShares}
         onKeyDown={onKeyDown}
       />
       <ButtonWithTooltip disabledTooltip={disabledText} onClick={issueNewShares}>
-        Issue New Shares
+        Emitir nuevas acciones
       </ButtonWithTooltip>
       <br />
       <Typography sx={{ minHeight: "6em" }}>
@@ -106,17 +106,17 @@ export function IssueNewSharesModal(props: IProps): React.ReactElement {
           disabledText
         ) : (
           <>
-            Issue {formatShares(newShares)} new shares?
+            ¿Emitir {formatShares(newShares)} nuevas acciones?
             <br />
             {maxPrivateShares > 0
-              ? `Private investors may buy up to ${formatShares(
+              ? `Los inversores privados pueden comprar hasta ${formatShares(
                   maxPrivateShares,
-                )} of these shares and keep them off the market.`
+                )} de estas acciones y mantenerlas fuera del mercado.`
               : null}
             <br />
-            <b>{corp.name}</b> will receive <Money money={profit} />.
+            <b>{corp.name}</b> recibirá <Money money={profit} />.
             <br />
-            <b>{corp.name}</b>'s stock price will fall to <Money money={newSharePrice} /> per share.
+            El precio de las acciones de <b>{corp.name}</b> caerá a <Money money={newSharePrice} /> por acción.
           </>
         )}
       </Typography>

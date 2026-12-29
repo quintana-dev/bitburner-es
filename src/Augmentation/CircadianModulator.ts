@@ -14,8 +14,8 @@ export function getUnstableCircadianModulatorParams(): Omit<AugmentationCtorPara
     moneyCost: 5e9,
     repCost: 3.625e5,
     info:
-      "An experimental nanobot injection. Its unstable nature leads to " +
-      "unpredictable results based on your circadian rhythm.",
+      "Una inyección experimental de nanobots. Su naturaleza inestable da lugar a " +
+      "resultados impredecibles basados en tu ritmo circadiano.",
     factions: [FactionName.SpeakersForTheDead],
   };
   getRecordKeys(randomBonuses.bonuses).forEach(
@@ -40,10 +40,10 @@ function getRandomBonus(): CircadianBonus {
         hacking_grow: 1.1,
       },
       description:
-        "Increases the player's hacking chance by 25%.\n" +
-        "Increases the player's hacking speed by 10%.\n" +
-        "Increases the amount of money the player gains from hacking by 25%.\n" +
-        "Improves the effectiveness of grow() by 10%.",
+        "Aumenta la probabilidad de hackeo del jugador un 25%.\n" +
+        "Aumenta la velocidad de hackeo del jugador un 10%.\n" +
+        "Aumenta la cantidad de dinero que el jugador gana al hackear un 25%.\n" +
+        "Mejora la eficacia de grow() un 10%.",
     },
     {
       bonuses: {
@@ -51,8 +51,8 @@ function getRandomBonus(): CircadianBonus {
         hacking_exp: 2,
       },
       description:
-        "Increases the player's hacking skill by 15%.\n" +
-        "Increases the player's hacking experience gain rate by 100%.",
+        "Aumenta la habilidad de hackeo del jugador un 15%.\n" +
+        "Aumenta la tasa de ganancia de experiencia de hackeo del jugador un 100%.",
     },
     {
       bonuses: {
@@ -66,8 +66,8 @@ function getRandomBonus(): CircadianBonus {
         agility_exp: 2,
       },
       description:
-        "Increases all of the player's combat stats by 25%.\n" +
-        "Increases all of the player's combat stat experience gain rate by 100%.",
+        "Aumenta todas las estadísticas de combate del jugador un 25%.\n" +
+        "Aumenta la tasa de ganancia de experiencia de todas las estadísticas de combate del jugador un 100%.",
     },
     {
       bonuses: {
@@ -75,8 +75,8 @@ function getRandomBonus(): CircadianBonus {
         charisma_exp: 2,
       },
       description:
-        "This augmentation increases the player's charisma by 50%.\n" +
-        "Increases the player's charisma experience gain rate by 100%.",
+        "Este aumento aumenta el carisma del jugador un 50%.\n" +
+        "Aumenta la tasa de ganancia de experiencia de carisma del jugador un 100%.",
     },
     {
       bonuses: {
@@ -86,7 +86,7 @@ function getRandomBonus(): CircadianBonus {
         hacknet_node_core_cost: 0.85,
         hacknet_node_level_cost: 0.85,
       },
-      description: "Increases Hacknet production by 20%.\n" + "Decreases all costs related to Hacknet by 15%.",
+      description: "Aumenta la producción de Hacknet un 20%.\n" + "Reduce todos los costos relacionados con Hacknet un 15%.",
     },
     {
       bonuses: {
@@ -95,9 +95,9 @@ function getRandomBonus(): CircadianBonus {
         work_money: 1.7,
       },
       description:
-        "Increases the amount of money the player gains from working by 70%.\n" +
-        "Increases the amount of reputation the player gains when working for a company by 25%.\n" +
-        "Increases the amount of reputation the player gains for a faction by 15%.",
+        "Aumenta la cantidad de dinero que el jugador gana trabajando un 70%.\n" +
+        "Aumenta la cantidad de reputación que el jugador gana al trabajar para una empresa un 25%.\n" +
+        "Aumenta la cantidad de reputación que el jugador gana para una facción un 15%.",
     },
     {
       bonuses: {
@@ -105,8 +105,8 @@ function getRandomBonus(): CircadianBonus {
         crime_money: 2,
       },
       description:
-        "Increases the player's crime success rate by 100%.\n" +
-        "Increases the amount of money the player gains from crimes by 100%.",
+        "Aumenta la tasa de éxito de crímenes del jugador un 100%.\n" +
+        "Aumenta la cantidad de dinero que el jugador gana con crímenes un 100%.",
     },
   ];
 

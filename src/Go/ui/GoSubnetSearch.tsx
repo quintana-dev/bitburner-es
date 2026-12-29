@@ -62,14 +62,14 @@ export const GoSubnetSearch = ({ open, search, cancel, showInstructions }: IProp
       <div className={classes.searchBox}>
         <Box className={`${classes.inlineFlexBox} ${classes.opponentTitle}`}>
           <br />
-          <Typography variant="h4">IPvGO Subnet Search</Typography>
+          <Typography variant="h4">Búsqueda de subred IPvGO</Typography>
           <br />
         </Box>
         <br />
         <br />
         <Box className={`${classes.inlineFlexBox} ${classes.opponentTitle}`}>
           <Typography className={classes.opponentLabel}>
-            {opponent !== GoOpponent.none ? "Opponent Faction: " : ""}
+            {opponent !== GoOpponent.none ? "Facción oponente: " : ""}
           </Typography>
           <Select value={opponent} onChange={changeOpponent} sx={{ mr: 1 }}>
             {opponentFactions.map((faction) => (
@@ -84,7 +84,7 @@ export const GoSubnetSearch = ({ open, search, cancel, showInstructions }: IProp
           </Select>
         </Box>
         <Box className={`${classes.inlineFlexBox} ${classes.opponentTitle}`}>
-          <Typography className={classes.opponentLabel}>Subnet size: </Typography>
+          <Typography className={classes.opponentLabel}>Tamaño de la subred: </Typography>
           {opponent === GoOpponent.w0r1d_d43m0n ? (
             <Typography>????</Typography>
           ) : (
@@ -101,16 +101,16 @@ export const GoSubnetSearch = ({ open, search, cancel, showInstructions }: IProp
           <Tooltip
             title={
               <>
-                This faction will also get a few points as a home-field advantage in the subnet, and to balance the
-                player's advantage of having the first move.
+                Esta facción también obtendrá algunos puntos como ventaja de jugar en casa en la subred, y para
+                equilibrar la ventaja del jugador de tener el primer movimiento.
               </>
             }
           >
             <Typography className={classes.opponentLabel}>Komi: {opponentDetails[opponent].komi}</Typography>
           </Tooltip>
           {handicap ? (
-            <Tooltip title={<>This faction has placed a few routers to defend their subnet already.</>}>
-              <Typography className={classes.opponentLabel}>Handicap: {handicap}</Typography>
+            <Tooltip title={<>Esta facción ya ha colocado algunos routers para defender su subred.</>}>
+              <Typography className={classes.opponentLabel}>Ventaja: {handicap}</Typography>
             </Tooltip>
           ) : (
             ""
@@ -134,18 +134,18 @@ export const GoSubnetSearch = ({ open, search, cancel, showInstructions }: IProp
         <br />
         <Box className={`${classes.inlineFlexBox} ${classes.opponentTitle}`}>
           <Typography>
-            {opponent !== GoOpponent.none ? "Faction subnet bonus:" : ""} {opponentDetails[opponent].bonusDescription}
+            {opponent !== GoOpponent.none ? "Bonificación de subred de facción:" : ""} {opponentDetails[opponent].bonusDescription}
           </Typography>
         </Box>
         <br />
         <br />
         <Box className={`${classes.inlineFlexBox} ${classes.opponentTitle}`}>
-          <Button onClick={onSearch}>Search for Subnet</Button>
-          <Button onClick={cancel}>Cancel</Button>
+          <Button onClick={onSearch}>Buscar subred</Button>
+          <Button onClick={cancel}>Cancelar</Button>
         </Box>
         <Box className={`${classes.inlineFlexBox} ${classes.opponentTitle}`}>
           <Typography onClick={showInstructions} className={classes.link}>
-            How to Play
+            Cómo jugar
           </Typography>
         </Box>
       </div>

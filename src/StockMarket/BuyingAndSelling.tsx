@@ -50,9 +50,9 @@ export function buyStock(
   }
   if (stock == null || isNaN(shares)) {
     if (ctx) {
-      helpers.log(ctx, () => `Argumentos no v?lidos: stock='${stock?.name}' shares='${shares}'`);
+      helpers.log(ctx, () => `Argumentos no válidos: stock='${stock?.name}' shares='${shares}'`);
     } else if (opts.suppressDialog !== true) {
-      dialogBoxCreate("No se pudo comprar la acci?n. Esto puede ser un error; contacta al desarrollador");
+      dialogBoxCreate("No se pudo comprar la acción. Esto puede ser un error; contacta al desarrollador");
     }
 
     return false;
@@ -67,7 +67,7 @@ export function buyStock(
     if (ctx) {
       helpers.log(
         ctx,
-        () => `No tienes suficiente dinero para adquirir esta posici?n. Necesitas ${formatMoney(totalPrice)}.`,
+        () => `No tienes suficiente dinero para adquirir esta posición. Necesitas ${formatMoney(totalPrice)}.`,
       );
     } else if (opts.suppressDialog !== true) {
       dialogBoxCreate(
@@ -86,13 +86,13 @@ export function buyStock(
       helpers.log(
         ctx,
         () =>
-          `Comprar '${shares + stock.playerShares + stock.playerShortShares}' acciones superar?a el n?mero m?ximo de acciones de ${
+          `Comprar '${shares + stock.playerShares + stock.playerShortShares}' acciones superaría el número máximo de acciones de ${
             stock.symbol
           } (${stock.maxShares})`,
       );
     } else if (opts.suppressDialog !== true) {
       dialogBoxCreate(
-        `No puedes comprar esta cantidad de acciones. ${stock.symbol} tiene un m?ximo de ${formatShares(
+        `No puedes comprar esta cantidad de acciones. ${stock.symbol} tiene un máximo de ${formatShares(
           stock.maxShares,
         )} acciones.`,
       );
@@ -145,10 +145,10 @@ export function sellStock(
   // Sanitize/Validate arguments
   if (stock == null || shares < 0 || isNaN(shares)) {
     if (ctx) {
-      helpers.log(ctx, () => `Argumentos no v?lidos: stock='${stock?.name}' shares='${shares}'`);
+      helpers.log(ctx, () => `Argumentos no válidos: stock='${stock?.name}' shares='${shares}'`);
     } else if (opts.suppressDialog !== true) {
       dialogBoxCreate(
-        "No se pudo vender la acci?n. Probablemente se deba a una cantidad no v?lida. Si no es as?, puede ser un error; contacta al desarrollador",
+        "No se pudo vender la acción. Probablemente se deba a una cantidad no válida. Si no es así, puede ser un error; contacta al desarrollador",
       );
     }
 
@@ -190,12 +190,12 @@ export function sellStock(
   if (ctx) {
     const resultTxt =
       `Vendiste ${formatShares(shares)} acciones de ${stock.symbol}. ` +
-      `Despu?s de comisiones, ganaste un total de ${formatMoney(gains)}.`;
+      `Después de comisiones, ganaste un total de ${formatMoney(gains)}.`;
     helpers.log(ctx, () => resultTxt);
   } else if (opts.suppressDialog !== true) {
     dialogBoxCreate(
       <>
-        Vendiste {formatShares(shares)} acciones de {stock.symbol}. Despu?s de comisiones, ganaste un total de{" "}
+        Vendiste {formatShares(shares)} acciones de {stock.symbol}. Después de comisiones, ganaste un total de{" "}
         <Money money={gains} />.
       </>,
     );
@@ -225,11 +225,11 @@ export function shortStock(
   }
   if (stock == null || isNaN(shares)) {
     if (ctx) {
-      helpers.log(ctx, () => `Argumentos no v?lidos: stock='${stock?.name}' shares='${shares}'`);
+      helpers.log(ctx, () => `Argumentos no válidos: stock='${stock?.name}' shares='${shares}'`);
     } else if (opts.suppressDialog !== true) {
       dialogBoxCreate(
-        "No se pudo iniciar una posici?n corta en una acci?n. Probablemente se deba " +
-          "a una cantidad no v?lida. Si no es as?, puede ser un error, as? que contacta al desarrollador",
+        "No se pudo iniciar una posición corta en una acción. Probablemente se deba " +
+          "a una cantidad no válida. Si no es así, puede ser un error, así que contacta al desarrollador",
       );
     }
     return false;
@@ -244,12 +244,12 @@ export function shortStock(
     if (ctx) {
       helpers.log(
         ctx,
-        () => "No tienes suficiente " + "dinero para adquirir esta posici?n corta. Necesitas " + formatMoney(totalPrice),
+        () => "No tienes suficiente " + "dinero para adquirir esta posición corta. Necesitas " + formatMoney(totalPrice),
       );
     } else if (opts.suppressDialog !== true) {
       dialogBoxCreate(
         <>
-          No tienes suficiente dinero para adquirir esta posici?n corta. Necesitas <Money money={totalPrice} />
+          No tienes suficiente dinero para adquirir esta posición corta. Necesitas <Money money={totalPrice} />
         </>,
       );
     }
@@ -263,13 +263,13 @@ export function shortStock(
       helpers.log(
         ctx,
         () =>
-          `Estas '${shares + stock.playerShares + stock.playerShortShares}' acciones en corto superar?an el n?mero m?ximo de acciones de ${
+          `Estas '${shares + stock.playerShares + stock.playerShortShares}' acciones en corto superarían el número máximo de acciones de ${
             stock.symbol
           } (${stock.maxShares}).`,
       );
     } else if (opts.suppressDialog !== true) {
       dialogBoxCreate(
-        `No puedes comprar esta cantidad de acciones. ${stock.symbol} tiene un m?ximo de ${stock.maxShares} acciones.`,
+        `No puedes comprar esta cantidad de acciones. ${stock.symbol} tiene un máximo de ${stock.maxShares} acciones.`,
       );
     }
 
@@ -289,14 +289,14 @@ export function shortStock(
 
   if (ctx) {
     const resultTxt =
-      `Compraste una posici?n corta de ${formatShares(shares)} acciones de ${stock.symbol} ` +
+      `Compraste una posición corta de ${formatShares(shares)} acciones de ${stock.symbol} ` +
       `por ${formatMoney(totalPrice)}. Pagaste ${formatMoney(StockMarketConstants.StockMarketCommission)} ` +
       `en comisiones.`;
     helpers.log(ctx, () => resultTxt);
   } else if (!opts.suppressDialog) {
     dialogBoxCreate(
       <>
-        Compraste una posici?n corta de {formatShares(shares)} acciones de {stock.symbol} por <Money money={totalPrice} />.
+        Compraste una posición corta de {formatShares(shares)} acciones de {stock.symbol} por <Money money={totalPrice} />.
         Pagaste <Money money={StockMarketConstants.StockMarketCommission} /> en comisiones.
       </>,
     );
@@ -321,11 +321,11 @@ export function sellShort(
 ): boolean {
   if (stock == null || isNaN(shares) || shares < 0) {
     if (ctx) {
-      helpers.log(ctx, () => `Argumentos no v?lidos: stock='${stock?.name}' shares='${shares}'`);
+      helpers.log(ctx, () => `Argumentos no válidos: stock='${stock?.name}' shares='${shares}'`);
     } else if (!opts.suppressDialog) {
       dialogBoxCreate(
-        "No se pudo vender una posici?n corta en una acci?n. Probablemente se deba " +
-          "a una cantidad no v?lida. Si no es as?, puede ser un error, as? que contacta al desarrollador",
+        "No se pudo vender una posición corta en una acción. Probablemente se deba " +
+          "a una cantidad no válida. Si no es así, puede ser un error, así que contacta al desarrollador",
       );
     }
 
@@ -345,11 +345,11 @@ export function sellShort(
     if (ctx) {
       helpers.log(
         ctx,
-        () => `No se pudo vender la posici?n corta en una acci?n. Probablemente se deba a argumentos no v?lidos o a un error`,
+        () => `No se pudo vender la posición corta en una acción. Probablemente se deba a argumentos no válidos o a un error`,
       );
     } else if (!opts.suppressDialog) {
       dialogBoxCreate(
-        `No se pudo vender la posici?n corta en una acci?n. Probablemente se deba a argumentos no v?lidos o a un error`,
+        `No se pudo vender la posición corta en una acción. Probablemente se deba a argumentos no válidos o a un error`,
       );
     }
 
@@ -377,13 +377,13 @@ export function sellShort(
 
   if (ctx) {
     const resultTxt =
-      `Vendiste tu posici?n corta de ${formatShares(shares)} acciones de ${stock.symbol}. ` +
-      `Despu?s de comisiones, ganaste un total de ${formatMoney(totalGain)}`;
+      `Vendiste tu posición corta de ${formatShares(shares)} acciones de ${stock.symbol}. ` +
+      `Después de comisiones, ganaste un total de ${formatMoney(totalGain)}`;
     helpers.log(ctx, () => resultTxt);
   } else if (!opts.suppressDialog) {
     dialogBoxCreate(
       <>
-        Vendiste tu posici?n corta de {formatShares(shares)} acciones de {stock.symbol}. Despu?s de comisiones, ganaste un
+        Vendiste tu posición corta de {formatShares(shares)} acciones de {stock.symbol}. Después de comisiones, ganaste un
         total de <Money money={totalGain} />
       </>,
     );

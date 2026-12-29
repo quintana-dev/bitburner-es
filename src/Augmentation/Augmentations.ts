@@ -13,10 +13,7 @@ export const Augmentations: Record<AugmentationName, Augmentation> = (() => {
     [AugmentationName.ADRPheromone1]: {
       repCost: 3.75e3,
       moneyCost: 1.75e7,
-      info:
-        "The body is genetically re-engineered so that it produces the ADR-V1 pheromone, " +
-        "an artificial pheromone discovered by scientists. The ADR-V1 pheromone, when excreted, " +
-        "triggers feelings of admiration and approval in other people.",
+      info: "El cuerpo es reingenierizado genéticamente para que produzca la feromona ADR-V1, una feromona artificial descubierta por científicos. La feromona ADR-V1, al ser excretada, desencadena sentimientos de admiración y aprobación en otras personas.",
       company_rep: 1.1,
       faction_rep: 1.1,
       charisma_exp: 1.05,
@@ -31,10 +28,7 @@ export const Augmentations: Record<AugmentationName, Augmentation> = (() => {
     [AugmentationName.ADRPheromone2]: {
       repCost: 6.25e4,
       moneyCost: 5.5e8,
-      info:
-        "The body is genetically re-engineered so that it produces the ADR-V2 pheromone, " +
-        "which is similar to but more potent than ADR-V1. This pheromone, when excreted, " +
-        "triggers feelings of admiration, approval, and respect in others.",
+      info: "El cuerpo es reingenierizado genéticamente para que produzca la feromona ADR-V2, similar a la ADR-V1 pero más potente. Esta feromona, al ser excretada, desencadena sentimientos de admiración, aprobación y respeto en los demás.",
       company_rep: 1.2,
       faction_rep: 1.2,
       charisma: 1.1,
@@ -48,12 +42,7 @@ export const Augmentations: Record<AugmentationName, Augmentation> = (() => {
     [AugmentationName.ArtificialBioNeuralNetwork]: {
       repCost: 2.75e5,
       moneyCost: 3e9,
-      info:
-        "A network consisting of millions of nanoprocessors is embedded into the brain. " +
-        "The network is meant to mimic the way a biological brain solves a problem, with each " +
-        "nanoprocessor acting similar to the way a neuron would in a neural network. However, these " +
-        "nanoprocessors are programmed to perform computations much faster than organic neurons, " +
-        "allowing the user to solve much more complex problems at a much faster rate.",
+      info: "Una red formada por millones de nanoprocesadores se implanta en el cerebro. La red está diseñada para imitar la forma en que un cerebro biológico resuelve un problema, y cada nanoprocesador actúa de manera similar a como lo haría una neurona en una red neuronal. Sin embargo, estos nanoprocesadores están programados para realizar cálculos mucho más rápido que las neuronas orgánicas, lo que permite al usuario resolver problemas mucho más complejos a una velocidad mucho mayor.",
       hacking_speed: 1.03,
       hacking_money: 1.15,
       hacking: 1.12,
@@ -62,9 +51,7 @@ export const Augmentations: Record<AugmentationName, Augmentation> = (() => {
     [AugmentationName.ArtificialSynapticPotentiation]: {
       repCost: 6.25e3,
       moneyCost: 8e7,
-      info:
-        "The body is injected with a chemical that artificially induces synaptic potentiation, " +
-        "otherwise known as the strengthening of synapses. This results in enhanced cognitive abilities.",
+      info: "Se inyecta en el cuerpo una sustancia química que induce artificialmente la potenciación sináptica, también conocida como el fortalecimiento de las sinapsis. Esto da como resultado capacidades cognitivas mejoradas.",
       hacking_speed: 1.02,
       hacking_chance: 1.05,
       hacking_exp: 1.05,
@@ -74,10 +61,8 @@ export const Augmentations: Record<AugmentationName, Augmentation> = (() => {
     [AugmentationName.BeautyOfAphrodite]: {
       repCost: 1e4,
       moneyCost: 1e6,
-      info:
-        "Pheromone extruder injected in the thoracodorsal nerve. Emits a pleasing scent guaranteed to " +
-        "make conversational partners more agreeable.",
-      stats: "This augmentation makes the Bribe minigame easier by indicating the incorrect paths.",
+      info: "Extrusor de feromonas inyectado en el nervio toracodorsal. Emite un aroma agradable garantizado para hacer más complacientes a tus interlocutores.",
+      stats: "Este aumento facilita el minijuego de Soborno al indicar las rutas incorrectas.",
       charisma: 1.1,
       isSpecial: true,
       factions: [FactionName.ShadowsOfAnarchy],
@@ -87,11 +72,8 @@ export const Augmentations: Record<AugmentationName, Augmentation> = (() => {
       factions: [],
       repCost: Infinity,
       moneyCost: Infinity,
-      info:
-        "A chip containing the psyche of the greatest BitRunner to ever exist. " +
-        "Installing this relic significantly increases ALL of your stats. " +
-        "However, it may have unintended consequences on the user's mental well-being.",
-      stats: "Grants access to unimaginable power.",
+      info: "Un chip que contiene la psique del mejor BitRunner que jamás haya existido. Instalar esta reliquia aumenta significativamente TODAS tus estadísticas. Sin embargo, puede tener consecuencias no deseadas en el bienestar mental del usuario.",
+      stats: "Otorga acceso a un poder inimaginable.",
       hacking: 2,
       strength: 2,
       defense: 2,
@@ -140,7 +122,7 @@ export const Augmentations: Record<AugmentationName, Augmentation> = (() => {
     [AugmentationName.BionicArms]: {
       repCost: 6.25e4,
       moneyCost: 2.75e8,
-      info: "Cybernetic arms created from plasteel and carbon fibers that completely replace the user's organic arms.",
+      info: "Brazos cibernéticos creados de plastiacero y fibras de carbono que reemplazan por completo los brazos orgánicos del usuario.",
       strength: 1.3,
       dexterity: 1.3,
       factions: [FactionName.Tetrads],
@@ -148,7 +130,7 @@ export const Augmentations: Record<AugmentationName, Augmentation> = (() => {
     [AugmentationName.BionicLegs]: {
       repCost: 1.5e5,
       moneyCost: 3.75e8,
-      info: "Cybernetic legs, created from plasteel and carbon fibers, enhance running speed.",
+      info: "Piernas cibernéticas, creadas de plastiacero y fibras de carbono, que mejoran la velocidad para correr.",
       agility: 1.6,
       factions: [
         FactionName.SpeakersForTheDead,
@@ -161,11 +143,7 @@ export const Augmentations: Record<AugmentationName, Augmentation> = (() => {
     [AugmentationName.BionicSpine]: {
       repCost: 4.5e4,
       moneyCost: 1.25e8,
-      info:
-        "The spine is reconstructed using plasteel and carbon fibers. " +
-        "It is now capable of stimulating and regulating neural signals " +
-        "passing through the spinal cord, improving senses and reaction speed. " +
-        "The 'Bionic Spine' also interfaces with all other 'Bionic' implants.",
+      info: "La columna vertebral se reconstruye usando plastiacero y fibras de carbono. Ahora es capaz de estimular y regular las señales neuronales que pasan por la médula espinal, mejorando los sentidos y la velocidad de reacción. La 'Bionic Spine' también se interconecta con todos los demás implantes 'Bionic'.",
       strength: 1.15,
       defense: 1.15,
       agility: 1.15,
@@ -181,20 +159,14 @@ export const Augmentations: Record<AugmentationName, Augmentation> = (() => {
     [AugmentationName.BitWire]: {
       repCost: 3.75e3,
       moneyCost: 1e7,
-      info:
-        "A small brain implant embedded in the cerebrum. This regulates and improves the brain's computing " +
-        "capabilities.",
+      info: "Un pequeño implante cerebral integrado en el cerebro. Regula y mejora las capacidades de cómputo del cerebro.",
       hacking: 1.05,
       factions: [FactionName.CyberSec, FactionName.NiteSec],
     },
     [AugmentationName.BladeArmor]: {
       repCost: 1.25e4,
       moneyCost: 1.375e9,
-      info:
-        `A powered exoskeleton suit designed as armor for ${FactionName.Bladeburners} units. This ` +
-        "exoskeleton is incredibly adaptable and can protect the wearer from blunt, piercing, " +
-        "concussive, thermal, chemical, and electric trauma. It also enhances the user's " +
-        "physical abilities.",
+      info: `Un traje de exoesqueleto motorizado diseñado como armadura para las unidades de ${FactionName.Bladeburners}. Este exoesqueleto es increíblemente adaptable y puede proteger al portador de traumatismos contundentes, perforantes, conmocionales, térmicos, químicos y eléctricos. También mejora las habilidades físicas del usuario.`,
       strength: 1.04,
       defense: 1.04,
       dexterity: 1.04,
@@ -207,9 +179,7 @@ export const Augmentations: Record<AugmentationName, Augmentation> = (() => {
     [AugmentationName.BladeArmorEnergyShielding]: {
       repCost: 2.125e4,
       moneyCost: 5.5e9,
-      info:
-        "Upgrades the BLADE-51b Tesla Armor with a plasma energy propulsion system " +
-        "that is capable of projecting an energy shielding force field.",
+      info: "Mejora la BLADE-51b Tesla Armor con un sistema de propulsión de energía de plasma capaz de proyectar un campo de fuerza de escudo energético.",
       prereqs: [AugmentationName.BladeArmor],
       defense: 1.05,
       bladeburner_success_chance: 1.06,
@@ -219,10 +189,7 @@ export const Augmentations: Record<AugmentationName, Augmentation> = (() => {
     [AugmentationName.BladeArmorIPU]: {
       repCost: 1.5e4,
       moneyCost: 1.1e9,
-      info:
-        "Upgrades the BLADE-51b Tesla Armor with an AI Information Processing " +
-        "Unit that was specially designed to analyze Synthoid related data and " +
-        "information.",
+      info: "Mejora la BLADE-51b Tesla Armor con una unidad de procesamiento de información de IA especialmente diseñada para analizar datos e información relacionados con Synthoids.",
       prereqs: [AugmentationName.BladeArmor],
       bladeburner_analysis: 1.15,
       bladeburner_success_chance: 1.02,
@@ -232,11 +199,7 @@ export const Augmentations: Record<AugmentationName, Augmentation> = (() => {
     [AugmentationName.BladeArmorOmnibeam]: {
       repCost: 6.25e4,
       moneyCost: 2.75e10,
-      info:
-        "Upgrades the BLADE-51b Tesla Armor Unibeam augmentation to use a " +
-        "multiple-fiber system. This upgraded weapon uses multiple fiber laser " +
-        "modules that combine together to form a single, more powerful beam of up to " +
-        "2000MW.",
+      info: "Mejora el aumento Unibeam de la BLADE-51b Tesla Armor para usar un sistema de múltiples fibras. Esta arma mejorada utiliza múltiples módulos láser de fibra que se combinan para formar un único haz más potente de hasta 2000MW.",
       prereqs: [AugmentationName.BladeArmorUnibeam],
       bladeburner_success_chance: 1.1,
       isSpecial: true,
@@ -245,9 +208,7 @@ export const Augmentations: Record<AugmentationName, Augmentation> = (() => {
     [AugmentationName.BladeArmorPowerCells]: {
       repCost: 1.875e4,
       moneyCost: 2.75e9,
-      info:
-        "Upgrades the BLADE-51b Tesla Armor with Ion Power Cells, which are capable of " +
-        "more efficiently storing and using power.",
+      info: "Mejora la BLADE-51b Tesla Armor con celdas de energía de iones, capaces de almacenar y usar energía de forma más eficiente.",
       prereqs: [AugmentationName.BladeArmor],
       bladeburner_success_chance: 1.05,
       bladeburner_stamina_gain: 1.02,
@@ -258,10 +219,7 @@ export const Augmentations: Record<AugmentationName, Augmentation> = (() => {
     [AugmentationName.BladeArmorUnibeam]: {
       repCost: 3.125e4,
       moneyCost: 1.65e10,
-      info:
-        "Upgrades the BLADE-51b Tesla Armor with a concentrated deuterium-fluoride laser " +
-        "weapon. Its precision and accuracy makes it useful for quickly neutralizing " +
-        "threats while keeping casualties to a minimum.",
+      info: "Mejora la BLADE-51b Tesla Armor con un arma láser concentrada de deuterio-fluoruro. Su precisión y exactitud la hacen útil para neutralizar rápidamente amenazas manteniendo las bajas al mínimo.",
       prereqs: [AugmentationName.BladeArmor],
       bladeburner_success_chance: 1.08,
       isSpecial: true,
@@ -270,11 +228,7 @@ export const Augmentations: Record<AugmentationName, Augmentation> = (() => {
     [AugmentationName.BladeRunner]: {
       repCost: 2e4,
       moneyCost: 8.25e9,
-      info:
-        `A cybernetic foot augmentation that was specifically created for ${FactionName.Bladeburners} ` +
-        "during the Synthoid Uprising. The organic musculature of the human foot " +
-        "is enhanced with flexible carbon nanotube matrices that are controlled by " +
-        "intelligent servomotors.",
+      info: `Un aumento cibernético para el pie creado específicamente para ${FactionName.Bladeburners} durante el Levantamiento de los Synthoids. La musculatura orgánica del pie humano se mejora con matrices flexibles de nanotubos de carbono controladas por servomotores inteligentes.`,
       agility: 1.05,
       bladeburner_max_stamina: 1.05,
       bladeburner_stamina_gain: 1.05,
@@ -284,21 +238,15 @@ export const Augmentations: Record<AugmentationName, Augmentation> = (() => {
     [AugmentationName.BladesSimulacrum]: {
       repCost: 1.25e3,
       moneyCost: 1.5e11,
-      info:
-        "A highly advanced matter phase-shifter module that is embedded " +
-        "in the brainstem and cerebellum. This augmentation allows " +
-        "the user to project and control a holographic simulacrum within an " +
-        "extremely large radius. These specially modified holograms were specifically " +
-        "weaponized by Bladeburner units to be used against Synthoids.",
-      stats:
-        "This augmentation allows you to perform Bladeburner actions and other actions (such as working, committing crimes, etc.) at the same time.",
+      info: "Un módulo altamente avanzado de desplazamiento de fase de la materia que se implanta en el tronco encefálico y el cerebelo. Este aumento permite al usuario proyectar y controlar un simulacro holográfico dentro de un radio extremadamente grande. Estos hologramas especialmente modificados fueron armados específicamente por unidades de Bladeburner para usarlos contra Synthoids.",
+      stats: "Este aumento te permite realizar acciones de Bladeburner y otras acciones (como trabajar, cometer crímenes, etc.) al mismo tiempo.",
       isSpecial: true,
       factions: [FactionName.Bladeburners],
     },
     [AugmentationName.BrachiBlades]: {
       repCost: 1.25e4,
       moneyCost: 9e7,
-      info: "A set of retractable plasteel blades that are implanted in the arm, underneath the skin.",
+      info: "Un conjunto de cuchillas retráctiles de plastiacero implantadas en el brazo, debajo de la piel.",
       strength: 1.15,
       defense: 1.15,
       crime_success: 1.1,
@@ -309,10 +257,7 @@ export const Augmentations: Record<AugmentationName, Augmentation> = (() => {
     [AugmentationName.CRTX42AA]: {
       repCost: 4.5e4,
       moneyCost: 2.25e8,
-      info:
-        "The CRTX42-AA gene is injected into the genome. " +
-        "The CRTX42-AA is an artificially-synthesized gene that targets the visual and prefrontal " +
-        "cortex and improves cognitive abilities.",
+      info: "El gen CRTX42-AA se inyecta en el genoma. El CRTX42-AA es un gen sintetizado artificialmente que apunta a la corteza visual y prefrontal y mejora las capacidades cognitivas.",
       hacking: 1.08,
       hacking_exp: 1.15,
       factions: [FactionName.NiteSec],
@@ -320,7 +265,7 @@ export const Augmentations: Record<AugmentationName, Augmentation> = (() => {
     [AugmentationName.CashRoot]: {
       repCost: 1.25e4,
       moneyCost: 1.25e8,
-      info: "A collection of digital assets saved on a small chip. The chip is implanted into your wrist. A small jack in the chip allows you to connect it to a computer and upload the assets.",
+      info: "Una colección de activos digitales guardada en un pequeño chip. El chip se implanta en tu muñeca. Un pequeño conector en el chip te permite conectarlo a una computadora y subir los activos.",
       startingMoney: 1e6,
       programs: [CompletedProgramName.bruteSsh],
       factions: [FactionName.Sector12],
@@ -328,17 +273,15 @@ export const Augmentations: Record<AugmentationName, Augmentation> = (() => {
     [AugmentationName.ChaosOfDionysus]: {
       repCost: 1e4,
       moneyCost: 1e6,
-      info: "Opto-occipito implant to process visual signals before brain interpretation.",
-      stats: "This augmentation makes the Backwards minigame easier by flipping the words.",
+      info: "Implante opto-occipital para procesar señales visuales antes de que el cerebro las interprete.",
+      stats: "Este aumento facilita el minijuego Backwards al invertir las palabras.",
       isSpecial: true,
       factions: [FactionName.ShadowsOfAnarchy],
     },
     [AugmentationName.CombatRib1]: {
       repCost: 7.5e3,
       moneyCost: 2.375e7,
-      info:
-        "The rib cage is augmented to continuously release boosters into the bloodstream " +
-        "which increase the oxygen-carrying capacity of blood.",
+      info: "La caja torácica se aumenta para liberar continuamente potenciadores en el torrente sanguíneo que aumentan la capacidad de transporte de oxígeno de la sangre.",
       strength: 1.1,
       defense: 1.1,
       factions: [
@@ -355,9 +298,7 @@ export const Augmentations: Record<AugmentationName, Augmentation> = (() => {
     [AugmentationName.CombatRib2]: {
       repCost: 1.875e4,
       moneyCost: 6.5e7,
-      info:
-        "An upgraded version of the 'Combat Rib' augmentation that adds potent stimulants which " +
-        "improve focus and endurance while decreasing reaction time and fatigue.",
+      info: "Una versión mejorada del aumento 'Combat Rib' que añade estimulantes potentes que mejoran la concentración y la resistencia mientras reducen el tiempo de reacción y la fatiga.",
       prereqs: [AugmentationName.CombatRib1],
       strength: 1.14,
       defense: 1.14,
@@ -373,9 +314,7 @@ export const Augmentations: Record<AugmentationName, Augmentation> = (() => {
     [AugmentationName.CombatRib3]: {
       repCost: 3.5e4,
       moneyCost: 1.2e8,
-      info:
-        "The latest version of the 'Combat Rib' augmentation releases advanced anabolic steroids that " +
-        "improve muscle mass and physical performance while being safe and free of side effects.",
+      info: "La última versión del aumento 'Combat Rib' libera esteroides anabólicos avanzados que mejoran la masa muscular y el rendimiento físico sin ser dañinos ni tener efectos secundarios.",
       prereqs: [AugmentationName.CombatRib2, AugmentationName.CombatRib1],
       strength: 1.18,
       defense: 1.18,
@@ -391,20 +330,14 @@ export const Augmentations: Record<AugmentationName, Augmentation> = (() => {
     [AugmentationName.CongruityImplant]: {
       repCost: Infinity,
       moneyCost: 50e12,
-      info:
-        "Developed by a pioneer in Grafting research, this implant generates pulses of stability which seem to have a nullifying effect against the Entropy virus.\n\n" +
-        "Note: For unknown reasons, the lowercase 'v' appears to be an integral component to its functionality.",
-      stats: "This Augmentation removes the Entropy virus, and prevents it from affecting you again.",
+      info: "Desarrollado por un pionero en la investigación de Injertos, este implante genera pulsos de estabilidad que parecen tener un efecto anulador contra el virus de la Entropía.\n\nNota: Por razones desconocidas, la 'v' minúscula parece ser un componente integral de su funcionalidad.",
+      stats: "Este Aumento elimina el virus de la Entropía y evita que te afecte de nuevo.",
       factions: [],
     },
     [AugmentationName.CordiARCReactor]: {
       repCost: 1.125e6,
       moneyCost: 5e9,
-      info:
-        "The thoracic cavity is equipped with a small chamber designed " +
-        "to hold and sustain hydrogen plasma. The plasma is used to generate " +
-        "power through nuclear fusion, providing limitless amounts of clean " +
-        "energy for the body.",
+      info: "La cavidad torácica está equipada con una pequeña cámara diseñada para contener y sostener plasma de hidrógeno. El plasma se usa para generar energía mediante fusión nuclear, proporcionando cantidades ilimitadas de energía limpia para el cuerpo.",
       strength: 1.35,
       defense: 1.35,
       dexterity: 1.35,
@@ -418,11 +351,7 @@ export const Augmentations: Record<AugmentationName, Augmentation> = (() => {
     [AugmentationName.CranialSignalProcessorsG1]: {
       repCost: 1e4,
       moneyCost: 7e7,
-      info:
-        "The first generation of Cranial Signal Processors. Cranial Signal Processors " +
-        "are a set of specialized microprocessors that are attached to " +
-        "neurons in the brain. These chips process neural signals to quickly and automatically perform specific computations " +
-        "so that the brain doesn't have to.",
+      info: "La primera generación de procesadores de señales craneales. Los procesadores de señales craneales son un conjunto de microprocesadores especializados que se conectan a neuronas del cerebro. Estos chips procesan señales neuronales para realizar rápida y automáticamente cálculos específicos, de modo que el cerebro no tenga que hacerlo.",
       hacking_speed: 1.01,
       hacking: 1.05,
       factions: [FactionName.CyberSec, FactionName.NiteSec],
@@ -430,11 +359,7 @@ export const Augmentations: Record<AugmentationName, Augmentation> = (() => {
     [AugmentationName.CranialSignalProcessorsG2]: {
       repCost: 1.875e4,
       moneyCost: 1.25e8,
-      info:
-        "The second generation of Cranial Signal Processors. Cranial Signal Processors " +
-        "are a set of specialized microprocessors that are attached to " +
-        "neurons in the brain. These chips process neural signals to quickly and automatically perform specific computations " +
-        "so that the brain doesn't have to.",
+      info: "La segunda generación de procesadores de señales craneales. Los procesadores de señales craneales son un conjunto de microprocesadores especializados que se conectan a neuronas del cerebro. Estos chips procesan señales neuronales para realizar rápida y automáticamente cálculos específicos, de modo que el cerebro no tenga que hacerlo.",
       prereqs: [AugmentationName.CranialSignalProcessorsG1],
       hacking_speed: 1.02,
       hacking_chance: 1.05,
@@ -444,11 +369,7 @@ export const Augmentations: Record<AugmentationName, Augmentation> = (() => {
     [AugmentationName.CranialSignalProcessorsG3]: {
       repCost: 5e4,
       moneyCost: 5.5e8,
-      info:
-        "The third generation of Cranial Signal Processors. Cranial Signal Processors " +
-        "are a set of specialized microprocessors that are attached to " +
-        "neurons in the brain. These chips process neural signals to quickly and automatically perform specific computations " +
-        "so that the brain doesn't have to.",
+      info: "La tercera generación de procesadores de señales craneales. Los procesadores de señales craneales son un conjunto de microprocesadores especializados que se conectan a neuronas del cerebro. Estos chips procesan señales neuronales para realizar rápida y automáticamente cálculos específicos, de modo que el cerebro no tenga que hacerlo.",
       prereqs: [AugmentationName.CranialSignalProcessorsG2, AugmentationName.CranialSignalProcessorsG1],
       hacking_speed: 1.02,
       hacking_money: 1.15,
@@ -458,11 +379,7 @@ export const Augmentations: Record<AugmentationName, Augmentation> = (() => {
     [AugmentationName.CranialSignalProcessorsG4]: {
       repCost: 1.25e5,
       moneyCost: 1.1e9,
-      info:
-        "The fourth generation of Cranial Signal Processors. Cranial Signal Processors " +
-        "are a set of specialized microprocessors that are attached to " +
-        "neurons in the brain. These chips process neural signals to quickly and automatically perform specific computations " +
-        "so that the brain doesn't have to.",
+      info: "La cuarta generación de procesadores de señales craneales. Los procesadores de señales craneales son un conjunto de microprocesadores especializados que se conectan a neuronas del cerebro. Estos chips procesan señales neuronales para realizar rápida y automáticamente cálculos específicos, de modo que el cerebro no tenga que hacerlo.",
       prereqs: [
         AugmentationName.CranialSignalProcessorsG3,
         AugmentationName.CranialSignalProcessorsG2,
@@ -476,11 +393,7 @@ export const Augmentations: Record<AugmentationName, Augmentation> = (() => {
     [AugmentationName.CranialSignalProcessorsG5]: {
       repCost: 2.5e5,
       moneyCost: 2.25e9,
-      info:
-        "The fifth generation of Cranial Signal Processors. Cranial Signal Processors " +
-        "are a set of specialized microprocessors that are attached to " +
-        "neurons in the brain. These chips process neural signals to quickly and automatically perform specific computations " +
-        "so that the brain doesn't have to.",
+      info: "La quinta generación de procesadores de señales craneales. Los procesadores de señales craneales son un conjunto de microprocesadores especializados que se conectan a neuronas del cerebro. Estos chips procesan señales neuronales para realizar rápida y automáticamente cálculos específicos, de modo que el cerebro no tenga que hacerlo.",
       prereqs: [
         AugmentationName.CranialSignalProcessorsG4,
         AugmentationName.CranialSignalProcessorsG3,
@@ -496,10 +409,7 @@ export const Augmentations: Record<AugmentationName, Augmentation> = (() => {
     [AugmentationName.DataJack]: {
       repCost: 1.125e5,
       moneyCost: 4.5e8,
-      info:
-        "A brain implant that provides an interface for direct, wireless communication between a computer's main " +
-        "memory and the mind. This implant allows the user to not only access a computer's memory, but also alter " +
-        "and delete it.",
+      info: "Un implante cerebral que proporciona una interfaz para la comunicación directa e inalámbrica entre la memoria principal de una computadora y la mente. Este implante permite al usuario no solo acceder a la memoria de una computadora, sino también alterarla y eliminarla.",
       hacking_money: 1.25,
       factions: [
         FactionName.BitRunners,
@@ -512,10 +422,7 @@ export const Augmentations: Record<AugmentationName, Augmentation> = (() => {
     [AugmentationName.DermaForce]: {
       repCost: 1.5e4,
       moneyCost: 5e7,
-      info:
-        "Synthetic skin that is grafted onto the body. This skin consists of " +
-        "millions of nanobots capable of projecting high-density muon beams, " +
-        "creating an energy barrier around the user.",
+      info: "Piel sintética injertada en el cuerpo. Esta piel consta de millones de nanobots capaces de proyectar haces de muones de alta densidad, creando una barrera de energía alrededor del usuario.",
       defense: 1.4,
       charisma: 1.05,
       factions: [FactionName.Volhaven],
@@ -524,10 +431,7 @@ export const Augmentations: Record<AugmentationName, Augmentation> = (() => {
     [AugmentationName.Eloquence]: {
       repCost: 2.5e4,
       moneyCost: 2.5e8,
-      info:
-        "A neural implant that enhances the user's ability to resonate with others. " +
-        "It is capable of analyzing and interpreting the emotions of those nearby, allowing " +
-        "the user to better understand and influence them.",
+      info: "Un implante neuronal que mejora la capacidad del usuario para resonar con los demás. Es capaz de analizar e interpretar las emociones de quienes lo rodean, permitiendo al usuario comprenderlos e influenciarlos mejor.",
       charisma: 1.05,
       crime_success: 1.1,
       work_money: 1.2,
@@ -536,11 +440,7 @@ export const Augmentations: Record<AugmentationName, Augmentation> = (() => {
     [AugmentationName.EMS4Recombination]: {
       repCost: 2.5e3,
       moneyCost: 2.75e8,
-      info:
-        "A DNA recombination of the EMS-4 Gene. This genetic engineering " +
-        "technique was originally used on Bladeburners during the Synthoid uprising " +
-        "to induce wakefulness and concentration, suppress fear, reduce empathy, " +
-        "improve reflexes, and improve memory, among other things.",
+      info: "Una recombinación de ADN del gen EMS-4. Esta técnica de ingeniería genética se usó originalmente en Bladeburners durante el levantamiento de los Synthoids para inducir vigilia y concentración, suprimir el miedo, reducir la empatía, mejorar los reflejos y mejorar la memoria, entre otras cosas.",
       bladeburner_success_chance: 1.03,
       bladeburner_analysis: 1.05,
       bladeburner_stamina_gain: 1.02,
@@ -550,12 +450,7 @@ export const Augmentations: Record<AugmentationName, Augmentation> = (() => {
     [AugmentationName.ENM]: {
       repCost: 1.5e4,
       moneyCost: 2.5e8,
-      info:
-        "A thin device embedded inside the arm containing a wireless module capable of connecting " +
-        "to nearby networks. Once connected, the Netburner Module is capable of capturing and " +
-        "processing all of the traffic on that network. By itself, the Embedded Netburner Module does " +
-        "not do much, but a variety of very powerful upgrades can be installed that allow you to fully " +
-        "control the traffic on a network.",
+      info: "Un dispositivo delgado implantado dentro del brazo que contiene un módulo inalámbrico capaz de conectarse a redes cercanas. Una vez conectado, el Módulo Netburner puede capturar y procesar todo el tráfico de esa red. Por sí solo, el Módulo Netburner Integrado no hace mucho, pero se pueden instalar una variedad de mejoras muy potentes que te permiten controlar por completo el tráfico de una red.",
       hacking: 1.08,
       factions: [
         FactionName.BitRunners,
@@ -571,9 +466,7 @@ export const Augmentations: Record<AugmentationName, Augmentation> = (() => {
     [AugmentationName.ENMAnalyzeEngine]: {
       repCost: 6.25e5,
       moneyCost: 6e9,
-      info:
-        "Installs the Analyze Engine for the Embedded Netburner Module, which is a CPU cluster " +
-        "that vastly outperforms the Netburner Module's native single-core processor.",
+      info: "Instala el Motor de Análisis para el Módulo Netburner Integrado, que es un clúster de CPU que supera ampliamente al procesador de un solo núcleo nativo del Módulo Netburner.",
       prereqs: [AugmentationName.ENM],
       hacking_speed: 1.1,
       factions: [
@@ -589,9 +482,7 @@ export const Augmentations: Record<AugmentationName, Augmentation> = (() => {
     [AugmentationName.ENMCore]: {
       repCost: 175e3,
       moneyCost: 2.5e9,
-      info:
-        "The Core library is an implant that upgrades the firmware of the Embedded Netburner Module. " +
-        "This upgrade allows the Embedded Netburner Module to generate its own data on a network.",
+      info: "La biblioteca Core es un implante que actualiza el firmware del Módulo Netburner Integrado. Esta mejora permite al Módulo Netburner Integrado generar sus propios datos en una red.",
       prereqs: [AugmentationName.ENM],
       hacking_speed: 1.03,
       hacking_money: 1.1,
@@ -611,11 +502,7 @@ export const Augmentations: Record<AugmentationName, Augmentation> = (() => {
     [AugmentationName.ENMCoreV2]: {
       repCost: 1e6,
       moneyCost: 4.5e9,
-      info:
-        "The Core V2 library is an implant that upgrades the firmware of the Embedded Netburner Module. " +
-        "This upgraded firmware allows the Embedded Netburner Module to control information on " +
-        "a network by re-routing traffic, spoofing IP addresses, and altering the data inside network " +
-        "packets.",
+      info: "La biblioteca Core V2 es un implante que actualiza el firmware del Módulo Netburner Integrado. Este firmware mejorado permite al Módulo Netburner Integrado controlar la información en una red redirigiendo el tráfico, falsificando direcciones IP y alterando los datos dentro de los paquetes de red.",
       prereqs: [AugmentationName.ENMCore, AugmentationName.ENM],
       hacking_speed: 1.05,
       hacking_money: 1.3,
@@ -636,10 +523,7 @@ export const Augmentations: Record<AugmentationName, Augmentation> = (() => {
     [AugmentationName.ENMCoreV3]: {
       repCost: 1.75e6,
       moneyCost: 7.5e9,
-      info:
-        "The Core V3 library is an implant that upgrades the firmware of the Embedded Netburner Module. " +
-        "This upgraded firmware allows the Embedded Netburner Module to seamlessly inject code into " +
-        "any device on a network.",
+      info: "La biblioteca Core V3 es un implante que actualiza el firmware del Módulo Netburner Integrado. Este firmware mejorado permite al Módulo Netburner Integrado inyectar código sin problemas en cualquier dispositivo de una red.",
       prereqs: [AugmentationName.ENMCoreV2, AugmentationName.ENMCore, AugmentationName.ENM],
       hacking_speed: 1.05,
       hacking_money: 1.4,
@@ -659,10 +543,7 @@ export const Augmentations: Record<AugmentationName, Augmentation> = (() => {
     [AugmentationName.ENMDMA]: {
       repCost: 1e6,
       moneyCost: 7e9,
-      info:
-        "This implant installs a Direct Memory Access (DMA) controller into the " +
-        "Embedded Netburner Module. This allows the Module to send and receive data " +
-        "directly to and from the main memory of devices on a network.",
+      info: "Este implante instala un controlador de Acceso Directo a Memoria (DMA) en el Módulo Netburner Integrado. Esto permite al Módulo enviar y recibir datos directamente hacia y desde la memoria principal de los dispositivos de una red.",
       prereqs: [AugmentationName.ENM],
       hacking_money: 1.4,
       hacking_chance: 1.2,
@@ -679,11 +560,7 @@ export const Augmentations: Record<AugmentationName, Augmentation> = (() => {
     [AugmentationName.EnhancedMyelinSheathing]: {
       repCost: 1e5,
       moneyCost: 1.375e9,
-      info:
-        "Electrical signals are used to induce a new, artificial form of myelinogenesis in the human body. " +
-        "This process results in the proliferation of new, synthetic myelin sheaths in the nervous " +
-        "system. These myelin sheaths can propagate neuro-signals much faster than their organic " +
-        "counterparts, leading to greater processing speeds and better brain function.",
+      info: "Se usan señales eléctricas para inducir una nueva forma artificial de mielinogénesis en el cuerpo humano. Este proceso da como resultado la proliferación de nuevas vainas de mielina sintéticas en el sistema nervioso. Estas vainas de mielina pueden propagar las señales nerviosas mucho más rápido que sus contrapartes orgánicas, lo que produce mayores velocidades de procesamiento y una mejor función cerebral.",
       hacking_speed: 1.03,
       hacking_exp: 1.1,
       hacking: 1.08,
@@ -692,12 +569,7 @@ export const Augmentations: Record<AugmentationName, Augmentation> = (() => {
     [AugmentationName.EnhancedSocialInteractionImplant]: {
       repCost: 3.75e5,
       moneyCost: 1.375e9,
-      info:
-        "A cranial implant that greatly assists in the user's ability to analyze social situations " +
-        "and interactions. The system uses a wide variety of factors such as facial expression, body " +
-        "language, voice tone, and inflection to determine the best course of action during social " +
-        "situations. The implant also uses deep learning software to continuously learn new behavior " +
-        "patterns and how to best respond.",
+      info: "Un implante craneal que ayuda enormemente a la capacidad del usuario de analizar situaciones e interacciones sociales. El sistema usa una amplia variedad de factores, como la expresión facial, el lenguaje corporal, el tono de voz y la inflexión, para determinar el mejor curso de acción en situaciones sociales. El implante también usa software de aprendizaje profundo para aprender continuamente nuevos patrones de comportamiento y cómo responder mejor.",
       charisma: 1.6,
       charisma_exp: 1.6,
       factions: [
@@ -711,15 +583,7 @@ export const Augmentations: Record<AugmentationName, Augmentation> = (() => {
     [AugmentationName.EsperEyewear]: {
       repCost: 1.25e3,
       moneyCost: 1.65e8,
-      info:
-        "Ballistic-grade protective and retractable eyewear that was designed specifically " +
-        "for Bladeburner units. This " +
-        "is implanted by installing a mechanical frame in the skull's orbit. " +
-        "This frame interfaces with the brain and allows the user to " +
-        "automatically extrude and extract the eyewear. The eyewear protects " +
-        "against debris, shrapnel, lasers, blinding flashes, and gas. It is also " +
-        "embedded with a data processing chip that can be programmed to display an " +
-        "AR HUD to assist the user in field missions.",
+      info: "Gafas protectoras y retráctiles de grado balístico diseñadas específicamente para unidades de Bladeburner. Se implantan instalando un marco mecánico en la órbita del cráneo. Este marco se conecta con el cerebro y permite al usuario extraer y retraer las gafas automáticamente. Las gafas protegen contra escombros, metralla, láseres, destellos cegadores y gas. También llevan integrado un chip de procesamiento de datos que se puede programar para mostrar un HUD de realidad aumentada que ayuda al usuario en las misiones de campo.",
       bladeburner_success_chance: 1.03,
       dexterity: 1.05,
       isSpecial: true,
@@ -729,15 +593,15 @@ export const Augmentations: Record<AugmentationName, Augmentation> = (() => {
     [AugmentationName.FloodOfPoseidon]: {
       repCost: 1e4,
       moneyCost: 1e6,
-      info: "Transtinatium VVD reticulator used in optico-sterbing recognition.",
-      stats: "This augmentation makes the Symbol matching minigame easier by indicating the correct choice.",
+      info: "Retículo de transtinatium VVD usado en reconocimiento óptico-estérbico.",
+      stats: "Este aumento facilita el minijuego de Coincidencia de símbolos al indicar la opción correcta.",
       isSpecial: true,
       factions: [FactionName.ShadowsOfAnarchy],
     },
     [AugmentationName.FocusWire]: {
       repCost: 7.5e4,
       moneyCost: 9e8,
-      info: "A cranial implant that stops procrastination by blocking specific neural pathways in the brain.",
+      info: "Un implante craneal que detiene la procrastinación bloqueando vías neuronales específicas del cerebro.",
       hacking_exp: 1.05,
       strength_exp: 1.05,
       defense_exp: 1.05,
@@ -757,10 +621,7 @@ export const Augmentations: Record<AugmentationName, Augmentation> = (() => {
     [AugmentationName.Glib]: {
       repCost: 4.05e4,
       moneyCost: 2.5e9,
-      info:
-        "An implant that, when activated, makes the speaker sound unbelievably reasonable and plausible to listeners " +
-        "for the next hour. It requires no concentration from the user, and only a verbal activation component. It even affects " +
-        "most electronic detection methods.",
+      info: "Un implante que, cuando se activa, hace que el hablante suene increíblemente razonable y creíble para los oyentes durante la próxima hora. No requiere concentración del usuario, solo un componente de activación verbal. Incluso afecta a la mayoría de los métodos de detección electrónica.",
       charisma_exp: 1.2,
       company_rep: 1.1,
       factions: [FactionName.Tetrads, FactionName.Bladeburners],
@@ -768,10 +629,7 @@ export const Augmentations: Record<AugmentationName, Augmentation> = (() => {
     [AugmentationName.GoldenTongue]: {
       repCost: 1.25e5,
       moneyCost: 1.25e8,
-      info:
-        "An aural implant that enhances the user's ability to communicate and persuade others. " +
-        "The implant uses a predictive model that lets the user say precisely what their audience " +
-        "wants to hear. This implant is commonly used by many high-level executives and government officials.",
+      info: "Un implante auditivo que mejora la capacidad del usuario para comunicarse y persuadir a los demás. El implante usa un modelo predictivo que permite al usuario decir exactamente lo que su audiencia quiere oír. Este implante lo usan comúnmente muchos altos ejecutivos y funcionarios gubernamentales.",
       charisma: 1.1,
       charisma_exp: 1.3,
       factions: [FactionName.SpeakersForTheDead],
@@ -779,11 +637,7 @@ export const Augmentations: Record<AugmentationName, Augmentation> = (() => {
     [AugmentationName.GolemSerum]: {
       repCost: 3.125e4,
       moneyCost: 1.1e10,
-      info:
-        "A serum that permanently enhances many aspects of human capabilities, " +
-        "including strength, speed, immune system enhancements, and mitochondrial efficiency. The " +
-        "serum was originally developed by the Chinese military in an attempt to " +
-        "create super soldiers.",
+      info: "Un suero que mejora permanentemente muchos aspectos de las capacidades humanas, incluidos la fuerza, la velocidad, mejoras del sistema inmunitario y la eficiencia mitocondrial. El suero fue desarrollado originalmente por el ejército chino en un intento de crear supersoldados.",
       strength: 1.07,
       defense: 1.07,
       dexterity: 1.07,
@@ -795,10 +649,7 @@ export const Augmentations: Record<AugmentationName, Augmentation> = (() => {
     [AugmentationName.GrapheneBionicArms]: {
       repCost: 5e5,
       moneyCost: 3.75e9,
-      info:
-        "An upgrade to the 'Bionic Arms' augmentation. It infuses the " +
-        "prosthetic arms with an advanced graphene material " +
-        "to make them stronger and lighter.",
+      info: "Una mejora del aumento 'Bionic Arms'. Infunde los brazos protésicos con un avanzado material de grafeno para hacerlos más fuertes y ligeros.",
       prereqs: [AugmentationName.BionicArms],
       strength: 1.85,
       dexterity: 1.85,
@@ -807,9 +658,7 @@ export const Augmentations: Record<AugmentationName, Augmentation> = (() => {
     [AugmentationName.GrapheneBionicLegs]: {
       repCost: 7.5e5,
       moneyCost: 4.5e9,
-      info:
-        "An upgrade to the 'Bionic Legs' augmentation. The legs are fused " +
-        "with graphene, greatly enhancing jumping ability.",
+      info: "Una mejora del aumento 'Bionic Legs'. Las piernas se fusionan con grafeno, lo que mejora enormemente la capacidad de salto.",
       prereqs: [AugmentationName.BionicLegs],
       agility: 2.5,
       factions: [FactionName.MegaCorp, FactionName.ECorp, FactionName.FulcrumSecretTechnologies],
@@ -817,9 +666,7 @@ export const Augmentations: Record<AugmentationName, Augmentation> = (() => {
     [AugmentationName.GrapheneBionicSpine]: {
       repCost: 1.625e6,
       moneyCost: 6e9,
-      info:
-        "An upgrade to the 'Bionic Spine' augmentation. The spine is fused with graphene " +
-        "which enhances durability and supercharges all body functions.",
+      info: "Una mejora del aumento 'Bionic Spine'. La columna se fusiona con grafeno, lo que mejora la durabilidad y sobrealimenta todas las funciones del cuerpo.",
       prereqs: [AugmentationName.BionicSpine],
       strength: 1.6,
       defense: 1.6,
@@ -830,7 +677,7 @@ export const Augmentations: Record<AugmentationName, Augmentation> = (() => {
     [AugmentationName.GrapheneBoneLacings]: {
       repCost: 1.125e6,
       moneyCost: 4.25e9,
-      info: "Graphene is grafted and fused into the skeletal structure, enhancing bone density and tensile strength.",
+      info: "El grafeno se injerta y fusiona en la estructura esquelética, mejorando la densidad ósea y la resistencia a la tracción.",
       strength: 1.7,
       defense: 1.7,
       factions: [FactionName.FulcrumSecretTechnologies, FactionName.TheCovenant],
@@ -838,10 +685,7 @@ export const Augmentations: Record<AugmentationName, Augmentation> = (() => {
     [AugmentationName.GrapheneBrachiBlades]: {
       repCost: 2.25e5,
       moneyCost: 2.5e9,
-      info:
-        "An upgrade to the BrachiBlades augmentation. It infuses " +
-        "the retractable blades with an advanced graphene material, " +
-        "making them stronger and lighter.",
+      info: "Una mejora del aumento BrachiBlades. Infunde las cuchillas retráctiles con un avanzado material de grafeno, haciéndolas más fuertes y ligeras.",
       prereqs: [AugmentationName.BrachiBlades],
       strength: 1.4,
       defense: 1.4,
@@ -853,10 +697,7 @@ export const Augmentations: Record<AugmentationName, Augmentation> = (() => {
     [AugmentationName.HacknetNodeCPUUpload]: {
       repCost: 3.75e3,
       moneyCost: 1.1e7,
-      info:
-        "Uploads the architecture and design details of a Hacknet Node's CPU into " +
-        "the brain. This allows the user to engineer custom hardware and software " +
-        "for the Hacknet Node that provides better performance.",
+      info: "Sube a tu cerebro la arquitectura y los detalles de diseño de la CPU de un Nodo de Hacknet. Esto permite al usuario diseñar hardware y software personalizados para el Nodo de Hacknet que ofrecen un mejor rendimiento.",
       hacknet_node_money: 1.15,
       hacknet_node_purchase_cost: 0.85,
       factions: [FactionName.Netburners],
@@ -864,10 +705,7 @@ export const Augmentations: Record<AugmentationName, Augmentation> = (() => {
     [AugmentationName.HacknetNodeCacheUpload]: {
       repCost: 2.5e3,
       moneyCost: 5.5e6,
-      info:
-        "Uploads the architecture and design details of a Hacknet Node's main-memory cache " +
-        "into the brain. This allows the user to engineer custom cache hardware for the " +
-        "Hacknet Node that offers better performance.",
+      info: "Sube a tu cerebro la arquitectura y los detalles de diseño de la caché de memoria principal de un Nodo de Hacknet. Esto permite al usuario diseñar hardware de caché personalizado para el Nodo de Hacknet que ofrece un mejor rendimiento.",
       hacknet_node_money: 1.1,
       hacknet_node_level_cost: 0.85,
       factions: [FactionName.Netburners],
@@ -875,30 +713,21 @@ export const Augmentations: Record<AugmentationName, Augmentation> = (() => {
     [AugmentationName.HacknetNodeCoreDNI]: {
       repCost: 1.25e4,
       moneyCost: 6e7,
-      info:
-        "Installs a Direct-Neural Interface jack into the arm that is capable of connecting " +
-        "to a Hacknet Node. This lets the user access and manipulate the Node's processing logic using " +
-        "electrochemical signals.",
+      info: "Instala un conector de Interfaz Directo-Neural en el brazo que puede conectarse a un Nodo de Hacknet. Esto permite al usuario acceder y manipular la lógica de procesamiento del Nodo usando señales electroquímicas.",
       hacknet_node_money: 1.45,
       factions: [FactionName.Netburners],
     },
     [AugmentationName.HacknetNodeKernelDNI]: {
       repCost: 7.5e3,
       moneyCost: 4e7,
-      info:
-        "Installs a Direct-Neural Interface jack into the arm that is capable of connecting to a " +
-        "Hacknet Node. This lets the user access and manipulate the Node's kernel using " +
-        "electrochemical signals.",
+      info: "Instala un conector de Interfaz Directo-Neural en el brazo que puede conectarse a un Nodo de Hacknet. Esto permite al usuario acceder y manipular el núcleo del Nodo usando señales electroquímicas.",
       hacknet_node_money: 1.25,
       factions: [FactionName.Netburners],
     },
     [AugmentationName.HacknetNodeNICUpload]: {
       repCost: 1.875e3,
       moneyCost: 4.5e6,
-      info:
-        "Uploads the architecture and design details of a Hacknet Node's Network Interface Card (NIC) " +
-        "into the brain. This allows the user to engineer a custom NIC for the Hacknet Node that " +
-        "offers better performance.",
+      info: "Sube a tu cerebro la arquitectura y los detalles de diseño de la Tarjeta de Interfaz de Red (NIC) de un Nodo de Hacknet. Esto permite al usuario diseñar una NIC personalizada para el Nodo de Hacknet que ofrece un mejor rendimiento.",
       hacknet_node_money: 1.1,
       hacknet_node_purchase_cost: 0.9,
       factions: [FactionName.Netburners],
@@ -906,7 +735,7 @@ export const Augmentations: Record<AugmentationName, Augmentation> = (() => {
     [AugmentationName.HemoRecirculator]: {
       moneyCost: 4.5e7,
       repCost: 1e4,
-      info: "A heart implant that greatly increases the body's ability to effectively use and pump blood.",
+      info: "Un implante cardíaco que aumenta enormemente la capacidad del cuerpo para usar y bombear sangre de forma eficaz.",
       strength: 1.08,
       defense: 1.08,
       agility: 1.08,
@@ -917,46 +746,30 @@ export const Augmentations: Record<AugmentationName, Augmentation> = (() => {
     [AugmentationName.HiveMind]: {
       repCost: 1.5e6,
       moneyCost: 5.5e9,
-      info:
-        `A brain implant developed by ${FactionName.ECorp}. They do not reveal what ` +
-        "exactly the implant does, but they promise that it will greatly " +
-        "enhance your abilities.",
+      info: `Un implante cerebral desarrollado por ${FactionName.ECorp}. No revelan exactamente qué hace el implante, pero prometen que mejorará enormemente tus habilidades.`,
       hacking_grow: 3,
-      stats:
-        `Many hackers say that they can spoof money much better than normal after installing this augmentation. ` +
-        `A leaked document from ${FactionName.ECorp} contains this weird message: "vnmehidi's gorw oprwe si ebesaccisl aiv sliguntayir".`,
+      stats: `Muchos hackers dicen que pueden falsificar dinero mucho mejor que de costumbre después de instalar este aumento. Un documento filtrado de ${FactionName.ECorp} contiene este extraño mensaje: "vnmehidi's gorw oprwe si ebesaccisl aiv sliguntayir".`,
       factions: [FactionName.ECorp],
     },
     [AugmentationName.HuntOfArtemis]: {
       repCost: 1e4,
       moneyCost: 1e6,
-      info: "Magneto-turboencabulator based on technology by Micha Eike Siemon, increases the user's electro-magnetic sensitivity.",
-      stats:
-        "This augmentation makes the Minesweeper minigame easier by showing the location of all mines and keeping their position.",
+      info: "Magneto-turboencabulador basado en tecnología de Micha Eike Siemon, que aumenta la sensibilidad electromagnética del usuario.",
+      stats: "Este aumento facilita el minijuego de Buscaminas al mostrar la ubicación de todas las minas y mantener su posición.",
       isSpecial: true,
       factions: [FactionName.ShadowsOfAnarchy],
     },
     [AugmentationName.HydroflameLeftArm]: {
       repCost: 1.25e6,
       moneyCost: 2.5e12,
-      info:
-        "The left arm of a legendary BitRunner who ascended beyond this world. " +
-        "It projects a light blue energy shield that protects the exposed inner parts. " +
-        "Even though it contains no weapons, the advanced tungsten titanium " +
-        "alloy increases the user's strength to unbelievable levels.",
+      info: "El brazo izquierdo de un legendario BitRunner que ascendió más allá de este mundo. Proyecta un escudo de energía azul claro que protege las partes internas expuestas. Aunque no contiene armas, la avanzada aleación de tungsteno y titanio aumenta la fuerza del usuario a niveles increíbles.",
       strength: 2.8,
       factions: [FactionName.NWO],
     },
     [AugmentationName.HyperionV1]: {
       repCost: 1.25e4,
       moneyCost: 2.75e9,
-      info:
-        "A pair of mini plasma cannons embedded into the hands. The Hyperion is capable " +
-        "of rapidly firing bolts of high-density plasma. The weapon is meant to " +
-        "be used against augmented enemies as the ionized " +
-        "nature of the plasma disrupts the electrical systems of Augmentations. However, " +
-        "it can also be effective against non-augmented enemies due to its high temperature " +
-        "and concussive force.",
+      info: "Un par de cañones de plasma miniaturizados implantados en las manos. El Hyperion es capaz de disparar rápidamente rayos de plasma de alta densidad. El arma está pensada para usarse contra enemigos aumentados, ya que la naturaleza ionizada del plasma interrumpe los sistemas eléctricos de los Aumentos. Sin embargo, también puede ser eficaz contra enemigos no aumentados debido a su alta temperatura y fuerza de conmoción.",
       bladeburner_success_chance: 1.06,
       isSpecial: true,
       factions: [FactionName.Bladeburners],
@@ -964,11 +777,7 @@ export const Augmentations: Record<AugmentationName, Augmentation> = (() => {
     [AugmentationName.HyperionV2]: {
       repCost: 2.5e4,
       moneyCost: 5.5e9,
-      info:
-        "A pair of mini plasma cannons embedded into the hands. This augmentation " +
-        "is more advanced and powerful than the original V1 model. This V2 model is " +
-        "more power-efficient, more accurate, and can fire plasma bolts at a much " +
-        "higher velocity than the V1 model.",
+      info: "Un par de cañones de plasma miniaturizados implantados en las manos. Este aumento es más avanzado y potente que el modelo V1 original. Este modelo V2 es más eficiente energéticamente, más preciso y puede disparar rayos de plasma a una velocidad mucho mayor que el modelo V1.",
       prereqs: [AugmentationName.HyperionV1],
       bladeburner_success_chance: 1.08,
       isSpecial: true,
@@ -977,10 +786,7 @@ export const Augmentations: Record<AugmentationName, Augmentation> = (() => {
     [AugmentationName.Hypersight]: {
       repCost: 1.5e5,
       moneyCost: 2.75e9,
-      info:
-        "A bionic eye implant that enhances the user's sight far beyond that of a natural human. " +
-        "Embedded circuitry within the implant provides the ability to detect heat and movement " +
-        "through solid objects such as walls, thus providing 'x-ray vision'-like capabilities.",
+      info: "Un implante de ojo biónico que mejora la vista del usuario mucho más allá de la de un humano natural. Los circuitos integrados en el implante permiten detectar calor y movimiento a través de objetos sólidos como paredes, lo que proporciona capacidades similares a la 'visión de rayos X'.",
       dexterity: 1.4,
       hacking_speed: 1.03,
       hacking_money: 1.1,
@@ -991,7 +797,7 @@ export const Augmentations: Record<AugmentationName, Augmentation> = (() => {
     [AugmentationName.INFRARet]: {
       repCost: 7.5e3,
       moneyCost: 3e7,
-      info: "A tiny chip that sits behind the retina. This implant lets the user visually detect infrared radiation.",
+      info: "Un pequeño chip situado detrás de la retina. Este implante permite al usuario detectar visualmente radiación infrarroja.",
       crime_success: 1.25,
       crime_money: 1.1,
       dexterity: 1.1,
@@ -1000,11 +806,7 @@ export const Augmentations: Record<AugmentationName, Augmentation> = (() => {
     [AugmentationName.INTERLINKED]: {
       repCost: 2.5e4,
       moneyCost: 5.5e9,
-      info:
-        "A drug which incites a DNA modification to the body's extracellular " +
-        "matrix (ECM). This improves the ECM's ability to structurally " +
-        "support the body, granting heightened strength and " +
-        "durability.",
+      info: "Una droga que incita una modificación del ADN de la matriz extracelular (MEC) del cuerpo. Esto mejora la capacidad de la MEC para sostener estructuralmente el cuerpo, otorgando mayor fuerza y durabilidad.",
       strength_exp: 1.05,
       defense_exp: 1.05,
       dexterity_exp: 1.05,
@@ -1018,8 +820,8 @@ export const Augmentations: Record<AugmentationName, Augmentation> = (() => {
     [AugmentationName.KnowledgeOfApollo]: {
       repCost: 1e4,
       moneyCost: 1e6,
-      info: "Neodynic retention fjengeln spoofer using -φ karmions, net positive effect on implantee's delta wave.",
-      stats: "This augmentation makes the Wire Cutting minigame easier by indicating the incorrect wires.",
+      info: "Suplantador de fjengeln de retención neodínica que usa -φ karmiones, con efecto positivo neto en la onda delta del implantado.",
+      stats: "Este aumento facilita el minijuego de Corte de cables al indicar los cables incorrectos.",
       isSpecial: true,
       factions: [FactionName.ShadowsOfAnarchy],
     },
@@ -1027,10 +829,7 @@ export const Augmentations: Record<AugmentationName, Augmentation> = (() => {
     [AugmentationName.LuminCloaking1]: {
       repCost: 1.5e3,
       moneyCost: 5e6,
-      info:
-        "A skin implant that reinforces the skin with highly advanced synthetic cells. These " +
-        "cells, when powered, have a negative refractive index. As a result, they bend light " +
-        "around the skin, making the user much harder to see with the naked eye.",
+      info: "Un implante cutáneo que refuerza la piel con células sintéticas altamente avanzadas. Estas células, cuando se energizan, tienen un índice de refracción negativo. Como resultado, desvían la luz alrededor de la piel, haciendo al usuario mucho más difícil de ver a simple vista.",
       agility: 1.05,
       charisma: 1.03,
       crime_money: 1.1,
@@ -1039,11 +838,7 @@ export const Augmentations: Record<AugmentationName, Augmentation> = (() => {
     [AugmentationName.LuminCloaking2]: {
       repCost: 5e3,
       moneyCost: 3e7,
-      info:
-        "This is a more advanced version of the LuminCloaking-V1 augmentation. This skin implant " +
-        "reinforces the skin with highly advanced synthetic cells. These " +
-        "cells, when powered, are capable of not only bending light but also of bending heat, " +
-        "making the user more resilient as well as stealthy.",
+      info: "Esta es una versión más avanzada del aumento LuminCloaking-V1. Este implante cutáneo refuerza la piel con células sintéticas altamente avanzadas. Estas células, cuando se energizan, son capaces no solo de desviar la luz sino también de desviar el calor, haciendo al usuario más resistente además de sigiloso.",
       prereqs: [AugmentationName.LuminCloaking1],
       agility: 1.1,
       defense: 1.1,
@@ -1055,7 +850,7 @@ export const Augmentations: Record<AugmentationName, Augmentation> = (() => {
     [AugmentationName.Magnetism]: {
       repCost: 1.5e4,
       moneyCost: 2.5e8,
-      info: "A cranial implant that increases the attractive force of the wearer. (Even its inventor isn't quite sure how it works).",
+      info: "Un implante craneal que aumenta la fuerza atractiva del portador. (Ni siquiera su inventor está muy seguro de cómo funciona).",
       charisma: 1.05,
       company_rep: 1.1,
       factions: [FactionName.TheBlackHand, FactionName.TheDarkArmy],
@@ -1063,11 +858,8 @@ export const Augmentations: Record<AugmentationName, Augmentation> = (() => {
     [AugmentationName.MightOfAres]: {
       repCost: 1e4,
       moneyCost: 1e6,
-      info:
-        "Extra-ocular neurons taken from old martial arts master. Injecting them gives the user the ability to " +
-        "predict the enemy's movement.",
-      stats:
-        "This augmentation makes the Slash minigame easier by showing you via an indicator when the sentinel is distracted.",
+      info: "Neuronas extraoculares extraídas de un viejo maestro de artes marciales. Inyectarlas otorga al usuario la capacidad de predecir el movimiento del enemigo.",
+      stats: "Este aumento facilita el minijuego de Tajo al mostrarte mediante un indicador cuándo está distraído el centinela.",
       isSpecial: true,
       factions: [FactionName.ShadowsOfAnarchy],
     },
@@ -1075,9 +867,7 @@ export const Augmentations: Record<AugmentationName, Augmentation> = (() => {
     [AugmentationName.NanofiberWeave]: {
       repCost: 3.75e4,
       moneyCost: 1.25e8,
-      info:
-        "Synthetic nanofibers are woven into the skin's extracellular matrix using electrospinning, " +
-        "which improves its regenerative and extracellular homeostasis abilities.",
+      info: "Nanofibras sintéticas se tejen en la matriz extracelular de la piel usando electrohilado, lo que mejora sus capacidades regenerativas y de homeostasis extracelular.",
       strength: 1.2,
       defense: 1.2,
       charisma: 1.05,
@@ -1094,11 +884,7 @@ export const Augmentations: Record<AugmentationName, Augmentation> = (() => {
     [AugmentationName.Neotra]: {
       repCost: 5.625e5,
       moneyCost: 2.875e9,
-      info:
-        "A highly advanced techno-organic drug that is injected into the skeletal " +
-        "and integumentary system. The drug permanently modifies the DNA of the " +
-        "body's skin and bone cells, granting them the ability to repair " +
-        "and restructure themselves.",
+      info: "Una droga tecnoorgánica altamente avanzada que se inyecta en el sistema esquelético e integumentario. La droga modifica permanentemente el ADN de las células de la piel y los huesos del cuerpo, otorgándoles la capacidad de repararse y reestructurarse.",
       strength: 1.55,
       defense: 1.55,
       charisma: 1.55,
@@ -1107,9 +893,7 @@ export const Augmentations: Record<AugmentationName, Augmentation> = (() => {
     [AugmentationName.NeuralAccelerator]: {
       repCost: 2e5,
       moneyCost: 1.75e9,
-      info:
-        "A microprocessor that accelerates the processing " +
-        "speed of biological neural networks. This is a cranial implant that is embedded inside the brain.",
+      info: "Un microprocesador que acelera la velocidad de procesamiento de las redes neuronales biológicas. Es un implante craneal integrado dentro del cerebro.",
       hacking: 1.1,
       hacking_exp: 1.15,
       hacking_money: 1.2,
@@ -1118,18 +902,14 @@ export const Augmentations: Record<AugmentationName, Augmentation> = (() => {
     [AugmentationName.NeuralRetentionEnhancement]: {
       repCost: 2e4,
       moneyCost: 2.5e8,
-      info:
-        "Chemical injections are used to permanently alter and strengthen the brain's neuronal " +
-        "circuits, strengthening the ability to retain information.",
+      info: "Se usan inyecciones químicas para alterar y fortalecer permanentemente los circuitos neuronales del cerebro, reforzando la capacidad de retener información.",
       hacking_exp: 1.25,
       factions: [FactionName.NiteSec],
     },
     [AugmentationName.Neuralstimulator]: {
       repCost: 5e4,
       moneyCost: 3e9,
-      info:
-        "A cranial implant that intelligently stimulates certain areas of the brain " +
-        "in order to improve cognitive functions.",
+      info: "Un implante craneal que estimula inteligentemente ciertas áreas del cerebro para mejorar las funciones cognitivas.",
       hacking_speed: 1.02,
       hacking_chance: 1.1,
       hacking_exp: 1.12,
@@ -1149,23 +929,15 @@ export const Augmentations: Record<AugmentationName, Augmentation> = (() => {
     [AugmentationName.Neuregen]: {
       repCost: 3.75e4,
       moneyCost: 3.75e8,
-      info:
-        "A drug that genetically modifies the neurons in the brain, " +
-        "resulting in neurons that continuously " +
-        "regenerate and strengthen themselves.",
+      info: "Una droga que modifica genéticamente las neuronas del cerebro, dando como resultado neuronas que continuamente se regeneran y se fortalecen.",
       hacking_exp: 1.4,
       factions: [FactionName.Chongqing],
     },
     [AugmentationName.NeuroFluxGovernor]: {
       repCost: 500,
       moneyCost: 750e3,
-      info:
-        "Undetectable adamantium nanobots injected in the user's bloodstream. The NeuroFlux Governor " +
-        "monitors and regulates all aspects of the human body, essentially 'governing' the body. " +
-        "By doing so, it improves the user's performance for most actions.",
-      stats: `This special augmentation can be leveled up infinitely. Each level of this augmentation increases MOST multipliers by 1% (+${(
-        donationBonus * 100
-      ).toFixed(6)}%), stacking multiplicatively.`,
+      info: "Nanobots de adamantium indetectables inyectados en el torrente sanguíneo del usuario. El NeuroFlux Governor monitorea y regula todos los aspectos del cuerpo humano, básicamente 'gobernando' el cuerpo. Al hacerlo, mejora el rendimiento del usuario en la mayoría de las acciones.",
+      stats: `Este aumento especial se puede subir de nivel infinitamente. Cada nivel de este aumento incrementa la MAYORÍA de los multiplicadores en un 1% (+${(donationBonus * 100).toFixed(6)}%), acumulándose de forma multiplicativa.`,
       isSpecial: true,
       hacking_chance: 1.01 + donationBonus,
       hacking_speed: 1.01 + donationBonus,
@@ -1203,10 +975,7 @@ export const Augmentations: Record<AugmentationName, Augmentation> = (() => {
     [AugmentationName.Neurolink]: {
       repCost: 8.75e5,
       moneyCost: 4.375e9,
-      info:
-        "A brain implant that provides a high-bandwidth, direct neural link between your " +
-        `mind and the ${FactionName.BitRunners}' data servers, which reportedly contain ` +
-        "the largest database of hacking tools and information in the world.",
+      info: `Un implante cerebral que proporciona un enlace neuronal directo de alta velocidad entre tu mente y los servidores de datos de ${FactionName.BitRunners}, que según se dice contienen la mayor base de datos de herramientas e información de hackeo del mundo.`,
       hacking: 1.15,
       hacking_exp: 1.2,
       hacking_chance: 1.1,
@@ -1217,10 +986,7 @@ export const Augmentations: Record<AugmentationName, Augmentation> = (() => {
     [AugmentationName.NeuronalDensification]: {
       repCost: 1.875e5,
       moneyCost: 1.375e9,
-      info:
-        "The brain is surgically re-engineered to have increased neuronal density " +
-        "by decreasing the neuron gap junction. Then, the body is genetically modified " +
-        "to enhance the production and capabilities of its neural stem cells.",
+      info: "El cerebro se reestructura quirúrgicamente para tener una mayor densidad neuronal reduciendo la unión comunicante entre neuronas. Luego, el cuerpo se modifica genéticamente para mejorar la producción y las capacidades de sus células madre neurales.",
       hacking: 1.15,
       hacking_exp: 1.1,
       hacking_speed: 1.03,
@@ -1229,23 +995,14 @@ export const Augmentations: Record<AugmentationName, Augmentation> = (() => {
     [AugmentationName.NeuroreceptorManager]: {
       repCost: 0.75e5,
       moneyCost: 5.5e8,
-      info:
-        "A brain implant carefully assembled around the synapses, which " +
-        "micromanages the activity and levels of various neuroreceptor " +
-        "chemicals and modulates electrical activity to optimize concentration, " +
-        "allowing the user to multitask much more effectively.",
-      stats:
-        "This augmentation removes the penalty for not focusing on actions such as working in a job or working for a faction.",
+      info: "Un implante cerebral ensamblado cuidadosamente alrededor de las sinapsis, que microgestiona la actividad y los niveles de varias sustancias químicas neuroreceptoras y modula la actividad eléctrica para optimizar la concentración, permitiendo al usuario realizar multitareas de forma mucho más eficaz.",
+      stats: "Este aumento elimina la penalización por no concentrarte en acciones como trabajar en un empleo o trabajar para una facción.",
       factions: [FactionName.TianDiHui],
     },
     [AugmentationName.Neurotrainer1]: {
       repCost: 1e3,
       moneyCost: 4e6,
-      info:
-        "A decentralized cranial implant that improves the brain's ability to learn. It is " +
-        "installed by releasing millions of nanobots into the human brain, each of which " +
-        "attaches to a different neural pathway to enhance the brain's ability to retain " +
-        "and retrieve information.",
+      info: "Un implante craneal descentralizado que mejora la capacidad del cerebro para aprender. Se instala liberando millones de nanobots en el cerebro humano, cada uno de los cuales se adhiere a una vía neuronal diferente para mejorar la capacidad del cerebro de retener y recuperar información.",
       hacking_exp: 1.1,
       strength_exp: 1.1,
       defense_exp: 1.1,
@@ -1257,10 +1014,7 @@ export const Augmentations: Record<AugmentationName, Augmentation> = (() => {
     [AugmentationName.Neurotrainer2]: {
       repCost: 1e4,
       moneyCost: 4.5e7,
-      info:
-        "A decentralized cranial implant that improves the brain's ability to learn. This " +
-        "is a more powerful version of the Neurotrainer I augmentation, but it does not " +
-        "require Neurotrainer I to be installed as a prerequisite.",
+      info: "Un implante craneal descentralizado que mejora la capacidad del cerebro para aprender. Esta es una versión más potente del aumento Neurotrainer I, pero no requiere que Neurotrainer I esté instalado como prerrequisito.",
       hacking_exp: 1.15,
       strength_exp: 1.15,
       defense_exp: 1.15,
@@ -1272,10 +1026,7 @@ export const Augmentations: Record<AugmentationName, Augmentation> = (() => {
     [AugmentationName.Neurotrainer3]: {
       repCost: 2.5e4,
       moneyCost: 1.3e8,
-      info:
-        "A decentralized cranial implant that improves the brain's ability to learn. This " +
-        "is a more powerful version of the Neurotrainer I and Neurotrainer II augmentation, " +
-        "but it does not require either of them to be installed as a prerequisite.",
+      info: "Un implante craneal descentralizado que mejora la capacidad del cerebro para aprender. Esta es una versión más potente de los aumentos Neurotrainer I y Neurotrainer II, pero no requiere que ninguno de ellos esté instalado como prerrequisito.",
       hacking_exp: 1.2,
       strength_exp: 1.2,
       defense_exp: 1.2,
@@ -1287,10 +1038,7 @@ export const Augmentations: Record<AugmentationName, Augmentation> = (() => {
     [AugmentationName.NuoptimalInjectorImplant]: {
       repCost: 5e3,
       moneyCost: 2e7,
-      info:
-        "This torso implant automatically injects nootropic supplements into " +
-        "the bloodstream to improve memory, increase focus, and provide other " +
-        "cognitive enhancements.",
+      info: "Este implante torácico inyecta automáticamente suplementos nootrópicos en el torrente sanguíneo para mejorar la memoria, aumentar la concentración y proporcionar otras mejoras cognitivas.",
       company_rep: 1.2,
       charisma: 1.03,
       factions: [
@@ -1306,11 +1054,7 @@ export const Augmentations: Record<AugmentationName, Augmentation> = (() => {
     [AugmentationName.NutriGen]: {
       repCost: 6.25e3,
       moneyCost: 2.5e6,
-      info:
-        "A thermal-powered artificial nutrition generator. Endogenously " +
-        "synthesizes glucose, amino acids, and vitamins, and redistributes them " +
-        "across the body. The device is powered by the body's naturally wasted " +
-        "energy in the form of heat.",
+      info: "Un generador de nutrición artificial impulsado térmicamente. Sintetiza endógenamente glucosa, aminoácidos y vitaminas, y los redistribuye por todo el cuerpo. El dispositivo se alimenta de la energía que el cuerpo desperdicia naturalmente en forma de calor.",
       strength_exp: 1.2,
       defense_exp: 1.2,
       dexterity_exp: 1.2,
@@ -1320,10 +1064,7 @@ export const Augmentations: Record<AugmentationName, Augmentation> = (() => {
     [AugmentationName.nextSENS]: {
       repCost: 4.375e5,
       moneyCost: 1.925e9,
-      info:
-        "The body is genetically re-engineered to maintain a state " +
-        "of negligible senescence, preventing the body from " +
-        "deteriorating with age.",
+      info: "El cuerpo es reingenierizado genéticamente para mantener un estado de senescencia insignificante, evitando que el cuerpo se deteriore con la edad.",
       hacking: 1.2,
       strength: 1.2,
       defense: 1.2,
@@ -1336,10 +1077,7 @@ export const Augmentations: Record<AugmentationName, Augmentation> = (() => {
     [AugmentationName.OmniTekInfoLoad]: {
       repCost: 6.25e5,
       moneyCost: 2.875e9,
-      info:
-        "OmniTek's data and information repository is uploaded " +
-        "into your brain, enhancing your programming and " +
-        "hacking abilities.",
+      info: "El repositorio de datos e información de OmniTek se sube a tu cerebro, mejorando tus habilidades de programación y hackeo.",
       hacking: 1.2,
       hacking_exp: 1.25,
       factions: [FactionName.OmniTekIncorporated],
@@ -1347,11 +1085,7 @@ export const Augmentations: Record<AugmentationName, Augmentation> = (() => {
     [AugmentationName.OrionShoulder]: {
       repCost: 6.25e3,
       moneyCost: 5.5e8,
-      info:
-        "A bionic shoulder augmentation for the right shoulder. Using cybernetics, " +
-        "the ORION-MKIV shoulder enhances the strength and dexterity " +
-        "of the user's right arm. It also provides protection due to its " +
-        "crystallized graphene plating.",
+      info: "Un aumento biónico para el hombro derecho. Usando cibernética, el hombro ORION-MKIV mejora la fuerza y la destreza del brazo derecho del usuario. También proporciona protección gracias a su placa de grafeno cristalizado.",
       defense: 1.05,
       strength: 1.05,
       dexterity: 1.05,
@@ -1363,10 +1097,7 @@ export const Augmentations: Record<AugmentationName, Augmentation> = (() => {
     [AugmentationName.PCDNI]: {
       repCost: 3.75e5,
       moneyCost: 3.75e9,
-      info:
-        "Installs a Direct-Neural Interface jack into your arm that is compatible with most " +
-        "computers. Connecting to a computer through this jack allows you to interface with " +
-        "it using the brain's electrochemical signals.",
+      info: "Instala un conector de Interfaz Directo-Neural en tu brazo compatible con la mayoría de las computadoras. Conectarse a una computadora a través de este conector te permite interactuar con ella usando las señales electroquímicas del cerebro.",
       company_rep: 1.3,
       hacking: 1.08,
       factions: [
@@ -1379,11 +1110,7 @@ export const Augmentations: Record<AugmentationName, Augmentation> = (() => {
     [AugmentationName.PCDNINeuralNetwork]: {
       repCost: 1.5e6,
       moneyCost: 7.5e9,
-      info:
-        "This is an additional installation that upgrades the functionality of the " +
-        "PC Direct-Neural Interface augmentation. When connected to a computer, " +
-        "the Neural Network upgrade allows the user to use their own brain's " +
-        "processing power to aid the computer in computational tasks.",
+      info: "Esta es una instalación adicional que mejora la funcionalidad del aumento PC Direct-Neural Interface. Cuando se conecta a una computadora, la mejora Neural Network permite al usuario usar la capacidad de procesamiento de su propio cerebro para ayudar a la computadora en tareas computacionales.",
       prereqs: [AugmentationName.PCDNI],
       company_rep: 2,
       hacking: 1.1,
@@ -1393,10 +1120,7 @@ export const Augmentations: Record<AugmentationName, Augmentation> = (() => {
     [AugmentationName.PCDNIOptimizer]: {
       repCost: 5e5,
       moneyCost: 4.5e9,
-      info:
-        "This is a submodule upgrade to the PC Direct-Neural Interface augmentation. It " +
-        "improves the performance of the interface and gives the user more control options " +
-        "to a connected computer.",
+      info: "Esta es una mejora de submódulo del aumento PC Direct-Neural Interface. Mejora el rendimiento de la interfaz y brinda al usuario más opciones de control sobre una computadora conectada.",
       prereqs: [AugmentationName.PCDNI],
       company_rep: 1.75,
       hacking: 1.1,
@@ -1405,10 +1129,7 @@ export const Augmentations: Record<AugmentationName, Augmentation> = (() => {
     [AugmentationName.PCMatrix]: {
       repCost: 100e3,
       moneyCost: 2e9,
-      info:
-        "A 'Probability Computation Matrix' is installed in the frontal cortex. This implant " +
-        "uses advanced mathematical algorithms to rapidly identify and compute statistical " +
-        "outcomes of nearly every situation.",
+      info: "Se instala una 'Matriz de Cálculo de Probabilidades' en la corteza frontal. Este implante usa algoritmos matemáticos avanzados para identificar y calcular rápidamente resultados estadísticos de casi cualquier situación.",
       charisma: 1.0777,
       charisma_exp: 1.0777,
       work_money: 1.777,
@@ -1422,11 +1143,7 @@ export const Augmentations: Record<AugmentationName, Augmentation> = (() => {
     [AugmentationName.PhotosyntheticCells]: {
       repCost: 5.625e5,
       moneyCost: 2.75e9,
-      info:
-        "Chloroplasts are added to epidermal stem cells and are applied " +
-        "to the body using a skin graft. The result is photosynthetic " +
-        "skin cells, allowing users to generate their own energy " +
-        "and nutrition using solar power.",
+      info: "Se añaden cloroplastos a las células madre epidérmicas y se aplican al cuerpo mediante un injerto de piel. El resultado son células cutáneas fotosintéticas, que permiten a los usuarios generar su propia energía y nutrición usando energía solar.",
       strength: 1.4,
       defense: 1.4,
       agility: 1.4,
@@ -1436,10 +1153,7 @@ export const Augmentations: Record<AugmentationName, Augmentation> = (() => {
     [AugmentationName.PowerRecirculator]: {
       repCost: 2.5e4,
       moneyCost: 1.8e8,
-      info:
-        "The body's nerves are attached with polypyrrole nanocircuits that " +
-        "are capable of capturing wasted energy, in the form of heat, " +
-        "and converting it back into usable power.",
+      info: "Los nervios del cuerpo se conectan con nanocircuitos de polipirrol capaces de capturar energía desperdiciada, en forma de calor, y convertirla de nuevo en energía utilizable.",
       hacking: 1.05,
       strength: 1.05,
       defense: 1.05,
@@ -1457,9 +1171,7 @@ export const Augmentations: Record<AugmentationName, Augmentation> = (() => {
     [AugmentationName.Primer]: {
       repCost: 1.875e5,
       moneyCost: 3.375e9,
-      info:
-        "A cutting-edge knowledgebase entirely built off of nanotech rod-logic, training the user on social engineering. " +
-        "Thought to be stolen technology, its existence has been a secret until recently.",
+      info: "Una base de conocimientos de vanguardia construida completamente sobre lógica de varillas nanotecnológica, que entrena al usuario en ingeniería social. Se cree que es tecnología robada, y su existencia ha sido un secreto hasta hace poco.",
       charisma: 1.1,
       charisma_exp: 1.4,
       factions: [FactionName.TheDarkArmy, FactionName.TheSyndicate],
@@ -1468,10 +1180,7 @@ export const Augmentations: Record<AugmentationName, Augmentation> = (() => {
     [AugmentationName.QLink]: {
       repCost: 1.875e6,
       moneyCost: 2.5e13,
-      info:
-        `A brain implant that wirelessly connects you to the ${FactionName.Illuminati}'s ` +
-        "quantum supercomputer, allowing you to access and use its incredible " +
-        "computing power.",
+      info: `Un implante cerebral que te conecta de forma inalámbrica a la supercomputadora cuántica de ${FactionName.Illuminati}, permitiéndote acceder y usar su increíble potencia de cómputo.`,
       hacking: 1.75,
       hacking_speed: 2,
       hacking_chance: 2.5,
@@ -1483,9 +1192,7 @@ export const Augmentations: Record<AugmentationName, Augmentation> = (() => {
     [AugmentationName.SNA]: {
       repCost: 6.25e3,
       moneyCost: 3e7,
-      info:
-        "A cranial implant that affects the user's personality, making them better " +
-        "at negotiation in social situations.",
+      info: "Un implante craneal que afecta la personalidad del usuario, haciéndolo mejor para negociar en situaciones sociales.",
       charisma_exp: 1.15,
       work_money: 1.1,
       company_rep: 1.15,
@@ -1495,9 +1202,7 @@ export const Augmentations: Record<AugmentationName, Augmentation> = (() => {
     [AugmentationName.SocialDynamo]: {
       repCost: 2.25e5,
       moneyCost: 1.2e9,
-      info:
-        "Makes the wearer a better leader and mentor by greatly increasing their awareness of social dynamics. " +
-        "Not actually a standard implant, but rather a series of training courses and seminars, led by a famous speaker named Denis.",
+      info: "Hace del portador un mejor líder y mentor al aumentar enormemente su conciencia de la dinámica social. En realidad no es un implante estándar, sino una serie de cursos de capacitación y seminarios dirigidos por un famoso orador llamado Denis.",
       charisma: 1.1,
       company_rep: 1.3,
       factions: [FactionName.MegaCorp, FactionName.ECorp, FactionName.OmniTekIncorporated],
@@ -1505,11 +1210,7 @@ export const Augmentations: Record<AugmentationName, Augmentation> = (() => {
     [AugmentationName.SPTN97]: {
       repCost: 1.25e6,
       moneyCost: 4.875e9,
-      info:
-        "The SPTN-97 gene is injected into the genome. The SPTN-97 gene is an " +
-        "artificially synthesized gene that was developed by DARPA to create " +
-        "super-soldiers through genetic modification. The gene was outlawed in " +
-        "2056.",
+      info: "El gen SPTN-97 se inyecta en el genoma. El gen SPTN-97 es un gen sintetizado artificialmente que fue desarrollado por DARPA para crear supersoldados mediante modificación genética. El gen fue declarado ilegal en 2056.",
       strength: 1.75,
       defense: 1.75,
       dexterity: 1.75,
@@ -1520,12 +1221,7 @@ export const Augmentations: Record<AugmentationName, Augmentation> = (() => {
     [AugmentationName.ShadowsSimulacrum]: {
       repCost: 3.75e4,
       moneyCost: 4e8,
-      info:
-        "A crude but functional matter phase-shifter module that is embedded " +
-        "in the brainstem and cerebellum. This augmentation was developed by " +
-        "criminal organizations and allows the user to project and control holographic " +
-        "simulacrums within a large radius. These simulacrums are commonly used for " +
-        "espionage and surveillance work.",
+      info: "Un módulo de desplazamiento de fase de la materia tosco pero funcional que se implanta en el tronco encefálico y el cerebelo. Este aumento fue desarrollado por organizaciones criminales y permite al usuario proyectar y controlar simulacros holográficos dentro de un gran radio. Estos simulacros se usan comúnmente para trabajos de espionaje y vigilancia.",
       company_rep: 1.15,
       faction_rep: 1.15,
       factions: [FactionName.TheSyndicate, FactionName.TheDarkArmy, FactionName.SpeakersForTheDead],
@@ -1533,10 +1229,7 @@ export const Augmentations: Record<AugmentationName, Augmentation> = (() => {
     [AugmentationName.SmartJaw]: {
       repCost: 3.75e5,
       moneyCost: 2.75e9,
-      info:
-        "A bionic jaw that contains advanced hardware and software " +
-        "capable of psychoanalyzing and profiling the personality of " +
-        "others using optical imaging software.",
+      info: "Una mandíbula biónica que contiene hardware y software avanzados capaces de psicoanalizar y perfilar la personalidad de los demás usando software de imágenes ópticas.",
       charisma: 1.5,
       charisma_exp: 1.5,
       company_rep: 1.25,
@@ -1546,7 +1239,7 @@ export const Augmentations: Record<AugmentationName, Augmentation> = (() => {
     [AugmentationName.SmartSonar]: {
       repCost: 2.25e4,
       moneyCost: 7.5e7,
-      info: "A cochlear implant that helps the player detect and locate enemies using sound propagation.",
+      info: "Un implante coclear que ayuda al jugador a detectar y localizar enemigos usando la propagación del sonido.",
       dexterity: 1.1,
       dexterity_exp: 1.15,
       crime_money: 1.25,
@@ -1555,10 +1248,7 @@ export const Augmentations: Record<AugmentationName, Augmentation> = (() => {
     [AugmentationName.SpeechEnhancement]: {
       repCost: 2.5e3,
       moneyCost: 1.25e7,
-      info:
-        "An advanced neural implant that improves your speaking abilities, making " +
-        "you more convincing and likable in conversations and overall improving your " +
-        "social interactions.",
+      info: "Un implante neuronal avanzado que mejora tus habilidades para hablar, haciéndote más convincente y agradable en las conversaciones y mejorando en general tus interacciones sociales.",
       company_rep: 1.1,
       charisma: 1.1,
       factions: [
@@ -1573,10 +1263,7 @@ export const Augmentations: Record<AugmentationName, Augmentation> = (() => {
     [AugmentationName.SpeechProcessor]: {
       repCost: 7.5e3,
       moneyCost: 5e7,
-      info:
-        "A cochlear implant with an embedded computer that analyzes incoming speech. " +
-        "The embedded computer processes characteristics of incoming speech, such as tone " +
-        "and inflection, to pick up on subtle cues and aid in social interactions.",
+      info: "Un implante coclear con una computadora integrada que analiza el habla entrante. La computadora integrada procesa características del habla entrante, como el tono y la inflexión, para captar señales sutiles y ayudar en las interacciones sociales.",
       charisma: 1.2,
       factions: [
         FactionName.TianDiHui,
@@ -1592,11 +1279,7 @@ export const Augmentations: Record<AugmentationName, Augmentation> = (() => {
     [AugmentationName.StaneksGift1]: {
       repCost: 0,
       moneyCost: 0,
-      info:
-        'Allison "Mother" Stanek imparts you with her gift. An ' +
-        "experimental Augmentation implanted at the base of the neck. " +
-        "It allows you to overclock your entire system by carefully " +
-        "changing the configuration.",
+      info: "Allison \"Mother\" Stanek te otorga su regalo. Un Aumento experimental implantado en la base del cuello. Te permite sobrecargar todo tu sistema cambiando cuidadosamente la configuración.",
       isSpecial: true,
       hacking_chance: 0.9,
       hacking_speed: 0.9,
@@ -1624,16 +1307,13 @@ export const Augmentations: Record<AugmentationName, Augmentation> = (() => {
       hacknet_node_core_cost: 1.1,
       hacknet_node_level_cost: 1.1,
       work_money: 0.9,
-      stats: "Its unstable nature decreases all your stats by 10%.",
+      stats: "Su naturaleza inestable disminuye todas tus estadísticas en un 10%.",
       factions: [FactionName.ChurchOfTheMachineGod],
     },
     [AugmentationName.StaneksGift2]: {
       repCost: 1e6,
       moneyCost: 0,
-      info:
-        "The next evolution is near, a union of man and machine. A synthesis greater than the birth of the human " +
-        "organism. Time spent with the gift has allowed for acclimatization of the invasive augment and the toll it takes upon " +
-        "your frame, granting a 5% reduced penalty to all stats.",
+      info: "La siguiente evolución está cerca, una unión entre el hombre y la máquina. Una síntesis superior al nacimiento del organismo humano. El tiempo pasado con el regalo ha permitido la aclimatación del aumento invasivo y el costo que impone a tu cuerpo, otorgando una penalización reducida del 5% a todas las estadísticas.",
       prereqs: [AugmentationName.StaneksGift1],
       isSpecial: true,
       hacking_chance: 0.95 / 0.9,
@@ -1662,17 +1342,13 @@ export const Augmentations: Record<AugmentationName, Augmentation> = (() => {
       hacknet_node_core_cost: 1.05 / 1.1,
       hacknet_node_level_cost: 1.05 / 1.1,
       work_money: 0.95 / 0.9,
-      stats: "The penalty for the gift is reduced to 5%.",
+      stats: "La penalización del regalo se reduce al 5%.",
       factions: [FactionName.ChurchOfTheMachineGod],
     },
     [AugmentationName.StaneksGift3]: {
       repCost: 1e8,
       moneyCost: 0,
-      info:
-        "The synthesis of human and machine is nothing to fear. It is our destiny. " +
-        "You will become greater than the sum of our parts. As One. Embrace your gift " +
-        "fully and wholly free of its accursed toll. Serenity brings tranquility in the form " +
-        "of no longer suffering a stat penalty. ",
+      info: "La síntesis de humano y máquina no es algo que temer. Es nuestro destino. Te convertirás en algo mayor que la suma de nuestras partes. Como Uno. Abraza tu regalo de forma total y completa, libre de su maldito costo. La serenidad trae tranquilidad en forma de dejar de sufrir una penalización de estadísticas.",
       prereqs: [AugmentationName.StaneksGift2, AugmentationName.StaneksGift1],
       isSpecial: true,
       hacking_chance: 1 / 0.95,
@@ -1701,18 +1377,13 @@ export const Augmentations: Record<AugmentationName, Augmentation> = (() => {
       hacknet_node_core_cost: 1 / 1.05,
       hacknet_node_level_cost: 1 / 1.05,
       work_money: 1 / 0.95,
-      stats: "Stanek's Gift has no penalty.",
+      stats: "El Regalo de Stanek no tiene penalización.",
       factions: [FactionName.ChurchOfTheMachineGod],
     },
     [AugmentationName.SubdermalArmor]: {
       repCost: 8.75e5,
       moneyCost: 3.25e9,
-      info:
-        "The NEMEAN Subdermal Weave is a thin, lightweight, graphene plating that houses a dilatant fluid. " +
-        "The material is implanted underneath the skin, and is the most advanced form of defensive enhancement " +
-        "that has ever been created. The dilatant fluid, despite being thin and light, is extremely effective " +
-        "at stopping piercing blows and reducing blunt trauma. The properties of graphene allow the plating to " +
-        "mitigate damage from any fire or electrical traumas.",
+      info: "El NEMEAN Subdermal Weave es un revestimiento de grafeno delgado y ligero que alberga un fluido dilatante. El material se implanta debajo de la piel y es la forma más avanzada de mejora defensiva jamás creada. El fluido dilatante, aunque es delgado y ligero, es extremadamente eficaz para detener golpes perforantes y reducir traumatismos contusos. Las propiedades del grafeno permiten que el revestimiento mitigue daños de cualquier trauma por fuego o eléctrico.",
       defense: 2.2,
       factions: [
         FactionName.TheSyndicate,
@@ -1725,19 +1396,14 @@ export const Augmentations: Record<AugmentationName, Augmentation> = (() => {
     [AugmentationName.SynapticEnhancement]: {
       repCost: 2e3,
       moneyCost: 7.5e6,
-      info:
-        "A small cranial implant that continuously uses weak electrical signals to stimulate the brain and " +
-        "induce stronger synaptic activity. This improves the user's cognitive abilities.",
+      info: "Un pequeño implante craneal que usa continuamente señales eléctricas débiles para estimular el cerebro e inducir una actividad sináptica más fuerte. Esto mejora las capacidades cognitivas del usuario.",
       hacking_speed: 1.03,
       factions: [FactionName.CyberSec, FactionName.Aevum],
     },
     [AugmentationName.SynfibrilMuscle]: {
       repCost: 4.375e5,
       moneyCost: 1.125e9,
-      info:
-        "The myofibrils in human muscles are injected with special chemicals that react with the proteins inside " +
-        "the myofibrils, altering their underlying structure. The end result is muscles that are stronger and more elastic. " +
-        "Scientists have named these artificially enhanced units 'synfibrils'.",
+      info: "Las miofibrillas de los músculos humanos se inyectan con sustancias químicas especiales que reaccionan con las proteínas en el interior de las miofibrillas, alterando su estructura subyacente. El resultado final son músculos más fuertes y más elásticos. Los científicos han llamado a estas unidades mejoradas artificialmente 'synfibrils'.",
       strength: 1.3,
       defense: 1.3,
       factions: [
@@ -1754,9 +1420,7 @@ export const Augmentations: Record<AugmentationName, Augmentation> = (() => {
     [AugmentationName.SyntheticHeart]: {
       moneyCost: 2.875e9,
       repCost: 7.5e5,
-      info:
-        "This advanced artificial heart, created from plasteel and graphene, is capable of pumping blood " +
-        "more efficiently than an organic heart.",
+      info: "Este avanzado corazón artificial, creado de plastiacero y grafeno, es capaz de bombear sangre de forma más eficiente que un corazón orgánico.",
       agility: 1.5,
       strength: 1.5,
       charisma: 1.3,
@@ -1774,10 +1438,7 @@ export const Augmentations: Record<AugmentationName, Augmentation> = (() => {
     [AugmentationName.TITN41Injection]: {
       repCost: 2.5e4,
       moneyCost: 1.9e8,
-      info:
-        "TITN is a series of viruses that targets and alters the sequences of human DNA in genes that " +
-        "control personality. The TITN-41 strain alters these genes so that the subject becomes more " +
-        "outgoing and sociable.",
+      info: "TITN es una serie de virus que apuntan y alteran las secuencias del ADN humano en genes que controlan la personalidad. La cepa TITN-41 altera estos genes para que el sujeto se vuelva más extrovertido y sociable.",
       charisma: 1.15,
       charisma_exp: 1.15,
       factions: [FactionName.Silhouette],
@@ -1785,9 +1446,7 @@ export const Augmentations: Record<AugmentationName, Augmentation> = (() => {
     [AugmentationName.Targeting1]: {
       moneyCost: 1.5e7,
       repCost: 5e3,
-      info:
-        "A cranial implant that is embedded within the inner ear structures and optic nerves. It regulates " +
-        "and enhances balance and hand-eye coordination.",
+      info: "Un implante craneal integrado dentro de las estructuras del oído interno y los nervios ópticos. Regula y mejora el equilibrio y la coordinación mano-ojo.",
       dexterity: 1.1,
       factions: [
         FactionName.SlumSnakes,
@@ -1803,9 +1462,7 @@ export const Augmentations: Record<AugmentationName, Augmentation> = (() => {
     [AugmentationName.Targeting2]: {
       moneyCost: 4.25e7,
       repCost: 8.75e3,
-      info:
-        "This upgraded version of the 'Augmented Targeting' implant is capable of augmenting " +
-        "reality by digitally displaying weaknesses and vital signs of threats.",
+      info: "Esta versión mejorada del implante 'Augmented Targeting' es capaz de aumentar la realidad mostrando digitalmente debilidades y signos vitales de las amenazas.",
       prereqs: [AugmentationName.Targeting1],
       dexterity: 1.2,
       factions: [
@@ -1820,7 +1477,7 @@ export const Augmentations: Record<AugmentationName, Augmentation> = (() => {
     [AugmentationName.Targeting3]: {
       moneyCost: 1.15e8,
       repCost: 2.75e4,
-      info: "The latest version of the 'Augmented Targeting' implant adds the ability to lock-on and track threats.",
+      info: "La última versión del implante 'Augmented Targeting' añade la capacidad de fijar y rastrear amenazas.",
       prereqs: [AugmentationName.Targeting2, AugmentationName.Targeting1],
       dexterity: 1.3,
       factions: [
@@ -1835,11 +1492,7 @@ export const Augmentations: Record<AugmentationName, Augmentation> = (() => {
     [AugmentationName.TheBlackHand]: {
       repCost: 1e5,
       moneyCost: 5.5e8,
-      info:
-        "A highly advanced bionic hand. This prosthetic not only " +
-        "enhances the user's strength and dexterity, but is also embedded " +
-        "with hardware and firmware that lets them connect to, access, and hack " +
-        "devices and machines by just touching them.",
+      info: "Una mano biónica altamente avanzada. Esta prótesis no solo mejora la fuerza y la destreza del usuario, sino que también lleva integrados hardware y firmware que les permiten conectarse, acceder y hackear dispositivos y máquinas con solo tocarlos.",
       strength: 1.15,
       dexterity: 1.15,
       hacking: 1.1,
@@ -1850,13 +1503,8 @@ export const Augmentations: Record<AugmentationName, Augmentation> = (() => {
     [AugmentationName.TheBrokenWings]: {
       repCost: 1e4,
       moneyCost: 1e6,
-      info:
-        "An experimental augmentation that lets the user make incredible leaps of insight and flights of fancy. " +
-        "Created by a mysterious figure known only as 'The Sculptor', this augmentation appears as a set of silvery " +
-        "metallic patterns on the user's upper back and shoulders. " +
-        "Awarded to those who discover the secrets of the labyrinth.",
-      stats:
-        "This augmentation increases the stasis link limit by one, and raises charisma by 5% and agility by 10%, and darknet money by 30%.",
+      info: "Un aumento experimental que permite al usuario dar saltos increíbles de perspicacia y vuelos de imaginación. Creado por una figura misteriosa conocida solo como 'El Escultor', este aumento aparece como un conjunto de patrones metálicos plateados en la parte superior de la espalda y los hombros del usuario. Se otorga a quienes descubren los secretos del laberinto.",
+      stats: "Este aumento incrementa el límite de enlaces de estasis en uno, y aumenta el carisma un 5%, la agilidad un 10% y el dinero de la darknet un 30%.",
       charisma: 1.05,
       agility: 1.1,
       dnet_money: 1.3,
@@ -1866,12 +1514,8 @@ export const Augmentations: Record<AugmentationName, Augmentation> = (() => {
     [AugmentationName.TheBoots]: {
       repCost: 1e4,
       moneyCost: 1e6,
-      info:
-        "Modeled after the winged boots of mythology, this implant somehow provides tireless social energy to the user. " +
-        "Its creator, the enigmatic Sculptor, refuses to reveal the details of how it works, and only mutters about 'liveware APIs'. " +
-        "Awarded to those who discover the secrets of the labyrinth.",
-      stats:
-        "This augmentation increases the speed of authentication and heartbleed by 20%, and raises charisma and dexterity by 6%.",
+      info: "Inspirado en las botas aladas de la mitología, este implante de alguna manera proporciona energía social incansable al usuario. Su creador, el enigmático Escultor, se niega a revelar los detalles de cómo funciona, y solo murmura sobre 'APIs de liveware'. Se otorga a quienes descubren los secretos del laberinto.",
+      stats: "Este aumento incrementa la velocidad de autenticación y heartbleed en un 20%, y aumenta el carisma y la destreza un 6%.",
       charisma: 1.06,
       dexterity: 1.06,
       isSpecial: true,
@@ -1881,12 +1525,8 @@ export const Augmentations: Record<AugmentationName, Augmentation> = (() => {
     [AugmentationName.TheHammer]: {
       repCost: 1e4,
       moneyCost: 1e6,
-      info:
-        "This unique augmentation allows the user to strike straight to the heart of the matter and sweep aside obstacles in the way of their goals. " +
-        "Appearing as a simple insignia on the user's forearm, its true function is unknown. It is said to be one of the tools of The Sculptor. " +
-        "Awarded to those who discover the secrets of the labyrinth.",
-      stats:
-        "This augmentation increases the stasis link limit by one, and raises charisma by 7%, strength by 10%, and darknet money by 10%.",
+      info: "Este aumento único permite al usuario golpear directamente el corazón del asunto y apartar los obstáculos que se interponen en el camino de sus objetivos. Aparece como una simple insignia en el antebrazo del usuario; su verdadera función es desconocida. Se dice que es una de las herramientas de El Escultor. Se otorga a quienes descubren los secretos del laberinto.",
+      stats: "Este aumento incrementa el límite de enlaces de estasis en uno, y aumenta el carisma un 7%, la fuerza un 10% y el dinero de la darknet un 10%.",
       charisma: 1.07,
       strength: 1.1,
       dnet_money: 1.1,
@@ -1897,11 +1537,8 @@ export const Augmentations: Record<AugmentationName, Augmentation> = (() => {
     [AugmentationName.TheStaff]: {
       repCost: 1e4,
       moneyCost: 1e6,
-      info:
-        "This skeletal augmentation greatly enhances the user's durability and health. Inspired by the original Staff of Medicine that is said to " +
-        "have been given to Daedalus as a reward for the completion of the Labyrinth, which all modern augments are a descendant of. ",
-      stats:
-        "This augmentation increases the stasis link limit by one, and raises charisma xp, defense, and darknet money by 10%.",
+      info: "Este aumento esquelético mejora enormemente la durabilidad y la salud del usuario. Inspirado en el Bastón de Medicina original que se dice que se le dio a Daedalus como recompensa por completar el Laberinto, del cual descienden todos los aumentos modernos.",
+      stats: "Este aumento incrementa el límite de enlaces de estasis en uno, y aumenta la experiencia de carisma, la defensa y el dinero de la darknet un 10%.",
       charisma_exp: 1.1,
       defense: 1.1,
       dnet_money: 1.1,
@@ -1912,12 +1549,8 @@ export const Augmentations: Record<AugmentationName, Augmentation> = (() => {
     [AugmentationName.TheLaw]: {
       repCost: 1e4,
       moneyCost: 1e6,
-      info:
-        "An advanced neural implant that integrates Bayesian inference algorithms into the brain's decision-making processes. " +
-        "This augmentation enhances the user's ability to assess probabilities, predict outcomes, and adapt strategies in real-time, " +
-        "making them exceptionally persuasive and confident in negotiations and social interactions. " +
-        "Awarded to those who discover the secrets of the labyrinth.",
-      stats: "This augmentation raises charisma by 9%, company rep by 5%, and darknet money by 15%.",
+      info: "Un implante neuronal avanzado que integra algoritmos de inferencia bayesiana en los procesos de toma de decisiones del cerebro. Este aumento mejora la capacidad del usuario para evaluar probabilidades, predecir resultados y adaptar estrategias en tiempo real, haciendo que sea excepcionalmente persuasivo y seguro en negociaciones e interacciones sociales. Se otorga a quienes descubren los secretos del laberinto.",
+      stats: "Este aumento aumenta el carisma un 9%, la reputación con empresas un 5% y el dinero de la darknet un 15%.",
       charisma: 1.09,
       company_rep: 1.05,
       dnet_money: 1.15,
@@ -1928,13 +1561,8 @@ export const Augmentations: Record<AugmentationName, Augmentation> = (() => {
     [AugmentationName.TheSword]: {
       repCost: 1e4,
       moneyCost: 1e6,
-      info:
-        "A cutting-edge neural implant that leverages Solomonoff induction to analyze and predict patterns with unparalleled precision. " +
-        "This augmentation enhances the user's ability to deduce optimal strategies and make compelling arguments, " +
-        "turning every interaction into a calculated success. The technique is sometimes referred to as Solomonoff's Lightsaber, as it is a " +
-        "more powerful version of Occam's razor. " +
-        "The final augment awarded to those who discover the secrets of the labyrinth.",
-      stats: "This augmentation raises charisma, hacking, darknet money, and company rep by 10%.",
+      info: "Un implante neuronal de vanguardia que aprovecha la inducción de Solomonoff para analizar y predecir patrones con una precisión incomparable. Este aumento mejora la capacidad del usuario para deducir estrategias óptimas y presentar argumentos convincentes, convirtiendo cada interacción en un éxito calculado. La técnica a veces se conoce como el Sable de Luz de Solomonoff, ya que es una versión más poderosa de la navaja de Occam. El aumento final otorgado a quienes descubren los secretos del laberinto.",
+      stats: "Este aumento aumenta el carisma, el hackeo, el dinero de la darknet y la reputación con empresas un 10%.",
       charisma: 1.1,
       hacking: 1.1,
       company_rep: 1.1,
@@ -1946,7 +1574,7 @@ export const Augmentations: Record<AugmentationName, Augmentation> = (() => {
     [AugmentationName.TheRedPill]: {
       repCost: 2.5e6,
       moneyCost: 0,
-      info: "It's time to leave the cave.",
+      info: "Es hora de salir de la cueva.",
       stats: "",
       isSpecial: true,
       factions: [FactionName.Daedalus],
@@ -1954,8 +1582,8 @@ export const Augmentations: Record<AugmentationName, Augmentation> = (() => {
     [AugmentationName.TrickeryOfHermes]: {
       repCost: 1e4,
       moneyCost: 1e6,
-      info: "Penta-dynamo-neurovascular-valve inserted in the carpal ligament, enhances dexterity.",
-      stats: "This augmentation makes the Cheat Code minigame easier by showing what character will come next.",
+      info: "Válvula neurovascular pentadinamo insertada en el ligamento carpiano, mejora la destreza.",
+      stats: "Este aumento facilita el minijuego de Código de trucos al mostrar qué personaje vendrá después.",
       isSpecial: true,
       factions: [FactionName.ShadowsOfAnarchy],
     },
@@ -1965,9 +1593,7 @@ export const Augmentations: Record<AugmentationName, Augmentation> = (() => {
     [AugmentationName.VangelisVirus]: {
       repCost: 1.875e4,
       moneyCost: 2.75e9,
-      info:
-        "A synthetic symbiotic virus that is injected into human brain tissue. The Vangelis virus " +
-        "heightens the senses and focus of its host while also enhancing their intuition.",
+      info: "Un virus simbiótico sintético que se inyecta en el tejido cerebral humano. El virus Vangelis intensifica los sentidos y la concentración de su huésped mientras también mejora su intuición.",
       dexterity_exp: 1.1,
       charisma_exp: 1.1,
       bladeburner_analysis: 1.1,
@@ -1978,11 +1604,7 @@ export const Augmentations: Record<AugmentationName, Augmentation> = (() => {
     [AugmentationName.VangelisVirus3]: {
       repCost: 3.75e4,
       moneyCost: 1.1e10,
-      info:
-        "An improved version of Vangelis, a synthetic symbiotic virus that is " +
-        "injected into human brain tissue. On top of the benefits of the original " +
-        "virus, this also grants accelerated healing and enhanced " +
-        "reflexes.",
+      info: "Una versión mejorada de Vangelis, un virus simbiótico sintético que se inyecta en el tejido cerebral humano. Además de los beneficios del virus original, este también otorga curación acelerada y reflejos mejorados.",
       prereqs: [AugmentationName.VangelisVirus],
       defense_exp: 1.1,
       dexterity_exp: 1.1,
@@ -1996,20 +1618,15 @@ export const Augmentations: Record<AugmentationName, Augmentation> = (() => {
     [AugmentationName.WKSharmonizer]: {
       repCost: 1e4,
       moneyCost: 1e6,
-      info:
-        `A copy of the WKS harmonizer from the MIA leader of the ${FactionName.ShadowsOfAnarchy} ` +
-        "injects *Γ-based cells that provide general enhancement to the body.",
-      stats:
-        "This augmentation makes many aspects of infiltration easier and more productive via increased timer and rewards, reduced damage taken, etc.",
+      info: `Una copia del armonizador WKS del líder desaparecido en combate de ${FactionName.ShadowsOfAnarchy} que inyecta células basadas en *Γ que proporcionan una mejora general al cuerpo.`,
+      stats: "Este aumento facilita y hace más productivos muchos aspectos de la infiltración mediante un mayor tiempo y recompensas, reducción del daño recibido, etc.",
       isSpecial: true,
       factions: [FactionName.ShadowsOfAnarchy],
     },
     [AugmentationName.WiredReflexes]: {
       repCost: 1.25e3,
       moneyCost: 2.5e6,
-      info:
-        "Synthetic nerve-enhancements are injected into all major parts of the somatic nervous system, " +
-        "supercharging the spread of neural signals and increasing reflex speed.",
+      info: "Mejoras nerviosas sintéticas se inyectan en todas las partes principales del sistema nervioso somático, sobrealimentando la propagación de las señales neuronales y aumentando la velocidad de los reflejos.",
       agility: 1.05,
       dexterity: 1.05,
       factions: [
@@ -2027,17 +1644,15 @@ export const Augmentations: Record<AugmentationName, Augmentation> = (() => {
     [AugmentationName.WisdomOfAthena]: {
       repCost: 1e4,
       moneyCost: 1e6,
-      info: "A connective brain implant to SASHA that focuses on pattern recognition and predictive templating.",
-      stats: "This augmentation makes the Bracket minigame easier by removing all '[' ']'.",
+      info: "Un implante cerebral conectivo a SASHA que se centra en el reconocimiento de patrones y las plantillas predictivas.",
+      stats: "Este aumento facilita el minijuego de Corchetes al eliminar todos los '[' ']'.",
       isSpecial: true,
       factions: [FactionName.ShadowsOfAnarchy],
     },
     [AugmentationName.Wit]: {
       repCost: 5e3,
       moneyCost: 1e7,
-      info:
-        "A connective brain implant that greatly increases the user's speech reaction time. " +
-        "This allows the user to think faster and respond quicker in negotiations, and always have the last word.",
+      info: "Un implante cerebral conectivo que aumenta enormemente el tiempo de reacción del habla del usuario. Esto permite al usuario pensar más rápido y responder más rápido en las negociaciones, y siempre tener la última palabra.",
       charisma: 1.03,
       charisma_exp: 1.05,
       company_rep: 1.05,
@@ -2047,10 +1662,7 @@ export const Augmentations: Record<AugmentationName, Augmentation> = (() => {
     [AugmentationName.Xanipher]: {
       repCost: 8.75e5,
       moneyCost: 4.25e9,
-      info:
-        "A concoction of advanced nanobots that is orally ingested into the " +
-        "body. These nanobots induce physiological changes and significantly " +
-        "improve the body's functioning in all aspects.",
+      info: "Una mezcla de nanobots avanzados que se ingiere por vía oral en el cuerpo. Estos nanobots inducen cambios fisiológicos y mejoran significativamente el funcionamiento del cuerpo en todos los aspectos.",
       hacking: 1.2,
       strength: 1.2,
       defense: 1.2,
@@ -2071,11 +1683,8 @@ export const Augmentations: Record<AugmentationName, Augmentation> = (() => {
       isSpecial: true,
       repCost: Infinity,
       moneyCost: 1e12,
-      info:
-        "Zoë's Omnicerebrum Ënhancer for sleeves inserts an omnicerebrum into your sleeve. " +
-        "An omnicerebrum is a near perfect simulation of the human brain, allowing it to take advantage of a larger variety of augments. " +
-        "But you should know about this, BitRunner, since you have one of these yourself!",
-      stats: "Allows sleeves to benefit from Stanek's Gift, but is less powerful if several are installed.",
+      info: "El Omnicerebro Ënhancer de Zoë para mangas inserta un omnicerebro en tu manga. Un omnicerebro es una simulación casi perfecta del cerebro humano, que le permite aprovechar una mayor variedad de aumentos. Pero deberías saber esto, BitRunner, ¡ya que tú mismo tienes uno de estos!",
+      stats: "Permite que las mangas se beneficien del Regalo de Stanek, pero es menos potente si se instalan varios.",
       factions: [
         /*Technically in FactionNames.ChurchOfTheMachineGod but not really for display reasons */
       ],

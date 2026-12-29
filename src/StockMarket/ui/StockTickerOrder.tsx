@@ -37,7 +37,7 @@ export function StockTickerOrder(props: IProps): React.ReactElement {
 
   const order = props.order;
 
-  const posTxt = order.pos === PositionType.Long ? "Posici?n larga" : "Posici?n corta";
+  const posTxt = order.pos === PositionType.Long ? "Posición larga" : "Posición corta";
   const txt = (
     <>
       {orderTypeLabel(order.type)} - {posTxt} - {formatShares(order.shares)} @ <Money money={order.price} />

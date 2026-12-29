@@ -17,7 +17,7 @@ export function WireCuttingGame({ stage }: IProps): React.ReactElement {
     <>
       <Paper sx={{ display: "grid", justifyItems: "center", pb: 1 }}>
         <Typography variant="h4" sx={{ width: "75%", textAlign: "center" }}>
-          Cut the wires with the following properties! (keyboard 1 to 9)
+          ¡Corta los cables que cumplan las siguientes propiedades! (teclado 1 a 9)
         </Typography>
         {stage.questions.map((question, i) => (
           <Typography key={i}>{question.toString()}</Typography>

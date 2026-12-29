@@ -13,11 +13,11 @@ export function FavorInfo({ favor, boldLabel }: { favor: number; boldLabel?: boo
       title={
         <>
           <Typography>
-            Faction favor increases the rate at which you earn reputation for this faction by 1% per favor. Faction
-            favor is gained whenever you install an Augmentation. The amount of favor you gain depends on the total
-            amount of reputation you earned with this faction across all resets.
+            El favor de facción aumenta en un 1 % por favor la velocidad a la que ganas reputación para esta facción.
+            Ganas favor de facción cada vez que instalas un Aumento. La cantidad de favor que ganas depende de la
+            cantidad total de reputación que ganaste con esta facción en todos los reinicios.
           </Typography>
-          <Typography style={{ fontSize: "2rem" }}>r = Reputation gain</Typography>
+          <Typography style={{ fontSize: "2rem" }}>r = Ganancia de reputación</Typography>
           <MathNotationOutput notation={MathNotation.FavorBonus} />
         </>
       }

@@ -7,7 +7,7 @@ import { getBaseResearchTreeCopy, getProductIndustryResearchTreeCopy } from "./B
 export const IndustriesData: Record<IndustryType, CorpIndustryData> = {
   [IndustryType.Agriculture]: {
     startingCost: 40e9,
-    description: "Cultivate crops and breed livestock to produce food.",
+    description: "Cultiva cosechas y cría ganado para producir alimentos.",
     recommendStarting: true,
     realEstateFactor: 0.72,
     scienceFactor: 0.5,
@@ -22,7 +22,7 @@ export const IndustriesData: Record<IndustryType, CorpIndustryData> = {
   },
   [IndustryType.Refinery]: {
     startingCost: 50e9,
-    description: "Refine ore into usable metal.",
+    description: "Refina mineral en metal utilizable.",
     recommendStarting: true,
     realEstateFactor: 0.3,
     scienceFactor: 0.5,
@@ -37,7 +37,7 @@ export const IndustriesData: Record<IndustryType, CorpIndustryData> = {
   },
   [IndustryType.Chemical]: {
     startingCost: 70e9,
-    description: "Produce industrial chemicals.",
+    description: "Produce productos químicos industriales.",
     recommendStarting: false,
     realEstateFactor: 0.25,
     scienceFactor: 0.75,
@@ -52,11 +52,11 @@ export const IndustriesData: Record<IndustryType, CorpIndustryData> = {
   },
   [IndustryType.Computers]: {
     startingCost: 500e9,
-    description: "Develop and manufacture new computer hardware and networking infrastructures.",
+    description: "Desarrolla y fabrica nuevo hardware informático e infraestructuras de redes.",
     product: {
       name: "Product",
       verb: "Create",
-      desc: "Design and manufacture a new computer hardware product!",
+      desc: "¡Diseña y fabrica un nuevo producto de hardware informático!",
       ratingWeights: {
         quality: 0.15,
         performance: 0.25,
@@ -79,7 +79,7 @@ export const IndustriesData: Record<IndustryType, CorpIndustryData> = {
   },
   [IndustryType.Fishing]: {
     startingCost: 80e9,
-    description: "Produce food through the breeding and processing of fish and fish products.",
+    description: "Produce alimentos mediante la cría y el procesamiento de peces y productos pesqueros.",
     recommendStarting: false,
     realEstateFactor: 0.15,
     scienceFactor: 0.35,
@@ -94,11 +94,11 @@ export const IndustriesData: Record<IndustryType, CorpIndustryData> = {
   },
   [IndustryType.Restaurant]: {
     startingCost: 10e9,
-    description: "Create your own restaurants all around the world.",
+    description: "Crea tus propios restaurantes en todo el mundo.",
     product: {
       name: "Restaurant",
       verb: "Build",
-      desc: "Build and manage a new restaurant!",
+      desc: "¡Construye y gestiona un nuevo restaurante!",
       ratingWeights: {
         quality: 0.7,
         durability: 0.1,
@@ -118,11 +118,11 @@ export const IndustriesData: Record<IndustryType, CorpIndustryData> = {
   },
   [IndustryType.Healthcare]: {
     startingCost: 750e9,
-    description: "Create and manage hospitals.",
+    description: "Crea y gestiona hospitales.",
     product: {
       name: "Hospital",
       verb: "Build",
-      desc: "Build and manage a new hospital!",
+      desc: "¡Construye y gestiona un nuevo hospital!",
       ratingWeights: {
         quality: 0.4,
         performance: 0.1,
@@ -144,7 +144,7 @@ export const IndustriesData: Record<IndustryType, CorpIndustryData> = {
   },
   [IndustryType.Mining]: {
     startingCost: 300e9,
-    description: "Extract and process metals from the earth.",
+    description: "Extrae y procesa metales de la tierra.",
     recommendStarting: false,
     realEstateFactor: 0.3,
     scienceFactor: 0.26,
@@ -159,11 +159,11 @@ export const IndustriesData: Record<IndustryType, CorpIndustryData> = {
   },
   [IndustryType.Pharmaceutical]: {
     startingCost: 200e9,
-    description: "Discover, develop, and create new pharmaceutical drugs.",
+    description: "Descubre, desarrolla y crea nuevos fármacos farmacéuticos.",
     product: {
       name: "Drug",
       verb: "Develop",
-      desc: "Design and develop a new pharmaceutical drug!",
+      desc: "¡Diseña y desarrolla un nuevo fármaco farmacéutico!",
       ratingWeights: {
         quality: 0.2,
         performance: 0.2,
@@ -186,11 +186,11 @@ export const IndustriesData: Record<IndustryType, CorpIndustryData> = {
   },
   [IndustryType.RealEstate]: {
     startingCost: 600e9,
-    description: "Develop and manage real estate properties.",
+    description: "Desarrolla y gestiona propiedades inmobiliarias.",
     product: {
       name: "Property",
       verb: "Develop",
-      desc: "Develop a new piece of real estate property!",
+      desc: "¡Desarrolla una nueva propiedad inmobiliaria!",
       ratingWeights: {
         quality: 0.2,
         durability: 0.25,
@@ -212,11 +212,11 @@ export const IndustriesData: Record<IndustryType, CorpIndustryData> = {
   },
   [IndustryType.Robotics]: {
     startingCost: 1e12,
-    description: "Develop and create robots.",
+    description: "Desarrolla y crea robots.",
     product: {
       name: "Robot",
       verb: "Design",
-      desc: "Design and create a new robot or robotic system!",
+      desc: "¡Diseña y crea un nuevo robot o sistema robótico!",
       ratingWeights: {
         quality: 0.1,
         performance: 0.2,
@@ -239,11 +239,11 @@ export const IndustriesData: Record<IndustryType, CorpIndustryData> = {
   },
   [IndustryType.Software]: {
     startingCost: 25e9,
-    description: "Develop computer software and create AI Cores.",
+    description: "Desarrolla software informático y crea núcleos de IA.",
     product: {
       name: "Software",
       verb: "Develop",
-      desc: "Develop a new piece of software!",
+      desc: "¡Desarrolla un nuevo software!",
       ratingWeights: {
         quality: 0.2,
         performance: 0.2,
@@ -266,11 +266,11 @@ export const IndustriesData: Record<IndustryType, CorpIndustryData> = {
   },
   [IndustryType.Tobacco]: {
     startingCost: 20e9,
-    description: "Create and distribute tobacco and tobacco-related products.",
+    description: "Crea y distribuye tabaco y productos relacionados con el tabaco.",
     product: {
       name: "Product",
       verb: "Create",
-      desc: "Create a new tobacco product!",
+      desc: "¡Crea un nuevo producto de tabaco!",
       ratingWeights: {
         quality: 0.7,
         durability: 0.1,
@@ -290,7 +290,7 @@ export const IndustriesData: Record<IndustryType, CorpIndustryData> = {
   },
   [IndustryType.Water]: {
     startingCost: 150e9,
-    description: "Distribute water and provide wastewater services.",
+    description: "Distribuye agua y presta servicios de aguas residuales.",
     recommendStarting: false,
     realEstateFactor: 0.5,
     scienceFactor: 0.6,

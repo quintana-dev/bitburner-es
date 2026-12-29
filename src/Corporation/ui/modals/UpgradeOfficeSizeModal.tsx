@@ -76,9 +76,9 @@ export function UpgradeOfficeSizeModal(props: IProps): React.ReactElement {
 
   return (
     <Modal open={props.open} onClose={props.onClose}>
-      <Typography>Increase the size of your office space to fit additional employees!</Typography>
+      <Typography>¡Aumenta el tamaño de tu espacio de oficina para albergar más empleados!</Typography>
       <Box display="flex" alignItems="center">
-        <Typography>Upgrade size: </Typography>
+        <Typography>Mejorar tamaño: </Typography>
         <UpgradeSizeButton
           onClose={props.onClose}
           rerender={props.rerender}

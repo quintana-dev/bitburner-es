@@ -1,80 +1,80 @@
-# Corporation
+# Corporación
 
-Corporation is an interesting feature of Bitburner. It's the most profitable feature in the game, and it's so overpowered that many BitNodes tend to apply a penalty modifier. However, it's extremely complex and opaque for newbies. There are too many mechanisms that are intertwined with each other, so it's very easy to make a mistake, and that mistake can cripple your corporation. This documentation explains all the mechanisms that you need to know to build a successful corporation.
+La Corporación es una característica interesante de Bitburner. Es la característica más rentable del juego, y es tan desequilibrada que muchos BitNodes tienden a aplicar un modificador de penalización. Sin embargo, es extremadamente compleja y opaca para los novatos. Hay demasiados mecanismos entrelazados entre sí, por lo que es muy fácil cometer un error, y ese error puede paralizar tu corporación. Esta documentación explica todos los mecanismos que necesitas conocer para construir una corporación exitosa.
 
-The documentation is a bit long and intimidating at first glance, but you don't need to read all the sections below at once. I recommend that you read the first 4 sections. They are the most important sections for newbies. After that, you can read the following sections at your leisure.
+La documentación es un poco extensa e intimidante a primera vista, pero no necesitas leer todas las secciones siguientes de una vez. Recomiendo leer las 4 primeras secciones. Son las más importantes para los novatos. Después de eso, puedes leer las secciones siguientes con calma.
 
-## Contents
+## Contenido
 
-- [Basic gameplay and term](./corporation/basic-gameplay-and-term.md)
-  - Basic gameplay
-  - Term
-- [FAQ](./corporation/faq.md)
-- [Industry - Supply chain](./corporation/industry-supply-chain.md)
-  - Basic term
-  - Criterion
-  - Agriculture + Chemical + Tobacco
-  - Other product industries
-  - Conclusion
-- [General advice](./corporation/general-advice.md)
-  - Round 1
-  - Round 2
-  - Round 3+
-- [Unlocks - Upgrade - Research](./corporation/unlocks-upgrade-research.md)
-  - Unlocks
-  - Upgrade
-  - Research
-- [Warehouse](./corporation/warehouse.md)
-- [Boost material](./corporation/boost-material.md)
-  - Division production multiplier
-  - Optimizer
-  - Solution
-    - Lagrange multiplier method
-  - Proof
-  - Handle low storage space
-- [Division raw production](./corporation/division-raw-production.md)
-  - Definition
-  - Formula
-- [Office](./corporation/office.md)
-  - Basic information
-  - Upgrade
-  - Energy and morale
-  - Employee production by job
-  - Calculate employee's stat
-- [Quality](./corporation/quality.md)
-  - Basic term
+- [Juego básico y términos](./corporation/basic-gameplay-and-term.md)
+  - Juego básico
+  - Términos
+- [Preguntas frecuentes](./corporation/faq.md)
+- [Industria - Cadena de suministro](./corporation/industry-supply-chain.md)
+  - Términos básicos
+  - Criterios
+  - Agricultura + Química + Tabaco
+  - Otras industrias de productos
+  - Conclusión
+- [Consejos generales](./corporation/general-advice.md)
+  - Ronda 1
+  - Ronda 2
+  - Ronda 3+
+- [Desbloqueos - Mejoras - Investigación](./corporation/unlocks-upgrade-research.md)
+  - Desbloqueos
+  - Mejoras
+  - Investigación
+- [Almacén](./corporation/warehouse.md)
+- [Material de refuerzo](./corporation/boost-material.md)
+  - Multiplicador de producción de la división
+  - Optimizador
+  - Solución
+    - Método de los multiplicadores de Lagrange
+  - Demostración
+  - Manejar poco espacio de almacenamiento
+- [Producción bruta de la división](./corporation/division-raw-production.md)
+  - Definición
+  - Fórmula
+- [Oficina](./corporation/office.md)
+  - Información básica
+  - Mejora
+  - Energía y moral
+  - Producción del empleado por puesto
+  - Calcular la estadística del empleado
+- [Calidad](./corporation/quality.md)
+  - Términos básicos
   - Material
-  - Product
+  - Producto
 - [Smart Supply](./corporation/smart-supply.md)
-  - Logic
-  - Detect warehouse congestion
-- [Wilson Analytics – Advert](./corporation/wilson-analytics-advert.md)
-  - Awareness and popularity
+  - Lógica
+  - Detectar congestión del almacén
+- [Wilson Analytics — Anuncio](./corporation/wilson-analytics-advert.md)
+  - Reconocimiento y popularidad
   - Wilson Analytics
-  - Advert
-  - Advice
-- [Demand – Competition](./corporation/demand-competition.md)
-  - Usage
+  - Anuncio
+  - Consejos
+- [Demanda — Competencia](./corporation/demand-competition.md)
+  - Uso
   - Material
-  - Product
-- [Product](./corporation/product.md)
-  - Overview
-  - Formula
-  - Approximation value of product markup
-- [Optimal selling price – Market-TA2](./corporation/optimal-selling-price-market-ta2.md)
-  - Market price and markup limit
-  - Maximize sales volume
-  - Optimal selling price
-- [Financial statement](./corporation/financial-statement.md)
-  - Total assets
-  - Valuation
-  - Investment offer
-  - Dividend
-  - Shares
-- [Miscellany](./corporation/miscellany.md)
-  - Corporation's states
-  - Import and export
-  - Use mathematical library
+  - Producto
+- [Producto](./corporation/product.md)
+  - Descripción general
+  - Fórmula
+  - Valor aproximado del margen del producto
+- [Precio de venta óptimo — Market-TA2](./corporation/optimal-selling-price-market-ta2.md)
+  - Precio de mercado y límite de margen
+  - Maximizar el volumen de ventas
+  - Precio de venta óptimo
+- [Estado financiero](./corporation/financial-statement.md)
+  - Activos totales
+  - Valoración
+  - Oferta de inversión
+  - Dividendo
+  - Acciones
+- [Miscelánea](./corporation/miscellany.md)
+  - Estados de la corporación
+  - Importar y exportar
+  - Usar biblioteca matemática
     - Ceres Solver
-  - Noodles trick
-  - Dummy division
+  - Truco de los fideos
+  - División ficticia

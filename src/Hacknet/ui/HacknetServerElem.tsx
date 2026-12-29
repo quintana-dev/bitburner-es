@@ -49,7 +49,7 @@ export function HacknetServerElem(props: IProps): React.ReactElement {
   // Upgrade Level Button
   let upgradeLevelButton;
   if (node.level >= HacknetServerConstants.MaxLevel) {
-    upgradeLevelButton = <Button disabled>MAX LEVEL</Button>;
+    upgradeLevelButton = <Button disabled>NIVEL MÁX.</Button>;
   } else {
     let multiplier = 0;
     if (purchaseMult === "MAX") {
@@ -69,12 +69,12 @@ export function HacknetServerElem(props: IProps): React.ReactElement {
       <Tooltip
         title={
           <Typography>
-            +<HashRate hashes={modded_increase} /> (effective increase, taking current RAM usage into account)
+            +<HashRate hashes={modded_increase} /> (aumento efectivo, teniendo en cuenta el uso actual de RAM)
             <br />
             <span style={{ opacity: 0.5 }}>
               +<HashRate hashes={base_increase} />
             </span>{" "}
-            (base increase, attained when no script is running)
+            (aumento base, alcanzado cuando no se ejecuta ningún script)
           </Typography>
         }
       >
@@ -105,7 +105,7 @@ export function HacknetServerElem(props: IProps): React.ReactElement {
   // Upgrade RAM Button
   let upgradeRamButton;
   if (node.maxRam >= HacknetServerConstants.MaxRam) {
-    upgradeRamButton = <Button disabled>MAX RAM</Button>;
+    upgradeRamButton = <Button disabled>RAM MÁX.</Button>;
   } else {
     let multiplier = 0;
     if (purchaseMult === "MAX") {
@@ -138,12 +138,12 @@ export function HacknetServerElem(props: IProps): React.ReactElement {
       <Tooltip
         title={
           <Typography>
-            +<HashRate hashes={modded_increase} /> (effective increase, taking current RAM usage into account)
+            +<HashRate hashes={modded_increase} /> (aumento efectivo, teniendo en cuenta el uso actual de RAM)
             <br />
             <span style={{ opacity: 0.5 }}>
               +<HashRate hashes={base_increase} />
             </span>{" "}
-            (base increase, attained when no script is running)
+            (aumento base, alcanzado cuando no se ejecuta ningún script)
           </Typography>
         }
       >
@@ -166,7 +166,7 @@ export function HacknetServerElem(props: IProps): React.ReactElement {
   // Upgrade Cores Button
   let upgradeCoresButton;
   if (node.cores >= HacknetServerConstants.MaxCores) {
-    upgradeCoresButton = <Button disabled>MAX CORES</Button>;
+    upgradeCoresButton = <Button disabled>NÚCLEOS MÁX.</Button>;
   } else {
     let multiplier = 0;
     if (purchaseMult === "MAX") {
@@ -186,12 +186,12 @@ export function HacknetServerElem(props: IProps): React.ReactElement {
       <Tooltip
         title={
           <Typography>
-            +<HashRate hashes={modded_increase} /> (effective increase, taking current RAM usage into account)
+            +<HashRate hashes={modded_increase} /> (aumento efectivo, teniendo en cuenta el uso actual de RAM)
             <br />
             <span style={{ opacity: 0.5 }}>
               +<HashRate hashes={base_increase} />
             </span>{" "}
-            (base increase, attained when no script is running)
+            (aumento base, alcanzado cuando no se ejecuta ningún script)
           </Typography>
         }
       >
@@ -206,7 +206,7 @@ export function HacknetServerElem(props: IProps): React.ReactElement {
   // Upgrade Cache button
   let upgradeCacheButton;
   if (node.cache >= HacknetServerConstants.MaxCache) {
-    upgradeCacheButton = <Button disabled>MAX CACHE</Button>;
+    upgradeCacheButton = <Button disabled>CACHÉ MÁX.</Button>;
   } else {
     let multiplier = 0;
     if (purchaseMult === "MAX") {
@@ -254,16 +254,16 @@ export function HacknetServerElem(props: IProps): React.ReactElement {
           </TableRow>
           <TableRow>
             <TableCell>
-              <Typography>Production:</Typography>
+              <Typography>Producción:</Typography>
             </TableCell>
             <TableCell colSpan={2}>
               <Tooltip
                 title={
                   <Typography>
-                    <Hashes hashes={node.totalHashesGenerated} /> hashes produced by this server since last augment
-                    installation.
+                    <Hashes hashes={node.totalHashesGenerated} /> hashes producidos por este servidor desde la última
+                    instalación de aumentos.
                     <br />
-                    <HashRate hashes={node.hashRate} /> current production rate.
+                    <HashRate hashes={node.hashRate} /> tasa de producción actual.
                     <br />
                     <span style={{ opacity: 0.5 }}>
                       <HashRate
@@ -276,13 +276,14 @@ export function HacknetServerElem(props: IProps): React.ReactElement {
                         )}
                       />
                     </span>{" "}
-                    max production rate. (achieved when 100% RAM is allocated to it)
+                    tasa de producción máxima. (alcanzada cuando se le asigna el 100 % de la RAM)
                     <br />
                     {formatRam(node.ramUsed)} / {formatRam(node.maxRam)} (
-                    {Math.round((100 * node.ramUsed) / node.maxRam)}%) RAM allocated to script.
+                    {Math.round((100 * node.ramUsed) / node.maxRam)}%) de RAM asignada al script.
                     <br />
                     {formatRam(node.maxRam - node.ramUsed)} / {formatRam(node.maxRam)} (
-                    {Math.round((100 * (node.maxRam - node.ramUsed)) / node.maxRam)}%) RAM allocated to hash production.
+                    {Math.round((100 * (node.maxRam - node.ramUsed)) / node.maxRam)}%) de RAM asignada a la producción
+                    de hashes.
                   </Typography>
                 }
               >
@@ -294,7 +295,7 @@ export function HacknetServerElem(props: IProps): React.ReactElement {
           </TableRow>
           <TableRow>
             <TableCell>
-              <Typography>Hash Capacity:</Typography>
+              <Typography>Capacidad de hashes:</Typography>
             </TableCell>
             <TableCell colSpan={2}>
               <Typography>
@@ -304,7 +305,7 @@ export function HacknetServerElem(props: IProps): React.ReactElement {
           </TableRow>
           <TableRow>
             <TableCell>
-              <Typography>Level:</Typography>
+              <Typography>Nivel:</Typography>
             </TableCell>
             <TableCell>
               <Typography>{node.level}</Typography>
@@ -322,7 +323,7 @@ export function HacknetServerElem(props: IProps): React.ReactElement {
           </TableRow>
           <TableRow>
             <TableCell>
-              <Typography>Cores:</Typography>
+              <Typography>Núcleos:</Typography>
             </TableCell>
             <TableCell>
               <Typography>{node.cores}</Typography>
@@ -331,7 +332,7 @@ export function HacknetServerElem(props: IProps): React.ReactElement {
           </TableRow>
           <TableRow>
             <TableCell>
-              <Typography>Cache Level:</Typography>
+              <Typography>Nivel de caché:</Typography>
             </TableCell>
             <TableCell>
               <Typography>{node.cache}</Typography>

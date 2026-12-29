@@ -1,11 +1,11 @@
 # Bladeburners
 
-Bladeburner divisions were created internationally in the mid-21st century. Tasked with monitoring and "managing" rogue Synthoids, which may have blended into society and are sometimes considered a threat, working for Bladeburners gives access to powerful enhancements and a goal of destroying [BitNodes](bitnodes.md) by operating against increasingly strong Synthoid opposition.
+Las divisiones Bladeburner se crearon internacionalmente a mediados del siglo XXI. Encargadas de vigilizar y "gestionar" a los Synthoids rebeldes, que pueden haberse mezclado con la sociedad y a veces se consideran una amenaza, trabajar para los Bladeburners da acceso a poderosas mejoras y al objetivo de destruir [BitNodes](bitnodes.md) operando contra una oposición Synthoid cada vez más fuerte.
 
-## Bladeburner Skills:
+## Habilidades de Bladeburner:
 
-Designed to improve a human agent's capabilities beyond their natural limits, Bladeburner skills add a persistent bonus while in the [BitNode](bitnodes.md) where they were purchased. Bladeburner skills are purchased with Bladeburner skill points, not money.
+Diseñadas para mejorar las capacidades de un agente humano más allá de sus límites naturales, las habilidades de Bladeburner añaden una bonificación persistente mientras estés en el [BitNode](bitnodes.md) donde se compraron. Las habilidades de Bladeburner se compran con puntos de habilidad de Bladeburner, no con dinero.
 
-## Faction and Rank:
+## Facción y rango:
 
-Bladeburners also offer unique [Augmentations](../basic/augmentations.md) and a [Faction](factions.md) invite to agents who "put in the work" to gain a small amount of rank. While Bladeburner rank and skill points persist after any augmentation installs, faction reputation will be reset. Bladeburner faction reputation can only be gained through Bladeburner actions.
+Los Bladeburners también ofrecen [Aumentos](../basic/augmentations.md) únicos y una invitación a la [Facción](factions.md) a los agentes que "se esfuerzan" por ganar una pequeña cantidad de rango. Aunque el rango de Bladeburner y los puntos de habilidad persisten después de cualquier instalación de aumentos, la reputación de la facción se reiniciará. La reputación de la facción Bladeburner solo se puede ganar mediante acciones de Bladeburner.

@@ -42,14 +42,14 @@ function BulkPurchaseSection(props: IBPProps): React.ReactElement {
       setDisabled(true);
       return (
         <>
-          <Typography color={"error"}>Not enough warehouse space to purchase this amount</Typography>
+          <Typography color={"error"}>No hay suficiente espacio en el almacén para comprar esta cantidad</Typography>
         </>
       );
     } else if (isNaN(cost) || parsedAmt < 0) {
       setDisabled(true);
       return (
         <>
-          <Typography color={"error"}>Invalid input for Bulk Purchase amount</Typography>
+          <Typography color={"error"}>Valor no válido para la cantidad de compra al por mayor</Typography>
         </>
       );
     } else {
@@ -57,7 +57,7 @@ function BulkPurchaseSection(props: IBPProps): React.ReactElement {
       return (
         <>
           <Typography>
-            Purchasing {formatMatPurchaseAmount(parsedAmt)} of {props.mat.name} will cost <Money money={cost} />
+            Comprar {formatMatPurchaseAmount(parsedAmt)} de {props.mat.name} costará <Money money={cost} />
           </Typography>
         </>
       );
@@ -84,19 +84,19 @@ function BulkPurchaseSection(props: IBPProps): React.ReactElement {
   return (
     <>
       <Typography>
-        Enter the amount of {props.mat.name} you would like to bulk purchase. This purchases the specified amount
-        instantly (all at once).
+        Ingresa la cantidad de {props.mat.name} que quieres comprar al por mayor. Esto compra la cantidad especificada
+        al instante (todo de una vez).
       </Typography>
       <BulkPurchaseText warehouse={props.warehouse} mat={props.mat} amount={buyAmt} />
       <TextField
         value={buyAmt}
         onChange={onChange}
         type="number"
-        placeholder="Bulk Purchase amount"
+        placeholder="Cantidad de compra al por mayor"
         onKeyDown={onKeyDown}
       />
       <Button disabled={disabled} onClick={bulkPurchase}>
-        Confirm Bulk Purchase
+        Confirmar compra al por mayor
       </Button>
     </>
   );
@@ -142,24 +142,24 @@ export function PurchaseMaterialModal(props: IProps): React.ReactElement {
   return (
     <Modal open={props.open} onClose={props.onClose}>
       <Typography>
-        Enter the amount of {props.mat.name} you would like to purchase per second. This material's cost changes
-        constantly.
-        {props.disablePurchaseLimit ? " Note: Purchase amount is disabled as smart supply is enabled" : ""}
+        Ingresa la cantidad de {props.mat.name} que quieres comprar por segundo. El costo de este material cambia
+        constantemente.
+        {props.disablePurchaseLimit ? " Nota: La cantidad de compra está desactivada porque el suministro inteligente está activado" : ""}
       </Typography>
       <TextField
         value={buyAmt}
         onChange={onChange}
         autoFocus={true}
-        placeholder="Purchase amount"
+        placeholder="Cantidad de compra"
         type="number"
         disabled={props.disablePurchaseLimit}
         onKeyDown={onKeyDown}
       />
       <Button disabled={props.disablePurchaseLimit} onClick={purchaseMaterial}>
-        Confirm
+        Confirmar
       </Button>
       <Button disabled={props.disablePurchaseLimit} onClick={clearPurchase}>
-        Clear Purchase
+        Limpiar compra
       </Button>
       {<BulkPurchaseSection onClose={props.onClose} mat={props.mat} warehouse={props.warehouse} />}
     </Modal>

@@ -23,7 +23,7 @@ export const compression: Pick<
         "    aaaaabccc            ->  5a1b3c\n",
         "    aAaAaA               ->  1a1A1a1A1a1A\n",
         "    111112333            ->  511233\n",
-        "    zzzzzzzzzzzzzzzzzzz  ->  9z9z1z  (or 9z8z2z, etc.)",
+        "    zzzzzzzzzzzzzzzzzzz  ->  9z9z1z  (o 9z8z2z, etc.)",
       ].join(" ");
     },
     generate: (): string => {

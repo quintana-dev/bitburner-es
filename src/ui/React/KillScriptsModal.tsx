@@ -17,8 +17,10 @@ export function KillScriptsModal(props: IProps): React.ReactElement {
 
   return (
     <Modal open={props.open} onClose={props.onClose}>
-      <Typography>Forcefully kill all running scripts? This will also save your game and reload the game.</Typography>
-      <Button onClick={onClick}>KILL</Button>
+      <Typography>
+        ¿Forzar la detención de todos los scripts en ejecución? Esto también guardará tu partida y recargará el juego.
+      </Typography>
+      <Button onClick={onClick}>DETENER</Button>
     </Modal>
   );
 }

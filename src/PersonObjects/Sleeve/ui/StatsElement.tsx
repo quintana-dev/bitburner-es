@@ -39,7 +39,7 @@ export function StatsElement(props: IProps): React.ReactElement {
   return (
     <Table sx={{ display: "table", mb: 1, width: "100%" }}>
       <TableBody>
-        <StatsRow name="City" color={Settings.theme.primary} data={{ content: props.sleeve.city }} />
+        <StatsRow name="Ciudad" color={Settings.theme.primary} data={{ content: props.sleeve.city }} />
         <StatsRow
           name="HP"
           color={Settings.theme.hp}
@@ -48,38 +48,38 @@ export function StatsElement(props: IProps): React.ReactElement {
           }}
         />
         <StatsRow
-          name="Hacking"
+          name="Hackeo"
           color={Settings.theme.hack}
           data={{ level: props.sleeve.skills.hacking, exp: props.sleeve.exp.hacking }}
         />
         <StatsRow
-          name="Strength"
+          name="Fuerza"
           color={Settings.theme.combat}
           data={{ level: props.sleeve.skills.strength, exp: props.sleeve.exp.strength }}
         />
         <StatsRow
-          name="Defense"
+          name="Defensa"
           color={Settings.theme.combat}
           data={{ level: props.sleeve.skills.defense, exp: props.sleeve.exp.defense }}
         />
         <StatsRow
-          name="Dexterity"
+          name="Destreza"
           color={Settings.theme.combat}
           data={{ level: props.sleeve.skills.dexterity, exp: props.sleeve.exp.dexterity }}
         />
         <StatsRow
-          name="Agility"
+          name="Agilidad"
           color={Settings.theme.combat}
           data={{ level: props.sleeve.skills.agility, exp: props.sleeve.exp.agility }}
         />
         <StatsRow
-          name="Charisma"
+          name="Carisma"
           color={Settings.theme.cha}
           data={{ level: props.sleeve.skills.charisma, exp: props.sleeve.exp.charisma }}
         />
         {props.sleeve.skills.intelligence > 0 && (
           <StatsRow
-            name="Intelligence"
+            name="Inteligencia"
             color={Settings.theme.int}
             data={{ level: props.sleeve.skills.intelligence, exp: props.sleeve.exp.intelligence }}
           />
@@ -95,12 +95,12 @@ export function StatsElement(props: IProps): React.ReactElement {
           data={{ content: formatSleeveShock(props.sleeve.shock) }}
         />
         <StatsRow
-          name="Sync"
+          name="Sincronización"
           color={Settings.theme.primary}
           data={{ content: formatSleeveSynchro(props.sleeve.sync) }}
         />
         <StatsRow
-          name="Memory"
+          name="Memoria"
           color={Settings.theme.primary}
           data={{ content: formatSleeveMemory(props.sleeve.memory) }}
         />
@@ -116,38 +116,38 @@ export function EarningsElement(props: IProps): React.ReactElement {
   if (isSleeveCrimeWork(props.sleeve.currentWork)) {
     const gains = props.sleeve.currentWork.getExp(props.sleeve);
     data = [
-      [`Money:`, <Money key="money" money={gains.money} />],
-      [`Hacking Exp:`, `${formatExp(gains.hackExp)}`],
-      [`Strength Exp:`, `${formatExp(gains.strExp)}`],
-      [`Defense Exp:`, `${formatExp(gains.defExp)}`],
-      [`Dexterity Exp:`, `${formatExp(gains.dexExp)}`],
-      [`Agility Exp:`, `${formatExp(gains.agiExp)}`],
-      [`Charisma Exp:`, `${formatExp(gains.chaExp)}`],
+      [`Dinero:`, <Money key="money" money={gains.money} />],
+      [`Exp. de hackeo:`, `${formatExp(gains.hackExp)}`],
+      [`Exp. de fuerza:`, `${formatExp(gains.strExp)}`],
+      [`Exp. de defensa:`, `${formatExp(gains.defExp)}`],
+      [`Exp. de destreza:`, `${formatExp(gains.dexExp)}`],
+      [`Exp. de agilidad:`, `${formatExp(gains.agiExp)}`],
+      [`Exp. de carisma:`, `${formatExp(gains.chaExp)}`],
     ];
   }
   if (isSleeveClassWork(props.sleeve.currentWork)) {
     const rates = props.sleeve.currentWork.calculateRates(props.sleeve);
     data = [
-      [`Money:`, <MoneyRate key="money-rate" money={CYCLES_PER_SEC * rates.money} />],
-      [`Hacking Exp:`, `${formatExp(CYCLES_PER_SEC * rates.hackExp)} / sec`],
-      [`Strength Exp:`, `${formatExp(CYCLES_PER_SEC * rates.strExp)} / sec`],
-      [`Defense Exp:`, `${formatExp(CYCLES_PER_SEC * rates.defExp)} / sec`],
-      [`Dexterity Exp:`, `${formatExp(CYCLES_PER_SEC * rates.dexExp)} / sec`],
-      [`Agility Exp:`, `${formatExp(CYCLES_PER_SEC * rates.agiExp)} / sec`],
-      [`Charisma Exp:`, `${formatExp(CYCLES_PER_SEC * rates.chaExp)} / sec`],
+      [`Dinero:`, <MoneyRate key="money-rate" money={CYCLES_PER_SEC * rates.money} />],
+      [`Exp. de hackeo:`, `${formatExp(CYCLES_PER_SEC * rates.hackExp)} / s`],
+      [`Exp. de fuerza:`, `${formatExp(CYCLES_PER_SEC * rates.strExp)} / s`],
+      [`Exp. de defensa:`, `${formatExp(CYCLES_PER_SEC * rates.defExp)} / s`],
+      [`Exp. de destreza:`, `${formatExp(CYCLES_PER_SEC * rates.dexExp)} / s`],
+      [`Exp. de agilidad:`, `${formatExp(CYCLES_PER_SEC * rates.agiExp)} / s`],
+      [`Exp. de carisma:`, `${formatExp(CYCLES_PER_SEC * rates.chaExp)} / s`],
     ];
   }
   if (isSleeveFactionWork(props.sleeve.currentWork)) {
     const rates = props.sleeve.currentWork.getExpRates(props.sleeve);
     const repGain = props.sleeve.currentWork.getReputationRate(props.sleeve);
     data = [
-      [`Hacking Exp:`, `${formatExp(CYCLES_PER_SEC * rates.hackExp)} / sec`],
-      [`Strength Exp:`, `${formatExp(CYCLES_PER_SEC * rates.strExp)} / sec`],
-      [`Defense Exp:`, `${formatExp(CYCLES_PER_SEC * rates.defExp)} / sec`],
-      [`Dexterity Exp:`, `${formatExp(CYCLES_PER_SEC * rates.dexExp)} / sec`],
-      [`Agility Exp:`, `${formatExp(CYCLES_PER_SEC * rates.agiExp)} / sec`],
-      [`Charisma Exp:`, `${formatExp(CYCLES_PER_SEC * rates.chaExp)} / sec`],
-      [`Reputation:`, <ReputationRate key="reputation-rate" reputation={CYCLES_PER_SEC * repGain} />],
+      [`Exp. de hackeo:`, `${formatExp(CYCLES_PER_SEC * rates.hackExp)} / s`],
+      [`Exp. de fuerza:`, `${formatExp(CYCLES_PER_SEC * rates.strExp)} / s`],
+      [`Exp. de defensa:`, `${formatExp(CYCLES_PER_SEC * rates.defExp)} / s`],
+      [`Exp. de destreza:`, `${formatExp(CYCLES_PER_SEC * rates.dexExp)} / s`],
+      [`Exp. de agilidad:`, `${formatExp(CYCLES_PER_SEC * rates.agiExp)} / s`],
+      [`Exp. de carisma:`, `${formatExp(CYCLES_PER_SEC * rates.chaExp)} / s`],
+      [`Reputación:`, <ReputationRate key="reputation-rate" reputation={CYCLES_PER_SEC * repGain} />],
     ];
   }
 
@@ -156,14 +156,14 @@ export function EarningsElement(props: IProps): React.ReactElement {
     if (job) {
       const rates = props.sleeve.currentWork.getGainRates(props.sleeve, job);
       data = [
-        [`Money:`, <MoneyRate key="money-rate" money={CYCLES_PER_SEC * rates.money} />],
-        [`Hacking Exp:`, `${formatExp(CYCLES_PER_SEC * rates.hackExp)} / sec`],
-        [`Strength Exp:`, `${formatExp(CYCLES_PER_SEC * rates.strExp)} / sec`],
-        [`Defense Exp:`, `${formatExp(CYCLES_PER_SEC * rates.defExp)} / sec`],
-        [`Dexterity Exp:`, `${formatExp(CYCLES_PER_SEC * rates.dexExp)} / sec`],
-        [`Agility Exp:`, `${formatExp(CYCLES_PER_SEC * rates.agiExp)} / sec`],
-        [`Charisma Exp:`, `${formatExp(CYCLES_PER_SEC * rates.chaExp)} / sec`],
-        [`Reputation:`, <ReputationRate key="reputation-rate" reputation={CYCLES_PER_SEC * rates.reputation} />],
+        [`Dinero:`, <MoneyRate key="money-rate" money={CYCLES_PER_SEC * rates.money} />],
+        [`Exp. de hackeo:`, `${formatExp(CYCLES_PER_SEC * rates.hackExp)} / s`],
+        [`Exp. de fuerza:`, `${formatExp(CYCLES_PER_SEC * rates.strExp)} / s`],
+        [`Exp. de defensa:`, `${formatExp(CYCLES_PER_SEC * rates.defExp)} / s`],
+        [`Exp. de destreza:`, `${formatExp(CYCLES_PER_SEC * rates.dexExp)} / s`],
+        [`Exp. de agilidad:`, `${formatExp(CYCLES_PER_SEC * rates.agiExp)} / s`],
+        [`Exp. de carisma:`, `${formatExp(CYCLES_PER_SEC * rates.chaExp)} / s`],
+        [`Reputación:`, <ReputationRate key="reputation-rate" reputation={CYCLES_PER_SEC * rates.reputation} />],
       ];
     }
   }
@@ -174,7 +174,7 @@ export function EarningsElement(props: IProps): React.ReactElement {
         <TableRow>
           <TableCell classes={{ root: classes.cellNone }}>
             <Typography variant="h6">
-              Earnings {props.sleeve.storedCycles > 50 ? "(Boosted by bonus time)" : ""}
+              Ganancias {props.sleeve.storedCycles > 50 ? "(Impulsadas por tiempo extra)" : ""}
             </Typography>
           </TableCell>
         </TableRow>

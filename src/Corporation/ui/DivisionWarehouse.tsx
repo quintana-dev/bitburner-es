@@ -118,39 +118,39 @@ function WarehouseRoot(props: WarehouseProps): React.ReactElement {
   }
 
   if (breakdownItems.length > 0) {
-    breakdownItems.unshift(["", "Size", "Units", "Total Space"]);
+    breakdownItems.unshift(["", "Tamaño", "Unidades", "Espacio total"]);
   }
 
   const breakdown =
-    breakdownItems.length > 0 ? <StatsTable rows={breakdownItems} paddingLeft="1em" /> : <>No items in storage.</>;
+    breakdownItems.length > 0 ? <StatsTable rows={breakdownItems} paddingLeft="1em" /> : <>No hay artículos en almacenamiento.</>;
 
   return (
     <Paper>
       <Box display="flex" alignItems="center">
         <Tooltip title={breakdown}>
           <Typography color={props.warehouse.sizeUsed >= props.warehouse.size ? "error" : "primary"}>
-            Storage space: {formatBigNumber(props.warehouse.sizeUsed)} / {formatBigNumber(props.warehouse.size)}
+            Espacio de almacenamiento: {formatBigNumber(props.warehouse.sizeUsed)} / {formatBigNumber(props.warehouse.size)}
           </Typography>
         </Tooltip>
       </Box>
 
       <ButtonWithTooltip
-        disabledTooltip={canAffordUpgrade ? "" : "Insufficient corporation funds"}
+        disabledTooltip={canAffordUpgrade ? "" : "Fondos insuficientes de la corporación"}
         onClick={upgradeWarehouseOnClick}
       >
-        Upgrade Warehouse Size -&nbsp;
+        Mejorar tamaño del almacén -&nbsp;
         <MoneyCost money={sizeUpgradeCost} corp={corp} />
       </ButtonWithTooltip>
 
-      <Typography>This industry uses the following equation for its production: </Typography>
+      <Typography>Esta industria usa la siguiente ecuación para su producción: </Typography>
       <br />
       <Typography>
         <IndustryProductEquation key={division.name} division={division} />
       </Typography>
       <br />
       <Typography>
-        To get started with production, purchase your required materials or import them from another of your company's
-        divisions.
+        Para comenzar con la producción, compra los materiales requeridos o impórtalos desde otra de las divisiones
+        de tu empresa.
       </Typography>
       <br />
       <Typography style={{ whiteSpace: "pre-wrap" }} className={classes.retainHeight}>
@@ -158,7 +158,7 @@ function WarehouseRoot(props: WarehouseProps): React.ReactElement {
       </Typography>
       {corp.unlocks.has(CorpUnlockName.SmartSupply) && (
         <>
-          <Button onClick={() => setSmartSupplyOpen(true)}>Configure Smart Supply</Button>
+          <Button onClick={() => setSmartSupplyOpen(true)}>Configurar suministro inteligente</Button>
           <SmartSupplyModal
             open={smartSupplyOpen}
             onClose={() => setSmartSupplyOpen(false)}
@@ -190,7 +190,7 @@ interface IEmptyProps {
 function EmptyWarehouse(props: IEmptyProps): React.ReactElement {
   const corp = useCorporation();
   const division = useDivision();
-  const disabledText = corp.funds < corpConstants.warehouseInitialCost ? "Insufficient corporation funds" : "";
+  const disabledText = corp.funds < corpConstants.warehouseInitialCost ? "Fondos insuficientes de la corporación" : "";
   function newWarehouse(): void {
     if (disabledText) return;
     purchaseWarehouse(corp, division, props.city);
@@ -199,7 +199,7 @@ function EmptyWarehouse(props: IEmptyProps): React.ReactElement {
   return (
     <Paper>
       <ButtonWithTooltip onClick={newWarehouse} disabledTooltip={disabledText}>
-        Purchase Warehouse (
+        Comprar almacén (
         <MoneyCost money={corpConstants.warehouseInitialCost} corp={corp} />)
       </ButtonWithTooltip>
     </Paper>

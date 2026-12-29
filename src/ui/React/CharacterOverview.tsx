@@ -74,7 +74,7 @@ export function Val({ name, color }: ValProps): React.ReactElement {
   if (name === "Int" && Player.bitNodeOptions.intelligenceOverride !== undefined) {
     return (
       <Tooltip
-        title={`Persistent Intelligence: ${formatSkill(
+        title={`Inteligencia persistente: ${formatSkill(
           Player.calculateSkill(Player.persistentIntelligenceData.exp, 1),
         )}`}
       >
@@ -190,7 +190,7 @@ export function CharacterOverview({ parentOpen, save, killScripts }: OverviewPro
       </Table>
       <Box sx={{ display: "flex", borderTop: `1px solid ${Settings.theme.welllight}` }}>
         <Box sx={{ display: "flex", flex: 1, justifyContent: "flex-start", alignItems: "center" }}>
-          <IconButton aria-label="save game" onClick={save}>
+          <IconButton aria-label="guardar partida" onClick={save}>
             <Tooltip title={Settings.AutosaveInterval !== 0 ? "Guardar partida" : "Guardar partida (¡el autoguardado está desactivado!)"}>
               <SaveIcon color={Settings.AutosaveInterval !== 0 ? "primary" : "error"} />
             </Tooltip>
@@ -198,7 +198,7 @@ export function CharacterOverview({ parentOpen, save, killScripts }: OverviewPro
         </Box>
         <RemoteFileApiConnectionStatus showIcon={true} />
         <Box sx={{ display: "flex", flex: 1, justifyContent: "flex-end", alignItems: "center" }}>
-          <IconButton aria-label="kill all scripts" onClick={() => setKillOpen(true)}>
+          <IconButton aria-label="detener todos los scripts" onClick={() => setKillOpen(true)}>
             <Tooltip title="Detener todos los scripts en ejecución">
               <ClearAllIcon color="error" />
             </Tooltip>

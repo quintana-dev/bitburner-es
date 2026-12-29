@@ -96,7 +96,7 @@ export function InfiltrationRoot(): React.ReactElement {
     // fix this state.
     return (
       <div style={{ display: "flex", alignItems: "center", justifyContent: "center", height: "calc(100vh - 16px)" }}>
-        <Typography variant="h2">Not currently infiltrating!</Typography>
+        <Typography variant="h2">¡No estás infiltrado en este momento!</Typography>
       </div>
     );
   }
@@ -113,11 +113,11 @@ export function InfiltrationRoot(): React.ReactElement {
           <Paper sx={{ p: 1, mb: 1, display: "grid", justifyItems: "center", gap: 1 }}>
             {!(state.stage instanceof VictoryModel) && (
               <Button sx={{ width: "100%" }} onClick={cancel}>
-                Cancel Infiltration
+                Cancelar infiltración
               </Button>
             )}
             <Typography variant="h5">
-              Level {state.level} / {state.maxLevel}
+              Nivel {state.level} / {state.maxLevel}
             </Typography>
             <Progress results={state.results} />
           </Paper>

@@ -16,20 +16,20 @@ export function SleeveRoot(): React.ReactElement {
   return (
     <>
       <Container disableGutters maxWidth="md" sx={{ mx: 0 }}>
-        <Typography variant="h4">Sleeves</Typography>
+        <Typography variant="h4">Mangas</Typography>
         <Typography>
-          Duplicate Sleeves are MK-V Synthoids (synthetic androids) into which your consciousness has been copied. In
-          other words, these Synthoids contain a perfect duplicate of your mind.
+          Las Mangas Duplicadas son Synthoids MK-V (androides sintéticos) en los que se ha copiado tu conciencia. En
+          otras palabras, estos Synthoids contienen un duplicado perfecto de tu mente.
           <br />
           <br />
-          Sleeves can be used to perform different tasks simultaneously.
+          Las mangas se pueden usar para realizar distintas tareas simultáneamente.
           <br />
           <br />
         </Typography>
         {Player.bitNodeOptions.disableSleeveExpAndAugmentation && (
           <Typography color={Settings.theme.warning}>
-            You enabled the "Disable Sleeves' experience and augmentation" option. Your sleeves will not gain
-            experience, and they won't be able to install augmentations.
+            Has activado la opción "Desactivar experiencia y aumentos de las Mangas". Tus mangas no ganarán experiencia
+            y no podrán instalar aumentos.
             <br />
             <br />
           </Typography>

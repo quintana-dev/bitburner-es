@@ -43,18 +43,18 @@ export function ProductElem(props: IProductProps): React.ReactElement {
     if (typeof desiredSellAmount === "string") {
       sellButtonText = (
         <>
-          Sell ({formatBigNumber(cityData.actualSellAmount)}/{desiredSellAmount})
+          Vender ({formatBigNumber(cityData.actualSellAmount)}/{desiredSellAmount})
         </>
       );
     } else {
       sellButtonText = (
         <>
-          Sell ({formatBigNumber(cityData.actualSellAmount)}/{formatBigNumber(desiredSellAmount)})
+          Vender ({formatBigNumber(cityData.actualSellAmount)}/{formatBigNumber(desiredSellAmount)})
         </>
       );
     }
   } else {
-    sellButtonText = <>Sell (0.000/0.000)</>;
+    sellButtonText = <>Vender (0.000/0.000)</>;
   }
 
   sellButtonText = (
@@ -65,18 +65,18 @@ export function ProductElem(props: IProductProps): React.ReactElement {
   // Limit Production button
   const productionLimit = cityData.productionLimit;
   const limitProductionButtonText =
-    "Limit Production" + (productionLimit !== null ? " (" + formatBigNumber(productionLimit) + ")" : "");
+    "Limitar producción" + (productionLimit !== null ? " (" + formatBigNumber(productionLimit) + ")" : "");
 
   return (
     <Paper>
       {!product.finished ? (
         <>
           <Typography>
-            Designing {product.name} (req. Operations/Engineers in {product.creationCity})...
+            Diseñando {product.name} (requiere Operaciones/Ingenieros en {product.creationCity})...
           </Typography>
           <br />
-          <Typography>{formatPercent(product.developmentProgress / 100, 2)} complete</Typography>
-          <Button onClick={() => setCancelOpen(true)}>Cancel</Button>
+          <Typography>{formatPercent(product.developmentProgress / 100, 2)} completado</Typography>
+          <Button onClick={() => setCancelOpen(true)}>Cancelar</Button>
           <CancelProductModal
             product={product}
             rerender={props.rerender}
@@ -91,8 +91,8 @@ export function ProductElem(props: IProductProps): React.ReactElement {
               title={
                 <StatsTable
                   rows={[
-                    ["Prod:", formatBigNumber(cityData.productionAmount)],
-                    ["Sell:", formatBigNumber(-cityData.actualSellAmount || 0)],
+                    ["Prod.:", formatBigNumber(cityData.productionAmount)],
+                    ["Venta:", formatBigNumber(-cityData.actualSellAmount || 0)],
                   ]}
                 />
               }
@@ -107,36 +107,36 @@ export function ProductElem(props: IProductProps): React.ReactElement {
             <Tooltip
               title={
                 <Typography>
-                  Effective rating is calculated from product rating and the quality of materials used <br />
-                  Rating: {formatBigNumber(product.rating)} <br /> <br />
-                  Quality: {formatBigNumber(product.stats.quality)} <br />
-                  Performance: {formatBigNumber(product.stats.performance)} <br />
-                  Durability: {formatBigNumber(product.stats.durability)} <br />
-                  Reliability: {formatBigNumber(product.stats.reliability)} <br />
-                  Aesthetics: {formatBigNumber(product.stats.aesthetics)} <br />
-                  Features: {formatBigNumber(product.stats.features)}
+                  La calificación efectiva se calcula a partir de la calificación del producto y la calidad de los materiales usados <br />
+                  Calificación: {formatBigNumber(product.rating)} <br /> <br />
+                  Calidad: {formatBigNumber(product.stats.quality)} <br />
+                  Rendimiento: {formatBigNumber(product.stats.performance)} <br />
+                  Durabilidad: {formatBigNumber(product.stats.durability)} <br />
+                  Fiabilidad: {formatBigNumber(product.stats.reliability)} <br />
+                  Estética: {formatBigNumber(product.stats.aesthetics)} <br />
+                  Características: {formatBigNumber(product.stats.features)}
                   {corp.unlocks.has(CorpUnlockName.MarketResearchDemand) && (
                     <>
                       <br />
-                      {"Demand: " + formatBigNumber(product.demand)}
+                      {"Demanda: " + formatBigNumber(product.demand)}
                     </>
                   )}
                   {corp.unlocks.has(CorpUnlockName.MarketDataCompetition) && (
                     <>
                       <br />
-                      {"Competition: " + formatBigNumber(product.competition)}
+                      {"Competencia: " + formatBigNumber(product.competition)}
                     </>
                   )}
                 </Typography>
               }
             >
-              <Typography>Effective rating: {formatBigNumber(cityData.effectiveRating)}</Typography>
+              <Typography>Calificación efectiva: {formatBigNumber(cityData.effectiveRating)}</Typography>
             </Tooltip>
           </Box>
           <Box display="flex">
-            <Tooltip title={<Typography>An estimate of the material cost it takes to create this Product.</Typography>}>
+            <Tooltip title={<Typography>Una estimación del costo de materiales necesarios para crear este producto.</Typography>}>
               <Typography>
-                Est. Production Cost: <Money money={cityData.productionCost / corpConstants.baseProductProfitMult} />
+                Costo de producción est.: <Money money={cityData.productionCost / corpConstants.baseProductProfitMult} />
               </Typography>
             </Tooltip>
           </Box>
@@ -144,17 +144,17 @@ export function ProductElem(props: IProductProps): React.ReactElement {
             <Tooltip
               title={
                 <Typography>
-                  An estimate of how much consumers are willing to pay for this product. Setting the sale price above
-                  this may result in less sales. Setting the sale price below this may result in more sales.
+                  Una estimación de cuánto están dispuestos a pagar los consumidores por este producto. Fijar el precio
+                  de venta por encima de esto puede reducir las ventas. Fijarlo por debajo puede aumentar las ventas.
                 </Typography>
               }
             >
               <Typography>
-                Est. Market Price: <Money money={cityData.productionCost} />
+                Precio de mercado est.: <Money money={cityData.productionCost} />
               </Typography>
             </Tooltip>
           </Box>
-          <Button onClick={() => setDiscontinueOpen(true)}>Discontinue</Button>
+          <Button onClick={() => setDiscontinueOpen(true)}>Descontinuar</Button>
           <DiscontinueProductModal
             product={product}
             rerender={props.rerender}

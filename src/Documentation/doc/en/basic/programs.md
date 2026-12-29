@@ -1,16 +1,16 @@
-## Programs
+## Programas
 
-In Bitburner "Programs" refer specifically to the list of `.exe` files found in the Programs tab of the side menu.
+En Bitburner, "Programas" se refiere específicamente a la lista de archivos `.exe` que se encuentran en la pestaña Programs del menú lateral.
 
-Unlike [scripts](scripts.md) you write for yourself with JavaScript, Programs are supplied to you by Bitburner and are only "programs" in name; they do not require or allow you to access actual lines of code. Instead once you have a Program you will be able to use it directly as a function in the [Terminal](terminal.md) or scripts.
+A diferencia de los [scripts](scripts.md) que escribes tú mismo con JavaScript, los Programas te los proporciona Bitburner y solo son "programas" de nombre; no requieren ni te permiten acceder a líneas de código reales. En cambio, una vez que tienes un Programa, podrás usarlo directamente como una función en la [Terminal](terminal.md) o en scripts.
 
     [n00dles /]>  run BruteSSH.exe
     [n00dles /]>  scan-analyze 10
 
-or
+o
 
     ns.sqlinject("n00dles")
 
-After meeting the [Hacking Skill level](stats.md) threshold shown on each Program, you have the option to Create Program, allowing you to do that as a focused or unfocused activity. The time needed to create a Program generally increases with their level requirement, and scales with your [stats](stats.md).
+Después de alcanzar el umbral de [Nivel de Habilidad de Hackeo](stats.md) que se muestra en cada Programa, tienes la opción de Crear Programa, lo que te permite hacerlo como una actividad con foco o sin foco. El tiempo necesario para crear un Programa generalmente aumenta con su requisito de nivel y escala con tus [estadísticas](stats.md).
 
-Alternatively, you may also find the same Programs available for purchase by connecting to the in-game `Darkweb`, accessed after finding a tech store in a City and purchasing Tor [("The Onion Router")](<https://en.wikipedia.org/wiki/Tor_(network)>).
+Como alternativa, también puedes encontrar los mismos Programas disponibles para comprar conectándote a la `Darkweb` del juego, a la que se accede después de encontrar una tienda de tecnología en una Ciudad y comprar Tor [("The Onion Router")](<https://en.wikipedia.org/wiki/Tor_(network)>).

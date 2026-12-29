@@ -1,66 +1,66 @@
-Below are some of the stats that will increase with play and reset during augmentation installs as you progress through the game.
-Your stats can be found in the Overview panel, the Stats subpage of the side menu, or with API methods like `ns.getPlayer()`.
+A continuación se muestran algunas de las estadísticas que aumentarán con el juego y se reiniciarán durante las instalaciones de aumentos a medida que avanzas en el juego.
+Puedes encontrar tus estadísticas en el panel Resumen, en la subpágina Estadísticas del menú lateral o con métodos de la API como `ns.getPlayer()`.
 
-## Hack Skill
+## Habilidad de Hackeo
 
-For many aspects of Bitburner, increasing your Hack skill will be an important goal. Primarily affected by the efficiency of your hacking strategies, you will also be offered [Augmentations](augmentations.md) that greatly enhance your Hack Skill level and how effective its results are.
+Para muchos aspectos de Bitburner, aumentar tu habilidad de Hackeo será un objetivo importante. Se ve afectada principalmente por la eficiencia de tus estrategias de hackeo, pero también se te ofrecerán [Aumentos](augmentations.md) que mejoran enormemente tu nivel de Habilidad de Hackeo y la efectividad de sus resultados.
 
-Affects:
+Afecta a:
 
-- Time needed to execute `hack`, `grow`, or `weaken` and similar methods
-- Your chance to successfully hack a server
-- Percent of a server's money stolen when hacking it
-- Success rate of certain [crimes](crimes.md)
-- Time needed to create a [Program](programs.md)
-- [Faction](factions.md) [Reputation](reputation.md) gain when carrying out Hacking Contracts or Field Work
-- [Company](companies.md) [Reputation](reputation.md) gain for certain jobs
+- El tiempo necesario para ejecutar `hack`, `grow` o `weaken` y métodos similares
+- Tu probabilidad de hackear un servidor con éxito
+- El porcentaje del dinero de un servidor que robas al hackearlo
+- La tasa de éxito de ciertos [crímenes](crimes.md)
+- El tiempo necesario para crear un [Programa](programs.md)
+- La ganancia de [Reputación](reputation.md) de [Facción](factions.md) al realizar Contratos de Hackeo o Trabajo de Campo
+- La ganancia de [Reputación](reputation.md) de [Empresa](companies.md) para ciertos empleos
 
-Gain Hack experience by:
+Gana experiencia de Hackeo mediante:
 
-- Manually hacking servers through the [Terminal](terminal.md)
-- Using `ns.hack()`, `ns.grow()`, or `ns.weaken()` through scripts
-- Committing certain [crimes](crimes.md)
-- Carrying out Hacking Contracts or doing Field work for [Factions](factions.md)
-- Some [Company](companies.md) jobs and other types of work
-- Studying at a university
+- Hackear servidores manualmente a través de la [Terminal](terminal.md)
+- Usar `ns.hack()`, `ns.grow()` o `ns.weaken()` mediante scripts
+- Cometer ciertos [crímenes](crimes.md)
+- Realizar Contratos de Hackeo o Trabajo de Campo para [Facciones](factions.md)
+- Algunos empleos de [Empresa](companies.md) y otros tipos de trabajo
+- Estudiar en una universidad
 
-## Combat Skills
+## Habilidades de Combate
 
-### Strength, Defense, Dexterity, and Agility
+### Fuerza, Defensa, Destreza y Agilidad
 
-These represent your physical skill and attributes, including your ability to sneak, inflict or endure damage, and pull off high precision tasks. Similar to your Hack skill, you will be offered [Faction](factions.md) [Augmentations](augmentations.md) to multiplicatively enhance your Combat Skills and exp gain.
+Estas representan tu habilidad y atributos físicos, incluida tu capacidad para moverte sigilosamente, infligir o soportar daño y realizar tareas de alta precisión. Al igual que con tu habilidad de Hackeo, se te ofrecerán [Aumentos](augmentations.md) de [Facción](factions.md) para mejorar de forma multiplicativa tus Habilidades de Combate y la ganancia de experiencia.
 
-Affects:
+Afecta a:
 
-- HP scales with Defense. Infiltration and some jobs may cause you to take damage.
-- Success rate of certain [crimes](crimes.md)
-- [Faction](factions.md) [Reputation](reputation.md) gain for Security and Field Work
-- [Company](companies.md) [Reputation](reputation.md) gain for certain jobs
+- Los HP escalan con la Defensa. La infiltración y algunos empleos pueden hacer que recibas daño.
+- La tasa de éxito de ciertos [crímenes](crimes.md)
+- La ganancia de [Reputación](reputation.md) de [Facción](factions.md) por Trabajo de Seguridad y de Campo
+- La ganancia de [Reputación](reputation.md) de [Empresa](companies.md) para ciertos empleos
 
-Gain experience by:
+Gana experiencia mediante:
 
-- Working out at a gym
-- Committing certain [crimes](crimes.md)
-- Doing Security or Field Work for a [Faction](factions.md)
-- Working certain jobs at a [Company](companies.md)
+- Entrenar en un gimnasio
+- Cometer ciertos [crímenes](crimes.md)
+- Realizar Trabajo de Seguridad o de Campo para una [Facción](factions.md)
+- Trabajar en ciertos empleos en una [Empresa](companies.md)
 
-## Charisma
+## Carisma
 
-Rarely as useful as Hacking and Physical skills, Charisma can help get a company job, gain trust, or calm chaos in social situations.
+Aunque rara vez es tan útil como las habilidades de Hackeo y Físicas, el Carisma puede ayudarte a conseguir un empleo en una empresa, ganar confianza o calmar el caos en situaciones sociales.
 
-Charisma can also be enhanced with [Augmentations](augmentations.md).
+El Carisma también se puede mejorar con [Aumentos](augmentations.md).
 
-Affects:
+Afecta a:
 
-- Success rate of certain [crimes](crimes.md)
-- [Faction](factions.md) [Reputation](reputation.md) gain for Field Work
-- [Company](companies.md) [Reputation](reputation.md) gain for most jobs
+- La tasa de éxito de ciertos [crímenes](crimes.md)
+- La ganancia de [Reputación](reputation.md) de [Facción](factions.md) por Trabajo de Campo
+- La ganancia de [Reputación](reputation.md) de [Empresa](companies.md) para la mayoría de los empleos
 
-Gain experience by:
+Gana experiencia mediante:
 
-- Committing certain [crimes](crimes.md)
-- Studying at a university
-- Working certain jobs at a [Company](companies.md)
-- Doing Field work for a [Faction](factions.md)
+- Cometer ciertos [crímenes](crimes.md)
+- Estudiar en una universidad
+- Trabajar en ciertos empleos en una [Empresa](companies.md)
+- Realizar Trabajo de Campo para una [Facción](factions.md)
 
-### Other Stats and abilities are available in later stages of the game.
+### Otras estadísticas y habilidades están disponibles en etapas posteriores del juego.

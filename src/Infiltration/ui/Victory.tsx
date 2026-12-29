@@ -95,24 +95,24 @@ export function Victory({ state }: IProps): React.ReactElement {
 
   return (
     <Paper sx={{ p: 1, textAlign: "center", display: "flex", alignItems: "center", flexDirection: "column" }}>
-      <Typography variant="h4">Infiltration successful!</Typography>
+      <Typography variant="h4">¡Infiltración exitosa!</Typography>
       <Typography variant="h5" color="primary" width="75%">
-        You{" "}
         {isMemberOfInfiltrators ? (
           <>
-            have gained {formatNumberNoSuffix(infiltrationRepGain, 2)} rep for {FactionName.ShadowsOfAnarchy} and{" "}
+            Has ganado {formatNumberNoSuffix(infiltrationRepGain, 2)} de reputación para {FactionName.ShadowsOfAnarchy} y
+            puedes{" "}
           </>
         ) : (
-          <></>
+          <>Puedes </>
         )}
-        can trade the confidential information you found for money or reputation.
+        canjear la información confidencial que encontraste por dinero o reputación.
       </Typography>
       <Box sx={{ width: "fit-content" }}>
         <Box sx={{ width: "100%" }}>
           <Select value={factionName} onChange={changeDropdown} sx={{ mr: 1 }}>
             {defaultFactionChoice === "none" && (
               <MenuItem key={"none"} value={"none"}>
-                {"none"}
+                ninguna
               </MenuItem>
             )}
             {Player.factions
@@ -124,18 +124,18 @@ export function Victory({ state }: IProps): React.ReactElement {
               ))}
           </Select>
           <Button disabled={factionName === "none"} onClick={trade}>
-            Trade for&nbsp;
+            Canjear por&nbsp;
             <Reputation reputation={repGain} />
-            &nbsp;reputation
+            &nbsp;de reputación
           </Button>
         </Box>
         <Button onClick={sell} sx={{ width: "100%" }}>
-          Sell for&nbsp;
+          Vender por&nbsp;
           <Money money={moneyGain} />
         </Button>
       </Box>
       <Button onClick={quitInfiltration} sx={{ width: "100%", mt: 1 }}>
-        Quit
+        Salir
       </Button>
     </Paper>
   );

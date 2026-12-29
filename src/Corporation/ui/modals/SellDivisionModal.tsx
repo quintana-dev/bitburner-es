@@ -36,8 +36,8 @@ export function SellDivisionModal(props: IProps): React.ReactElement {
     props.onClose();
     dialogBoxCreate(
       <Typography>
-        Sold <b>{divisionToSell.name}</b> for <Money money={soldPrice} />, you now have space for{" "}
-        {corp.maxDivisions - corp.divisions.size} more divisions.
+        Vendiste <b>{divisionToSell.name}</b> por <Money money={soldPrice} />, ahora tienes espacio para{" "}
+        {corp.maxDivisions - corp.divisions.size} divisiones más.
       </Typography>,
     );
   }
@@ -46,9 +46,9 @@ export function SellDivisionModal(props: IProps): React.ReactElement {
     <Modal open={props.open} onClose={props.onClose}>
       <>
         <Typography>
-          Would you like to sell a division?
+          ¿Quieres vender una división?
           <br></br>
-          You'll get back half the money you've spent on starting the division and expanding to offices and warehouses.
+          Recuperarás la mitad del dinero que gastaste en iniciar la división y expandirte a oficinas y almacenes.
         </Typography>
         <Select value={divisionToSell.name} onChange={onDivisionChange}>
           {allDivisions.map((div) => (
@@ -57,26 +57,26 @@ export function SellDivisionModal(props: IProps): React.ReactElement {
             </MenuItem>
           ))}
         </Select>
-        <Typography>Division {divisionToSell.name} has:</Typography>
+        <Typography>La división {divisionToSell.name} tiene:</Typography>
         <StatsTable
           rows={[
             [
-              "Profit:",
+              "Ganancias:",
               <MoneyRate
                 key="profit"
                 money={(divisionToSell.lastCycleRevenue - divisionToSell.lastCycleExpenses) / 10}
               />,
             ],
-            ["Cities:", getRecordKeys(divisionToSell.offices).length],
-            ["Warehouses:", getRecordKeys(divisionToSell.warehouses).length],
-            divisionToSell.makesProducts ? ["Products:", divisionToSell.products.size] : [],
+            ["Ciudades:", getRecordKeys(divisionToSell.offices).length],
+            ["Almacenes:", getRecordKeys(divisionToSell.warehouses).length],
+            divisionToSell.makesProducts ? ["Productos:", divisionToSell.products.size] : [],
           ]}
         />
         <br />
         <Typography>
-          Sell price: <Money money={price} />
+          Precio de venta: <Money money={price} />
         </Typography>
-        <Button onClick={sellDivision}>Sell division</Button>
+        <Button onClick={sellDivision}>Vender división</Button>
       </>
     </Modal>
   );
