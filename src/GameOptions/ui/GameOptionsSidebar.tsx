@@ -12,7 +12,7 @@ import {
 import { Box, Button, List, ListItemButton, Paper, Tooltip, Typography } from "@mui/material";
 import { default as React, useRef, useState } from "react";
 import { FileDiagnosticModal } from "../../Diagnostic/FileDiagnosticModal";
-import { ImportData, saveObject } from "../../SaveObject";
+import { ImportData, getSaveDataFromFile, getImportDataFromSaveData, importGame } from "../../SaveObject";
 import { StyleEditorButton } from "../../Themes/ui/StyleEditorButton";
 import { ThemeEditorButton } from "../../Themes/ui/ThemeEditorButton";
 import { ConfirmationModal } from "../../ui/React/ConfirmationModal";
@@ -21,12 +21,12 @@ import { DeleteGameButton } from "../../ui/React/DeleteGameButton";
 import { SnackbarEvents } from "../../ui/React/Snackbar";
 import { ToastVariant } from "@enums";
 import { SoftResetButton } from "../../ui/React/SoftResetButton";
-import { Router } from "../../ui/GameRoot";
-import { Page } from "../../ui/Router";
+import { Page, Router } from "../../ui/Router";
 import { convertTimeMsToTimeElapsedString } from "../../utils/StringHelperFunctions";
 import { OptionsTabName } from "./GameOptionsRoot";
 import { Player } from "@player";
 import { OptionSwitch } from "../../ui/React/OptionSwitch";
+import { CONSTANTS } from "../../Constants";
 
 interface IProps {
   tab: OptionsTabName;
@@ -43,23 +43,13 @@ interface ITabProps {
   tabName: OptionsTabName;
 }
 
-const tabNamesSpanish: Record<string, string> = {
-  System: "Sistema",
-  Interface: "Interfaz",
-  "Numeric Display": "Visualización Numérica",
-  Gameplay: "Jugabilidad",
-  Misc: "Varios",
-  "Remote API": "API Remota",
-  "Key Binding": "Atajos de Teclado",
-};
-
 const SideBarTab = (props: ITabProps): React.ReactElement => {
   return (
     <ListItemButton
       selected={props.sideBarProps.tab === props.tabName}
       onClick={() => props.sideBarProps.setTab(props.tabName)}
     >
-      <Typography>{tabNamesSpanish[props.tabName] || props.tabName}</Typography>
+      <Typography>{props.tabName}</Typography>
     </ListItemButton>
   );
 };
@@ -84,8 +74,8 @@ export const GameOptionsSidebar = (props: IProps): React.ReactElement => {
 
   async function onImport(event: React.ChangeEvent<HTMLInputElement>): Promise<void> {
     try {
-      const saveData = await saveObject.getSaveDataFromFile(event.target.files);
-      const data = await saveObject.getImportDataFromSaveData(saveData);
+      const saveData = await getSaveDataFromFile(event.target.files);
+      const data = await getImportDataFromSaveData(saveData);
       setImportData(data);
       setImportSaveOpen(true);
       setSyncSteamAchievements(data.playerData?.syncSteamAchievements ?? true);
@@ -108,7 +98,7 @@ export const GameOptionsSidebar = (props: IProps): React.ReactElement => {
           SyncSteamAchievements: syncSteamAchievements,
         };
       }
-      await saveObject.importGame(importData.saveData, overrideSettings);
+      await importGame(importData.saveData, overrideSettings);
     } catch (e: unknown) {
       console.error(e);
       SnackbarEvents.emit(String(e), ToastVariant.ERROR, 5000);
@@ -155,27 +145,27 @@ export const GameOptionsSidebar = (props: IProps): React.ReactElement => {
         }}
       >
         <Button onClick={() => props.save()} startIcon={<Save />} sx={{ gridArea: "save" }}>
-          Guardar Partida
+          Save Game
         </Button>
         <Box sx={{ gridArea: "delete", "& .MuiButton-root": { height: "100%", width: "100%" } }}>
           <DeleteGameButton />
         </Box>
-        <Tooltip title={<Typography>Exporta tu partida a un archivo de texto.</Typography>}>
+        <Tooltip title={<Typography>Export your game to a text file.</Typography>}>
           <Button onClick={() => props.export()} startIcon={<Download />} sx={{ gridArea: "export" }}>
-            Exportar Partida
+            Export Game
           </Button>
         </Tooltip>
         <Tooltip
           title={
             <Typography>
-              Importa tu partida desde un archivo de texto.
+              Import your game from a text file.
               <br />
-              ¡Esto <strong>sobrescribirá</strong> tu partida actual! Haz una copia de seguridad primero.
+              This will <strong>overwrite</strong> your current game. Back it up first!
             </Typography>
           }
         >
           <Button onClick={startImport} startIcon={<Upload />} sx={{ gridArea: "import" }}>
-            Importar Partida
+            Import Game
             <input
               ref={importInput}
               id="import-game-file-selector"
@@ -251,7 +241,7 @@ export const GameOptionsSidebar = (props: IProps): React.ReactElement => {
           }
         >
           <Button onClick={() => props.forceKill()} sx={{ gridArea: "kill" }}>
-            Forzar detención de scripts activos
+            Force kill all active scripts
           </Button>
         </Tooltip>
         <Box sx={{ gridArea: "reset", "& .MuiButton-root": { height: "100%", width: "100%" } }}>
@@ -266,12 +256,12 @@ export const GameOptionsSidebar = (props: IProps): React.ReactElement => {
           }
         >
           <Button onClick={() => setDiagnosticOpen(true)} sx={{ gridArea: "diagnose" }}>
-            Diagnosticar archivos
+            Diagnose Files
           </Button>
         </Tooltip>
-        <Tooltip title="Visita el explorador de temas para ver temas prediseñados.">
+        <Tooltip title="Head to the theme browser to see a collection of prebuilt themes.">
           <Button startIcon={<Palette />} onClick={() => Router.toPage(Page.ThemeBrowser)} sx={{ gridArea: "browse" }}>
-            Explorador de Temas
+            Theme Browser
           </Button>
         </Tooltip>
         <Box sx={{ gridArea: "theme", "& .MuiButton-root": { height: "100%", width: "100%" } }}>
@@ -293,24 +283,24 @@ export const GameOptionsSidebar = (props: IProps): React.ReactElement => {
             my: 1,
           }}
         >
-          <Tooltip title={<Typography>¡Abre un reporte en GitHub para ayudar a resolver errores!</Typography>}>
+          <Tooltip title={<Typography>Start a GitHub issue to help the devs find bugs!</Typography>}>
             <Button
               startIcon={<BugReport />}
               href="https://github.com/bitburner-official/bitburner-src/issues/new"
               target="_blank"
               sx={{ gridArea: "bug" }}
             >
-              Reportar Error
+              Report Bug
             </Button>
           </Tooltip>
           <Button startIcon={<Fingerprint />} onClick={() => setCreditsOpen(true)} sx={{ gridArea: "credits" }}>
-            Créditos
+            Credits
           </Button>
           <CreditsModal open={creditsOpen} onClose={() => setCreditsOpen(false)} />
           <Button startIcon={<LibraryBooks />} onClick={() => setConfirmResetOpen(true)} sx={{ gridArea: "tut" }}>
-            Reiniciar tutorial
+            Repeat Tutorial
           </Button>
-          <Button startIcon={<Chat />} href="https://discord.gg/TFc3hKD" target="_blank" sx={{ gridArea: "discord" }}>
+          <Button startIcon={<Chat />} href={CONSTANTS.DiscordURL} target="_blank" sx={{ gridArea: "discord" }}>
             Discord
           </Button>
           <Button
@@ -322,30 +312,6 @@ export const GameOptionsSidebar = (props: IProps): React.ReactElement => {
             Reddit
           </Button>
         </Box>
-        <Box sx={{ mt: 2, mb: 1, textAlign: "center" }}>
-          <Typography variant="caption" sx={{ color: "#6e7681", display: "block", mb: 0.5, letterSpacing: "0.5px" }}>
-            TRADUCCIÓN AL ESPAÑOL POR
-          </Typography>
-          <a href="https://quintana.dev.ar" rel="noopener" target="_blank" style={{ textDecoration: "none" }}>
-            <div
-              style={{
-                fontSize: "22px",
-                fontWeight: 800,
-                color: "#e6edf3",
-                letterSpacing: "-0.5px",
-                padding: "6px 16px",
-                borderRadius: "6px",
-                display: "inline-block",
-                border: "1px solid rgba(184, 69, 255, 0.4)",
-                backgroundColor: "rgba(184, 69, 255, 0.08)",
-                boxShadow: "0 0 15px rgba(184, 69, 255, 0.15)",
-                fontFamily: "inherit",
-              }}
-            >
-              quintana<span style={{ color: "#b845ff", textShadow: "0 0 10px rgba(184, 69, 255, 0.7)" }}>.dev</span>
-            </div>
-          </a>
-        </Box>
       </Box>
       <Typography>Save ID: {Player.identifier}</Typography>
       <FileDiagnosticModal open={diagnosticOpen} onClose={() => setDiagnosticOpen(false)} />
@@ -354,8 +320,8 @@ export const GameOptionsSidebar = (props: IProps): React.ReactElement => {
         open={confirmResetOpen}
         onClose={() => setConfirmResetOpen(false)}
         onConfirm={props.reactivateTutorial}
-        confirmationText={"¿Reiniciar el tutorial? Se detendrán los scripts en ejecución."}
-        additionalButton={<Button onClick={() => setConfirmResetOpen(false)}>Cancelar</Button>}
+        confirmationText={"Restart the tutorial? Running scripts will be killed."}
+        additionalButton={<Button onClick={() => setConfirmResetOpen(false)}>Cancel</Button>}
       />
     </Box>
   );

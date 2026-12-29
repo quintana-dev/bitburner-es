@@ -9,8 +9,7 @@ import type { ScriptFilePath } from "../../Paths/ScriptFilePath";
 
 import { makeStyles } from "tss-react/mui";
 import { BaseServer } from "../../Server/BaseServer";
-import { Router } from "../../ui/GameRoot";
-import { Page } from "../../ui/Router";
+import { Page, Router } from "../../ui/Router";
 import { Terminal } from "../../Terminal";
 import libarg from "arg";
 import { showLiterature } from "../../Literature/LiteratureHelpers";
@@ -29,7 +28,7 @@ import { formatBytes, formatRam } from "../../ui/formatNumber";
 import { DarknetServer } from "../../Server/DarknetServer";
 import type { CacheFilePath } from "../../Paths/CacheFilePath";
 
-export function ls(args: (string | number | boolean)[], server: BaseServer): void {
+export function ls(args: (string | number | boolean)[], server: BaseServer): undefined {
   enum FileType {
     Folder,
     Message,
@@ -75,8 +74,8 @@ export function ls(args: (string | number | boolean)[], server: BaseServer): voi
   const filter = flags["--grep"] ?? "";
 
   const numArgs = args.length;
-  function incorrectUsage(): void {
-    Terminal.error("Uso incorrecto del comando ls. Uso: ls [dir] [-l] [-h] [-g, --grep pattern]");
+  function incorrectUsage(): undefined {
+    Terminal.error("Incorrect usage of ls command. Usage: ls [dir] [-l] [-h] [-g, --grep pattern]");
   }
 
   if (numArgs > 5) {
@@ -131,13 +130,16 @@ export function ls(args: (string | number | boolean)[], server: BaseServer): voi
   for (const msgOrLit of server.messages) handlePath(msgOrLit as FilePath, allMessages);
 
   // Sort the files/folders alphabetically then print each
-  allPrograms.sort();
-  allScripts.sort();
-  allTextFiles.sort();
-  allContracts.sort();
-  allCaches.sort();
-  allMessages.sort();
-  folders.sort();
+
+  const trueAlphabetical = (a: string, b: string) => a.localeCompare(b);
+
+  allPrograms.sort(trueAlphabetical);
+  allScripts.sort(trueAlphabetical);
+  allTextFiles.sort(trueAlphabetical);
+  allContracts.sort(trueAlphabetical);
+  allCaches.sort(trueAlphabetical);
+  allMessages.sort(trueAlphabetical);
+  folders.sort(trueAlphabetical);
 
   let maxSizeStrLength = 0;
   let maxRamStrLength = 0;
@@ -183,15 +185,13 @@ export function ls(args: (string | number | boolean)[], server: BaseServer): voi
         : combinePath(baseDirectory, relativePath as FilePath);
 
     // Determine file size
-    let contentBytes = 0;
+    let file;
     if (fileType === FileType.TextFile) {
-      const file = server.textFiles.get(fullPath as TextFilePath);
-      contentBytes = file?.content ? new TextEncoder().encode(file.content).length : 0;
+      file = server.textFiles.get(fullPath as TextFilePath);
     } else {
-      // Script
-      const file = server.scripts.get(fullPath as ScriptFilePath);
-      contentBytes = file?.content ? new TextEncoder().encode(file.content).length : 0;
+      file = server.scripts.get(fullPath as ScriptFilePath);
     }
+    const contentBytes = file?.getSize() ?? 0;
     if (flags["-l"] && flags["-h"]) {
       sizeDisplay = formatBytes(contentBytes);
     } else {
@@ -262,7 +262,7 @@ export function ls(args: (string | number | boolean)[], server: BaseServer): voi
     })();
     function onClick(): void {
       if (!server.isConnectedTo) {
-        return Terminal.error(`El archivo no está en este servidor, conéctate a ${server.hostname} e inténtalo de nuevo`);
+        return Terminal.error(`File is not on this server, connect to ${server.hostname} and try again`);
       }
       // Message and lit files are always in root, no need to combine path with base directory
       if (isMember("MessageFilename", props.path)) {

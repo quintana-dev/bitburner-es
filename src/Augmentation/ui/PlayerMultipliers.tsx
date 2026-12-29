@@ -1,19 +1,27 @@
+import type { Multipliers } from "@nsdefs";
+import type { AugmentationName } from "@enums";
 import { DoubleArrow } from "@mui/icons-material";
 import { List, ListItem, ListItemText, Paper, Typography } from "@mui/material";
 import * as React from "react";
-import { Multipliers, defaultMultipliers, mergeMultipliers } from "../../PersonObjects/Multipliers";
+import { defaultMultipliers } from "../../PersonObjects/Multipliers";
 import { currentNodeMults } from "../../BitNode/BitNodeMultipliers";
 import { Player } from "@player";
 import { Settings } from "../../Settings/Settings";
 import { formatPercent } from "../../ui/formatNumber";
-import { Augmentations } from "../Augmentations";
+import { updateMultipliers } from "../AugmentationHelpers";
 import { canAccessBitNodeFeature } from "../../BitNode/BitNodeUtils";
 
 function calculateAugmentedStats(): Multipliers {
-  let augP: Multipliers = defaultMultipliers();
+  const augP: Multipliers = defaultMultipliers();
+  // Given the specifics of how we enqueue augs, we could do this another way.
+  // But using a map is straightforward and future-proof.
+  const levels = new Map<AugmentationName, number>();
+  for (const aug of Player.augmentations) {
+    levels.set(aug.name, aug.level);
+  }
   for (const aug of Player.queuedAugmentations) {
-    const augObj = Augmentations[aug.name];
-    augP = mergeMultipliers(augP, augObj.mults);
+    updateMultipliers(augP, aug, levels.get(aug.name) ?? 0);
+    levels.set(aug.name, aug.level);
   }
   return augP;
 }
@@ -99,35 +107,35 @@ export function PlayerMultipliers(): React.ReactElement {
   const leftColData: MultiplierListItemData[] = [
     ...[
       {
-        mult: "Probabilidad de hackeo",
-        current: Player.mults.hacking_chance,
-        augmented: Player.mults.hacking_chance * mults.hacking_chance,
-      },
-      {
-        mult: "Velocidad de hackeo",
+        mult: "Hacking Speed",
         current: Player.mults.hacking_speed,
         augmented: Player.mults.hacking_speed * mults.hacking_speed,
         bnMult: currentNodeMults.HackingSpeedMultiplier,
       },
       {
-        mult: "Dinero por hackeo",
+        mult: "Hack Success Chance",
+        current: Player.mults.hacking_chance,
+        augmented: Player.mults.hacking_chance * mults.hacking_chance,
+      },
+      {
+        mult: "Hack Power",
         current: Player.mults.hacking_money,
         augmented: Player.mults.hacking_money * mults.hacking_money,
         bnMult: currentNodeMults.ScriptHackMoney,
       },
       {
-        mult: "Crecimiento de hackeo",
+        mult: "Grow Power",
         current: Player.mults.hacking_grow,
         augmented: Player.mults.hacking_grow * mults.hacking_grow,
       },
       {
-        mult: "Nivel de hackeo",
+        mult: "Hacking Level",
         current: Player.mults.hacking,
         augmented: Player.mults.hacking * mults.hacking,
         bnMult: currentNodeMults.HackingLevelMultiplier,
       },
       {
-        mult: "Experiencia de hackeo",
+        mult: "Hacking Experience",
         current: Player.mults.hacking_exp,
         augmented: Player.mults.hacking_exp * mults.hacking_exp,
         bnMult: currentNodeMults.HackExpGain,
@@ -139,46 +147,46 @@ export function PlayerMultipliers(): React.ReactElement {
     ),
     ...[
       {
-        mult: "Nivel de fuerza",
+        mult: "Strength Level",
         current: Player.mults.strength,
         augmented: Player.mults.strength * mults.strength,
         bnMult: currentNodeMults.StrengthLevelMultiplier,
       },
       {
-        mult: "Experiencia de fuerza",
+        mult: "Strength Experience",
         current: Player.mults.strength_exp,
         augmented: Player.mults.strength_exp * mults.strength_exp,
       },
       {
-        mult: "Nivel de defensa",
+        mult: "Defense Level",
         current: Player.mults.defense,
         augmented: Player.mults.defense * mults.defense,
         bnMult: currentNodeMults.DefenseLevelMultiplier,
       },
       {
-        mult: "Experiencia de defensa",
+        mult: "Defense Experience",
         current: Player.mults.defense_exp,
         augmented: Player.mults.defense_exp * mults.defense_exp,
       },
       {
-        mult: "Nivel de destreza",
+        mult: "Dexterity Level",
         current: Player.mults.dexterity,
         augmented: Player.mults.dexterity * mults.dexterity,
         bnMult: currentNodeMults.DexterityLevelMultiplier,
       },
       {
-        mult: "Experiencia de destreza",
+        mult: "Dexterity Experience",
         current: Player.mults.dexterity_exp,
         augmented: Player.mults.dexterity_exp * mults.dexterity_exp,
       },
       {
-        mult: "Nivel de agilidad",
+        mult: "Agility Level",
         current: Player.mults.agility,
         augmented: Player.mults.agility * mults.agility,
         bnMult: currentNodeMults.AgilityLevelMultiplier,
       },
       {
-        mult: "Experiencia de agilidad",
+        mult: "Agility Experience",
         current: Player.mults.agility_exp,
         augmented: Player.mults.agility_exp * mults.agility_exp,
       },
@@ -188,14 +196,14 @@ export function PlayerMultipliers(): React.ReactElement {
       }),
     ),
     {
-      mult: "Nivel de carisma",
+      mult: "Charisma Level",
       current: Player.mults.charisma,
       augmented: Player.mults.charisma * mults.charisma,
       bnMult: currentNodeMults.CharismaLevelMultiplier,
       color: Settings.theme.cha,
     },
     {
-      mult: "Experiencia de carisma",
+      mult: "Charisma Experience",
       current: Player.mults.charisma_exp,
       augmented: Player.mults.charisma_exp * mults.charisma_exp,
       color: Settings.theme.cha,
@@ -203,68 +211,68 @@ export function PlayerMultipliers(): React.ReactElement {
   ];
   const rightColData: MultiplierListItemData[] = [
     {
-      mult: "Producción de Hacknet",
+      mult: "Hacknet Production",
       current: Player.mults.hacknet_node_money,
       augmented: Player.mults.hacknet_node_money * mults.hacknet_node_money,
       bnMult: currentNodeMults.HacknetNodeMoney,
     },
     {
-      mult: "Costo de compra de Hacknet",
+      mult: "Hacknet Purchase Cost",
       current: Player.mults.hacknet_node_purchase_cost,
       augmented: Player.mults.hacknet_node_purchase_cost * mults.hacknet_node_purchase_cost,
     },
     {
-      mult: "Costo de mejora de RAM de Hacknet",
+      mult: "Hacknet RAM Upgrade Cost",
       current: Player.mults.hacknet_node_ram_cost,
       augmented: Player.mults.hacknet_node_ram_cost * mults.hacknet_node_ram_cost,
     },
     {
-      mult: "Costo de compra de núcleos de Hacknet",
+      mult: "Hacknet Core Purchase Cost",
       current: Player.mults.hacknet_node_core_cost,
       augmented: Player.mults.hacknet_node_core_cost * mults.hacknet_node_core_cost,
     },
     {
-      mult: "Costo de mejora de nivel de Hacknet",
+      mult: "Hacknet Level Upgrade Cost",
       current: Player.mults.hacknet_node_level_cost,
       augmented: Player.mults.hacknet_node_level_cost * mults.hacknet_node_level_cost,
     },
     {
-      mult: "Ganancia de reputación con empresas",
+      mult: "Company Reputation Gain",
       current: Player.mults.company_rep,
       augmented: Player.mults.company_rep * mults.company_rep,
       bnMult: currentNodeMults.CompanyWorkRepGain,
       color: Settings.theme.combat,
     },
     {
-      mult: "Ganancia de reputación con facciones",
+      mult: "Faction Reputation Gain",
       current: Player.mults.faction_rep,
       augmented: Player.mults.faction_rep * mults.faction_rep,
       bnMult: currentNodeMults.FactionWorkRepGain,
       color: Settings.theme.combat,
     },
     {
-      mult: "Salario",
+      mult: "Salary",
       current: Player.mults.work_money,
       augmented: Player.mults.work_money * mults.work_money,
       bnMult: currentNodeMults.CompanyWorkMoney,
       color: Settings.theme.money,
     },
     {
-      mult: "Probabilidad de éxito en crímenes",
+      mult: "Crime Success Chance",
       current: Player.mults.crime_success,
       augmented: Player.mults.crime_success * mults.crime_success,
       bnMult: currentNodeMults.CrimeSuccessRate,
       color: Settings.theme.combat,
     },
     {
-      mult: "Dinero por crímenes",
+      mult: "Crime Money",
       current: Player.mults.crime_money,
       augmented: Player.mults.crime_money * mults.crime_money,
       bnMult: currentNodeMults.CrimeMoney,
       color: Settings.theme.money,
     },
     {
-      mult: "Dinero de la darknet",
+      mult: "Darknet Money",
       current: Player.mults.dnet_money,
       augmented: Player.mults.dnet_money * mults.dnet_money,
       bnMult: currentNodeMults.DarknetMoneyMultiplier,
@@ -275,22 +283,22 @@ export function PlayerMultipliers(): React.ReactElement {
   if (Player.canAccessBladeburner() && currentNodeMults.BladeburnerRank > 0) {
     rightColData.push(
       {
-        mult: "Probabilidad de éxito de Bladeburner",
+        mult: "Bladeburner Success Chance",
         current: Player.mults.bladeburner_success_chance,
         augmented: Player.mults.bladeburner_success_chance * mults.bladeburner_success_chance,
       },
       {
-        mult: "Aguante máximo de Bladeburner",
+        mult: "Bladeburner Max Stamina",
         current: Player.mults.bladeburner_max_stamina,
         augmented: Player.mults.bladeburner_max_stamina * mults.bladeburner_max_stamina,
       },
       {
-        mult: "Ganancia de aguante de Bladeburner",
+        mult: "Bladeburner Stamina Gain",
         current: Player.mults.bladeburner_stamina_gain,
         augmented: Player.mults.bladeburner_stamina_gain * mults.bladeburner_stamina_gain,
       },
       {
-        mult: "Análisis de campo de Bladeburner",
+        mult: "Bladeburner Field Analysis Effectiveness",
         current: Player.mults.bladeburner_analysis,
         augmented: Player.mults.bladeburner_analysis * mults.bladeburner_analysis,
       },

@@ -56,7 +56,7 @@ export function WorkerScriptAccordion(props: IProps): React.ReactElement {
   const killScript = killWorkerScriptByPid.bind(null, scriptRef.pid);
 
   function killScriptClickHandler(): void {
-    if (killScript()) dialogBoxCreate("Deteniendo script");
+    if (killScript()) dialogBoxCreate("Killing script");
   }
 
   // Calculations for script stats
@@ -70,7 +70,7 @@ export function WorkerScriptAccordion(props: IProps): React.ReactElement {
           primary={
             <Typography sx={{ overflowWrap: "break-word" }}>
               └ {props.workerScript.name} ({formatRam(scriptRef.ramUsage * scriptRef.threads)}){" "}
-              {JSON.stringify(props.workerScript.args)}
+              {JSON.stringify(scriptRef.args)}
             </Typography>
           }
         />
@@ -82,24 +82,22 @@ export function WorkerScriptAccordion(props: IProps): React.ReactElement {
             <TableBody>
               <TableRow>
                 <TableCell className={classes.noborder}>
-                  <Typography>└ Hilos:</Typography>
+                  <Typography>└ Threads:</Typography>
                 </TableCell>
                 <TableCell className={classes.noborder}>
                   <Typography>
-                    {formatThreads(scriptRef.threads)} {`(${formatRam(scriptRef.ramUsage)} cada uno)`}
+                    {formatThreads(scriptRef.threads)} {`(${formatRam(scriptRef.ramUsage)} each)`}
                   </Typography>
                 </TableCell>
               </TableRow>
               <TableRow>
                 <TableCell className={classes.noborder} colSpan={2}>
-                  <Typography sx={{ overflowWrap: "anywhere" }}>
-                    └ Argumentos: {arrayToString(props.workerScript.args)}
-                  </Typography>
+                  <Typography sx={{ overflowWrap: "anywhere" }}>└ Args: {arrayToString(scriptRef.args)}</Typography>
                 </TableCell>
               </TableRow>
               <TableRow>
                 <TableCell className={classes.noborder}>
-                  <Typography>└ Tiempo en línea:</Typography>
+                  <Typography>└ Online Time:</Typography>
                 </TableCell>
                 <TableCell className={classes.noborder}>
                   <Typography>{convertTimeMsToTimeElapsedString(scriptRef.onlineRunningTime * 1e3)}</Typography>
@@ -107,7 +105,7 @@ export function WorkerScriptAccordion(props: IProps): React.ReactElement {
               </TableRow>
               <TableRow>
                 <TableCell className={classes.noborder}>
-                  <Typography>└ Tiempo fuera de línea:</Typography>
+                  <Typography>└ Offline Time:</Typography>
                 </TableCell>
                 <TableCell className={classes.noborder}>
                   <Typography>{convertTimeMsToTimeElapsedString(scriptRef.offlineRunningTime * 1e3)}</Typography>
@@ -115,7 +113,7 @@ export function WorkerScriptAccordion(props: IProps): React.ReactElement {
               </TableRow>
               <TableRow>
                 <TableCell className={classes.noborder}>
-                  <Typography>└ Producción total en línea:</Typography>
+                  <Typography>└ Total online production:</Typography>
                 </TableCell>
                 <TableCell className={classes.noborder} align="left">
                   <Typography>
@@ -126,13 +124,13 @@ export function WorkerScriptAccordion(props: IProps): React.ReactElement {
               <TableRow>
                 <TableCell className={classes.noborder} colSpan={1} />
                 <TableCell className={classes.noborder} align="left">
-                  <Typography>&nbsp;{formatExp(scriptRef.onlineExpGained) + " EXP de hackeo"}</Typography>
+                  <Typography>&nbsp;{formatExp(scriptRef.onlineExpGained) + " hacking exp"}</Typography>
                 </TableCell>
               </TableRow>
 
               <TableRow>
                 <TableCell className={classes.noborder}>
-                  <Typography>└ Tasa de producción en línea:</Typography>
+                  <Typography>└ Online production rate:</Typography>
                 </TableCell>
                 <TableCell className={classes.noborder} align="left">
                   <Typography>
@@ -143,13 +141,13 @@ export function WorkerScriptAccordion(props: IProps): React.ReactElement {
               <TableRow>
                 <TableCell className={classes.noborder} colSpan={1} />
                 <TableCell className={classes.noborder} align="left">
-                  <Typography>&nbsp;{formatExp(onlineEps) + " EXP de hackeo / seg"}</Typography>
+                  <Typography>&nbsp;{formatExp(onlineEps) + " hacking exp / sec"}</Typography>
                 </TableCell>
               </TableRow>
 
               <TableRow>
                 <TableCell className={classes.noborder}>
-                  <Typography>└ Producción total fuera de línea:</Typography>
+                  <Typography>└ Total offline production:</Typography>
                 </TableCell>
                 <TableCell className={classes.noborder} align="left">
                   <Typography>
@@ -160,13 +158,13 @@ export function WorkerScriptAccordion(props: IProps): React.ReactElement {
               <TableRow>
                 <TableCell className={classes.noborder} colSpan={1} />
                 <TableCell className={classes.noborder} align="left">
-                  <Typography>&nbsp;{formatExp(scriptRef.offlineExpGained) + " EXP de hackeo"}</Typography>
+                  <Typography>&nbsp;{formatExp(scriptRef.offlineExpGained) + " hacking exp"}</Typography>
                 </TableCell>
               </TableRow>
             </TableBody>
           </Table>
 
-          <Button onClick={logClickHandler}>REGISTRO</Button>
+          <Button onClick={logClickHandler}>LOG</Button>
           <IconButton onClick={killScriptClickHandler}>
             <DeleteIcon color="error" />
           </IconButton>

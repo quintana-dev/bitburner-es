@@ -118,7 +118,6 @@ export const TerminalCommands: Record<
   vim: vim,
   weaken: weaken,
   wget: wget,
-  mkdir: mkdir,
   sudo: sudo,
 };
 

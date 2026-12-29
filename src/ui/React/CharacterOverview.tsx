@@ -15,7 +15,7 @@ import { KillScriptsModal } from "./KillScriptsModal";
 import { convertTimeMsToTimeElapsedString } from "../../utils/StringHelperFunctions";
 
 import { Settings } from "../../Settings/Settings";
-import { Router } from "../GameRoot";
+import { Router } from "../Router";
 import { Page } from "../Router";
 import { StatsProgressBar } from "./StatsProgressBar";
 

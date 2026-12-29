@@ -10,7 +10,7 @@ export const sidebarTranslations: Record<string, string> = {
   // Páginas del menú
   [SimplePage.Terminal]: "Terminal",
   [ComplexPage.ScriptEditor]: "Editor de Scripts",
-  [SimplePage.ActiveScripts]: "Scripts Activos",
+  [ComplexPage.ActiveScripts]: "Scripts Activos",
   [SimplePage.RecentlyKilledScripts]: "Scripts Finalizados",
   [SimplePage.RecentErrors]: "Errores Recientes",
   [SimplePage.CreateProgram]: "Crear Programa",

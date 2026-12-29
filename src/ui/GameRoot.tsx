@@ -140,7 +140,7 @@ export function GameRoot(): React.ReactElement {
      * - There is a potential problem in AlertManager.tsx. Please check the comment there for more information.
      */
     setTimeout(() => {
-      exceptionAlert(new Error(`pageWithContext no está definido`));
+      exceptionAlert(new Error(`pageWithContext is undefined`));
     }, 1000);
     pageWithContext = { page: Page.Terminal };
   }
@@ -243,13 +243,13 @@ export function GameRoot(): React.ReactElement {
   }, [pageWithContext.page]);
 
   function softReset(): void {
-    dialogBoxCreate("¡Reinicio suave!");
+    dialogBoxCreate("Soft Reset!");
     installAugmentations(true);
     resetErrorBoundary();
     Router.toPage(Page.Terminal);
   }
 
-  let mainPage = <Typography>No se pudo cargar</Typography>;
+  let mainPage = <Typography>Cannot load</Typography>;
   let withSidebar = true;
   const hidePopups = Router.hidingMessages();
   let bypassGame = false;
@@ -465,7 +465,7 @@ export function GameRoot(): React.ReactElement {
       }
       exceptionAlert(
         new Error(
-          `Se usó Router antes de que se cargara la interfaz principal. pendingRouterActions: ${JSON.stringify(
+          `Router was used before the main UI is loaded. pendingRouterActions: ${JSON.stringify(
             pendingRouterActions,
           )}.`,
         ),

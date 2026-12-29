@@ -1,3 +1,12 @@
+export const mkdirHelpText =
+  `Bitburner tiene un sistema de archivos "plano" donde los directorios no existen realmente. Simplemente son parte de la ruta del archivo.\n\n` +
+  "A diferencia de los comandos CLI del mundo real, no necesitas crear un directorio antes de trabajar con archivos en esa ruta.\n" +
+  "Por ejemplo: `mv bar.txt /foo/bar.txt` moverá `bar.txt` a `/foo/bar.txt`.\n" +
+  "En otros entornos necesitarías crear el directorio `/foo` primero, pero en Bitburner no es necesario.\n\n" +
+  "Algunos comandos, como ls y cd, muestran y manejan directorios solo por comodidad.\n" +
+  "Por ejemplo, ls agrupa los archivos por sus rutas para evitar saturar la salida.\n\n" +
+  "El comando mkdir existe solo para mostrar este mensaje de ayuda; no hace nada.";
+
 export const TerminalHelpText: string[] = [
   "Escribe 'help nombre' para saber más sobre un comando ",
   " ",
@@ -399,6 +408,7 @@ export const HelpTexts: Record<string, string[]> = {
     "above will print the amount of RAM needed to run 'foo.js' with 50 threads.",
     " ",
   ],
+  mkdir: [mkdirHelpText],
   mv: [
     "Usage: mv [src] [dest]",
     " ",

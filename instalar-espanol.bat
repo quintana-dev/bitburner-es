@@ -8,7 +8,7 @@ exit /b %ERRORLEVEL%
 # === POWERSHELL LOGIC ===
 Write-Host ""
 Write-Host "=============================================================" -ForegroundColor Cyan
-Write-Host "   Bitburner en Español - Instalador Oficial" -ForegroundColor White
+Write-Host "   Bitburner en Español - Instalador Oficial (v3.0.2)" -ForegroundColor White
 Write-Host "               por quintana.dev" -ForegroundColor Magenta
 Write-Host "           https://quintana.dev.ar" -ForegroundColor DarkCyan
 Write-Host "=============================================================" -ForegroundColor Cyan
@@ -19,20 +19,26 @@ if ($scriptDir -and $scriptDir.EndsWith('\')) {
 }
 if (-not $scriptDir) { $scriptDir = (Get-Location).Path }
 
-# 1. Determinar origen de main.bundle.js
+# 1. Determinar archivos fuente del parche
+$sourceAsar = Join-Path $scriptDir "app.asar"
 $sourceBundle = Join-Path $scriptDir "dist\main.bundle.js"
 if (-not (Test-Path $sourceBundle)) { $sourceBundle = Join-Path $scriptDir "main.bundle.js" }
 
-if (-not (Test-Path $sourceBundle)) {
-    Write-Host "[ERROR] No se encontró 'main.bundle.js'. Asegúrate de extraer todos los archivos del zip." -ForegroundColor Red
+if (-not (Test-Path $sourceAsar) -and -not (Test-Path $sourceBundle)) {
+    Write-Host "[ERROR] No se encontró 'app.asar' ni 'main.bundle.js'. Asegúrate de extraer todo el zip." -ForegroundColor Red
     exit 1
+}
+
+function Test-BitburnerDir($dir) {
+    if (-not $dir) { return $false }
+    return (Test-Path (Join-Path $dir "resources\app.asar")) -or (Test-Path (Join-Path $dir "resources\app\dist"))
 }
 
 # 2. Buscar Bitburner
 $targetDir = $null
 
 # Opción A: Se ejecutó dentro de la carpeta del juego
-if (Test-Path (Join-Path $scriptDir "resources\app\dist")) {
+if (Test-BitburnerDir $scriptDir) {
     $targetDir = $scriptDir
 }
 
@@ -42,7 +48,7 @@ if (-not $targetDir) {
         $steamPath = (Get-ItemProperty -Path "HKCU:\Software\Valve\Steam" -ErrorAction SilentlyContinue).SteamPath
         if ($steamPath) {
             $candidate = Join-Path $steamPath "steamapps\common\Bitburner"
-            if (Test-Path (Join-Path $candidate "resources\app\dist")) {
+            if (Test-BitburnerDir $candidate) {
                 $targetDir = $candidate
             }
         }
@@ -61,7 +67,7 @@ if (-not $targetDir) {
         "E:\Steam\steamapps\common\Bitburner"
     )
     foreach ($p in $commonPaths) {
-        if (Test-Path (Join-Path $p "resources\app\dist")) {
+        if (Test-BitburnerDir $p) {
             $targetDir = $p
             break
         }
@@ -74,14 +80,14 @@ if (-not $targetDir) {
     $inputPath = Read-Host "Arrastra o escribe aquí la ruta de la carpeta de Bitburner en Steam"
     if ($inputPath) {
         $inputPath = $inputPath.Trim('"').Trim("'").Trim()
-        if (Test-Path (Join-Path $inputPath "resources\app\dist")) {
+        if (Test-BitburnerDir $inputPath) {
             $targetDir = $inputPath
         }
     }
 }
 
-if (-not $targetDir -or -not (Test-Path (Join-Path $targetDir "resources\app\dist"))) {
-    Write-Host "[ERROR] No se encontró la carpeta 'resources\app\dist' en la ruta indicada." -ForegroundColor Red
+if (-not (Test-BitburnerDir $targetDir)) {
+    Write-Host "[ERROR] No se encontró una instalación válida de Bitburner (resources\app.asar o resources\app\dist)." -ForegroundColor Red
     exit 1
 }
 
@@ -96,29 +102,51 @@ if ($proc) {
     Read-Host "Presiona Enter una vez cerrado el juego..."
 }
 
-# Copia de seguridad
-Write-Host "[2/3] Verificando copia de seguridad..." -ForegroundColor Green
-$backupDir = Join-Path $targetDir "resources\app\dist_backup"
-if (-not (Test-Path $backupDir)) {
-    New-Item -ItemType Directory -Path $backupDir -Force | Out-Null
-    $origBundle = Join-Path $targetDir "resources\app\dist\main.bundle.js"
-    if (Test-Path $origBundle) {
-        Copy-Item $origBundle (Join-Path $backupDir "main.bundle.js") -Force
-        Write-Host "      Copia de seguridad del juego original creada en 'dist_backup'." -ForegroundColor Gray
+$targetAsar = Join-Path $targetDir "resources\app.asar"
+$isAsarInstall = Test-Path $targetAsar
+
+if ($isAsarInstall -and (Test-Path $sourceAsar)) {
+    # Modo v3.0.2+ (app.asar)
+    Write-Host "[2/3] Verificando copia de seguridad (app.asar)..." -ForegroundColor Green
+    $backupAsar = "$targetAsar.bak"
+    if (-not (Test-Path $backupAsar)) {
+        Copy-Item $targetAsar $backupAsar -Force
+        Write-Host "      Copia de seguridad guardada en 'resources\app.asar.bak'." -ForegroundColor Gray
+    } else {
+        Write-Host "      Copia de seguridad ya existente, omitiendo." -ForegroundColor Gray
+    }
+    Write-Host ""
+
+    Write-Host "[3/3] Instalando app.asar traducido al español..." -ForegroundColor Green
+    Copy-Item $sourceAsar $targetAsar -Force
+} elseif (Test-Path $sourceBundle) {
+    # Modo legacy <= v3.0.1 (resources\app\dist)
+    Write-Host "[2/3] Verificando copia de seguridad (dist)..." -ForegroundColor Green
+    $backupDir = Join-Path $targetDir "resources\app\dist_backup"
+    if (-not (Test-Path $backupDir)) {
+        New-Item -ItemType Directory -Path $backupDir -Force | Out-Null
+        $origBundle = Join-Path $targetDir "resources\app\dist\main.bundle.js"
+        if (Test-Path $origBundle) {
+            Copy-Item $origBundle (Join-Path $backupDir "main.bundle.js") -Force
+            Write-Host "      Copia de seguridad guardada en 'dist_backup'." -ForegroundColor Gray
+        }
+    } else {
+        Write-Host "      Copia de seguridad ya existente, omitiendo." -ForegroundColor Gray
+    }
+    Write-Host ""
+
+    Write-Host "[3/3] Instalando archivos en español..." -ForegroundColor Green
+    $destDist = Join-Path $targetDir "resources\app\dist"
+    if (-not (Test-Path $destDist)) { New-Item -ItemType Directory -Path $destDist -Force | Out-Null }
+    Copy-Item $sourceBundle (Join-Path $destDist "main.bundle.js") -Force
+
+    $sourceIndex = Join-Path $scriptDir "index.html"
+    if (Test-Path $sourceIndex) {
+        Copy-Item $sourceIndex (Join-Path $targetDir "resources\app\index.html") -Force
     }
 } else {
-    Write-Host "      Copia de seguridad ya existente, omitiendo." -ForegroundColor Gray
-}
-Write-Host ""
-
-# Instalar archivos
-Write-Host "[3/3] Instalando archivos en español..." -ForegroundColor Green
-$destBundle = Join-Path $targetDir "resources\app\dist\main.bundle.js"
-Copy-Item $sourceBundle $destBundle -Force
-
-$sourceIndex = Join-Path $scriptDir "index.html"
-if (Test-Path $sourceIndex) {
-    Copy-Item $sourceIndex (Join-Path $targetDir "resources\app\index.html") -Force
+    Write-Host "[ERROR] Versión de Bitburner incompatible con los archivos del zip." -ForegroundColor Red
+    exit 1
 }
 
 Write-Host ""

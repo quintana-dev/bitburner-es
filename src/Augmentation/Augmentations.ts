@@ -1571,6 +1571,19 @@ export const Augmentations: Record<AugmentationName, Augmentation> = (() => {
       prereqs: [AugmentationName.TheLaw],
       factions: [],
     },
+    [AugmentationName.TheThread]: {
+      repCost: 0,
+      moneyCost: 0,
+      info:
+        "Un sistema de enhebrado neuronal de fibra óptica cristalino y simple. Está inspirado en los hilos míticos que " +
+        "la princesa Ariadna usó para conquistar el Laberinto original. Donde muchos héroes habían fallado, esta mujer tomó " +
+        "el material más humilde —hilo para medias— y trazó un camino infalible a través del Laberinto. Esta marca de fibra óptica " +
+        "es ahora sinónimo de lógica paso a paso y caminos guía.",
+      stats: "Mejora todas las estadísticas en un 1%. Esta bonificación aumenta en un 1% aditivo por cada carrete de hilo instalado.",
+      isSpecial: true,
+      prereqs: [AugmentationName.TheSword],
+      factions: [],
+    },
     [AugmentationName.TheRedPill]: {
       repCost: 2.5e6,
       moneyCost: 0,

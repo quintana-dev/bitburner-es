@@ -4,7 +4,7 @@ import React from "react";
 import { Button, Typography } from "@mui/material";
 import { FactionName } from "@enums";
 import { BlackOpElem } from "./BlackOpElem";
-import { Router } from "../../ui/GameRoot";
+import { Router } from "../../ui/Router";
 import { Page } from "../../ui/Router";
 import { CorruptibleText } from "../../ui/React/CorruptibleText";
 import { numberOfBlackOperations } from "../data/BlackOperations";

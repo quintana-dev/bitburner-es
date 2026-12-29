@@ -3,10 +3,11 @@ import { Player } from "@player";
 import { achievements } from "../../Achievements/Achievements";
 import { Settings } from "../../Settings/Settings";
 import { activateSteamAchievements } from "../../Electron";
-import { saveObject } from "../../SaveObject";
+import { saveGame } from "../../SaveObject";
 import type { BaseServer } from "../../Server/BaseServer";
+import type { TerminalAction } from "../TerminalAction";
 
-export function sudo(args: (string | number | boolean)[], __server: BaseServer): void {
+export function sudo(args: (string | number | boolean)[], __server: BaseServer): TerminalAction | undefined {
   const arg1 = String(args[0] || "").toLowerCase();
   const arg2 = String(args[1] || "").toLowerCase();
 
@@ -45,8 +46,9 @@ export function sudo(args: (string | number | boolean)[], __server: BaseServer):
     Terminal.print("Desbloqueo completado con éxito. ¡Gracias por usar la versión de quintana.dev!");
     Terminal.print("============================================================");
 
-    saveObject.saveGame(true).catch((err) => console.error(err));
+    saveGame(true).catch((err) => console.error(err));
   } else {
     Terminal.error("Acceso denegado. Uso correcto: sudo quintana.dev unlock");
   }
+  return undefined;
 }

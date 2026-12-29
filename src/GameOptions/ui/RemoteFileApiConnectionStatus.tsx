@@ -3,7 +3,7 @@ import { Box, IconButton, Tooltip, Typography } from "@mui/material";
 import { getRemoteFileApiConnectionStatus } from "../../RemoteFileAPI/RemoteFileAPI";
 import OnlinePredictionIcon from "@mui/icons-material/OnlinePrediction";
 import { Settings } from "../../Settings/Settings";
-import { Router } from "../../ui/GameRoot";
+import { Router } from "../../ui/Router";
 import { Page } from "../../ui/Router";
 import { RemoteFileApiConnectionEvents } from "../../RemoteFileAPI/Remote";
 

@@ -11,38 +11,13 @@ import MenuItem from "@mui/material/MenuItem";
 import Select, { SelectChangeEvent } from "@mui/material/Select";
 
 import { GangMember } from "../GangMember";
+import { GangTaskNameEnum } from "../Enums";
+import type { GangTaskName } from "@nsdefs";
 
 interface IProps {
   member: GangMember;
   onTaskChange: () => void;
 }
-
-const taskDisplayNames: Record<string, string> = {
-  Unassigned: "Sin asignar",
-  Ransomware: "Ransomware",
-  Phishing: "Phishing",
-  "Identity Theft": "Robo de identidad",
-  "DDoS Attacks": "Ataques DDoS",
-  "Plant Virus": "Plantar virus",
-  "Fraud & Counterfeiting": "Fraude y falsificación",
-  "Money Laundering": "Blanqueo de dinero",
-  Cyberterrorism: "Ciberterrorismo",
-  "Ethical Hacking": "Hackeo ético",
-  "Mug People": "Atracar personas",
-  "Deal Drugs": "Vender drogas",
-  "Strongarm Civilians": "Intimidar civiles",
-  "Run a Con": "Ejecutar una estafa",
-  "Armed Robbery": "Robo a mano armada",
-  "Traffick Illegal Arms": "Traficar armas ilegales",
-  "Threaten & Blackmail": "Amenazar y extorsionar",
-  "Human Trafficking": "Trata de personas",
-  Terrorism: "Terrorismo",
-  "Vigilante Justice": "Justicia vigilante",
-  "Train Combat": "Entrenar combate",
-  "Train Hacking": "Entrenar hackeo",
-  "Train Charisma": "Entrenar carisma",
-  "Territory Warfare": "Guerra por territorio",
-};
 
 export function TaskSelector(props: IProps): React.ReactElement {
   const gang = useGang();
@@ -54,7 +29,8 @@ export function TaskSelector(props: IProps): React.ReactElement {
   }
 
   function onChange(event: SelectChangeEvent): void {
-    const task = event.target.value;
+    // This assertion is safe because all Select options have valid GangTaskName values.
+    const task = event.target.value as GangTaskName;
     props.member.assignToTask(task);
     setCurrentTask(task);
     props.onTaskChange();
@@ -65,12 +41,12 @@ export function TaskSelector(props: IProps): React.ReactElement {
   return (
     <Box>
       <Select onChange={onChange} value={currentTask} sx={{ width: "100%" }}>
-        <MenuItem key={0} value={"Unassigned"}>
-          Sin asignar
+        <MenuItem key={0} value={GangTaskNameEnum.Unassigned}>
+          {GangTaskNameEnum.Unassigned}
         </MenuItem>
-        {tasks.map((task: string, i: number) => (
+        {tasks.map((task, i) => (
           <MenuItem key={i + 1} value={task}>
-            {taskDisplayNames[task] ?? task}
+            {task}
           </MenuItem>
         ))}
       </Select>

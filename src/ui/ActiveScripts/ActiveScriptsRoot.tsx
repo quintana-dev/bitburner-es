@@ -2,8 +2,8 @@
  * Root React Component for the "Active Scripts" UI page. This page displays
  * and provides information about all of the player's scripts that are currently running
  */
-import React, { useState, useEffect } from "react";
-import { Button, Tabs, Tab } from "@mui/material";
+import React, { useEffect, useState } from "react";
+import { Button, Tab, Tabs } from "@mui/material";
 
 import { ActiveScriptsPage } from "./ActiveScriptsPage";
 import { RecentScriptsPage } from "./RecentScriptsPage";
@@ -12,17 +12,18 @@ import { useRerender } from "../React/hooks";
 import { errorModalsAreSuppressed, ErrorState, toggleSuppressErrorModals } from "../../ErrorHandling/ErrorState";
 import { OptionSwitch } from "../React/OptionSwitch";
 import { killAllScripts } from "../../Netscript/killWorkerScript";
-import { SimplePage } from "@enums";
-import { Router } from "../GameRoot";
+import { ComplexPage, SimplePage } from "@enums";
+import { Router } from "../Router";
 import { Settings } from "../../Settings/Settings";
 
-type ActiveScriptsTab = SimplePage.ActiveScripts | SimplePage.RecentlyKilledScripts | SimplePage.RecentErrors;
+type ActiveScriptsTab = ComplexPage.ActiveScripts | SimplePage.RecentlyKilledScripts | SimplePage.RecentErrors;
 
 export type ComponentProps = {
   page: ActiveScriptsTab;
+  serverName?: string;
 };
 
-export function ActiveScriptsRoot({ page }: ComponentProps): React.ReactElement {
+export function ActiveScriptsRoot({ page, serverName }: ComponentProps): React.ReactElement {
   const [tab, setTab] = useState<ActiveScriptsTab>(page);
   useRerender(400);
 
@@ -34,17 +35,21 @@ export function ActiveScriptsRoot({ page }: ComponentProps): React.ReactElement 
 
   function handleChange(
     __event: React.SyntheticEvent | null,
-    tab: SimplePage.ActiveScripts | SimplePage.RecentlyKilledScripts | SimplePage.RecentErrors,
+    tab: ComplexPage.ActiveScripts | SimplePage.RecentlyKilledScripts | SimplePage.RecentErrors,
   ): void {
     setTab(tab);
-    Router.toPage(tab);
+    if (tab === ComplexPage.ActiveScripts) {
+      Router.toPage(tab, {});
+    } else {
+      Router.toPage(tab);
+    }
   }
 
   function errorTabText(): string {
     if (!ErrorState.UnreadErrors || tab === SimplePage.RecentErrors) {
-      return "Errores Recientes";
+      return "Recent Errors";
     }
-    return `Errores Recientes (${ErrorState.UnreadErrors})`;
+    return `Recent Errors (${ErrorState.UnreadErrors})`;
   }
 
   return (
@@ -63,8 +68,8 @@ export function ActiveScriptsRoot({ page }: ComponentProps): React.ReactElement 
             },
           }}
         >
-          <Tab label={"Activos"} value={SimplePage.ActiveScripts} />
-          <Tab label={"Finalizados Recientemente"} value={SimplePage.RecentlyKilledScripts} />
+          <Tab label={"Active"} value={ComplexPage.ActiveScripts} />
+          <Tab label={"Recently Killed"} value={SimplePage.RecentlyKilledScripts} />
           <Tab label={errorTabText()} value={SimplePage.RecentErrors} />
         </Tabs>
         {Settings.SuppressErrorModals ? (
@@ -73,22 +78,22 @@ export function ActiveScriptsRoot({ page }: ComponentProps): React.ReactElement 
           <OptionSwitch
             checked={errorModalsAreSuppressed()}
             onChange={(newValue) => toggleSuppressErrorModals(newValue)}
-            text="Silenciar modales de error (5 min)"
+            text="Suppress error modals (5 min)"
             tooltip={
               <>
-                Si está activado, no se mostrarán ventanas de error durante los próximos cinco minutos, registrándolos
-                solo en la página de Errores Recientes.
+                If this is set, no error modals will be shown for the next five minutes, and only log errors to the
+                Recent Errors page.
               </>
             }
             wrapperStyles={{ marginLeft: "20px" }}
           />
         )}
         <Button color="error" onClick={killAllScripts} sx={{ margin: 0 }}>
-          Detener Todos los Scripts
+          Kill All Scripts
         </Button>
       </div>
 
-      {tab === SimplePage.ActiveScripts && <ActiveScriptsPage />}
+      {tab === ComplexPage.ActiveScripts && <ActiveScriptsPage serverName={serverName} />}
       {tab === SimplePage.RecentlyKilledScripts && <RecentScriptsPage />}
       {tab === SimplePage.RecentErrors && <RecentErrorsPage />}
     </>
