@@ -84,8 +84,11 @@ interface IProps {
 
 export function FileDiagnosticModal(props: IProps): React.ReactElement {
   const keys: string[] = [];
-  for (const key of GetAllServers()) {
-    keys.push(key.hostname);
+  for (const server of GetAllServers(true)) {
+    if (server.scripts.size + server.textFiles.size === 0) {
+      continue;
+    }
+    keys.push(server.hostname);
   }
 
   return (
@@ -95,9 +98,14 @@ export function FileDiagnosticModal(props: IProps): React.ReactElement {
           ¡Bienvenido al diagnóstico de archivos! Si tu archivo de partida es muy grande, probablemente sea porque
           tienes demasiados textos o scripts. Esta herramienta puede ayudarte a rastrear dónde están.
         </Typography>
-        {keys.map((hostname: string) => (
-          <ServerAccordion key={hostname} hostname={hostname} />
-        ))}
+        {keys.length > 0 ? (
+          keys.map((hostname: string) => <ServerAccordion key={hostname} hostname={hostname} />)
+        ) : (
+          <>
+            <br />
+            <Typography>You do not have any files on any server.</Typography>
+          </>
+        )}
       </>
     </Modal>
   );

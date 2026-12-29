@@ -1,11 +1,12 @@
 import type { Augmentation } from "../../../Augmentation/Augmentation";
 
 import { Player } from "@player";
-import { AugmentationName } from "@enums";
+import { AugmentationName, CityName } from "@enums";
 
 import React, { useState } from "react";
 import { CheckBox, CheckBoxOutlineBlank, Construction, Search } from "@mui/icons-material";
 import { Box, Button, Container, List, ListItemButton, Paper, TextField, Typography } from "@mui/material";
+import Tooltip from "@mui/material/Tooltip";
 
 import { GraftingWork } from "../../../Work/GraftingWork";
 import { Augmentations } from "../../../Augmentation/Augmentations";
@@ -13,8 +14,7 @@ import { CONSTANTS } from "../../../Constants";
 import { hasAugmentationPrereqs } from "../../../Faction/FactionHelpers";
 import { PurchaseAugmentationsOrderSetting } from "../../../Settings/SettingEnums";
 import { Settings } from "../../../Settings/Settings";
-import { Router } from "../../../ui/GameRoot";
-import { Page } from "../../../ui/Router";
+import { Page, Router } from "../../../ui/Router";
 import { ConfirmationModal } from "../../../ui/React/ConfirmationModal";
 import { Money } from "../../../ui/React/Money";
 import { formatNumberNoSuffix } from "../../../ui/formatNumber";
@@ -22,6 +22,8 @@ import { convertTimeMsToTimeElapsedString } from "../../../utils/StringHelperFun
 import { GraftableAugmentation } from "../GraftableAugmentation";
 import { calculateGraftingTimeWithBonus, getGraftingAvailableAugs } from "../GraftingHelpers";
 import { useCycleRerender } from "../../../ui/React/hooks";
+import type { Result } from "@nsdefs";
+import { dialogBoxCreate } from "../../../ui/React/DialogBox";
 
 export const GraftableAugmentations = (): Record<string, GraftableAugmentation> => {
   const gAugs: Record<string, GraftableAugmentation> = {};
@@ -33,11 +35,17 @@ export const GraftableAugmentations = (): Record<string, GraftableAugmentation> 
   return gAugs;
 };
 
-const canGraft = (aug: GraftableAugmentation): boolean => {
-  if (Player.money < aug.cost) {
-    return false;
+const canGraft = (aug: GraftableAugmentation): Result => {
+  if (Player.city !== CityName.NewTokyo) {
+    return { success: false, message: "You must be in New Tokyo to begin grafting an augmentation." };
   }
-  return hasAugmentationPrereqs(aug.augmentation);
+  if (Player.money < aug.cost) {
+    return { success: false, message: "You do not have enough money." };
+  }
+  if (!hasAugmentationPrereqs(aug.augmentation)) {
+    return { success: false, message: "You do not have the pre-requisites augmentations." };
+  }
+  return { success: true };
 };
 
 interface IProps {
@@ -64,10 +72,9 @@ const AugPreReqsChecklist = (props: IProps): React.ReactElement => {
 export const GraftingRoot = (): React.ReactElement => {
   const graftableAugmentations = useState(GraftableAugmentations())[0];
 
-  const [selectedAug, setSelectedAug] = useState(getGraftingAvailableAugs()[0]);
+  const [selectedAug, setSelectedAug] = useState<AugmentationName | undefined>(getGraftingAvailableAugs()[0]);
   const [graftOpen, setGraftOpen] = useState(false);
   const [filterText, setFilterText] = useState("");
-  const selectedAugmentation = Augmentations[selectedAug];
   const rerender = useCycleRerender();
 
   const matches = (s1: string, s2: string) => s1.toLowerCase().includes(s2.toLowerCase());
@@ -92,12 +99,23 @@ export const GraftingRoot = (): React.ReactElement => {
     rerender();
   };
 
+  const selected =
+    selectedAug !== undefined
+      ? {
+          name: selectedAug,
+          augmentation: Augmentations[selectedAug],
+          checkResult: canGraft(graftableAugmentations[selectedAug]),
+        }
+      : undefined;
+
   return (
     <Container disableGutters maxWidth="lg" sx={{ mx: 0 }}>
       <Button onClick={() => Router.back()}>Volver</Button>
       <Typography variant="h4">Laboratorio de Injertos</Typography>
       <Typography>
         Te encuentras en un laboratorio secreto, propiedad de un investigador misterioso.
+        <br />
+        <br />
         <br />
         El científico explica que ha estado estudiando el injerto de aumentos, el proceso de aplicar aumentos sin
         requerir un reinicio del cuerpo.
@@ -108,9 +126,9 @@ export const GraftingRoot = (): React.ReactElement => {
         suma de dinero y de que sirvas como conejillo de indias.
         <br />
         <br />
-        Algunos aumentos tienen requisitos previos. Normalmente debes instalar los requisitos previos antes de poder
-        comprar e instalar esos aumentos. Con el injerto, solo necesitas comprar ("encolar") esos requisitos previos.
-        También puedes injertar los requisitos previos.
+        Cuando se injertan aumentos, los requisitos previos funcionan de la misma manera que siempre. Si un aumento
+        tiene requisitos previos, debes comprar, instalar o injertar esos requisitos previos antes de poder injertar el
+        aumento.
       </Typography>
 
       <Box sx={{ my: 3 }}>
@@ -125,7 +143,7 @@ export const GraftingRoot = (): React.ReactElement => {
             </Button>
           </Box>
         </Paper>
-        {getGraftingAvailableAugs().length > 0 ? (
+        {selected ? (
           <Paper sx={{ mb: 1, width: "fit-content", display: "grid", gridTemplateColumns: "1fr 3fr" }}>
             <Box>
               <TextField
@@ -141,7 +159,9 @@ export const GraftingRoot = (): React.ReactElement => {
                   <ListItemButton key={i + 1} onClick={() => setSelectedAug(k)} selected={selectedAug === k}>
                     <Typography
                       sx={{
-                        color: canGraft(graftableAugmentations[k]) ? Settings.theme.primary : Settings.theme.disabled,
+                        color: canGraft(graftableAugmentations[k]).success
+                          ? Settings.theme.primary
+                          : Settings.theme.disabled,
                       }}
                     >
                       {k}
@@ -154,24 +174,34 @@ export const GraftingRoot = (): React.ReactElement => {
               <Typography variant="h6" sx={{ display: "flex", alignItems: "center", flexWrap: "wrap" }}>
                 <Construction sx={{ mr: 1 }} /> {selectedAug}
               </Typography>
-              <Button
-                onClick={() => setGraftOpen(true)}
-                sx={{ width: "100%" }}
-                disabled={!canGraft(graftableAugmentations[selectedAug])}
-              >
-                Injertar aumento (
-                <Typography>
-                  <Money money={graftableAugmentations[selectedAug].cost} forPurchase={true} />
-                </Typography>
-                )
-              </Button>
+              <Tooltip title={selected.checkResult.message}>
+                <span>
+                  <Button
+                    onClick={() => setGraftOpen(true)}
+                    sx={{ width: "100%" }}
+                    disabled={!selected.checkResult.success}
+                  >
+                    Injertar aumento (
+                    <Typography>
+                      <Money money={graftableAugmentations[selected.name].cost} forPurchase={true} />
+                    </Typography>
+                    )
+                  </Button>
+                </span>
+              </Tooltip>
               <ConfirmationModal
                 open={graftOpen}
                 onClose={() => setGraftOpen(false)}
                 onConfirm={() => {
+                  const checkResult = canGraft(graftableAugmentations[selected.name]);
+                  if (!checkResult.success) {
+                    setGraftOpen(false);
+                    dialogBoxCreate(checkResult.message);
+                    return;
+                  }
                   Player.startWork(
                     new GraftingWork({
-                      augmentation: selectedAug,
+                      augmentation: selected.name,
                       singularity: false,
                     }),
                   );
@@ -182,13 +212,14 @@ export const GraftingRoot = (): React.ReactElement => {
                   <Typography component="div" paddingBottom="1rem">
                     Cancelar el injerto <b>no</b> guardará el progreso del injerto, y el dinero que gastes <b>no</b> se
                     reembolsará.
-                    {!Player.hasAugmentation(AugmentationName.CongruityImplant) && (
-                      <>
-                        <br />
-                        <br />
-                        Además, injertar un aumento incrementará la potencia del virus Entropía.
-                      </>
-                    )}
+                    {!Player.hasAugmentation(AugmentationName.CongruityImplant) &&
+                      selectedAug !== AugmentationName.CongruityImplant && (
+                        <>
+                          <br />
+                          <br />
+                          Además, injertar un aumento incrementará la potencia del virus Entropía.
+                        </>
+                      )}
                   </Typography>
                 }
               />
@@ -196,29 +227,29 @@ export const GraftingRoot = (): React.ReactElement => {
                 <Typography color={Settings.theme.info}>
                   <b>Tiempo para injertar:</b>{" "}
                   {convertTimeMsToTimeElapsedString(
-                    calculateGraftingTimeWithBonus(graftableAugmentations[selectedAug]),
+                    calculateGraftingTimeWithBonus(graftableAugmentations[selected.name]),
                   )}
                   {/* Use formula so the displayed creation time is accurate to player bonus */}
                 </Typography>
 
-                {selectedAugmentation.prereqs.length > 0 && <AugPreReqsChecklist aug={selectedAugmentation} />}
+                {selected.augmentation.prereqs.length > 0 && <AugPreReqsChecklist aug={selected.augmentation} />}
 
                 <br />
 
                 <Typography whiteSpace={"pre-wrap"}>
                   {(() => {
                     const info =
-                      typeof selectedAugmentation.info === "string" ? (
-                        <span>{selectedAugmentation.info}</span>
+                      typeof selected.augmentation.info === "string" ? (
+                        <span>{selected.augmentation.info}</span>
                       ) : (
-                        selectedAugmentation.info
+                        selected.augmentation.info
                       );
                     const tooltip = (
                       <>
                         {info}
                         <br />
                         <br />
-                        {selectedAugmentation.stats}
+                        {selected.augmentation.stats}
                       </>
                     );
                     return tooltip;
@@ -249,8 +280,9 @@ export const GraftingRoot = (): React.ReactElement => {
           eliminando malware oculto. Sin embargo, los aumentos injertados no ofrecen esta medida de seguridad.
           <br />
           <br />
-          Los individuos que probaron el injerto de aumentos han informado síntomas de un virus desconocido, al que han
-          apodado "Entropía". Este virus parece volverse más potente con cada aumento injertado...
+          Los individuos que probaron el injerto de aumentos han informado síntomas de un virus desconocido, que
+          persiste incluso después de un reinicio del cuerpo. Lo han apodado "Entropía". Este virus parece volverse más
+          potente con cada aumento injertado...
         </Typography>
       </Box>
     </Container>

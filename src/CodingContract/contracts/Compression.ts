@@ -9,7 +9,7 @@ export const compression: Pick<
   | CodingContractName.CompressionIIILZCompression
 > = {
   [CodingContractName.CompressionIRLECompression]: {
-    difficulty: 2,
+    difficulty: 1,
     desc: (plaintext: string): string => {
       return [
         "La codificación por longitud de secuencia (RLE) es una técnica de compresión de datos que codifica los datos como una serie de secuencias de",

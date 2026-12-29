@@ -8,6 +8,7 @@ import Tooltip from "@mui/material/Tooltip";
 import ChevronLeftIcon from "@mui/icons-material/ChevronLeft";
 import ChevronRightIcon from "@mui/icons-material/ChevronRight";
 import ListItem from "@mui/material/ListItem";
+import ListItemButton from "@mui/material/ListItemButton";
 import ListItemIcon from "@mui/material/ListItemIcon";
 import ListItemText from "@mui/material/ListItemText";
 import Typography from "@mui/material/Typography";
@@ -42,16 +43,15 @@ import BorderInnerSharpIcon from "@mui/icons-material/BorderInnerSharp"; // IPvG
 import ShareIcon from "@mui/icons-material/Share"; // DarkWeb
 import BiotechIcon from "@mui/icons-material/Biotech"; // Grafting
 
-import { Router } from "../../ui/GameRoot";
 import { ComplexPage, SimplePage } from "../../ui/Enums";
-import { Page, isSimplePage } from "../../ui/Router";
+import { Page, isSimplePage, Router } from "../../ui/Router";
 import { SidebarAccordion } from "./SidebarAccordion";
 import { Player } from "@player";
 import { CONSTANTS } from "../../Constants";
 import { iTutorialSteps, iTutorialNextStep, ITutorial } from "../../InteractiveTutorial";
 import { getAvailableCreatePrograms } from "../../Programs/ProgramHelpers";
 import { Settings } from "../../Settings/Settings";
-import { AugmentationName, CityName } from "@enums";
+import { AugmentationName } from "@enums";
 
 import { ProgramsSeen } from "../../Programs/ui/ProgramsRoot";
 import { InvitationsSeen } from "../../Faction/ui/FactionsRoot";
@@ -130,10 +130,10 @@ export function SidebarRoot(props: { page: Page }): React.ReactElement {
   let flash: Page | null = null;
   switch (ITutorial.currStep) {
     case iTutorialSteps.CharacterGoToTerminalPage:
-    case iTutorialSteps.ActiveScriptsPage:
+    case iTutorialSteps.ActiveScriptsDescription:
       flash = Page.Terminal;
       break;
-    case iTutorialSteps.GoToCharacterPage:
+    case iTutorialSteps.GoToCharacterStatsPage:
       flash = Page.Stats;
       break;
     case iTutorialSteps.TerminalGoToActiveScriptsPage:
@@ -170,7 +170,7 @@ export function SidebarRoot(props: { page: Page }): React.ReactElement {
     Player.exploits.length > 0;
 
   const canOpenSleeves = Player.sleeves.length > 0;
-  const canOpenGrafting = Player.canAccessGrafting() && Player.city === CityName.NewTokyo;
+  const canOpenGrafting = Player.canAccessGrafting();
 
   const canCorporation = !!Player.corporation;
   const canGang = !!Player.gang;
@@ -183,7 +183,12 @@ export function SidebarRoot(props: { page: Page }): React.ReactElement {
 
   const clickPage = useCallback(
     (page: Page) => {
-      if (page == Page.ScriptEditor || page == Page.Documentation || page == Page.Options) {
+      if (page == Page.ScriptEditor) {
+        Router.toPage(page, {
+          files: new Map(),
+          options: { vim: Settings.MonacoDefaultToVim, hostname: Player.currentServer },
+        });
+      } else if (page === Page.Documentation || page === Page.Options || page === Page.ActiveScripts) {
         Router.toPage(page, {});
       } else if (isSimplePage(page)) {
         Router.toPage(page);
@@ -205,7 +210,7 @@ export function SidebarRoot(props: { page: Page }): React.ReactElement {
       switch (keyBindingType) {
         case SimplePage.Terminal:
         case ComplexPage.ScriptEditor:
-        case SimplePage.ActiveScripts:
+        case ComplexPage.ActiveScripts:
         case SimplePage.CreateProgram:
         case SimplePage.Stats:
         case SimplePage.Hacknet:
@@ -322,56 +327,58 @@ export function SidebarRoot(props: { page: Page }): React.ReactElement {
     <Drawer open={open} anchor="left" variant="permanent">
       {useMemo(
         () => (
-          <ListItem classes={li_classes} button onClick={toggleDrawer}>
-            <ListItemIcon>
-              <ChevronOpenClose color={"primary"} />
-            </ListItemIcon>
-            <ListItemText
-              primary={
-                <Tooltip title={commitHash()}>
-                  <Typography>Bitburner v{CONSTANTS.VersionString}</Typography>
-                </Tooltip>
-              }
-              secondary={
-                <Box sx={{ mt: 0.3 }}>
-                  <Typography
-                    variant="caption"
-                    component="div"
-                    sx={{
-                      color: "#6e7681",
-                      fontSize: "0.68rem",
-                      letterSpacing: "0.5px",
-                      display: "block",
-                      lineHeight: 1.2,
-                    }}
-                  >
-                    Versión en español por:
-                  </Typography>
-                  <a
-                    href="https://quintana.dev.ar"
-                    rel="noopener"
-                    target="_blank"
-                    style={{ textDecoration: "none", display: "inline-block", marginTop: "2px" }}
-                    onClick={(e) => {
-                      e.stopPropagation();
-                    }}
-                  >
-                    <div
-                      style={{
-                        fontSize: "17px",
-                        fontWeight: 800,
-                        color: "#e6edf3",
-                        letterSpacing: "-0.3px",
-                        fontFamily: "inherit",
+          <ListItem classes={li_classes} disablePadding>
+            <ListItemButton onClick={toggleDrawer}>
+              <ListItemIcon>
+                <ChevronOpenClose color={"primary"} />
+              </ListItemIcon>
+              <ListItemText
+                primary={
+                  <Tooltip title={commitHash()}>
+                    <Typography>Bitburner v{CONSTANTS.VersionString}</Typography>
+                  </Tooltip>
+                }
+                secondary={
+                  <Box sx={{ mt: 0.3 }}>
+                    <Typography
+                      variant="caption"
+                      component="div"
+                      sx={{
+                        color: "#6e7681",
+                        fontSize: "0.68rem",
+                        letterSpacing: "0.5px",
+                        display: "block",
                         lineHeight: 1.2,
                       }}
                     >
-                      quintana<span style={{ color: "#b845ff", textShadow: "0 0 8px rgba(184, 69, 255, 0.6)" }}>.dev</span>
-                    </div>
-                  </a>
-                </Box>
-              }
-            />
+                      Versión en español por:
+                    </Typography>
+                    <a
+                      href="https://quintana.dev.ar"
+                      rel="noopener"
+                      target="_blank"
+                      style={{ textDecoration: "none", display: "inline-block", marginTop: "2px" }}
+                      onClick={(e) => {
+                        e.stopPropagation();
+                      }}
+                    >
+                      <div
+                        style={{
+                          fontSize: "17px",
+                          fontWeight: 800,
+                          color: "#e6edf3",
+                          letterSpacing: "-0.3px",
+                          fontFamily: "inherit",
+                          lineHeight: 1.2,
+                        }}
+                      >
+                        quintana<span style={{ color: "#b845ff", textShadow: "0 0 8px rgba(184, 69, 255, 0.6)" }}>.dev</span>
+                      </div>
+                    </a>
+                  </Box>
+                }
+              />
+            </ListItemButton>
           </ListItem>
         ),
         [ChevronOpenClose, li_classes],
@@ -399,7 +406,7 @@ export function SidebarRoot(props: { page: Page }): React.ReactElement {
             canStaneksGift && { key_: Page.StaneksGift, icon: DeveloperBoardIcon },
           ]}
         />
-        <Typography id="sidebar-extra-hook-0"></Typography>
+        <Typography component="div" id="sidebar-extra-hook-0"></Typography>
         <Divider />
         <SidebarAccordion
           key_="Character"
@@ -427,7 +434,7 @@ export function SidebarRoot(props: { page: Page }): React.ReactElement {
             canOpenGrafting && { key_: Page.Grafting, icon: BiotechIcon },
           ]}
         />
-        <Typography id="sidebar-extra-hook-1"></Typography>
+        <Typography component="div" id="sidebar-extra-hook-1"></Typography>
         <Divider />
         <SidebarAccordion
           key_="World"
@@ -453,7 +460,7 @@ export function SidebarRoot(props: { page: Page }): React.ReactElement {
             canDarkNet && { key_: Page.DarkNet, icon: ShareIcon },
           ]}
         />
-        <Typography id="sidebar-extra-hook-2"></Typography>
+        <Typography component="div" id="sidebar-extra-hook-2"></Typography>
         <Divider />
         <SidebarAccordion
           key_="Help"
@@ -471,7 +478,7 @@ export function SidebarRoot(props: { page: Page }): React.ReactElement {
             process.env.NODE_ENV === "development" && { key_: Page.DevMenu, icon: DeveloperBoardIcon },
           ]}
         />
-        <Typography id="sidebar-extra-hook-3"></Typography>
+        <Typography component="div" id="sidebar-extra-hook-3"></Typography>
       </List>
     </Drawer>
   );

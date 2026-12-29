@@ -38,9 +38,11 @@ Si buscas por nombre de archivo, los argumentos deben coincidir **exactamente**;
 Para hacer referencia a un archivo, las `funciones` requieren la ruta de archivo absoluta **completa**.
 Por ejemplo:
 
-    ns.run("/scripts/hacking/helpers.myHelperScripts.js");
-    ns.rm("/logs/myHackingLogs.txt");
-    ns.rm("thisIsAFileInTheRootDirectory.txt");
+```js
+ns.run("/scripts/hacking/helpers.myHelperScripts.js");
+ns.rm("/logs/myHackingLogs.txt");
+ns.rm("thisIsAFileInTheRootDirectory.txt");
+```
 
 Una ruta de archivo completa **debe** comenzar con una barra inclinada (/) si ese archivo no está en el directorio raíz.
 Para obtener detalles sobre las referencias en los comandos de terminal, consulta [Terminal](terminal.md).
@@ -49,8 +51,10 @@ Para obtener detalles sobre las referencias en los comandos de terminal, consult
 
 Al ejecutar un script, puedes usar [flags](../../../../../markdown/bitburner.ns.flags.md) y [argumentos](../../../../../markdown/bitburner.ns.args.md), a los que la lógica del script puede acceder y sobre los que puede actuar, lo que brinda flexibilidad en el diseño de tus scripts. Por ejemplo, te permite obtener resultados diferentes o atacar objetivos distintos sin reescribir tu código:
 
-    $ run hack.js "harakiri-sushi"
-    $ run hack.js "silver-helix"
+```text
+$ run hack.js "harakiri-sushi"
+$ run hack.js "silver-helix"
+```
 
 ## Scripts con múltiples hilos
 
@@ -86,7 +90,9 @@ Recuerda que los scripts se identifican de forma única por sus argumentos adem�
 los argumentos deben estar separados por un espacio.
 Por ejemplo, si ejecutaste un script `foo.js` con el argumento `foodnstuff`, entonces para 'check'arlo debes añadir también `foodnstuff` como argumento del comando `check`:
 
-    $ check foo.js foodnstuff
+```text
+$ check foo.js foodnstuff
+```
 
 **free**
 
@@ -100,14 +106,18 @@ los argumentos deben estar separados por un espacio.
 Por ejemplo, si ejecutaste un script `foo.js` con los argumentos `1` y `2`, simplemente escribir `kill foo.js` no funcionará.
 En su lugar, usa:
 
-    $ kill foo.js 1 2
+```text
+$ kill foo.js 1 2
+```
 
 **mem [script] [-t] [n]**
 
 Comprueba cuánta [RAM](ram.md) necesita un script para ejecutarse con "n" hilos
 
-    $ mem [scriptname] -t n
-    $ mem hack.js -t 500
+```text
+$ mem [scriptname] -t n
+$ mem hack.js -t 500
+```
 
 **nano [script]**
 
@@ -133,19 +143,27 @@ Ejemplos:
 
 Ejecutar `foo.js` con un solo hilo y sin argumentos::
 
-    $ run foo.js
+```text
+$ run foo.js
+```
 
 Ejecutar `foo.js` con 10 hilos y sin argumentos:
 
-    $ run foo.js -t 10
+```text
+$ run foo.js -t 10
+```
 
 Ejecutar `foo.js` con un solo hilo y tres argumentos: `[foodnstuff, sigma-cosmetics, 10]`:
 
-    $ run foo.js foodnstuff sigma-cosmetics 10
+```text
+$ run foo.js foodnstuff sigma-cosmetics 10
+```
 
 Ejecutar `foo.js` con 50 hilos y un solo argumento: `foodnstuff`:
 
-    $ run foo.js -t 50 foodnstuff
+```text
+$ run foo.js -t 50 foodnstuff
+```
 
 **tail [pid]** o **tail [script] [args...]**
 
@@ -153,10 +171,14 @@ Muestra los registros del script especificado por el PID o por el nombre de arch
 Recuerda que los scripts se identifican por sus argumentos además de por su nombre de archivo.
 Por ejemplo, si ejecutaste un script `foo.js` con el argumento `foodnstuff`, para hacerle `tail` también debes añadir el argumento `foodnstuff` al comando `tail` así:
 
-    $ tail foo.js foodnstuff
+```text
+$ tail foo.js foodnstuff
+```
 
 **top**
 
 Muestra todos los scripts que se ejecutan en el servidor y su uso de [RAM](ram.md).
 
-    $ top
+```text
+$ top
+```

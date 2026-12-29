@@ -1,3 +1,5 @@
+import type { GangTaskName } from "@nsdefs";
+import { GangTaskNameEnum } from "../Enums";
 import { ITaskParams } from "../ITaskParams";
 
 /**
@@ -15,7 +17,7 @@ interface IGangMemberTaskMetadata {
   isHacking: boolean;
 
   /** Name of the task */
-  name: string;
+  name: GangTaskName;
 
   /**
    * An object containing weighting parameters for the task. These parameters are used for
@@ -33,14 +35,14 @@ export const gangMemberTasksMetadata: IGangMemberTaskMetadata[] = [
     desc: "Este miembro de la pandilla está inactivo por ahora",
     isCombat: true,
     isHacking: true,
-    name: "Unassigned",
+    name: GangTaskNameEnum.Unassigned,
     params: { hackWeight: 100 }, // This is just to get by the weight check in the GangMemberTask constructor
   },
   {
     desc: "Asigna a este miembro de la pandilla para crear y distribuir ransomware<br><br>Gana dinero - Aumenta ligeramente el respeto - Aumenta ligeramente el nivel de búsqueda",
     isCombat: false,
     isHacking: true,
-    name: "Ransomware",
+    name: GangTaskNameEnum.Ransomware,
     params: {
       baseRespect: 0.00005,
       baseWanted: 0.0001,
@@ -53,7 +55,7 @@ export const gangMemberTasksMetadata: IGangMemberTaskMetadata[] = [
     desc: "Asigna a este miembro de la pandilla para intentar estafas y ataques de phishing<br><br>Gana dinero - Aumenta ligeramente el respeto - Aumenta ligeramente el nivel de búsqueda",
     isCombat: false,
     isHacking: true,
-    name: "Phishing",
+    name: GangTaskNameEnum.Phishing,
     params: {
       baseRespect: 0.00008,
       baseWanted: 0.003,
@@ -67,7 +69,7 @@ export const gangMemberTasksMetadata: IGangMemberTaskMetadata[] = [
     desc: "Asigna a este miembro de la pandilla para cometer robo de identidad<br><br>Gana dinero - Aumenta el respeto - Aumenta el nivel de búsqueda",
     isCombat: false,
     isHacking: true,
-    name: "Identity Theft",
+    name: GangTaskNameEnum.IdentityTheft,
     params: {
       baseRespect: 0.0001,
       baseWanted: 0.075,
@@ -81,7 +83,7 @@ export const gangMemberTasksMetadata: IGangMemberTaskMetadata[] = [
     desc: "Asigna a este miembro de la pandilla para llevar a cabo ataques DDoS<br><br>Aumenta el respeto - Aumenta el nivel de búsqueda",
     isCombat: false,
     isHacking: true,
-    name: "DDoS Attacks",
+    name: GangTaskNameEnum.DDoSAttacks,
     params: {
       baseRespect: 0.0004,
       baseWanted: 0.2,
@@ -93,7 +95,7 @@ export const gangMemberTasksMetadata: IGangMemberTaskMetadata[] = [
     desc: "Asigna a este miembro de la pandilla para crear y distribuir virus maliciosos<br><br>Aumenta el respeto - Aumenta el nivel de búsqueda",
     isCombat: false,
     isHacking: true,
-    name: "Plant Virus",
+    name: GangTaskNameEnum.PlantVirus,
     params: {
       baseRespect: 0.0006,
       baseWanted: 0.4,
@@ -105,7 +107,7 @@ export const gangMemberTasksMetadata: IGangMemberTaskMetadata[] = [
     desc: "Asigna a este miembro de la pandilla para cometer fraude financiero y falsificación digital<br><br>Gana dinero - Aumenta ligeramente el respeto - Aumenta ligeramente el nivel de búsqueda",
     isCombat: false,
     isHacking: true,
-    name: "Fraud & Counterfeiting",
+    name: GangTaskNameEnum.FraudAndCounterfeiting,
     params: {
       baseRespect: 0.0004,
       baseWanted: 0.3,
@@ -119,7 +121,7 @@ export const gangMemberTasksMetadata: IGangMemberTaskMetadata[] = [
     desc: "Asigna a este miembro de la pandilla para blanquear dinero<br><br>Gana dinero - Aumenta el respeto - Aumenta el nivel de búsqueda",
     isCombat: false,
     isHacking: true,
-    name: "Money Laundering",
+    name: GangTaskNameEnum.MoneyLaundering,
     params: {
       baseRespect: 0.001,
       baseWanted: 1.25,
@@ -133,7 +135,7 @@ export const gangMemberTasksMetadata: IGangMemberTaskMetadata[] = [
     desc: "Asigna a este miembro de la pandilla para cometer actos de ciberterrorismo<br><br>Aumenta enormemente el respeto - Aumenta enormemente el nivel de búsqueda",
     isCombat: false,
     isHacking: true,
-    name: "Cyberterrorism",
+    name: GangTaskNameEnum.Cyberterrorism,
     params: {
       baseRespect: 0.01,
       baseWanted: 6,
@@ -146,7 +148,7 @@ export const gangMemberTasksMetadata: IGangMemberTaskMetadata[] = [
     desc: "Asigna a este miembro de la pandilla para ser un hacker ético para corporaciones<br><br>Gana dinero - Reduce el nivel de búsqueda",
     isCombat: false,
     isHacking: true,
-    name: "Ethical Hacking",
+    name: GangTaskNameEnum.EthicalHacking,
     params: {
       baseWanted: -0.001,
       baseMoney: 3,
@@ -159,7 +161,7 @@ export const gangMemberTasksMetadata: IGangMemberTaskMetadata[] = [
     desc: "Asigna a este miembro de la pandilla para atracar a personas al azar en las calles<br><br>Gana dinero - Aumenta ligeramente el respeto - Aumenta muy ligeramente el nivel de búsqueda",
     isCombat: true,
     isHacking: false,
-    name: "Mug People",
+    name: GangTaskNameEnum.MugPeople,
     params: {
       baseRespect: 0.00005,
       baseWanted: 0.00005,
@@ -176,7 +178,7 @@ export const gangMemberTasksMetadata: IGangMemberTaskMetadata[] = [
     desc: "Asigna a este miembro de la pandilla para vender drogas<br><br>Gana dinero - Aumenta ligeramente el respeto - Aumenta ligeramente el nivel de búsqueda - Escala ligeramente con el territorio",
     isCombat: true,
     isHacking: false,
-    name: "Deal Drugs",
+    name: GangTaskNameEnum.DealDrugs,
     params: {
       baseRespect: 0.00006,
       baseWanted: 0.002,
@@ -196,7 +198,7 @@ export const gangMemberTasksMetadata: IGangMemberTaskMetadata[] = [
     desc: "Asigna a este miembro de la pandilla para extorsionar a civiles en tu territorio<br><br>Gana dinero - Aumenta ligeramente el respeto - Aumenta el nivel de búsqueda - Escala fuertemente con el territorio",
     isCombat: true,
     isHacking: false,
-    name: "Strongarm Civilians",
+    name: GangTaskNameEnum.StrongarmCivilians,
     params: {
       baseRespect: 0.00004,
       baseWanted: 0.02,
@@ -219,7 +221,7 @@ export const gangMemberTasksMetadata: IGangMemberTaskMetadata[] = [
     desc: "Asigna a este miembro de la pandilla para ejecutar estafas<br><br>Gana dinero - Aumenta el respeto - Aumenta el nivel de búsqueda",
     isCombat: true,
     isHacking: false,
-    name: "Run a Con",
+    name: GangTaskNameEnum.RunACon,
     params: {
       baseRespect: 0.00012,
       baseWanted: 0.05,
@@ -236,7 +238,7 @@ export const gangMemberTasksMetadata: IGangMemberTaskMetadata[] = [
     desc: "Asigna a este miembro de la pandilla para cometer robos a mano armada en tiendas, bancos y camiones blindados<br><br>Gana dinero - Aumenta el respeto - Aumenta el nivel de búsqueda",
     isCombat: true,
     isHacking: false,
-    name: "Armed Robbery",
+    name: GangTaskNameEnum.ArmedRobbery,
     params: {
       baseRespect: 0.00014,
       baseWanted: 0.1,
@@ -254,7 +256,7 @@ export const gangMemberTasksMetadata: IGangMemberTaskMetadata[] = [
     desc: "Asigna a este miembro de la pandilla para traficar armas ilegales<br><br>Gana dinero - Aumenta el respeto - Aumenta el nivel de búsqueda - Escala fuertemente con el territorio",
     isCombat: true,
     isHacking: false,
-    name: "Traffick Illegal Arms",
+    name: GangTaskNameEnum.TraffickIllegalArms,
     params: {
       baseRespect: 0.0002,
       baseWanted: 0.24,
@@ -276,7 +278,7 @@ export const gangMemberTasksMetadata: IGangMemberTaskMetadata[] = [
     desc: "Asigna a este miembro de la pandilla para amenazar y chantajear a objetivos de alto perfil<br><br>Gana dinero - Aumenta ligeramente el respeto - Aumenta ligeramente el nivel de búsqueda",
     isCombat: true,
     isHacking: false,
-    name: "Threaten & Blackmail",
+    name: GangTaskNameEnum.ThreatenAndBlackmail,
     params: {
       baseRespect: 0.0002,
       baseWanted: 0.125,
@@ -292,7 +294,7 @@ export const gangMemberTasksMetadata: IGangMemberTaskMetadata[] = [
     desc: "Asigna a este miembro de la pandilla para participar en operaciones de trata de personas<br><br>Gana dinero - Aumenta el respeto - Aumenta el nivel de búsqueda - Escala fuertemente con el territorio",
     isCombat: true,
     isHacking: false,
-    name: "Human Trafficking",
+    name: GangTaskNameEnum.HumanTrafficking,
     params: {
       baseRespect: 0.004,
       baseWanted: 1.25,
@@ -314,7 +316,7 @@ export const gangMemberTasksMetadata: IGangMemberTaskMetadata[] = [
     desc: "Asigna a este miembro de la pandilla para cometer actos de terrorismo<br><br>Aumenta enormemente el respeto - Aumenta enormemente el nivel de búsqueda - Escala fuertemente con el territorio",
     isCombat: true,
     isHacking: false,
-    name: "Terrorism",
+    name: GangTaskNameEnum.Terrorism,
     params: {
       baseRespect: 0.01,
       baseWanted: 6,
@@ -335,7 +337,7 @@ export const gangMemberTasksMetadata: IGangMemberTaskMetadata[] = [
     desc: "Asigna a este miembro de la pandilla para ser un justiciero y proteger la ciudad de los criminales<br><br>Reduce el nivel de búsqueda",
     isCombat: true,
     isHacking: true,
-    name: "Vigilante Justice",
+    name: GangTaskNameEnum.VigilanteJustice,
     params: {
       baseWanted: -0.001,
       hackWeight: 20,
@@ -355,7 +357,7 @@ export const gangMemberTasksMetadata: IGangMemberTaskMetadata[] = [
     desc: "Asigna a este miembro de la pandilla para aumentar sus estadísticas de combate (fuerza, defensa, destreza, agilidad)",
     isCombat: true,
     isHacking: true,
-    name: "Train Combat",
+    name: GangTaskNameEnum.TrainCombat,
     params: {
       strWeight: 25,
       defWeight: 25,
@@ -368,21 +370,21 @@ export const gangMemberTasksMetadata: IGangMemberTaskMetadata[] = [
     desc: "Asigna a este miembro de la pandilla para entrenar sus habilidades de hackeo",
     isCombat: true,
     isHacking: true,
-    name: "Train Hacking",
+    name: GangTaskNameEnum.TrainHacking,
     params: { hackWeight: 100, difficulty: 45 },
   },
   {
     desc: "Asigna a este miembro de la pandilla para entrenar su carisma",
     isCombat: true,
     isHacking: true,
-    name: "Train Charisma",
+    name: GangTaskNameEnum.TrainCharisma,
     params: { chaWeight: 100, difficulty: 8 },
   },
   {
     desc: "Los miembros asignados a esta tarea aumentan el poder de tu pandilla. También lucharán por territorio si los 'Enfrentamientos territoriales' están activados.<br /><br />Los miembros que realicen esta tarea pueden morir durante los enfrentamientos.",
     isCombat: true,
     isHacking: true,
-    name: "Territory Warfare",
+    name: GangTaskNameEnum.TerritoryWarfare,
     params: {
       hackWeight: 15,
       strWeight: 20,

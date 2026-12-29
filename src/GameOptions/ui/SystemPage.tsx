@@ -148,6 +148,19 @@ export const SystemPage = (): React.ReactElement => {
         tooltip={<>Si se activa, no se mostrará ningún aviso cuando el guardado automático esté desactivado (en 0).</>}
       />
       <OptionSwitch
+        checked={Settings.EnableSaveDataBackupReminder}
+        onChange={(newValue) => {
+          Settings.EnableSaveDataBackupReminder = newValue;
+        }}
+        promptOptions={{
+          // Only require confirmation if the player is disabling the reminder.
+          shouldShowPrompt: (switchNewValue) => !switchNewValue,
+          text: "Are you sure you want to disable the reminder?",
+        }}
+        text="Enable save data backup reminder"
+        tooltip={<>If disabled, we will not remind you to back up your save data.</>}
+      />
+      <OptionSwitch
         checked={Settings.SaveGameOnFileSave}
         onChange={(newValue) => (Settings.SaveGameOnFileSave = newValue)}
         text="Guardar partida al guardar un archivo"
